@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0c0c0d">
+<meta name="theme-color" content="#0F3550">
 <script>try{var t=localStorage.getItem("rt-tema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icona-180.png"><link rel="icon" href="icona-192.png">
 <title>Rapid Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cruscotto di lavoro, asciutto, da usare col pollice o dal PC.
    IDEA: la bacheca dei fogli di marcia: il prossimo giro in evidenza, poi tutti gli altri per stato;
@@ -489,6 +489,94 @@ details.imp-sk ul{margin:6px 0 0;padding-left:18px;list-style:disc;color:var(--m
 .stati label.ap,.stati label.ct,.stati label.pa{font-size:14px;white-space:normal}
 .pday li .ct{color:var(--or);font-weight:700}
 .collab{background:rgba(29,138,75,.08);border:1px solid rgba(29,138,75,.3);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+
+/* ===================== Grafica v36 =====================
+   Stessa identità della pagina del giro: testate blu laguna, fondo grigio calcestruzzo, fogli bianchi,
+   rosso RAPID solo per marchio e azioni principali, Fira Sans. Angoli piccoli (6 px fogli, 8 px bottoni, 4 px etichette). */
+:root{--lag:#0F3550;--lag2:#16466A;--lag3:#1B4D72;--acq:#3A9AD9;--acq2:#9ED2F3;--pag:#ECEFF1;--bg:#fff;--ink:#172531;--mut:#5A6A76;--line:#D3DBE0;--card:#F3F5F7;--blk:#0F3550}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pag:#0A141C;--bg:#112130;--ink:#E7EDF1;--mut:#93A4B1;--line:#22374A;--card:#16293A;--lag:#0C2A40;--lag2:#123A58;--blk:#0C2A40}}
+:root[data-theme=dark]{--pag:#0A141C;--bg:#112130;--ink:#E7EDF1;--mut:#93A4B1;--line:#22374A;--card:#16293A;--lag:#0C2A40;--lag2:#123A58;--blk:#0C2A40}
+body{font-family:"Fira Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--pag)}
+.w{font-stretch:normal;font-variation-settings:normal}
+.mono{font-family:inherit;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{letter-spacing:-.01em}
+/* testate */
+.top{background:var(--lag);padding-bottom:56px}
+.top-onde{display:none}
+.top .sub{color:#A9C3D6}
+.top h1{font-weight:800;letter-spacing:-.02em}
+.ghost{border-color:rgba(255,255,255,.28);border-radius:8px;background:transparent}
+.wb{background:var(--lag);gap:12px}
+.wb .lgk img{height:22px;width:auto;display:block}
+.wb .msg{color:#A9C3D6}
+@media(max-width:700px){.wb .lgk{display:none}}
+/* elementi comuni */
+.btn{border-radius:8px;font-weight:600}
+.btn.red,.go,#lb{box-shadow:none}
+.in,.srch{border-radius:6px;background:var(--bg);border-color:var(--line)}
+.in:focus,.srch:focus{outline:2px solid var(--acq);outline-offset:0;border-color:transparent}
+.tabs button,.atabs button{border-radius:6px;background:var(--bg);border:1px solid var(--line);font-weight:600}
+.tabs button[aria-pressed=true],.atabs button[aria-pressed=true]{background:var(--lag);border-color:var(--lag);color:#fff}
+.box{background:var(--bg);border:0;border-radius:6px;box-shadow:0 1px 0 var(--line)}
+.chip,.st,.cs{border-radius:4px}
+.st.c{background:var(--red)}
+/* cruscotto */
+main.dash{margin-top:-30px}
+.panel{border:0;border-radius:6px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(15,53,80,.08)}
+.next{border:0;border-radius:6px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(15,53,80,.10)}
+.next .when{border-radius:4px}
+.org{background:var(--lag2);border:0;border-radius:6px;box-shadow:none}
+.org p,.passi li{color:#C6D6E2}
+.passi li::before{border-radius:3px}
+.org button{border-radius:8px}
+.org button.sec{border-color:rgba(255,255,255,.3)}
+.stat-link,.crm-link{background:var(--bg)!important;color:var(--ink)!important;border:0!important;border-radius:6px!important;box-shadow:0 1px 0 var(--line),inset 5px 0 0 var(--acq)}
+.crm-link{box-shadow:0 1px 0 var(--line),inset 5px 0 0 var(--red)!important}
+.stat-link span{color:var(--mut)!important}.stat-link em,.stat-link b{color:var(--ink)!important}
+.cf{border-radius:6px;background:var(--bg);border-color:var(--line)}
+.cf::before{border-radius:0 0 3px 3px;height:8px;width:48px}
+.cf .av{background:var(--lag);color:#fff}
+.cf:hover{border-color:var(--lag2)}
+.dt{border-radius:6px;background:var(--card)}
+.dt span{text-transform:none}
+.ed{border-radius:8px}
+details.inst,.acc{border-radius:6px}
+/* statistiche */
+.sh-top{background:var(--lag)!important;border-radius:6px}
+.sh-top p,.sf label{color:#A9C3D6}
+.sf .in{background:var(--lag2);border-color:#2B5878;color:#fff}
+.sk>div{background:var(--bg);border:0;border-radius:6px;box-shadow:0 1px 0 var(--line)}
+.sk .r1{stroke:var(--acq)}
+/* CRM */
+.tc2 th,.cf2>span{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}
+.tc2 tr.grp td{text-transform:none;letter-spacing:0}
+.cfm legend{font-family:inherit;font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.cfm fieldset{border-top-color:var(--line)}
+.ctab{border-top-color:var(--lag)}
+.sh2{border-bottom-color:var(--lag)}
+.sh2 .cod{color:var(--mut);font-weight:600}
+.tc2 tr.sel{box-shadow:inset 4px 0 0 var(--red)}
+.cl,.cs2{background:var(--bg)}
+.fkeys{background:var(--lag)}
+.fkeys b{background:var(--lag2)}
+.cfm .in{border-radius:6px}
+.sp1,.nlist li,.nnew{border-radius:6px}
+/* accesso */
+#lock{background:var(--lag)}
+.lk-art{background:linear-gradient(180deg,#081B2A 0%,#0D2B42 60%,#123A58 100%)}
+.lk-side{background:var(--lag)}
+.who button{background:#0C2B42;border-color:#2B5878;border-radius:8px}
+.who .av{background:#1B4D72}
+#pw{background:#0C2B42;border-color:#2B5878;border-radius:8px}
+#pw:-webkit-autofill,#pw:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 100px #0C2B42 inset}
+#lb{border-radius:8px}
+#lock p,.rem{color:#C6D6E2}
+.lk-foot{color:#7F9AAF!important}
+.es,.sti{border-radius:4px}
+.share label{border-radius:6px;background:var(--bg)}
+.dtabs button{border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.dtabs button[aria-pressed=true],.dtabs button.on{background:var(--lag);border-color:var(--lag);color:#fff}
+#toast{border-radius:8px}
 </style>
 </head>
 <body>
@@ -503,7 +591,7 @@ details.imp-sk ul{margin:6px 0 0;padding-left:18px;list-style:disc;color:var(--m
         <radialGradient id="alone" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
         <path id="onda" d="M0 0 q50 -14 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V400 H0 Z"/>
       </defs>
-      <circle cx="640" cy="150" r="46" fill="#e8e6df" opacity=".9"/><circle cx="660" cy="140" r="46" fill="#0b0c10"/>
+      <circle cx="640" cy="150" r="46" fill="#e8e6df" opacity=".9"/><circle cx="660" cy="140" r="46" fill="#0A1E2E"/>
       <g class="pioggia" stroke="#7c8aa0" stroke-width="1.4" opacity=".35">
         <line x1="80" y1="120" x2="72" y2="150"/><line x1="200" y1="60" x2="192" y2="90"/><line x1="320" y1="180" x2="312" y2="210" style="animation-delay:-.4s"/><line x1="450" y1="90" x2="442" y2="120" style="animation-delay:-.7s"/>
         <line x1="560" y1="230" x2="552" y2="260" style="animation-delay:-.2s"/><line x1="700" y1="300" x2="692" y2="330" style="animation-delay:-.9s"/><line x1="130" y1="280" x2="122" y2="310" style="animation-delay:-.5s"/><line x1="380" y1="320" x2="372" y2="350" style="animation-delay:-.3s"/>
@@ -618,7 +706,7 @@ details.imp-sk ul{margin:6px 0 0;padding-left:18px;list-style:disc;color:var(--m
 
 <!-- CRM -->
 <div id="v-crm" hidden>
-  <div class="wb"><a class="ghost" href="#">← Cartelle</a><h1>Clienti <span class="mono" style="font-weight:600;opacity:.6;font-size:14px">CRM</span></h1><span class="msg" id="crm-msg"></span></div>
+  <div class="wb"><a class="ghost" href="#">← Cartelle</a><h1>Clienti</h1><span class="msg" id="crm-msg"></span></div>
   <div id="crm-body"></div>
 </div>
 
@@ -794,6 +882,8 @@ $("#pwf2").addEventListener("submit", async e => {
 let dirty = false;
 addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 addEventListener("hashchange", () => { if (CTX) instrada(); });
+// il logo RAPID in tutte le barre in alto: un tocco riporta alla home
+(() => { const L = document.querySelector(".top .lgk img"); if (!L) return; document.querySelectorAll(".wb").forEach(w => { const a = document.createElement("a"); a.className = "lgk"; a.href = "#"; a.setAttribute("aria-label", "Home di Rapid Team"); const im = document.createElement("img"); im.src = L.src; im.alt = "RAPID"; a.appendChild(im); w.insertBefore(a, w.firstChild); }); })();
 function instrada(){
   const h = decodeURIComponent(location.hash.slice(1));
   if (!$("#v-crm").hidden && CRM.dirtyC && !h.startsWith("crm")) { if (!confirm("Ci sono modifiche non salvate a un cliente. Uscire lo stesso?")) { history.replaceState(null, "", "#crm"); return; } CRM.dirtyC = false; dirty = false; CRM.aperto = null; }
@@ -1177,25 +1267,25 @@ function schedaCli(c){
     <div class="acts2">${tel(c.tel)}${c.email ? `<a class="btn sm" href="mailto:${esc(c.email)}">Email</a>` : ""}${c.indirizzo || c.comune ? `<a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([c.ragione, c.indirizzo, c.cap, c.comune, c.prov, ita ? "" : nazDi(c)].filter(Boolean).join(" "))}">Mappa</a>` : ""}
       <button class="btn red sm" type="button" id="crm-save" title="Ctrl+S">Salva</button><button class="btn sm" type="button" id="crm-x" title="Esc">Chiudi</button></div></div>
   <form class="cfm" id="crm-f" autocomplete="off" onsubmit="return false">
-    <fieldset><legend>01 · Cliente</legend><div class="g4">
+    <fieldset><legend>Cliente</legend><div class="g4">
       ${campoC("ragione", "Ragione sociale", c.ragione, { w: 4 })}
       ${campoC("tipo", "Tipo", c.tipo, { sel: CRM_TIPI })}${campoC("stato", "Stato", c.stato, { sel: CRM_STATI, vuoto: false })}
       ${campoC("piva", ita ? "Partita IVA" : "Partita IVA / VAT", c.piva, { mono: 1 })}${campoC("sdi", "Codice SDI", c.sdi, { mono: 1, ph: ita ? "" : "solo Italia" })}</div></fieldset>
-    <fieldset><legend>02 · Sede e contatti</legend><div class="g4">
+    <fieldset><legend>Sede e contatti</legend><div class="g4">
       ${campoC("indirizzo", "Indirizzo", c.indirizzo, { w: 4 })}
       ${campoC("cap", "CAP", c.cap, { mono: 1 })}${campoC("comune", "Comune / città", c.comune, { w: 2 })}${campoC("prov", ita ? "Prov." : "Prov. / contea", c.prov, { mono: 1 })}
       ${campoC("regione", ita ? "Regione" : "Regione / stato federale", c.regione, { w: 2, ph: ita ? "si compila dalla provincia" : "" })}${campoC("nazione", "Nazione", c.nazione, { w: 2, list: "crm-nazl" })}
       ${campoC("tel", "Telefono", c.tel, { tipo: "tel" })}${campoC("email", "Email", c.email, { tipo: "email", w: 2 })}${campoC("resp", "Responsabile", c.resp, { sel: CTX.utenti.map(u => u.nome) })}</div>
       <datalist id="crm-nazl">${CRM_NAZ.map(n => `<option value="${n}">`).join("")}</datalist></fieldset>
-    <fieldset><legend>03 · Referenti</legend>
+    <fieldset><legend>Referenti</legend>
       ${(c.referenti || []).map((r, i) => `<div class="rif" data-r="${i}"><input class="in" data-rf="nome" placeholder="Nome e cognome" value="${esc(r.nome)}"><input class="in" data-rf="ruolo" placeholder="Ruolo" value="${esc(r.ruolo)}"><input class="in" type="tel" data-rf="tel" placeholder="Telefono" value="${esc(r.tel)}"><input class="in" type="email" data-rf="email" placeholder="Email" value="${esc(r.email)}"><button class="btn sm dang" type="button" data-rdel="${i}" aria-label="Togli referente">✕</button></div>`).join("")}
       <button class="btn sm" type="button" id="crm-radd">+ Referente</button></fieldset>
-    <fieldset><legend>04 · Scontistica</legend>
+    <fieldset><legend>Scontistica</legend>
       <div class="sco"><label class="cf2"><span>Sconto generale</span><div class="pct"><input class="in mono" type="number" min="0" max="100" step="0.5" data-f="sconto" value="${esc(c.sconto)}" placeholder="0"><b>%</b></div></label>
       <p class="hint">Spunta i prodotti a cui si applica. Se per un prodotto lo sconto è diverso, scrivilo accanto; vuoto = sconto generale.</p></div>
       <div class="scp">${CRM_PROD.map(p => { const on = p in sp; return `<div class="sp1${on ? " on" : ""}"><label><input type="checkbox" data-sp="${p}" ${on ? "checked" : ""}>${p}</label><input class="in mono" type="number" min="0" max="100" step="0.5" data-spv="${p}" value="${on && sp[p] != null ? esc(sp[p]) : ""}" placeholder="${esc(c.sconto || "—")}" ${on ? "" : "disabled"} aria-label="Sconto ${p}"><b>%</b></div>`; }).join("")}</div>
       ${nProd.length ? `<p class="hint">In sintesi: ${nProd.map(p => p + " " + (sp[p] != null && sp[p] !== "" ? sp[p] : (c.sconto || 0)) + "%").join(" · ")}</p>` : ""}</fieldset>
-    <fieldset><legend>05 · Note (${(c.note || []).length})</legend>
+    <fieldset><legend>Note (${(c.note || []).length})</legend>
       <div class="nnew"><div class="nq">${CRM_NOTE.map(t => `<button class="btn sm" type="button" data-nt="${t}">${t}</button>`).join("")}<label class="sg">Sigla <input class="in mono" id="crm-sg" value="${esc(sigla())}" maxlength="6"></label></div>
         <input class="in" id="crm-nt" placeholder="Titolo della nota (es. Viaggio ${esc(sigla())}, Chiamata ${esc(sigla())})">
         <textarea class="in" id="crm-nx" rows="3" placeholder="Testo della nota"></textarea>
@@ -1205,7 +1295,7 @@ function schedaCli(c){
     ${(c.foto || []).length ? `<fieldset><legend>Foto da trascrivere (${c.foto.length})</legend>
       <div class="cft">${c.foto.map(f => `<figure><button type="button" data-cf="${esc(f.id)}" aria-label="Apri foto"><span class="wt">Apro…</span></button><figcaption>${esc(dataIt2(String(f.quando || "").slice(0, 10)))} · ${esc(f.chi || "")}${f.giro ? "<br>" + esc(f.giro) : ""}</figcaption></figure>`).join("")}</div>
       <p class="hint">Tocca una foto per ingrandirla o scaricarla. Dopo averla trascritta premi «Trascritta»: si cancella per tutti. Quelle rimaste si cancellano da sole dopo ${RT.FOTO_GIORNI} giorni.</p></fieldset>` : ""}
-    <fieldset><legend>06 · Visite nei giri (${V.length})</legend>
+    <fieldset><legend>Visite nei giri (${V.length})</legend>
       ${V.length ? `<table class="tc2 sto"><tbody>${V.map(v => `<tr><td class="mono nw">${esc(dataIt2(v.d))}</td><td><a href="${esc(link(v.g))}"><b>${esc(v.g.titolo)}</b></a><small>${esc(RT.cartelleDi(v.g).join(", "))}${v.t.note ? " · " + esc(v.t.note) : ""}</small></td><td>${v.fatta ? '<span class="cs cliente">Fatta</span>' : String(v.d) < iso(d0) ? '<span class="cs ex">Non visitata</span>' : '<span class="cs potenziale">Da fare</span>'}</td></tr>`).join("")}</tbody></table>` : '<p class="hint">Nessuna visita trovata nei giri.</p>'}</fieldset>
     ${CTX.admin && CLI.some(x => x.id === c.id) ? '<div class="pfoot"><button class="btn sm dang" type="button" id="crm-del">Elimina cliente</button></div>' : ""}
   </form>`;

@@ -6,7 +6,7 @@ window.RT = (() => {
   const REPO = "RapidTeam1/Rapid-Team", BRANCH = "main", API = "https://api.github.com/repos/" + REPO + "/contents/";
   const S = crypto.subtle, enc = new TextEncoder(), dec = new TextDecoder();
   const ITER = 600000, K = "rt-sess", CACHE_DATI = "rapid-team-dati";
-  const COLORI = { accento: "#e41519", scuro: "#0c0c0d" };
+  const COLORI = { accento: "#e41519", scuro: "#0F3550" }; // scuro = colore delle testate (blu laguna dalla v36)
   // dati/spunte.json: avanzamento dei giri (visite fatte), una busta per giro con gli stessi destinatari del giro
   const SPUNTE = "dati/spunte.json";
   // dati/clienti.json: il CRM, condiviso con tutto il team (una busta per cliente, aperta da tutti; «cod» = codice cliente in chiaro per la numerazione)
@@ -167,7 +167,8 @@ window.RT = (() => {
   const liste = ctx => buste(ctx, "dati/liste.json");
   function colori(c) {
     c = Object.assign({}, COLORI, c || {});
-    const r = document.documentElement.style; r.setProperty("--red", c.accento); r.setProperty("--blk", c.scuro);
+    if (/^#0c0c0d$/i.test(c.scuro)) c.scuro = COLORI.scuro; // il vecchio nero predefinito passa al nuovo blu
+    const r = document.documentElement.style; r.setProperty("--red", c.accento); r.setProperty("--blk", c.scuro); r.setProperty("--lag", c.scuro);
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", c.scuro);
   }
 
