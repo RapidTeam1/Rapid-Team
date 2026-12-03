@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icona-180.png"><link rel="icon" href="icona-192.png">
 <title>Giro commerciale RAPID</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: strumento di lavoro, asciutto, da usare in macchina con una mano.
    IDEA: il foglio di marcia del tecnico RAPID, nello stile del cruscotto: testata nera con le onde,
@@ -300,6 +300,88 @@ ol.stops{list-style:none;margin:0;padding:0}
   #stampa tr.ap td:first-child{border-left:3pt solid #1d8a4b}
   #stampa .pp{margin:10pt 0 0;font-size:10pt}#stampa .pp ul{list-style:none;padding-left:0}#stampa .pp li{margin:2pt 0}
 }
+
+/* ===================== Grafica v36 =====================
+   IDEA: l'asta idrometrica. RAPID ferma l'acqua: il giro si misura come un livello che sale a ogni visita fatta.
+   Testata blu laguna (non nero), fondo grigio calcestruzzo, fogli bianchi per le giornate, rosso RAPID solo per marchio e azioni.
+   Carattere: Fira Sans, nato per schermi piccoli e leggibile al volo in macchina. */
+:root{--lag:#0F3550;--lag2:#16466A;--acq:#3A9AD9;--acq2:#9ED2F3;--bg:#ECEFF1;--sur:#fff;--ink:#172531;--mut:#5A6A76;--line:#D3DBE0;--card:#F3F5F7;--blk:#0F3550}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A141C;--sur:#112130;--ink:#E7EDF1;--mut:#93A4B1;--line:#22374A;--card:#16293A;--lag:#0C2A40;--lag2:#123A58}}
+:root[data-theme=dark]{--bg:#0A141C;--sur:#112130;--ink:#E7EDF1;--mut:#93A4B1;--line:#22374A;--card:#16293A;--lag:#0C2A40;--lag2:#123A58}
+body{font-family:"Fira Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg)}
+.w{font-stretch:normal;font-variation-settings:normal;letter-spacing:-.01em}
+#lock{background:var(--lag)}
+#pw{background:#0A2638;border-color:#2B5878}
+/* testata */
+.top{background:var(--lag);padding-bottom:30px}
+.onde{display:none}
+.ghost{background:transparent;border-color:rgba(255,255,255,.28);border-radius:8px}
+.kick{color:#A9C3D6;font-weight:500}
+.kick .pill{border-radius:4px;padding:1px 8px;font-weight:600}
+.top h1{font-weight:800;font-size:clamp(30px,7vw,48px);letter-spacing:-.02em;margin-top:4px}
+.top .sub{color:#C6D6E2}
+.asta{position:relative;height:30px;margin-top:22px;border-radius:3px;overflow:hidden;background:
+  repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#fff calc(10% - 2px) 10%) top/100% 16px no-repeat,
+  repeating-linear-gradient(90deg,var(--red) 0 5%,transparent 5% 10%) top/100% 9px no-repeat,
+  repeating-linear-gradient(90deg,transparent 0 calc(2% - 1px),rgba(255,255,255,.55) calc(2% - 1px) 2%) top/100% 7px no-repeat,
+  #1B4D72}
+.asta .acqua{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(180deg,rgba(158,210,243,.8),rgba(58,154,217,.97));transition:width .6s cubic-bezier(.2,.7,.2,1);box-shadow:2px 0 0 #fff}
+@media(prefers-reduced-motion:reduce){.asta .acqua{transition:none}}
+.asta-n{display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:#A9C3D6;font-variant-numeric:tabular-nums}
+.asta-l{margin:10px 0 0;font-size:15px;color:#DCE7EF;line-height:1.45}
+.asta-l b{color:#fff;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.asta-l em{font-style:normal;color:#FFC59E;font-weight:600}
+main.giro{margin-top:18px}
+/* prossima visita */
+.next{background:var(--sur);border:0;border-radius:6px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(15,53,80,.10);padding:18px 18px 16px 22px}
+.next::before{width:5px}
+.next .k{font-weight:600}
+.next .k b{border-radius:4px;padding:2px 8px}
+.next h2{font-weight:800;letter-spacing:-.01em}
+/* giorni */
+nav.days{background:var(--bg);border-bottom:0;padding-top:12px;padding-bottom:12px}
+nav.days a{border-radius:6px;background:var(--sur);border:1px solid var(--line)}
+nav.days a.on{background:var(--lag);border-color:var(--lag);color:#fff}
+nav.days a.on span{color:#C6D6E2;opacity:1}
+nav.days a.oggi{box-shadow:inset 0 -3px 0 var(--red)}
+.day{background:var(--sur);border:0;border-radius:6px;box-shadow:0 1px 0 var(--line);padding:4px 0 6px;margin-top:20px}
+.dh{padding:16px 16px 6px}
+.dh h2{font-weight:800;letter-spacing:-.01em}
+.dh .oggi{border-radius:4px}
+.cnt{border-radius:4px;background:var(--card)}
+/* l'asta in piccolo per ogni giornata */
+.dbar{padding:4px 16px 12px}
+.dbar i{height:10px;border-radius:2px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%),var(--card)}
+.dbar i b{border-radius:0;background:linear-gradient(180deg,var(--acq2),var(--acq))}
+.dbar span{font-weight:600}
+/* visite: righe di un registro, separate da una linea; lo stato è la tacca colorata a sinistra */
+.st{border-radius:0;padding:16px 16px 18px 14px;border-top:1px solid var(--line);margin:0!important;box-shadow:inset 4px 0 0 var(--blu)}
+.st::before,.dot{display:none}
+.st.ap:not(.done){box-shadow:inset 4px 0 0 var(--ok)}
+.st.ct:not(.done){box-shadow:inset 4px 0 0 #ea580c;background:rgba(234,88,12,.05)}
+.st.at:not(.done){box-shadow:inset 4px 0 0 var(--att)}
+.st.done{background:var(--okbg);box-shadow:inset 4px 0 0 var(--ok)}
+.st.qui{box-shadow:inset 4px 0 0 var(--red),inset 0 0 0 2px var(--red)}
+.st time{font-size:19px;font-weight:800}
+.st h3{font-size:18px;font-weight:600}
+.st.rg,.st.ps{box-shadow:inset 4px 0 0 var(--lag2)}
+.st.rg h3::before{border-radius:3px;background:var(--lag2);color:#fff;letter-spacing:0;font-weight:600;content:"Hotel"}
+.st.ps{background:var(--card);margin:0!important}
+.t{border-radius:4px;font-weight:600}
+.nt{border-left-width:2px}
+.btn{border-radius:8px;font-weight:600}
+.btn.red{box-shadow:none}
+.ck{border-radius:8px}
+.esb{border-radius:4px}
+.foot{background:var(--sur);border:0;border-radius:6px;box-shadow:0 1px 0 var(--line)}
+.foot .btn{background:var(--card)}
+.sheet{border-radius:14px 14px 0 0;background:var(--sur)}
+.sheet .box{border-radius:6px}
+.sheet .box b{text-transform:none;letter-spacing:0;font-size:13px}
+.call{border-radius:14px;background:var(--sur)}
+.call textarea,.up,.fts figure,.rep select{border-radius:6px}
+.pre{border-radius:6px;background:var(--sur)}
+@media(max-width:620px){.st{padding:14px 12px 16px 12px}.day{margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px));border-radius:0}}
 </style>
 </head>
 <body>
@@ -491,14 +573,12 @@ function giro(G, indietro){
   <header class="top">${ONDE}
     <div class="wrap">
       <div class="row"><a class="lgk" href="./" aria-label="Torna alla home di Rapid Team"><img class="lg" src="${LOGO_B}" alt="RAPID"></a><span class="acts-h">${temaBtn()}${indietro ? `<button class="ghost" id="back">${ICO.bck}<span class="tx">Archivio</span></button>` : (puoModificare ? `<a class="ghost" href="./?modifica=${encodeURIComponent(G.id)}">${ICO.edt}<span class="tx">Modifica</span></a>` : "") + `<a class="ghost" href="./">${ICO.bck}Giri</a>`}${RAW.v === 2 ? "" : '<button class="ghost" id="lk">Blocca</button>'}</span></div>
-      <p class="kick">Giro commerciale${kick ? " · " : ""}${kick}</p>
+      <p class="kick">Giro commerciale${kick ? ", " : ""}${kick}</p>
       <h1 class="w">${esc(G.titolo)}</h1>${G.sottotitolo ? `<p class="sub">${esc(G.sottotitolo)}</p>` : ""}
-      <div class="kpi">
-        <div class="r"><b id="k-f">0/${tutte.length}</b><span>visite fatte</span><span class="pbar"><i id="pb"></i></span></div>
-        <div><b id="k-d">${tutte.length}</b><span>da fare</span></div>
-        ${nCt ? `<div class="ct"><b>${nCt}</b><span>appuntamenti da prendere</span></div>` : `<div><b>${G.giorni.length}</b><span>${G.giorni.length === 1 ? "giorno" : "giorni"}</span></div>`}
-        <div><b>${nApp}</b><span>${nApp === 1 ? "appuntamento" : "appuntamenti"}</span></div>
-      </div>
+      <!-- asta idrometrica: l'acqua sale a ogni visita fatta -->
+      <div class="asta" role="img" aria-labelledby="pt"><i class="acqua" id="pb"></i></div>
+      <div class="asta-n"><span>0</span><span>${Math.round(tutte.length / 2)}</span><span>${tutte.length}</span></div>
+      <p class="asta-l"><b id="k-f">0</b> di ${tutte.length} visite fatte, <b id="k-d">${tutte.length}</b> da fare${nApp ? `, ${nApp} ${nApp === 1 ? "appuntamento" : "appuntamenti"}` : ""}${nCt ? `, <em>${nCt} ${nCt === 1 ? "appuntamento da prendere" : "appuntamenti da prendere"}</em>` : ""}. ${G.giorni.length} ${G.giorni.length === 1 ? "giorno" : "giorni"}.</p>
       <span id="pt" hidden></span>
     </div>
   </header>
@@ -510,7 +590,7 @@ function giro(G, indietro){
     ${G.giorni.map((g,i) => `<section class="day" id="g${i+1}">
         <div class="dh"><div>
           <h2>${esc(g.nome)} <small>${esc(g.data||"")}</small>${i === iOggi ? '<span class="oggi">Oggi</span>' : ""}</h2>
-          ${[g.percorso, g.notte].filter(Boolean).length ? `<p class="route">${[g.percorso, g.notte].filter(Boolean).map(esc).join(" · ")}</p>` : ""}
+          ${[g.percorso, g.notte].filter(Boolean).length ? `<p class="route">${esc(g.percorso || "")}${g.percorso && g.notte ? ". " : ""}${g.notte ? "Notte: " + esc(g.notte) : ""}</p>` : ""}
         </div><span class="cnt"></span></div>
         ${g.tappe.some(RT.visita) ? '<div class="dbar"><i><b></b></i><span></span></div>' : ""}
         <ol class="stops">${g.tappe.map((t,j) => t.riga ? rigaExtra(t) : `<li class="st vs${classeSt(t)}" id="g${i+1}s${j+1}">
@@ -559,7 +639,7 @@ function giro(G, indietro){
     const n = Object.keys(S).filter(k => mappa[k]).length;
     $("#pb").style.width = tutte.length ? (n / tutte.length * 100) + "%" : "0";
     $("#pt").textContent = `${n} di ${tutte.length} visite fatte`;
-    $("#k-f").textContent = `${n}/${tutte.length}`; $("#k-d").textContent = tutte.length - n;
+    $("#k-f").textContent = n; $("#k-d").textContent = tutte.length - n;
     app.querySelectorAll(".day").forEach((d, i) => { const a = d.querySelectorAll(".st.vs").length, f = d.querySelectorAll(".st.vs.done").length, c = d.querySelector(".cnt");
       c.textContent = a ? `${f}/${a} fatte` : "nessuna visita"; c.classList.toggle("tutto", !!a && f === a);
       const db = d.querySelector(".dbar"); if (db) { db.querySelector("b").style.width = (a ? f / a * 100 : 0) + "%"; db.querySelector("span").textContent = `${f} di ${a} visitati`; }
