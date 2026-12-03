@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script>/* con l'accesso già fatto non si mostra mai la schermata iniziale: solo il fondo della pagina e un indicatore */try{if(sessionStorage.getItem("rt-sess")||localStorage.getItem("rt-sess"))document.documentElement.classList.add("rt-dentro")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0F3550">
@@ -586,6 +587,10 @@ details.inst,.acc{border-radius:6px}
 .cf .live::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);animation:battitoR 1.6s ease-out infinite}
 @media(prefers-reduced-motion:reduce){.st.c::before,.es.c::before,.cf .live::before{animation:none}}
 @media(max-width:560px){.g{grid-template-columns:56px minmax(0,1fr);gap:4px 12px}.g .dt{grid-row:span 2}.g>.st{grid-column:2;justify-self:start}}
+/* accesso già fatto: al posto della schermata iniziale solo il fondo e un indicatore discreto */
+html.rt-dentro #lock{background:var(--pag,var(--bg))!important}
+html.rt-dentro #lock>*{visibility:hidden}
+html.rt-dentro #lock::after{content:"";position:fixed;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--red);animation:gira .8s linear infinite}
 /* sul telefono i campi hanno almeno 16 px: sotto questa misura iPhone ingrandisce da solo la pagina quando si tocca un campo (lo zoom a due dita resta libero) */
 @media (pointer:coarse),(max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
 </style>
@@ -812,7 +817,7 @@ async function avvioLogin(){
   if (!UT.length) { err.textContent = "Impossibile caricare l'elenco degli utenti: controlla la rete."; return; }
   $("#who").innerHTML = UT.map(u => `<button type="button" data-n="${esc(u.nome)}" aria-pressed="false"><span class="av">${esc(u.nome.charAt(0).toUpperCase())}</span><span class="nm">${esc(u.nome)}</span></button>`).join("");
   // con la sessione salvata non si mostra la schermata di accesso: solo un indicatore discreto mentre si caricano i dati
-  const s = RT.sess.get(); if (s && s.nome && s.jwk) { $("#lock").classList.add("attesa"); entra(s).catch(() => { RT.sess.del(); $("#lock").classList.remove("attesa"); }); return; }
+  const s = RT.sess.get(); if (s && s.nome && s.jwk) { $("#lock").classList.add("attesa"); entra(s).catch(() => { RT.sess.del(); $("#lock").classList.remove("attesa"); document.documentElement.classList.remove("rt-dentro"); }); return; } document.documentElement.classList.remove("rt-dentro");
   // ricorda l'ultima persona entrata da questo dispositivo
   let ult = null; try { ult = JSON.parse(localStorage.getItem("rt-nome") || "null"); } catch(e) {}
   const bu = ult && [...$$("#who button")].find(b => b.dataset.n === ult); if (bu) scegli(bu, false);
