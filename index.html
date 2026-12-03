@@ -577,6 +577,15 @@ details.inst,.acc{border-radius:6px}
 .dtabs button{border-radius:6px;background:var(--bg);border:1px solid var(--line)}
 .dtabs button[aria-pressed=true],.dtabs button.on{background:var(--lag);border-color:var(--lag);color:#fff}
 #toast{border-radius:8px}
+/* giro in corso: pallino che pulsa */
+@keyframes battito{0%{box-shadow:0 0 0 0 rgba(255,255,255,.85)}70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@keyframes battitoR{0%{box-shadow:0 0 0 0 rgba(228,21,25,.6)}70%{box-shadow:0 0 0 8px rgba(228,21,25,0)}100%{box-shadow:0 0 0 0 rgba(228,21,25,0)}}
+.st.c,.es.c{display:inline-flex;align-items:center;gap:6px}
+.st.c::before,.es.c::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:battito 1.6s ease-out infinite}
+.cf .live{display:flex;align-items:center;gap:7px;color:var(--red);font-weight:600;font-size:13px}
+.cf .live::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);animation:battitoR 1.6s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.st.c::before,.es.c::before,.cf .live::before{animation:none}}
+@media(max-width:560px){.g{grid-template-columns:56px minmax(0,1fr);gap:4px 12px}.g .dt{grid-row:span 2}.g>.st{grid-column:2;justify-self:start}}
 /* sul telefono i campi hanno almeno 16 px: sotto questa misura iPhone ingrandisce da solo la pagina quando si tocca un campo (lo zoom a due dita resta libero) */
 @media (pointer:coarse),(max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
 </style>
@@ -1419,6 +1428,7 @@ function disegnaCartelle(G){
     const px = att[0];
     return `<a class="cf${sh ? " sh" : ""}" href="#cartella/${esc(encodeURIComponent(c))}"><span class="av">${sh ? "↗" : esc(nome.charAt(0).toUpperCase())}</span><b>${esc(nome)}</b>
       <span>${att.length} ${att.length === 1 ? "giro attivo" : "giri attivi"} · ${g.length - att.length} ${g.length - att.length === 1 ? "concluso" : "conclusi"} · ${l.length} ${l.length === 1 ? "lista" : "liste"}</span>
+      ${g.filter(x => x._s === "c").map(x => `<span class="live">In corso: ${esc(x.titolo)}</span>`).join("")}
       ${nct ? `<span class="ct">${nct} ${nct === 1 ? "appuntamento" : "appuntamenti"} da prendere</span>` : ""}</a>`; };
   const ordine = [...(conCartella(CTX.nome) ? [CTX.nome] : []), ...ap.filter(n => n !== CTX.nome)];
   const shG = G.filter(x => nellaCartella(x, SH)).length + tutteL.filter(x => nellaCartella(x, SH)).length;

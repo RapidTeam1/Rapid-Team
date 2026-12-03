@@ -382,6 +382,11 @@ nav.days a.oggi{box-shadow:inset 0 -3px 0 var(--red)}
 .call textarea,.up,.fts figure,.rep select{border-radius:6px}
 .pre{border-radius:6px;background:var(--sur)}
 @media(max-width:620px){.st{padding:14px 12px 16px 12px}.day{margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px));border-radius:0}}
+/* giro in corso: pallino che pulsa */
+@keyframes battito{0%{box-shadow:0 0 0 0 rgba(255,255,255,.85)}70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.kick .pill:not(.gy),.dh .oggi{display:inline-flex;align-items:center;gap:6px}
+.kick .pill:not(.gy)::before,.dh .oggi::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:battito 1.6s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.kick .pill::before,.dh .oggi::before{animation:none}}
 /* sul telefono i campi hanno almeno 16 px: sotto questa misura iPhone ingrandisce da solo la pagina quando si tocca un campo (lo zoom a due dita resta libero) */
 @media (pointer:coarse),(max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
 </style>
@@ -579,7 +584,7 @@ function giro(G, indietro){
       <h1 class="w">${esc(G.titolo)}</h1>${G.sottotitolo ? `<p class="sub">${esc(G.sottotitolo)}</p>` : ""}
       <!-- asta idrometrica: l'acqua sale a ogni visita fatta -->
       <div class="asta" role="img" aria-labelledby="pt"><i class="acqua" id="pb"></i></div>
-      <div class="asta-n"><span>0</span><span>${Math.round(tutte.length / 2)}</span><span>${tutte.length}</span></div>
+      <div class="asta-n"><span>0</span><span>${tutte.length % 2 === 0 ? tutte.length / 2 : ""}</span><span>${tutte.length}</span></div>
       <p class="asta-l"><b id="k-f">0</b> di ${tutte.length} visite fatte, <b id="k-d">${tutte.length}</b> da fare${nApp ? `, ${nApp} ${nApp === 1 ? "appuntamento" : "appuntamenti"}` : ""}${nCt ? `, <em>${nCt} ${nCt === 1 ? "appuntamento da prendere" : "appuntamenti da prendere"}</em>` : ""}. ${G.giorni.length} ${G.giorni.length === 1 ? "giorno" : "giorni"}.</p>
       <span id="pt" hidden></span>
     </div>
