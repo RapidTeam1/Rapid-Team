@@ -362,7 +362,8 @@ window.RT = (() => {
         if (i < 0) { const n = clienteDaVisita(x.t, x.chi); n.codice = "C" + String(++max).padStart(4, "0"); lista.push({ id: n.id, cod: n.codice }); aperti.push(n); i = aperti.length - 1; }
         const c = aperti[i]; if (!Array.isArray(c.note)) c.note = c.note ? [{ id: "n-v" + i, titolo: "Note", testo: String(c.note), data: "", chi: "" }] : [];
         const j = c.note.findIndex(n => n.id === x.nid), testo = String(x.testo || "").trim();
-        if (j >= 0) { if (testo) Object.assign(c.note[j], { testo, modificato: new Date().toISOString() }); else c.note.splice(j, 1); }
+        // nota corretta dopo la trascrizione: torna «da trascrivere»
+        if (j >= 0) { if (testo) { if (c.note[j].testo !== testo) delete c.note[j].trascritto; Object.assign(c.note[j], { testo, modificato: new Date().toISOString() }); } else c.note.splice(j, 1); }
         else if (testo) c.note.unshift({ id: x.nid, titolo: x.titolo, testo, data: x.data, chi: x.chi, giro: x.giro || "" });
         const refs = Object.values(x.fotoOk || {}); if (refs.length) { c.foto = Array.isArray(c.foto) ? c.foto : []; refs.forEach(r => { if (!c.foto.some(f => f.id === r.id)) c.foto.push(r); }); }
         c.modificato = new Date().toISOString(); c.modificato_da = x.chi; toccati.add(i); fatte.push(x.nid);
@@ -466,6 +467,26 @@ window.RT = (() => {
     for (const f of tolte) { try { await cancellaFile(ctx, f); } catch (e) {} const u = FOTO_URL.get(f.id); if (u) { URL.revokeObjectURL(u); FOTO_URL.delete(f.id); } }
     return tolte;
   }
+  // Andrea (o chiunque) ha copiato l'esito nel CRM aziendale: la nota della visita diventa «trascritta» e le sue foto si cancellano
+  async function segnaTrascritto(ctx, nid) {
+    const tolte = [], quando = new Date().toISOString();
+    await modifica(CLIENTI, ctx.tok, async lista => {
+      lista = Array.isArray(lista) ? lista : []; tolte.length = 0;
+      for (let i = 0; i < lista.length; i++) {
+        let c = null; try { c = await apre(lista[i], ctx.pk, ctx.nome); } catch (e) {}
+        if (!c) continue;
+        const n = (c.note || []).find(x => x.id === nid), fs = (c.foto || []).filter(f => f.vis === nid);
+        if (!n && !fs.length) continue;
+        if (n) n.trascritto = { da: ctx.nome, quando };
+        if (fs.length) { tolte.push(...fs); c.foto = c.foto.filter(f => f.vis !== nid); }
+        c.modificato = quando; c.modificato_da = ctx.nome;
+        lista[i] = Object.assign({ id: c.id, cod: c.codice || lista[i].cod }, await chiude(c, ctx.utenti));
+      }
+      return lista;
+    }, "CRM: esito trascritto (" + ctx.nome + ")");
+    for (const f of tolte) { try { await cancellaFile(ctx, f); } catch (e) {} }
+    return tolte.length;
+  }
   // foto più vecchie di 60 giorni: si cancellano da sole (controllo una volta al giorno per dispositivo, da chi ha la chiave GitHub)
   async function pulisciFoto(ctx, clienti) {
     if (!ctx.tok || navigator.onLine === false) return 0;
@@ -533,5 +554,5 @@ window.RT = (() => {
   return { REPO, BRANCH, COLORI, BUSTE, ok, esc, b64, tob64, sess, apriChiave, privata, password, nuovoUtente, ricifraChiave, chiude, apre, riconsegna,
     destinatariGiro, leggi, daAPI, daSito, modifica, carica, giri, liste, salvaGiro, salvaLista, eliminaGiro, eliminaLista, colori,
     CLIENTI, clienti, salvaClienti, normC, codaNote, inviaNote, clienteDaVisita, stessoCliente, eliminaCliente, cartelleDi, SPUNTE, chiaveVisita, chiaveContenuto, spunte, salvaSpunte, coda, applica, fatteGiro,
-    idb, riduciFoto, caricaFoto, apriFoto, eliminaFoto, pulisciFoto, vedi, visita, FOTO_REPO, FOTO_GIORNI };
+    idb, riduciFoto, caricaFoto, apriFoto, eliminaFoto, pulisciFoto, segnaTrascritto, vedi, visita, FOTO_REPO, FOTO_GIORNI };
 })();

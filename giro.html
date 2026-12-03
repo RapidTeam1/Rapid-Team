@@ -387,6 +387,13 @@ nav.days a.oggi{box-shadow:inset 0 -3px 0 var(--red)}
 .kick .pill:not(.gy),.dh .oggi{display:inline-flex;align-items:center;gap:6px}
 .kick .pill:not(.gy)::before,.dh .oggi::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:battito 1.6s ease-out infinite}
 @media(prefers-reduced-motion:reduce){.kick .pill::before,.dh .oggi::before{animation:none}}
+/* anteprima dell'esito sotto la visita */
+.esp{all:unset;box-sizing:border-box;display:grid;gap:4px;width:100%;margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--sur);border:1px solid var(--line);cursor:pointer;font-size:14px;line-height:1.4}
+.esp:focus-visible{outline:3px solid var(--red)}
+.esp .et{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;color:var(--ink)}
+.esp .em{font-size:13px;color:var(--mut)}.esp em{font-style:normal;font-weight:600}.esp em.da{color:#c2410c}.esp em.ok{color:var(--ok)}.esp em.in{color:var(--wa)}
+.esp.tr{opacity:.75}
+.trz{margin-top:12px}.trz .btn{width:100%}.trz small{margin-top:6px}.trz p{margin:0;font-size:14px;color:var(--ok);font-weight:600}
 /* sul telefono i campi hanno almeno 16 px: sotto questa misura iPhone ingrandisce da solo la pagina quando si tocca un campo (lo zoom a due dita resta libero) */
 @media (pointer:coarse),(max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
 </style>
@@ -603,7 +610,7 @@ function giro(G, indietro){
         <ol class="stops">${g.tappe.map((t,j) => t.riga ? rigaExtra(t) : `<li class="st vs${classeSt(t)}" id="g${i+1}s${j+1}">
           <div class="tm"><time>${esc(t.ora)}${t.ora && t.ora_a ? "<small>–" + esc(t.ora_a) + "</small>" : ""}</time><i class="dot" aria-hidden="true"></i></div>
           <div>
-            <h3>${esc(t.azienda)}</h3><p class="chi" hidden></p><button class="esb" type="button" hidden></button>
+            <h3>${esc(t.azienda)}</h3><p class="chi" hidden></p><button class="esb" type="button" hidden></button><button class="esp" type="button" hidden></button>
             ${(t.etichette||[]).length ? `<div class="tags">${tags(t)}</div>` : ""}
             ${indirizzo(t)}
             ${referente(t)}
@@ -664,6 +671,7 @@ function giro(G, indietro){
     app.querySelectorAll(".st.vs").forEach(li => { const v = S[li.id], c = li.querySelector(".chi");
       li.classList.toggle("done", !!v); li.querySelector(".ck").setAttribute("aria-pressed", !!v);
       const eb = li.querySelector(".esb"); if (eb) { eb.hidden = !v || !CTX; const ok = esSt(li.id) === "s"; eb.classList.toggle("ok", ok); eb.textContent = ok ? "✓ Esito salvato · correggi o aggiungi foto" : "Com'è andata? Esito e foto"; }
+      try { disegnaEsito(li); } catch(e) {}
       if (c) { c.hidden = !v; c.textContent = v ? "✓ Fatta" + (v.da ? " da " + (CTX && v.da === CTX.nome ? "te" : v.da) : "") + (v.quando ? (gm(v.quando) !== gm(Date.now()) ? " il " + gm(v.quando) : "") + " alle " + hm(v.quando) : "") : ""; } });
     const nc = RT.coda.get(G.id).length, m = $("#msg");
     if (m && !m.dataset.fisso) m.textContent = !CTX || !CTX.tok ? "Le spunte restano su questo telefono: il salvataggio condiviso non è attivo (manca la chiave GitHub)." : nc ? (navigator.onLine === false ? "Senza rete: " : "") + nc + (nc === 1 ? " spunta da inviare" : " spunte da inviare") + ": partono da sole appena possibile." : "";
@@ -723,6 +731,31 @@ function giro(G, indietro){
     return { c, nota: c && (c.note || []).find(n => n.id === nid), foto: c ? (c.foto || []).filter(f => f.vis === nid) : [] }; };
   const LOC = new Map(); // fid → indirizzo locale della foto scattata
   const urlLoc = async fid => { if (LOC.has(fid)) return LOC.get(fid); const x = await RT.idb.get(fid); if (!x || !x.blob) return ""; const u = URL.createObjectURL(x.blob); LOC.set(fid, u); return u; };
+  /* esiti già nel CRM, per tutte le visite del giro: anteprima sotto ogni visita (testo, foto, trascritto sì/no).
+     Così chi trascrive nel CRM aziendale (Andrea) apre il giro e vede subito cosa c'è da copiare. */
+  let ESITI = {};
+  async function caricaEsiti(){
+    if (!CTX || !CTX.tok || navigator.onLine === false) return;
+    const L = await clientiCRM(true), pre = "v:" + G.id + "|", E = {};
+    for (const c of L) {
+      for (const n of (c.note || [])) if (String(n.id).startsWith(pre)) E[n.id] = Object.assign(E[n.id] || { foto: 0 }, { testo: n.testo, chi: n.chi, trascritto: n.trascritto || null });
+      for (const f of (c.foto || [])) if (String(f.vis).startsWith(pre)) { E[f.vis] = E[f.vis] || { foto: 0 }; E[f.vis].foto++; }
+    }
+    ESITI = E; app.querySelectorAll(".st.vs").forEach(li => { try { disegnaEsito(li); } catch(e) {} });
+  }
+  function disegnaEsito(li){
+    const b = li.querySelector(".esp"); if (!b) return;
+    const nid = "v:" + G.id + "|" + kOf[li.id], e = ESITI[nid], q = RT.codaNote.get(nid);
+    const testo = q ? q.testo : e ? e.testo : "", nf = (e ? e.foto : 0) + (q ? (q.foto || []).filter(f => !(q.fotoOk || {})[f]).length : 0);
+    if (!testo && !nf) { b.hidden = true; return; }
+    const st = q ? '<em class="in">In invio dal telefono</em>' : e && e.trascritto ? `<em class="ok">✓ Trascritto da ${esc(e.trascritto.da === (CTX && CTX.nome) ? "te" : e.trascritto.da)} il ${esc(gm(e.trascritto.quando))}</em>` : '<em class="da">Da trascrivere</em>';
+    b.innerHTML = `${testo ? `<span class="et">${esc(testo)}</span>` : ""}<span class="em">${nf ? `${nf} ${nf === 1 ? "foto" : "foto"}` : "Nessuna foto"}${e && e.chi ? ", di " + esc(e.chi === (CTX && CTX.nome) ? "te" : e.chi) : ""}. ${st}</span>`;
+    b.hidden = false; b.classList.toggle("tr", !!(e && e.trascritto && !q));
+    const eb = li.querySelector(".esb"); if (eb) eb.hidden = true; // l'anteprima apre già la finestra dell'esito
+  }
+  app.addEventListener("click", ev => { const b = ev.target.closest(".esp"); if (b) apriEsito(b.closest(".st").id); });
+  caricaEsiti();
+  setInterval(() => { if (document.visibilityState === "visible") caricaEsiti(); }, 60000);
   const apriEsito = id => { const t = mappa[id]; if (!t || !CTX) return;
     const nid = nidDi(id), cw = $("#cw"), c = $("#cwc"), q = RT.codaNote.get(nid), bz = bozza(nid);
     let B = { testo: bz ? bz.testo : q ? q.testo : ((ls.get(TXT, {}) || {})[nid] || ""), foto: [...new Set([...(bz ? bz.foto || [] : []), ...(q ? (q.foto || []).filter(f => !(q.fotoOk || {})[f]) : [])])] };
@@ -734,6 +767,7 @@ function giro(G, indietro){
       <div class="fts" id="esf"></div>
       <label class="up">${ICO.cam}Aggiungi foto (es. biglietto da visita)<input type="file" accept="image/*" multiple id="esu"></label>
       <small>Va nella scheda del cliente nel CRM come nota «Viaggio ${esc(siglaMia())}»; se il cliente non c'è viene creato come «Potenziale». Le foto si cancellano dopo la trascrizione o da sole dopo ${RT.FOTO_GIORNI} giorni.${CTX.tok ? "" : " Il salvataggio non è attivo su questo telefono (manca la chiave GitHub)."}</small>
+      <div class="trz" id="estz" hidden></div>
       <div class="l3"><button class="btn red" type="button" id="esk">Salva e chiudi</button><button class="btn gy" type="button" id="esx">Chiudi</button><button class="btn gy" type="button" id="esn">Non sono passato</button></div>`;
     cw.hidden = false;
     const ta = $("#est"), sv = $("#esv"), box = $("#esf"); ta.value = B.testo;
@@ -748,7 +782,15 @@ function giro(G, indietro){
     foto();
     if (CTX.tok && navigator.onLine !== false) (async () => { sv.textContent = "Controllo il CRM…"; try { const x = await dalCRM(id, true); SALV = x.foto;
         if (!toccato && !bz && !q && x.nota && ta.value !== x.nota.testo) { ta.value = x.nota.testo; B.testo = x.nota.testo; }
-        sv.textContent = x.nota ? "Esito già nel CRM: se lo modifichi si aggiorna." : ""; foto(); } catch(e) { sv.textContent = ""; } })();
+        sv.textContent = x.nota ? "Esito già nel CRM: se lo modifichi si aggiorna." : ""; foto();
+        const tz = $("#estz"); if (tz && (x.nota || x.foto.length)) { tz.hidden = false;
+          tz.innerHTML = x.nota && x.nota.trascritto ? `<p>✓ Trascritto nel CRM aziendale da ${esc(x.nota.trascritto.da)} il ${esc(gm(x.nota.trascritto.quando))} alle ${esc(hm(x.nota.trascritto.quando))}.</p>`
+            : `<button class="btn gr" type="button" id="estr">Trascritto nel nostro CRM</button><small>Segna l'esito come copiato${x.foto.length ? " e cancella " + (x.foto.length === 1 ? "la foto" : "le " + x.foto.length + " foto") + " di questa visita" : ""}.</small>`;
+          const bt = $("#estr"); if (bt) bt.onclick = async () => { if (!bt.dataset.c) { bt.dataset.c = 1; bt.textContent = x.foto.length ? "Tocca di nuovo: le foto si cancellano" : "Tocca di nuovo per confermare"; return; }
+            bt.disabled = true; bt.textContent = "Salvo…";
+            try { await RT.segnaTrascritto(CTX, nid); CLI_C = null; SALV = []; foto(); tz.innerHTML = "<p>✓ Segnato come trascritto.</p>"; caricaEsiti(); }
+            catch(err) { bt.disabled = false; delete bt.dataset.c; bt.textContent = "Trascritto nel nostro CRM"; sv.textContent = "Non salvato: " + (err.message || "riprova"); } }; }
+      } catch(e) { sv.textContent = ""; } })();
     ta.addEventListener("input", () => { toccato = true; clearTimeout(tB); sv.textContent = "Sto scrivendo…"; tB = setTimeout(() => { salvaB(); sv.textContent = "Bozza salvata sul telefono"; }, 600); });
     $("#esu").addEventListener("change", async e => { const fs = [...e.target.files]; e.target.value = "";
       for (const f of fs) { sv.textContent = "Preparo la foto…";
@@ -768,7 +810,7 @@ function giro(G, indietro){
         elimina: async f => { await RT.eliminaFoto(CTX, [f.id]); SALV = SALV.filter(x => x.id !== f.id); CLI_C = null; },
         chiusa: () => foto() });
     });
-    const chiudi = () => { clearTimeout(tB); cw.hidden = true; c.classList.remove("esi"); document.removeEventListener("keydown", k); disegnaSpunte(); };
+    const chiudi = () => { clearTimeout(tB); cw.hidden = true; c.classList.remove("esi"); document.removeEventListener("keydown", k); disegnaSpunte(); setTimeout(caricaEsiti, 4000); };
     const k = e => { if (e.key === "Escape" && !document.getElementById("rt-vis")) { salvaB(); chiudi(); } };
     document.addEventListener("keydown", k);
     $("#esk").addEventListener("click", () => { salvaB(); const testo = ta.value.trim(), gia = esSt(id) === "s";
