@@ -399,6 +399,21 @@ nav.days a.oggi{box-shadow:inset 0 -3px 0 var(--red)}
 html.rt-dentro #lock{background:var(--pag,var(--bg))!important}
 html.rt-dentro #lock>*{visibility:hidden}
 html.rt-dentro #lock::after{content:"";position:fixed;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--red);animation:gira .8s linear infinite}
+/* spese del giorno */
+.spe{margin:0 16px 12px;padding:10px 12px;border-radius:6px;background:var(--card)}
+.sph{display:flex;align-items:center;gap:10px}.sph b{font-size:15px}.sph span{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}.sph .btn{min-height:38px;padding:6px 12px;font-size:14px}.sph span+.btn{margin-left:0}.sph b+.btn{margin-left:auto}
+.spe ul{list-style:none;margin:8px 0 0;padding:0}
+.spe li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.spe li>span{flex:1;min-width:0}.spe li small{display:block;color:var(--mut);font-size:12px}
+.spe li em{font-style:normal;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.spx{border:0;background:none;color:var(--mut);font-size:20px;line-height:1;padding:4px 6px;cursor:pointer;border-radius:4px}.spx.on{font-size:13px;color:#fff;background:var(--att);font-weight:600}
+.scat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.scat .btn{flex-direction:column;gap:0;min-height:58px;font-size:16px}.scat .btn small{font-size:12px;color:var(--mut);font-weight:500}
+.scat .btn[aria-pressed=true]{background:var(--lag);border-color:var(--lag);color:#fff}.scat .btn[aria-pressed=true] small{color:#C6D6E2}
+.sl{display:grid;gap:4px;margin-top:12px;font-size:13px;color:var(--mut);font-weight:600}
+.sl input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:6px;padding:0 12px;font:inherit;font-size:18px;color:var(--ink);background:var(--bg)}
+.seu{position:relative;display:block}.seu input{padding-right:34px;font-weight:600;font-variant-numeric:tabular-nums}.seu i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mut)}
+.spv{margin:8px 0 0;font-size:15px;color:var(--ink)}
 /* sul telefono i campi hanno almeno 16 px: sotto questa misura iPhone ingrandisce da solo la pagina quando si tocca un campo (lo zoom a due dita resta libero) */
 @media (pointer:coarse),(max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
 </style>
@@ -612,6 +627,7 @@ function giro(G, indietro){
           ${[g.percorso, g.notte].filter(Boolean).length ? `<p class="route">${esc(g.percorso || "")}${g.percorso && g.notte ? ". " : ""}${g.notte ? "Notte: " + esc(g.notte) : ""}</p>` : ""}
         </div><span class="cnt"></span></div>
         ${g.tappe.some(RT.visita) ? '<div class="dbar"><i><b></b></i><span></span></div>' : ""}
+        ${CTX ? `<div class="spe" data-g="${i}"></div>` : ""}
         <ol class="stops">${g.tappe.map((t,j) => t.riga ? rigaExtra(t) : `<li class="st vs${classeSt(t)}" id="g${i+1}s${j+1}">
           <div class="tm"><time>${esc(t.ora)}${t.ora && t.ora_a ? "<small>–" + esc(t.ora_a) + "</small>" : ""}</time><i class="dot" aria-hidden="true"></i></div>
           <div>
@@ -759,6 +775,47 @@ function giro(G, indietro){
     const eb = li.querySelector(".esb"); if (eb) eb.hidden = true; // l'anteprima apre già la finestra dell'esito
   }
   app.addEventListener("click", ev => { const b = ev.target.closest(".esp"); if (b) apriEsito(b.closest(".st").id); });
+
+  /* ---------- spese del giorno: prezzo dello scontrino → si conta senza IVA ---------- */
+  let SPESE = [];
+  const AL = RT.aliquote(CTX && CTX.config), NOMEC = Object.fromEntries(RT.CAT_SPESA);
+  async function caricaSpese(){ if (!CTX || !CTX.tok || navigator.onLine === false) { disegnaSpese(); return; } try { SPESE = (await RT.spese(CTX)).filter(x => x.giro === G.id); } catch(e) {} disegnaSpese(); }
+  function disegnaSpese(){
+    app.querySelectorAll(".spe").forEach(box => { const g = G.giorni[+box.dataset.g], L = SPESE.filter(x => x.giorno === g.iso).sort((a, b) => String(a.quando).localeCompare(String(b.quando)));
+      const tot = L.reduce((n, x) => n + x.netto, 0);
+      box.innerHTML = `<div class="sph"><b>Spese</b>${L.length ? `<span>${RT.euro(tot)} + IVA</span>` : ""}<button class="btn sm" type="button" data-sp="${box.dataset.g}">+ Spesa</button></div>
+        ${L.length ? `<ul>${L.map(x => `<li><span><b>${esc(NOMEC[x.cat] || x.cat)}</b>${x.nota ? " " + esc(x.nota) : ""}<small>${esc(x.chi === CTX.nome ? "tu" : x.chi)}, scontrino ${RT.euro(x.lordo)}</small></span><em>${RT.euro(x.netto)} + IVA</em>${x.chi === CTX.nome || CTX.admin ? `<button type="button" class="spx" data-spx="${esc(x.id)}" aria-label="Cancella spesa">×</button>` : ""}</li>`).join("")}</ul>` : ""}`; });
+  }
+  app.addEventListener("click", async ev => {
+    const x = ev.target.closest("[data-spx]");
+    if (x) { if (!x.dataset.c) { x.dataset.c = 1; x.textContent = "Cancella?"; x.classList.add("on"); setTimeout(() => { if (x.isConnected) { delete x.dataset.c; x.textContent = "×"; x.classList.remove("on"); } }, 4000); return; }
+      x.disabled = true; try { await RT.eliminaSpesa(CTX, x.dataset.spx); SPESE = SPESE.filter(y => y.id !== x.dataset.spx); disegnaSpese(); } catch(e) { avviso("Spesa non cancellata: " + (e.message || "riprova")); x.disabled = false; } return; }
+    const b = ev.target.closest("[data-sp]"); if (!b) return;
+    const g = G.giorni[+b.dataset.sp], cw = $("#cw"), c = $("#cwc"); let cat = "";
+    c.classList.add("esi");
+    c.innerHTML = `<p>${esc(g.nome)} ${esc(g.data || "")}</p><h2 id="cwn">Nuova spesa</h2>
+      <div class="scat">${RT.CAT_SPESA.map(([k, n]) => `<button type="button" class="btn" data-c="${k}">${n}<small>IVA ${AL[k]}%</small></button>`).join("")}</div>
+      <label class="sl">Prezzo sullo scontrino (IVA compresa)<span class="seu"><input id="spl" inputmode="decimal" autocomplete="off" placeholder="0,00"><i>€</i></span></label>
+      <p class="spv" id="spv">Scegli la voce e scrivi il prezzo.</p>
+      <label class="sl">Nota (facoltativa)<input id="spn" maxlength="120" placeholder="es. Trattoria da Mario, Bis Hotel"></label>
+      <div class="l3"><button class="btn red" type="button" id="sps" disabled>Salva spesa</button><button class="btn gy" type="button" id="spa">Annulla</button></div>`;
+    cw.hidden = false;
+    const num = () => { const v = parseFloat(String($("#spl").value).replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return isFinite(v) && v > 0 ? Math.round(v * 100) / 100 : 0; };
+    const prev = () => { const l = num(), ok = !!cat && l > 0; $("#sps").disabled = !ok;
+      if (!cat) { $("#spv").textContent = "Scegli la voce e scrivi il prezzo."; return; }
+      if (!l) { $("#spv").textContent = NOMEC[cat] + ": IVA " + AL[cat] + "%."; return; }
+      const r = RT.scorpora(l, AL[cat]); $("#spv").innerHTML = `Si conta <b>${RT.euro(r.netto)} + IVA</b> (IVA ${AL[cat]}%: ${RT.euro(r.iva)}).`; };
+    c.querySelectorAll("[data-c]").forEach(k => k.onclick = () => { cat = k.dataset.c; c.querySelectorAll("[data-c]").forEach(y => y.setAttribute("aria-pressed", y === k)); prev(); $("#spl").focus(); });
+    $("#spl").oninput = prev;
+    const chiudi = () => { cw.hidden = true; c.classList.remove("esi"); };
+    $("#spa").onclick = chiudi; cw.onclick = e => { if (e.target === cw) chiudi(); };
+    $("#sps").onclick = async () => { const l = num(); if (!cat || !l) return; const r = RT.scorpora(l, AL[cat]), bt = $("#sps");
+      const sp = { id: "s-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), giro: G.id, giroTitolo: G.titolo || "", giorno: g.iso, cat, lordo: l, aliquota: AL[cat], netto: r.netto, iva: r.iva, nota: $("#spn").value.trim(), chi: CTX.nome, quando: new Date().toISOString() };
+      bt.disabled = true; bt.textContent = "Salvo…";
+      try { await RT.salvaSpesa(CTX, sp); SPESE.push(sp); disegnaSpese(); chiudi(); avviso(NOMEC[cat] + " salvato: " + RT.euro(r.netto) + " + IVA."); }
+      catch(e) { bt.disabled = false; bt.textContent = "Salva spesa"; $("#spv").textContent = "Non salvata: " + (navigator.onLine === false ? "serve la rete, riprova appena c'è." : e.message || "riprova."); } };
+  });
+  caricaSpese();
   caricaEsiti();
   setInterval(() => { if (document.visibilityState === "visible") caricaEsiti(); }, 60000);
   const apriEsito = id => { const t = mappa[id]; if (!t || !CTX) return;

@@ -591,6 +591,16 @@ details.inst,.acc{border-radius:6px}
 html.rt-dentro #lock{background:var(--pag,var(--bg))!important}
 html.rt-dentro #lock>*{visibility:hidden}
 html.rt-dentro #lock::after{content:"";position:fixed;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--red);animation:gira .8s linear infinite}
+/* spese */
+.spe-link{box-shadow:0 1px 0 var(--line),inset 5px 0 0 #1d8a4b!important}
+.spk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.spk>div{background:var(--bg);border-radius:6px;box-shadow:0 1px 0 var(--line);padding:14px 16px;display:grid;gap:2px}
+.spk b em{font-style:normal;font-size:.6em;font-weight:600;opacity:.75}
+.spk b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}.spk span{font-size:13px;color:var(--mut)}.spk small{font-size:13px;color:var(--mut);margin-top:4px}
+.spk .big{grid-column:span 2;grid-row:span 2;background:var(--lag);color:#fff;align-content:center}.spk .big b{font-size:clamp(30px,4vw,42px)}.spk .big span,.spk .big small{color:#C6D6E2}
+.spt td.n,.spt th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.spt td small{display:block;color:var(--mut);font-size:12px}
+.btnlink{border:0;background:none;cursor:pointer;font:inherit;font-weight:700;padding:0}
+@media(max-width:700px){.spk{grid-template-columns:1fr 1fr}.spk .big{grid-row:auto}}
 /* sul telefono i campi hanno almeno 16 px: sotto questa misura iPhone ingrandisce da solo la pagina quando si tocca un campo (lo zoom a due dita resta libero) */
 @media (pointer:coarse),(max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
 </style>
@@ -678,6 +688,7 @@ html.rt-dentro #lock::after{content:"";position:fixed;left:50%;top:50%;width:28p
   </section>
   <div class="d-l colonna">
   <a class="panel stat-link crm-link" href="#crm"><b class="w">Clienti (CRM)</b><span>Schede clienti condivise con tutto il team: anagrafica, referenti, note, storico contatti e prossime azioni.</span><em id="crm-k">Apri l'anagrafica clienti →</em></a>
+  <a class="panel stat-link spe-link" href="#spese"><b class="w">Spese di viaggio</b><span>Pranzi, cene, pernottamenti e benzina, contati senza IVA: per giro, persona e mese.</span><em>Apri le spese →</em></a>
   <a class="panel stat-link" href="#statistiche"><b class="w">Statistiche dei viaggi</b><span>Dove siamo andati e quante volte: per regione, provincia e città, per persona e per anno.</span><em id="stat-k"></em></a>
   <details class="inst" id="inst">
     <summary>Installa l'app sul telefono</summary>
@@ -727,6 +738,10 @@ html.rt-dentro #lock::after{content:"";position:fixed;left:50%;top:50%;width:28p
 </div>
 
 <!-- STATISTICHE DEI VIAGGI -->
+<div id="v-spese" hidden>
+  <div class="wb"><a class="ghost" href="#">← Cartelle</a><h1>Spese di viaggio</h1><span class="msg" id="sp-msg"></span></div>
+  <div class="wrap swrap" id="sp-body"></div>
+</div>
 <div id="v-stat" hidden>
   <div class="wb"><a class="ghost" href="#">← Cartelle</a><h1>Statistiche dei viaggi</h1><span class="msg" id="st-msg"></span></div>
   <div class="wrap swrap" id="st-body"></div>
@@ -759,6 +774,7 @@ html.rt-dentro #lock::after{content:"";position:fixed;left:50%;top:50%;width:28p
 <div id="toast" role="status" hidden></div>
 
 <script src="rt.js"></script>
+<script src="report.js"></script>
 <script src="genera.js"></script>
 <script src="importa.js"></script>
 <script>{
@@ -903,7 +919,7 @@ addEventListener("hashchange", () => { if (CTX) instrada(); });
 function instrada(){
   const h = decodeURIComponent(location.hash.slice(1));
   if (!$("#v-crm").hidden && CRM.dirtyC && !h.startsWith("crm")) { if (!confirm("Ci sono modifiche non salvate a un cliente. Uscire lo stesso?")) { history.replaceState(null, "", "#crm"); return; } CRM.dirtyC = false; dirty = false; CRM.aperto = null; }
-  ["#v-home","#v-plan","#v-adm","#v-cart","#v-stat","#v-crm"].forEach(v => $(v).hidden = true);
+  ["#v-home","#v-plan","#v-adm","#v-cart","#v-stat","#v-crm","#v-spese"].forEach(v => $(v).hidden = true);
   $("#pc").hidden = true; $("#sug").hidden = true;
   if (IMPP) { IMPP.stop = true; IMPP = null; } $("#imp").hidden = true;
   if (h.startsWith("pianifica")) { MODE = "giro"; $("#pp").hidden = false; $("#lp").hidden = true; const id = h.split("/")[1] || ""; apriPiano(id); $("#v-plan").hidden = false; }
@@ -912,6 +928,7 @@ function instrada(){
   else if (h.startsWith("cartella/")) { CART = h.slice(9); filtro = "tutti"; $("#q").value = ""; $("#v-cart").hidden = false; cruscotto(); }
   else if (h === "crm" || h.startsWith("crm/")) { $("#v-crm").hidden = false; crm(h.split("/")[1] || ""); }
   else if (h === "statistiche") { $("#v-stat").hidden = false; statistiche(); }
+  else if (h === "spese") { $("#v-spese").hidden = false; speseVista(true); }
   else { CART = ""; $("#v-home").hidden = false; cruscotto(); }
   scrollTo(0, 0);
 }
@@ -1050,6 +1067,46 @@ let STATF = null, IMPARATE = {};
 // città senza sigla (es. «Via Emilia 20, Forlimpopoli»): la provincia si prende da un altro indirizzo della stessa città che ce l'ha
 function imparaCitta(){ IMPARATE = {}; const tutti = GIRI.flatMap(g => (g.giorni || []).flatMap(d => (d.tappe || []).filter(RT.visita))).concat(LISTE.flatMap(l => l.clienti || []));
   for (const t of tutti) { const L = luogo(t); if (L.paese === "Italia" && L.prov && L.citta !== "—") IMPARATE[L.citta.toLowerCase()] = L.prov; } }
+/* ---------- spese di viaggio: tutto senza IVA (scorporata con l'aliquota della voce) ---------- */
+const SPF = { anno: "", chi: "", giro: "" }; let SPL = null;
+async function speseVista(forza){
+  const B = $("#sp-body");
+  if (!SPL || forza) { B.innerHTML = '<p class="hint">Carico le spese…</p>'; try { SPL = await RT.spese(CTX); } catch(e) { B.innerHTML = '<div class="box"><p>Spese non disponibili: ' + esc(e.message || "errore") + '</p></div>'; return; } }
+  const NC = Object.fromEntries(RT.CAT_SPESA), cats = RT.CAT_SPESA.map(c => c[0]), E = RT.euro;
+  const anni = [...new Set(SPL.map(x => String(x.giorno).slice(0, 4)))].sort().reverse(), chi = [...new Set(SPL.map(x => x.chi))].sort(), giri = [...new Map(SPL.map(x => [x.giro, x.giroTitolo || x.giro])).entries()];
+  const L = SPL.filter(x => (!SPF.anno || String(x.giorno).startsWith(SPF.anno)) && (!SPF.chi || x.chi === SPF.chi) && (!SPF.giro || x.giro === SPF.giro)).sort((a, b) => String(b.giorno).localeCompare(String(a.giorno)) || String(b.quando).localeCompare(String(a.quando)));
+  const som = (A, k) => A.reduce((n, x) => n + (Number(x[k]) || 0), 0), perCat = c => som(L.filter(x => x.cat === c), "netto");
+  const tot = som(L, "netto"), iva = som(L, "iva"), giorni = new Set(L.map(x => x.giro + "|" + x.giorno)).size;
+  const giriL = [...new Set(L.map(x => x.giro))], fatte = giriL.reduce((n, id) => { const g = GIRI.find(y => y.id === id); return n + (g ? RT.fatteGiro(g, SPUNTE) : 0); }, 0);
+  const sel = (id, v, ops, tutti) => `<select class="in" id="${id}"><option value="">${tutti}</option>${ops.map(([k, n]) => `<option value="${esc(k)}"${k === v ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
+  const perGiro = giriL.map(id => { const A = L.filter(x => x.giro === id), g = GIRI.find(y => y.id === id); return { id, g, tit: (g && g.titolo) || A[0].giroTitolo || id, dal: g ? g.dal : A.map(x => x.giorno).sort()[0], chi: [...new Set(A.map(x => x.chi))].join(", "), c: Object.fromEntries(cats.map(k => [k, som(A.filter(x => x.cat === k), "netto")])), tot: som(A, "netto"), gg: new Set(A.map(x => x.giorno)).size }; }).sort((a, b) => String(b.dal).localeCompare(String(a.dal)));
+  const mesi = [...new Set(L.map(x => String(x.giorno).slice(0, 7)))].sort().reverse();
+  const nomeMese = m => new Date(m + "-01T12:00:00").toLocaleDateString("it-IT", { month: "long", year: "numeric" });
+  B.innerHTML = `<div class="sh-top"><div><h2>Quanto abbiamo speso</h2><p>Prezzi senza IVA: l'IVA viene scorporata dal prezzo dello scontrino con l'aliquota della voce (${RT.CAT_SPESA.map(([k, n]) => n.toLowerCase() + " " + RT.aliquote(CTX.config)[k] + "%").join(", ")}).${CTX.tutti ? "" : " Vedi solo le tue spese."}</p></div>
+      <div class="sf"><label>Anno ${sel("spa", SPF.anno, anni.map(a => [a, a]), "Tutti")}</label>${CTX.tutti ? `<label>Persona ${sel("spc", SPF.chi, chi.map(n => [n, n]), "Tutto il team")}</label>` : ""}<label>Giro ${sel("spg", SPF.giro, giri, "Tutti i giri")}</label></div></div>
+    ${L.length ? `<div class="spk">
+      <div class="big"><b>${E(tot)} <em>+ IVA</em></b><span>spesa totale</span><small>IVA scorporata: ${E(iva)}</small></div>
+      ${cats.map(k => `<div><b>${E(perCat(k))} <em>+ IVA</em></b><span>${NC[k]}</span></div>`).join("")}
+      <div><b>${giorni ? E(tot / giorni) : "—"}</b><span>al giorno di viaggio (${giorni} ${giorni === 1 ? "giorno" : "giorni"})</span></div>
+      <div><b>${fatte ? E(tot / fatte) : "—"}</b><span>per visita fatta (${fatte} ${fatte === 1 ? "visita" : "visite"})</span></div></div>
+    <div class="panel"><div class="ph"><h2>Per giro</h2><button class="mini btnlink" type="button" id="spx">Scarica per Excel</button></div>
+      <div class="tw"><table class="t spt"><thead><tr><th>Giro</th><th>Chi</th>${cats.map(k => `<th class="n">${NC[k]}</th>`).join("")}<th class="n">Totale</th><th class="n">Al giorno</th></tr></thead><tbody>
+      ${perGiro.map(r => `<tr><td>${r.g ? `<a href="giro.html?id=${esc(encodeURIComponent(r.id))}">${esc(r.tit)}</a>` : esc(r.tit)}<small>${r.g ? esc(periodo(r.g)) + " " + esc(String(r.g.dal).slice(0, 4)) : ""}</small></td><td>${esc(r.chi)}</td>${cats.map(k => `<td class="n">${r.c[k] ? E(r.c[k]) : "—"}</td>`).join("")}<td class="n"><b>${E(r.tot)}</b></td><td class="n">${E(r.tot / Math.max(1, r.gg))}</td></tr>`).join("")}
+      </tbody></table></div></div>
+    <div class="panel"><div class="ph"><h2>Per mese</h2></div>
+      <div class="tw"><table class="t spt"><thead><tr><th>Mese</th>${cats.map(k => `<th class="n">${NC[k]}</th>`).join("")}<th class="n">Totale</th></tr></thead><tbody>
+      ${mesi.map(m => { const A = L.filter(x => String(x.giorno).startsWith(m)); return `<tr><td>${esc(nomeMese(m))}</td>${cats.map(k => `<td class="n">${E(som(A.filter(x => x.cat === k), "netto"))}</td>`).join("")}<td class="n"><b>${E(som(A, "netto"))}</b></td></tr>`; }).join("")}
+      </tbody></table></div></div>
+    <div class="panel"><div class="ph"><h2>Tutte le spese (${L.length})</h2></div>
+      <div class="tw"><table class="t spt"><thead><tr><th>Data</th><th>Voce</th><th>Giro</th><th>Chi</th><th class="n">Scontrino</th><th class="n">IVA</th><th class="n">Senza IVA</th></tr></thead><tbody>
+      ${L.map(x => `<tr><td class="nw">${esc(dataIt2(x.giorno))}</td><td><b>${esc(NC[x.cat] || x.cat)}</b>${x.nota ? `<small>${esc(x.nota)}</small>` : ""}</td><td>${esc(x.giroTitolo || "")}</td><td>${esc(x.chi)}</td><td class="n">${E(x.lordo)}</td><td class="n">${E(x.iva)}<small>${x.aliquota}%</small></td><td class="n"><b>${E(x.netto)}</b></td></tr>`).join("")}
+      </tbody></table></div></div>`
+    : `<div class="box"><p>Nessuna spesa${SPF.anno || SPF.chi || SPF.giro ? " con questi filtri" : ""}. Le spese si inseriscono dal telefono, nella pagina del giro: in ogni giornata c'è «+ Spesa».</p></div>`}`;
+  const f = () => { SPF.anno = $("#spa").value; SPF.chi = $("#spc") ? $("#spc").value : ""; SPF.giro = $("#spg").value; speseVista(); };
+  ["#spa", "#spc", "#spg"].forEach(id => { const e = $(id); if (e) e.onchange = f; });
+  const x = $("#spx"); if (x) x.onclick = () => RPT.salva(RPT.xlsx({ foglio: "Spese", fotoDa: 99, colonne: [{ t: "Data", w: 12 }, { t: "Giro", w: 30 }, { t: "Persona", w: 14 }, { t: "Voce", w: 15 }, { t: "Nota", w: 30 }, { t: "Scontrino (IVA compresa)", w: 14 }, { t: "Aliquota IVA", w: 10 }, { t: "IVA", w: 11 }, { t: "Senza IVA", w: 12 }],
+    righe: L.slice().reverse().map(y => ({ v: [dataIt2(y.giorno), y.giroTitolo || "", y.chi, NC[y.cat] || y.cat, y.nota || "", y.lordo, y.aliquota + "%", y.iva, y.netto] })).concat([{ v: ["Totale", "", "", "", "", Math.round(som(L, "lordo") * 100) / 100, "", Math.round(iva * 100) / 100, Math.round(tot * 100) / 100] }]) }), "Spese_di_viaggio" + (SPF.anno ? "_" + SPF.anno : "") + ".xlsx");
+}
 function statistiche(){
   const B = $("#st-body"), base = baseStat();
   const anni = [...new Set(base.map(g => String(g.dal || "").slice(0, 4)).filter(Boolean))].sort().reverse();
@@ -2426,6 +2483,8 @@ function admin(){
     B.innerHTML = `<div class="box"><h3>Colori dell'app</h3><p>Valgono per il cruscotto, il pianificatore e le pagine dei giri, su tutti i telefoni.</p>
       <div class="sw"><label class="sw">Colore principale <input type="color" id="c1" value="${esc(c.accento)}"></label><label class="sw">Colore scuro (testate) <input type="color" id="c2" value="${esc(c.scuro)}"></label>
       <button class="btn dk" type="button" id="csave">Salva colori</button><button class="btn" type="button" id="creset">Colori RAPID originali</button></div></div>
+      <div class="box"><h3>Aliquote IVA delle spese di viaggio</h3><p>Il prezzo inserito è quello dello scontrino (IVA compresa): l'app scorpora l'IVA con queste aliquote e conta la spesa senza IVA. Una modifica vale per le spese inserite da quel momento.</p>
+      <div class="sw">${RT.CAT_SPESA.map(([k, n]) => `<label class="sw" style="font-size:14px">${n} <input class="in" type="number" min="0" max="30" step="1" id="al-${k}" value="${RT.aliquote(CTX.config)[k]}" style="max-width:80px"> %</label>`).join("")}<button class="btn dk" type="button" id="alsave">Salva aliquote</button></div></div>
       <div class="box"><h3>Chiave Google Maps</h3><p>Serve per la mappa, la ricerca delle aziende, «Importa file» e i tempi di viaggio di «Genera giro». Stato: ${CTX.config.gmaps_key ? '<span class="ok">inserita</span>' : '<span class="no">manca</span>'}</p>
       <div class="sw"><input class="in" id="gk" placeholder="Incolla qui la chiave (inizia con AIza…)" value="${esc(CTX.config.gmaps_key || "")}" style="max-width:460px"><button class="btn dk" type="button" id="gsave">Salva chiave Google</button></div>
       <p class="hint" style="margin-top:8px">Questa chiave è visibile nel codice del sito: va protetta in Google Cloud con la restrizione al sito https://rapidteam1.github.io/*, limitata a Maps JavaScript API, Places API (New) e Routes API, con un limite di richieste giornaliere.</p></div>
@@ -2435,6 +2494,8 @@ function admin(){
     $("#creset").onclick = () => { $("#c1").value = RT.COLORI.accento; $("#c2").value = RT.COLORI.scuro; RT.colori(RT.COLORI); };
     $("#csave").onclick = async () => { const col = { accento: $("#c1").value, scuro: $("#c2").value };
       if (await lavora("Salvataggio colori", () => salvaConfig({ colori: col }))) toast("Colori salvati."); admin(); };
+    $("#alsave").onclick = async () => { const al = {}; for (const [k] of RT.CAT_SPESA) { const v = Number($("#al-" + k).value); if (!(v >= 0 && v <= 30)) { toast("Aliquota non valida per " + k + ".", true); return; } al[k] = v; }
+      if (await lavora("Salvataggio aliquote", () => salvaConfig({ aliquote: al }))) toast("Aliquote salvate."); admin(); };
     $("#gsave").onclick = async () => { const k = $("#gk").value.trim();
       if (k && !/^AIza[0-9A-Za-z_\-]{30,}$/.test(k)) { toast("Questa non sembra una chiave Google Maps (deve iniziare con AIza).", true); return; }
       if (await lavora("Salvataggio chiave Google", () => salvaConfig({ gmaps_key: k }))) { toast(k ? "Chiave Google salvata: la mappa è attiva nel pianificatore." : "Chiave Google tolta."); MAP = null; caricaMaps.p = null; } admin(); };

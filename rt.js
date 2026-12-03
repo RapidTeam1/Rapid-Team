@@ -547,6 +547,24 @@ window.RT = (() => {
     area.addEventListener("wheel", e => { e.preventDefault(); sc = Math.min(6, Math.max(1, sc * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); if (sc === 1) tx = ty = 0; tr(); }, { passive: false });
     mostra();
   }
+  /* ---------- spese di viaggio ----------
+     Si inserisce il prezzo dello scontrino (IVA compresa); l'app scorpora l'IVA con l'aliquota della categoria e conta il prezzo senza IVA.
+     Ogni spesa è una busta in dati/spese.json, leggibile da chi l'ha inserita e da amministratori / «vede tutti». */
+  const SPESE = "dati/spese.json";
+  const CAT_SPESA = [["pranzo", "Pranzo"], ["cena", "Cena"], ["pernottamento", "Pernottamento"], ["benzina", "Benzina"]];
+  const ALIQUOTE = { pranzo: 10, cena: 10, pernottamento: 10, benzina: 22 };
+  const aliquote = cfg => Object.assign({}, ALIQUOTE, (cfg && cfg.aliquote) || {});
+  const cent = x => Math.round(x * 100) / 100;
+  const scorpora = (lordo, al) => { const netto = cent(lordo / (1 + al / 100)); return { netto, iva: cent(lordo - netto) }; };
+  const euro = x => { const o = { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" }; let t; try { t = (Number(x) || 0).toLocaleString("it-IT", o); } catch (e) { t = (Number(x) || 0).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); } return t + " €"; };
+  const spese = ctx => buste(ctx, SPESE);
+  async function salvaSpesa(ctx, sp) {
+    const dest = ctx.utenti.filter(u => u.admin || u.tutti || u.nome === sp.chi);
+    const b = Object.assign({ id: sp.id }, await chiude(sp, dest));
+    await modifica(SPESE, ctx.tok, l => { l = Array.isArray(l) ? l : []; const i = l.findIndex(x => x.id === sp.id); if (i >= 0) l[i] = b; else l.push(b); return l; },
+      "Spesa " + sp.cat + " " + sp.giorno + " (" + ctx.nome + ")");
+  }
+  const eliminaSpesa = (ctx, id) => modifica(SPESE, ctx.tok, l => (l || []).filter(x => x.id !== id), "Spesa cancellata (" + ctx.nome + ")");
   // righe del giro che non sono visite: «hotel» (notte, con Waze) e «pausa» (pranzo, informazioni)
   const visita = t => !(t && t.riga);
   const eliminaLista = (ctx, id, titolo) => modifica("dati/liste.json", ctx.tok, lista => (lista || []).filter(b => b.id !== id), "Lista clienti eliminata: " + titolo + " (" + ctx.nome + ")");
@@ -554,5 +572,6 @@ window.RT = (() => {
   return { REPO, BRANCH, COLORI, BUSTE, ok, esc, b64, tob64, sess, apriChiave, privata, password, nuovoUtente, ricifraChiave, chiude, apre, riconsegna,
     destinatariGiro, leggi, daAPI, daSito, modifica, carica, giri, liste, salvaGiro, salvaLista, eliminaGiro, eliminaLista, colori,
     CLIENTI, clienti, salvaClienti, normC, codaNote, inviaNote, clienteDaVisita, stessoCliente, eliminaCliente, cartelleDi, SPUNTE, chiaveVisita, chiaveContenuto, spunte, salvaSpunte, coda, applica, fatteGiro,
+    SPESE, CAT_SPESA, ALIQUOTE, aliquote, scorpora, euro, spese, salvaSpesa, eliminaSpesa,
     idb, riduciFoto, caricaFoto, apriFoto, eliminaFoto, pulisciFoto, segnaTrascritto, vedi, visita, FOTO_REPO, FOTO_GIORNI };
 })();
