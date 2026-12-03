@@ -296,7 +296,7 @@ window.RT = (() => {
   const applica = (S, ops) => { const o = Object.assign({}, S || {}); for (const x of (ops || [])) { if (x.v) o[x.k] = { da: x.da, quando: x.quando }; else delete o[x.k]; } return o; };
   // quante visite del giro risultano fatte (avanzamento condiviso + spunte di questo dispositivo non ancora inviate)
   const fatteGiro = (G, M) => { const S = applica((M || {})[G.id], coda.get(G.id));
-    return (G.giorni || []).reduce((n, d) => n + (d.tappe || []).filter(t => S[chiaveVisita(t)]).length, 0); };
+    return (G.giorni || []).reduce((n, d) => n + (d.tappe || []).filter(t => !t.riga && S[chiaveVisita(t)]).length, 0); };
   /* ---------- esito della visita dal telefono → nota nel CRM ----------
      La nota si mette in una coda sul telefono (funziona anche senza rete) e poi entra nella scheda del cliente giusto:
      stesso cliente del CRM (t.cli), stesso luogo Google (place_id) oppure stesso nome con il comune dentro l'indirizzo.
@@ -307,6 +307,10 @@ window.RT = (() => {
     tutte() { try { const x = JSON.parse(localStorage.getItem(CODA_NOTE) || "[]"); return Array.isArray(x) ? x : []; } catch (e) { return []; } },
     set(l) { try { if (l.length) localStorage.setItem(CODA_NOTE, JSON.stringify(l)); else localStorage.removeItem(CODA_NOTE); } catch (e) {} },
     add(x) { const l = this.tutte(); l.push(x); this.set(l); },
+    // una sola nota per visita: se l'esito di quella visita è già in coda lo sostituisce (le foto si sommano)
+    metti(x) { const l = this.tutte(), i = l.findIndex(y => y.nid === x.nid);
+      if (i >= 0) { x.foto = [...new Set([...(l[i].foto || []), ...(x.foto || [])])]; x.fotoOk = Object.assign({}, l[i].fotoOk, x.fotoOk); l[i] = x; } else l.push(x); this.set(l); },
+    get(nid) { return this.tutte().find(y => y.nid === nid) || null; },
     del(ids) { this.set(this.tutte().filter(x => !ids.includes(x.nid))); }
   };
   const NAZ = { italia: "Italia", italy: "Italia", "san marino": "San Marino", rsm: "San Marino", francia: "Francia", france: "Francia", germania: "Germania", deutschland: "Germania", germany: "Germania",
@@ -330,9 +334,21 @@ window.RT = (() => {
   }
   const stessoCliente = (c, t) => (t.cli && c.id === t.cli) || (t.place_id && c.place_id === t.place_id)
     || (normC(c.ragione) && normC(c.ragione) === normC(t.azienda) && (!normC(c.comune) || (" " + normC(t.indirizzo) + " ").includes(" " + normC(c.comune) + " ")));
-  // invia le note in coda (tutte in un solo salvataggio); restituisce quante ne sono entrate nel CRM
+  // invia le note in coda (tutte in un solo salvataggio); restituisce quante ne sono entrate nel CRM.
+  // Prima carica le foto scattate (file cifrati a parte), poi nel CRM: la nota della visita (una sola, si aggiorna) e i riferimenti alle foto.
   async function inviaNote(ctx) {
-    const q = codaNote.tutte(); if (!q.length || !ctx.tok || navigator.onLine === false) return 0;
+    if (!codaNote.tutte().length || !ctx.tok || navigator.onLine === false) return 0;
+    for (const x of codaNote.tutte()) {
+      for (const fid of (x.foto || [])) {
+        if (x.fotoOk && x.fotoOk[fid]) continue;
+        const loc = await idb.get(fid).catch(() => null);
+        if (!loc || !loc.blob) { const l = codaNote.tutte(), i = l.findIndex(y => y.nid === x.nid); if (i >= 0) { l[i].foto = (l[i].foto || []).filter(y => y !== fid); codaNote.set(l); } continue; }
+        const ref = await caricaFoto(ctx, loc.blob, { w: loc.w, h: loc.h, quando: loc.quando || new Date().toISOString(), chi: x.chi, vis: x.nid, giro: x.giro || "", azienda: (x.t && x.t.azienda) || "" });
+        x.fotoOk = Object.assign({}, x.fotoOk, { [fid]: ref });
+        const l = codaNote.tutte(), i = l.findIndex(y => y.nid === x.nid); if (i >= 0) { l[i].fotoOk = Object.assign({}, l[i].fotoOk, { [fid]: ref }); codaNote.set(l); }
+      }
+    }
+    const q = codaNote.tutte(); if (!q.length) return 0;
     const fatte = [];
     await modifica(CLIENTI, ctx.tok, async lista => {
       lista = Array.isArray(lista) ? lista : []; fatte.length = 0;
@@ -344,18 +360,177 @@ window.RT = (() => {
         let i = aperti.findIndex(c => c && stessoCliente(c, x.t));
         if (i < 0) { const n = clienteDaVisita(x.t, x.chi); n.codice = "C" + String(++max).padStart(4, "0"); lista.push({ id: n.id, cod: n.codice }); aperti.push(n); i = aperti.length - 1; }
         const c = aperti[i]; if (!Array.isArray(c.note)) c.note = c.note ? [{ id: "n-v" + i, titolo: "Note", testo: String(c.note), data: "", chi: "" }] : [];
-        if (!c.note.some(n => n.id === x.nid)) c.note.unshift({ id: x.nid, titolo: x.titolo, testo: x.testo, data: x.data, chi: x.chi, giro: x.giro || "" });
+        const j = c.note.findIndex(n => n.id === x.nid), testo = String(x.testo || "").trim();
+        if (j >= 0) { if (testo) Object.assign(c.note[j], { testo, modificato: new Date().toISOString() }); else c.note.splice(j, 1); }
+        else if (testo) c.note.unshift({ id: x.nid, titolo: x.titolo, testo, data: x.data, chi: x.chi, giro: x.giro || "" });
+        const refs = Object.values(x.fotoOk || {}); if (refs.length) { c.foto = Array.isArray(c.foto) ? c.foto : []; refs.forEach(r => { if (!c.foto.some(f => f.id === r.id)) c.foto.push(r); }); }
         c.modificato = new Date().toISOString(); c.modificato_da = x.chi; toccati.add(i); fatte.push(x.nid);
       }
       for (const i of toccati) lista[i] = Object.assign({ id: aperti[i].id, cod: aperti[i].codice || lista[i].cod }, await chiude(aperti[i], ctx.utenti));
       return lista;
     }, "CRM: " + (q.length === 1 ? "esito visita " + (q[0].t.azienda || "") : q.length + " esiti visita") + " (" + ctx.nome + ")");
-    codaNote.del(fatte);
+    // tolgo dalla coda solo quello che è stato davvero salvato (se nel frattempo è stata scritta una correzione, resta in coda)
+    const ora = codaNote.tutte(), inviati = q.filter(x => fatte.includes(x.nid));
+    codaNote.set(ora.filter(y => { const s = inviati.find(x => x.nid === y.nid); return !s || JSON.stringify(s) !== JSON.stringify(y); }));
+    for (const x of inviati) for (const fid of Object.keys(x.fotoOk || {})) { try { await idb.del(fid); } catch (e) {} }
     return fatte.length;
   }
+
+  /* ---------- foto (es. biglietti da visita) ----------
+     Servono per un periodo (Andrea le trascrive nell'altro CRM), poi si cancellano: «Trascritta» oppure da sole dopo 60 giorni.
+     Ogni foto è un file cifrato a parte (busta come il CRM: la apre tutto il team), così clienti.json resta leggero.
+     Prima scelta: repository privato RapidTeam1/Rapid-Team-foto; se non c'è o la chiave GitHub non ci arriva, cartella foto/ del repository dell'app.
+     Nel CRM la scheda cliente tiene solo il riferimento: c.foto = [{ id, r: repository, p: percorso, sha, w, h, quando, chi, vis: id nota della visita, giro, azienda }]. */
+  const FOTO_REPO = "RapidTeam1/Rapid-Team-foto", FOTO_GIORNI = 60;
+  const apiDi = repo => "https://api.github.com/repos/" + repo + "/contents/";
+  let FOTO_DOVE = null;
+  // foto scattate e non ancora inviate: restano sul telefono (IndexedDB, regge molto più di localStorage)
+  const idb = (() => {
+    let p = null; const mem = new Map();
+    const db = () => p || (p = new Promise((res, rej) => { try { const r = indexedDB.open("rapid-team", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("foto"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }));
+    const tx = async (m, fn) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction("foto", m), q = fn(t.objectStore("foto")); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+    return { get: k => tx("readonly", s => s.get(k)).catch(() => mem.get(k)), set: (k, v) => tx("readwrite", s => s.put(v, k)).catch(() => { mem.set(k, v); }), del: k => tx("readwrite", s => s.delete(k)).catch(() => { mem.delete(k); }) };
+  })();
+  // riduce la foto (lato lungo 1280 px, JPEG): basta per leggere un biglietto da visita ingrandendo
+  function riduciFoto(file, max) {
+    max = max || 1280;
+    return new Promise((res, rej) => { const img = new Image(), u = URL.createObjectURL(file);
+      img.onload = async () => { URL.revokeObjectURL(u);
+        const sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.max(1, Math.round(img.naturalWidth * sc)), h = Math.max(1, Math.round(img.naturalHeight * sc));
+        const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+        let blob = null; for (const q of [.82, .72, .62, .5]) { blob = await new Promise(r => c.toBlob(r, "image/jpeg", q)); if (!blob || blob.size < 420000) break; }
+        blob ? res({ blob, w, h }) : rej(new Error("Immagine non leggibile")); };
+      img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("Formato della foto non supportato")); };
+      img.src = u; });
+  }
+  async function chiudeBin(bytes, destinatari) {
+    const k = await S.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]);
+    const raw = await S.exportKey("raw", k), iv = rnd(12), wraps = {};
+    for (const u of destinatari) wraps[u.nome] = tob64(await S.encrypt({ name: "RSA-OAEP" }, await pubblica(u), raw));
+    return { wraps, iv: tob64(iv), ct: tob64(await S.encrypt({ name: "AES-GCM", iv }, k, bytes)), tipo: "image/jpeg" };
+  }
+  async function apreBin(b, pk, nome) {
+    const raw = await chiaveBusta(b, pk, nome); if (!raw) return null;
+    const k = await S.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    return new Uint8Array(await S.decrypt({ name: "AES-GCM", iv: b64(b.iv) }, k, b64(b.ct)));
+  }
+  async function caricaFoto(ctx, blob, meta) {
+    const busta = await chiudeBin(new Uint8Array(await blob.arrayBuffer()), ctx.utenti);
+    const id = "f-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), p = "foto/" + id + ".json";
+    const prova = FOTO_DOVE ? [FOTO_DOVE] : [FOTO_REPO, REPO];
+    for (const repo of prova) {
+      const body = { message: "Foto " + (meta.azienda || "") + " (" + ctx.nome + ")", content: utf8b64(JSON.stringify(busta)) }; if (repo === REPO) body.branch = BRANCH;
+      const r = await fetch(apiDi(repo) + p, { method: "PUT", headers: Object.assign(hdr(ctx.tok), { "Content-Type": "application/json" }), body: JSON.stringify(body) });
+      if (r.ok) { let sha = ""; try { sha = ((await r.json()).content || {}).sha || ""; } catch (e) {} FOTO_DOVE = repo; return Object.assign({ id, r: repo, p, sha }, meta); }
+      if (repo !== REPO && !FOTO_DOVE && (r.status === 404 || r.status === 403)) continue;
+      throw errore(r.status);
+    }
+    throw errore(404);
+  }
+  const FOTO_URL = new Map();
+  // apre una foto salvata: restituisce l'indirizzo locale dell'immagine (decifrata sul telefono)
+  async function apriFoto(ctx, f) {
+    if (FOTO_URL.has(f.id)) return FOTO_URL.get(f.id);
+    if (!ctx.tok) throw new Error("Per vedere le foto serve la chiave GitHub.");
+    const r = await fetch(apiDi(f.r) + f.p + "?t=" + Date.now(), { headers: Object.assign(hdr(ctx.tok), { Accept: "application/vnd.github.raw+json" }), cache: "no-store" });
+    if (r.status === 404) throw new Error("Foto già cancellata.");
+    if (!r.ok) throw errore(r.status);
+    const by = await apreBin(JSON.parse(await r.text()), ctx.pk, ctx.nome); if (!by) throw new Error("Questa foto è stata salvata prima che " + ctx.nome + " entrasse nel team.");
+    const u = URL.createObjectURL(new Blob([by], { type: "image/jpeg" })); FOTO_URL.set(f.id, u); return u;
+  }
+  async function cancellaFile(ctx, f) {
+    for (let i = 0; i < 3; i++) {
+      let sha = i === 0 ? f.sha : "";
+      if (!sha) { const g = await fetch(apiDi(f.r) + f.p + "?t=" + Date.now(), { headers: hdr(ctx.tok), cache: "no-store" }); if (g.status === 404) return; if (!g.ok) throw errore(g.status); sha = (await g.json()).sha; }
+      const body = { message: "Foto cancellata (" + ctx.nome + ")", sha }; if (f.r === REPO) body.branch = BRANCH;
+      const r = await fetch(apiDi(f.r) + f.p, { method: "DELETE", headers: Object.assign(hdr(ctx.tok), { "Content-Type": "application/json" }), body: JSON.stringify(body) });
+      if (r.ok || r.status === 404) return;
+      if (r.status !== 409 && r.status !== 422) throw errore(r.status);
+    }
+  }
+  // toglie le foto dal CRM (un solo salvataggio) e poi cancella i file; restituisce le foto tolte
+  async function eliminaFoto(ctx, ids) {
+    const tolte = [];
+    await modifica(CLIENTI, ctx.tok, async lista => {
+      lista = Array.isArray(lista) ? lista : []; tolte.length = 0;
+      for (let i = 0; i < lista.length; i++) {
+        let c = null; try { c = await apre(lista[i], ctx.pk, ctx.nome); } catch (e) {}
+        if (!c || !Array.isArray(c.foto) || !c.foto.some(f => ids.includes(f.id))) continue;
+        tolte.push(...c.foto.filter(f => ids.includes(f.id))); c.foto = c.foto.filter(f => !ids.includes(f.id)); c.modificato = new Date().toISOString(); c.modificato_da = ctx.nome;
+        lista[i] = Object.assign({ id: c.id, cod: c.codice || lista[i].cod }, await chiude(c, ctx.utenti));
+      }
+      return lista;
+    }, "CRM: " + (ids.length === 1 ? "foto cancellata" : ids.length + " foto cancellate") + " (" + ctx.nome + ")");
+    for (const f of tolte) { try { await cancellaFile(ctx, f); } catch (e) {} const u = FOTO_URL.get(f.id); if (u) { URL.revokeObjectURL(u); FOTO_URL.delete(f.id); } }
+    return tolte;
+  }
+  // foto più vecchie di 60 giorni: si cancellano da sole (controllo una volta al giorno per dispositivo, da chi ha la chiave GitHub)
+  async function pulisciFoto(ctx, clienti) {
+    if (!ctx.tok || navigator.onLine === false) return 0;
+    const oggi = new Date().toISOString().slice(0, 10); try { if (localStorage.getItem("rt-pulizia-foto") === oggi) return 0; } catch (e) {}
+    const lim = Date.now() - FOTO_GIORNI * 864e5;
+    const ids = (clienti || []).flatMap(c => (c.foto || []).filter(f => new Date(f.quando || 0).getTime() < lim).map(f => f.id));
+    try { localStorage.setItem("rt-pulizia-foto", oggi); } catch (e) {}
+    if (!ids.length) return 0;
+    return (await eliminaFoto(ctx, ids)).length;
+  }
+
+  /* ---------- visore delle foto: schermo intero, ingrandimento con due dita (o doppio tocco), Scarica, Trascritta ---------- */
+  function vedi(foto, i0, op) {
+    op = op || {};
+    if (!document.getElementById("rt-vis-css")) { const st = document.createElement("style"); st.id = "rt-vis-css";
+      st.textContent = "#rt-vis{position:fixed;inset:0;z-index:200;background:#000;color:#fff;display:flex;flex-direction:column;font:600 15px/1.3 Archivo,system-ui,sans-serif;touch-action:none}"
+        + "#rt-vis .vt{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:rgba(0,0,0,.6)}#rt-vis .vt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+        + "#rt-vis .va{flex:1;position:relative;overflow:hidden}#rt-vis img{position:absolute;left:50%;top:50%;max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-drag:none}"
+        + "#rt-vis .vb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px max(12px,env(safe-area-inset-bottom));background:rgba(0,0,0,.6)}"
+        + "#rt-vis button,#rt-vis a.b{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid #444;background:#1c1c20;color:#fff;font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}"
+        + "#rt-vis .tr{background:#1d8a4b;border-color:#1d8a4b}#rt-vis .x{min-width:46px;justify-content:center;font-size:22px;padding:0}#rt-vis .msg{position:absolute;inset:auto 0 50% 0;text-align:center;color:#ccc}";
+      document.head.appendChild(st); }
+    let i = i0 || 0, sc = 1, tx = 0, ty = 0, url = "";
+    const v = document.createElement("div"); v.id = "rt-vis"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true");
+    v.innerHTML = `<div class="vt"><button class="x" type="button" data-v="x" aria-label="Chiudi">×</button><span></span>${foto.length > 1 ? '<button type="button" data-v="p" aria-label="Foto precedente">‹</button><button type="button" data-v="n" aria-label="Foto successiva">›</button>' : ""}</div>
+      <div class="va"><p class="msg">Apro la foto…</p><img alt=""></div>
+      <div class="vb"><a class="b" data-v="d" download>Scarica</a>${op.elimina ? '<button class="tr" type="button" data-v="t">Trascritta: cancella foto</button>' : ""}</div>`;
+    document.body.appendChild(v);
+    const img = v.querySelector("img"), msg = v.querySelector(".msg"), tit = v.querySelector(".vt span"), dl = v.querySelector("[data-v=d]");
+    const tr = () => { img.style.transform = `translate(-50%,-50%) translate(${tx}px,${ty}px) scale(${sc})`; };
+    const mostra = async () => {
+      const f = foto[i]; sc = 1; tx = ty = 0; tr(); img.removeAttribute("src"); msg.hidden = false; msg.textContent = "Apro la foto…";
+      tit.textContent = (foto.length > 1 ? (i + 1) + " di " + foto.length + " · " : "") + (f.azienda || "") + (f.chi ? " · " + f.chi : "") + (f.quando ? " · " + new Date(f.quando).toLocaleDateString("it-IT") : "");
+      try { url = await op.apri(f); img.src = url; msg.hidden = true; dl.href = url; dl.setAttribute("download", ((f.azienda || "foto").replace(/[^\w\- ]+/g, "").trim() || "foto") + "-" + (i + 1) + ".jpg"); }
+      catch (e) { msg.textContent = e.message || "Foto non disponibile."; dl.removeAttribute("href"); }
+    };
+    const chiudi = () => { v.remove(); document.removeEventListener("keydown", tk); if (op.chiusa) op.chiusa(); };
+    const tk = e => { if (e.key === "Escape") chiudi(); else if (e.key === "ArrowRight" && foto.length > 1) { i = (i + 1) % foto.length; mostra(); } else if (e.key === "ArrowLeft" && foto.length > 1) { i = (i - 1 + foto.length) % foto.length; mostra(); } };
+    document.addEventListener("keydown", tk);
+    v.addEventListener("click", async e => { const b = e.target.closest("[data-v]"); if (!b) return; const a = b.dataset.v;
+      if (a === "x") chiudi(); else if (a === "n") { i = (i + 1) % foto.length; mostra(); } else if (a === "p") { i = (i - 1 + foto.length) % foto.length; mostra(); }
+      else if (a === "t") { if (!b.dataset.c) { b.dataset.c = 1; b.textContent = "Tocca di nuovo: la foto si cancella per tutti"; return; }
+        b.disabled = true; b.textContent = "Cancello…";
+        try { await op.elimina(foto[i]); foto.splice(i, 1); if (!foto.length) { chiudi(); return; } i = Math.min(i, foto.length - 1); mostra(); }
+        catch (x) { msg.hidden = false; msg.textContent = x.message || "Cancellazione non riuscita."; }
+        b.disabled = false; delete b.dataset.c; b.textContent = "Trascritta: cancella foto"; } });
+    // due dita = ingrandisci, un dito = sposta, doppio tocco = 2,5x / torna
+    const pt = new Map(); let d0 = 0, s0 = 1, last = 0, lx = 0, ly = 0;
+    const area = v.querySelector(".va");
+    area.addEventListener("pointerdown", e => { area.setPointerCapture(e.pointerId); pt.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pt.size === 2) { const [a, b] = [...pt.values()]; d0 = Math.hypot(a.x - b.x, a.y - b.y); s0 = sc; }
+      else { lx = e.clientX; ly = e.clientY; const t = Date.now(); if (t - last < 300) { sc = sc > 1 ? 1 : 2.5; if (sc === 1) tx = ty = 0; tr(); } last = t; } });
+    area.addEventListener("pointermove", e => { if (!pt.has(e.pointerId)) return; pt.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pt.size === 2) { const [a, b] = [...pt.values()]; sc = Math.min(6, Math.max(1, s0 * Math.hypot(a.x - b.x, a.y - b.y) / (d0 || 1))); if (sc === 1) tx = ty = 0; tr(); }
+      else if (pt.size === 1 && sc > 1) { tx += e.clientX - lx; ty += e.clientY - ly; lx = e.clientX; ly = e.clientY; tr(); } });
+    const su = e => { pt.delete(e.pointerId); if (pt.size === 1) { const [a] = [...pt.values()]; lx = a.x; ly = a.y; } };
+    area.addEventListener("pointerup", su); area.addEventListener("pointercancel", su);
+    area.addEventListener("wheel", e => { e.preventDefault(); sc = Math.min(6, Math.max(1, sc * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); if (sc === 1) tx = ty = 0; tr(); }, { passive: false });
+    mostra();
+  }
+  // righe del giro che non sono visite: «hotel» (notte, con Waze) e «pausa» (pranzo, informazioni)
+  const visita = t => !(t && t.riga);
   const eliminaLista = (ctx, id, titolo) => modifica("dati/liste.json", ctx.tok, lista => (lista || []).filter(b => b.id !== id), "Lista clienti eliminata: " + titolo + " (" + ctx.nome + ")");
 
   return { REPO, BRANCH, COLORI, BUSTE, ok, esc, b64, tob64, sess, apriChiave, privata, password, nuovoUtente, ricifraChiave, chiude, apre, riconsegna,
     destinatariGiro, leggi, daAPI, daSito, modifica, carica, giri, liste, salvaGiro, salvaLista, eliminaGiro, eliminaLista, colori,
-    CLIENTI, clienti, salvaClienti, normC, codaNote, inviaNote, clienteDaVisita, stessoCliente, eliminaCliente, cartelleDi, SPUNTE, chiaveVisita, chiaveContenuto, spunte, salvaSpunte, coda, applica, fatteGiro };
+    CLIENTI, clienti, salvaClienti, normC, codaNote, inviaNote, clienteDaVisita, stessoCliente, eliminaCliente, cartelleDi, SPUNTE, chiaveVisita, chiaveContenuto, spunte, salvaSpunte, coda, applica, fatteGiro,
+    idb, riduciFoto, caricaFoto, apriFoto, eliminaFoto, pulisciFoto, vedi, visita, FOTO_REPO, FOTO_GIORNI };
 })();
