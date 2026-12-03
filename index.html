@@ -927,7 +927,9 @@ const coinvolto = x => (x.per || []).includes(CTX.nome) || (x.condiviso || []).i
    Quello che è stato condiviso singolarmente (un giro, una lista) da una cartella in cui non si entra finisce in «Condivisi con me». */
 let CART = "", NUOVO_PER = null;
 const SH = "condivisi";
-const cartelleAperte = () => CTX.tutti ? CTX.utenti.map(u => u.nome) : [CTX.nome, ...((CTX.io && CTX.io.cartelle) || [])].filter((n, i, a) => a.indexOf(n) === i && CTX.utenti.some(u => u.nome === n));
+// chi ha «nocart» (es. un account di servizio) non ha la cartella dei viaggi
+const conCartella = n => { const u = CTX.utenti.find(x => x.nome === n); return !!u && !u.nocart; };
+const cartelleAperte = () => (CTX.tutti ? CTX.utenti.map(u => u.nome) : [CTX.nome, ...((CTX.io && CTX.io.cartelle) || [])].filter((n, i, a) => a.indexOf(n) === i && CTX.utenti.some(u => u.nome === n))).filter(conCartella);
 const nellaCartella = (x, c) => c === SH ? !RT.cartelleDi(x).some(n => cartelleAperte().includes(n)) : RT.cartelleDi(x).includes(c);
 const puoGestire = x => CTX.admin || x.autore === CTX.nome;
 const puoModificare = g => puoGestire(g) || coinvolto(g);
@@ -1416,7 +1418,7 @@ function disegnaCartelle(G){
     return `<a class="cf${sh ? " sh" : ""}" href="#cartella/${esc(encodeURIComponent(c))}"><span class="av">${sh ? "↗" : esc(nome.charAt(0).toUpperCase())}</span><b>${esc(nome)}</b>
       <span>${att.length} ${att.length === 1 ? "giro attivo" : "giri attivi"} · ${g.length - att.length} ${g.length - att.length === 1 ? "concluso" : "conclusi"} · ${l.length} ${l.length === 1 ? "lista" : "liste"}</span>
       ${nct ? `<span class="ct">${nct} ${nct === 1 ? "appuntamento" : "appuntamenti"} da prendere</span>` : ""}</a>`; };
-  const ordine = [CTX.nome, ...ap.filter(n => n !== CTX.nome)];
+  const ordine = [...(conCartella(CTX.nome) ? [CTX.nome] : []), ...ap.filter(n => n !== CTX.nome)];
   const shG = G.filter(x => nellaCartella(x, SH)).length + tutteL.filter(x => nellaCartella(x, SH)).length;
   $("#cgrid").innerHTML = ordine.map(n => card(n, n === CTX.nome ? n + " (tu)" : n, false)).join("") + (shG ? card(SH, "Condivisi con me", true) : "");
 }
@@ -1538,7 +1540,7 @@ function pannello(bozza){
     <label class="fl"><span>Prima di partire (una voce per riga)</span><textarea class="in" data-p="prima" placeholder="Catalogo fotografico&#10;Campione CLICK">${esc(P.prima)}</textarea></label>
   </fieldset>
   ${PGEST ? `<fieldset class="fs"><legend>Il giro è per</legend>
-    <div class="share" id="per">${CTX.utenti.map(u => `<label class="${(P.per || []).includes(u.nome) ? "on" : ""}"><input type="checkbox" value="${esc(u.nome)}" ${(P.per || []).includes(u.nome) ? "checked" : ""}>${esc(u.nome)}${u.nome === CTX.nome ? " (io)" : ""}</label>`).join("")}</div>
+    <div class="share" id="per">${CTX.utenti.filter(u => !u.nocart || (P.per || []).includes(u.nome)).map(u => `<label class="${(P.per || []).includes(u.nome) ? "on" : ""}"><input type="checkbox" value="${esc(u.nome)}" ${(P.per || []).includes(u.nome) ? "checked" : ""}>${esc(u.nome)}${u.nome === CTX.nome ? " (io)" : ""}</label>`).join("")}</div>
     <p class="hint">Chi farà il giro: lo trova come suo nel cruscotto (anche se lo hai preparato tu) e può modificarlo. Se non scegli nessuno, il giro è di chi lo crea.</p>
   </fieldset>
   <fieldset class="fs"><legend>Condividi giro con colleghi</legend>
@@ -2331,12 +2333,14 @@ function admin(){
       try { X = JSON.parse(await f.text()); } catch(x) { $("#imr").innerHTML = '<p class="hint">Il file non è leggibile.</p>'; return; }
       // formato del file della pagina «carica-varesotto»: { giorni, recupero } → lo trasformo nel formato generale
       if (Array.isArray(X.giorni) && Array.isArray(X.recupero) && !X.giri) X = daVaresotto(X);
-      if (X.tipo !== "rapid-team-import") { $("#imr").innerHTML = '<p class="hint">Questo non è un file di dati per Rapid Team.</p>'; return; }
+      if (X.tipo !== "rapid-team-import" || (X.elimina && !X.giri && !X.note && !X.clienti && !X.liste && !Object.keys(X.elimina).length)) { $("#imr").innerHTML = '<p class="hint">Questo non è un file di dati per Rapid Team.</p>'; return; }
       const nV = (X.giri || []).reduce((n, g) => n + g.giorni.reduce((m, d) => m + d.tappe.filter(RT.visita).length, 0), 0), nS = Object.values(X.spunte || {}).reduce((n, o) => n + o.length, 0);
       $("#imr").innerHTML = `<p><b>${esc(f.name)}</b> contiene:</p><ul class="hint" style="margin:6px 0 12px;padding-left:20px">
         ${(X.giri || []).map(g => `<li>giro «${esc(g.titolo)}» (${esc(periodo(g))}): ${g.giorni.reduce((m, d) => m + d.tappe.filter(RT.visita).length, 0)} visite</li>`).join("")}
         ${nS ? `<li>${nS} visite segnate come fatte</li>` : ""}${(X.note || []).length ? `<li>${X.note.length} esiti delle visite nel CRM (i clienti che mancano vengono creati come «Potenziale»)</li>` : ""}
-        ${(X.clienti || []).length ? `<li>${X.clienti.length} clienti nel CRM (quelli che ci sono già non vengono toccati)</li>` : ""}${(X.liste || []).map(l => `<li>lista «${esc(l.titolo)}»: ${l.clienti.length} clienti</li>`).join("")}</ul>
+        ${(X.clienti || []).length ? `<li>${X.clienti.length} clienti nel CRM (quelli che ci sono già non vengono toccati)</li>` : ""}
+        ${((X.elimina || {}).clienti || []).length ? `<li><b>da cancellare dal CRM: ${X.elimina.clienti.length} clienti</b> (${X.elimina.clienti.map(c => esc(c.azienda)).join(", ")})</li>` : ""}
+        ${((X.elimina || {}).liste || []).length ? `<li><b>da cancellare: ${X.elimina.liste.length === 1 ? "la lista" : X.elimina.liste.length + " liste"} ${X.elimina.liste.map(l => "«" + esc(l.titolo) + "»").join(", ")}</b></li>` : ""}${(X.liste || []).map(l => `<li>lista «${esc(l.titolo)}»: ${l.clienti.length} clienti</li>`).join("")}</ul>
         <button class="btn pri" type="button" id="imgo">Importa</button><div id="imlog" class="hint" style="margin-top:12px;white-space:pre-line"></div>`;
       $("#imgo").onclick = async () => { const b = $("#imgo"), lg = $("#imlog"), scrivi = t => { lg.textContent += t + "\n"; };
         if (!CTX.tok) { scrivi("Manca la chiave GitHub: il salvataggio non è attivo."); return; }
@@ -2353,6 +2357,11 @@ function admin(){
           if ((X.liste || []).length) { const LL = await RT.liste(CTX);
             for (const l0 of X.liste) { const v = LL.find(x => x.id === l0.id), Lx = Object.assign({ condiviso: [], archiviato: false }, l0, { creato: v ? v.creato : ora, modificato: ora, modificato_da: CTX.nome }); if (!v) Lx.creato = Lx.modificato;
               await RT.salvaLista(CTX, Lx, null); scrivi("✓ Lista «" + Lx.titolo + "» salvata"); } }
+          const E = X.elimina || {};
+          if ((E.clienti || []).length) { const L0 = await RT.clienti(CTX), ids = L0.filter(c => E.clienti.some(t => RT.stessoCliente(c, t))).map(c => c.id);
+            if (ids.length) await RT.modifica("dati/clienti.json", CTX.tok, l => (l || []).filter(b => !ids.includes(b.id)), "CRM: " + ids.length + " clienti cancellati (" + CTX.nome + ")");
+            scrivi("✓ " + ids.length + " clienti cancellati dal CRM" + (E.clienti.length - ids.length ? " (" + (E.clienti.length - ids.length) + " non c'erano)" : "")); }
+          for (const l of (E.liste || [])) { if (LISTE.some(x => x.id === l.id)) { await RT.eliminaLista(CTX, l.id, l.titolo); scrivi("✓ Lista «" + l.titolo + "» cancellata"); } else scrivi("· Lista «" + l.titolo + "» già cancellata"); }
           [GIRI, LISTE, SPUNTE] = await Promise.all([RT.giri(CTX), RT.liste(CTX).catch(() => []), RT.spunte(CTX, true).catch(() => ({}))]); CLI_OK = false;
           scrivi("\nFatto: giri, statistiche e CRM sono aggiornati."); b.textContent = "Importato";
         } catch(x) { scrivi("✗ " + (x.message || x) + "\nPuoi premere di nuovo: quello già importato non si duplica."); b.disabled = false; b.textContent = "Riprova"; }
@@ -2362,16 +2371,20 @@ function admin(){
   else if (ATAB === "team") {
     const ruolo = u => u.admin ? "admin" : u.tutti ? "tutti" : "suoi";
     B.innerHTML = `<div class="box"><h3>Team</h3><p>«Vede tutti i giri»: vede anche i giri e le liste clienti degli altri (in lettura, salvo quelli condivisi o assegnati a lui). «Solo i suoi»: vede i giri e le liste creati da lui e quelli condivisi con lui. Chi riceve un giro o una lista, o è in «Il giro è per», può modificarli. Gli strumenti di amministrazione sono solo per gli amministratori.</p>
-      <div class="tw"><table class="t"><thead><tr><th>Nome</th><th>Ruolo</th><th></th></tr></thead><tbody>
+      <div class="tw"><table class="t"><thead><tr><th>Nome</th><th>Ruolo</th><th>Cartella viaggi</th><th></th></tr></thead><tbody>
       ${CTX.utenti.map(u => `<tr data-n="${esc(u.nome)}"><td><b>${esc(u.nome)}</b>${u.nome === CTX.nome ? ' <span class="hint">(tu)</span>' : ""}</td>
         <td><select class="in" data-a="ruolo" style="max-width:240px" ${u.nome === CTX.nome ? "disabled" : ""}><option value="suoi" ${ruolo(u) === "suoi" ? "selected" : ""}>Solo i suoi giri</option><option value="tutti" ${ruolo(u) === "tutti" ? "selected" : ""}>Vede tutti i giri</option><option value="admin" ${ruolo(u) === "admin" ? "selected" : ""}>Amministratore</option></select></td>
+        <td><label class="sw2" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" data-a="cart" ${u.nocart ? "" : "checked"} style="width:18px;height:18px">${u.nocart ? "No" : "Sì"}</label></td>
         <td class="a"><button class="btn sm" type="button" data-a="pw">Nuova password</button>${u.nome === CTX.nome ? "" : '<button class="btn sm dang" type="button" data-a="rm">Rimuovi</button>'}</td></tr>`).join("")}
       </tbody></table></div><div id="pwout"></div></div>
       <div class="box"><h3>Aggiungi una persona</h3><div class="sw"><input class="in" id="nn" placeholder="Nome" style="max-width:220px"><select class="in" id="nr" style="max-width:220px"><option value="suoi">Solo i suoi giri</option><option value="tutti">Vede tutti i giri</option></select><button class="btn dk" type="button" id="nadd">Aggiungi</button></div>
       <p class="hint" style="margin-top:8px">La password provvisoria viene creata qui e mostrata una sola volta: consegnala alla persona, che al primo accesso dovrà sceglierne una sua.</p></div>`;
     const mostraPw = (nome, p) => { $("#pwout").innerHTML = `<div class="box" style="margin:14px 0 0"><h3>Password di ${esc(nome)}</h3><span class="pwbox">${esc(p)}</span><p>Annotala adesso e consegnala a ${esc(nome)}: non verrà più mostrata.</p><button class="btn sm" type="button" id="cp">Copia</button></div>`;
       $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(p); $("#cp").textContent = "Copiata"; } catch(e) { $("#cp").textContent = "Copia non riuscita: selezionala a mano"; } }; };
-    B.onchange = async e => { const s = e.target; if (s.dataset.a !== "ruolo") return; const n = s.closest("tr").dataset.n;
+    B.onchange = async e => { const s = e.target, n0 = s.closest("tr") && s.closest("tr").dataset.n;
+      if (s.dataset.a === "cart") { const U = CTX.utenti.map(u => { if (u.nome !== n0) return u; const x = Object.assign({}, u); if (s.checked) delete x.nocart; else x.nocart = true; return x; });
+        if (await lavora("Aggiornamento del team", () => aggiornaTeam(U))) toast(s.checked ? n0 + " ha di nuovo la cartella viaggi." : n0 + " non ha più la cartella viaggi."); admin(); return; }
+      if (s.dataset.a !== "ruolo") return; const n = n0;
       const U = CTX.utenti.map(u => u.nome === n ? Object.assign({}, u, { admin: s.value === "admin", tutti: s.value === "tutti" }) : u);
       if (await lavora("Aggiornamento del team", () => aggiornaTeam(U))) toast("Ruolo di " + n + " aggiornato."); admin(); };
     B.onclick = async e => { const b = e.target.closest("button"); if (!b || b.id === "cp") return;
@@ -2384,7 +2397,7 @@ function admin(){
       const n = b.closest("tr") && b.closest("tr").dataset.n; if (!n) return; const u = CTX.utenti.find(x => x.nome === n);
       if (b.dataset.a === "pw") { if (!confirm("Creare una nuova password per " + n + "? Quella vecchia smetterà di funzionare" + (n === CTX.nome ? " e dovrai rientrare." : "."))) return;
         const p = RT.password();
-        if (await lavora("Nuova password", async () => { const nu = await RT.nuovoUtente(n, p, { admin: u.admin, tutti: u.tutti, cambia: true }); await aggiornaTeam(CTX.utenti.map(x => x.nome === n ? nu : x)); })) {
+        if (await lavora("Nuova password", async () => { const nu = await RT.nuovoUtente(n, p, { admin: u.admin, tutti: u.tutti, cambia: true }); if (u.nocart) nu.nocart = true; if (u.cartelle) nu.cartelle = u.cartelle; await aggiornaTeam(CTX.utenti.map(x => x.nome === n ? nu : x)); })) {
           admin(); mostraPw(n, p); if (n === CTX.nome) { RT.sess.del(); $("#pwout").insertAdjacentHTML("beforeend", '<p class="no">Hai cambiato la tua password: annotala, poi esci e rientra con quella nuova.</p>'); } } }
       if (b.dataset.a === "rm") { if (!confirm("Rimuovere " + n + "? Non potrà più entrare. I giri e le liste creati da " + n + " restano (li vedono gli amministratori).")) return;
         if (await lavora("Rimozione", () => aggiornaTeam(CTX.utenti.filter(x => x.nome !== n)))) { toast(n + " rimosso dal team."); admin(); } }

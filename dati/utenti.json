@@ -51,7 +51,7 @@
   "cambia": true
  },
  {
-  "nome": "Claudio",
+  "nome": "Claudio","nocart":true,
   "admin": true,
   "tutti": false,
   "it": 600000,
