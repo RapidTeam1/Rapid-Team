@@ -85,6 +85,9 @@ details.inst b{color:var(--red)}
 #inst-btn{display:none;margin:4px 0 14px;min-height:48px;width:100%;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
 .note{font-size:13px;color:var(--mut);margin-top:20px}
 /* ---------- accesso: a sinistra la casa con la barriera rossa che trattiene l'acqua, a destra il modulo ---------- */
+#lock.attesa{display:flex!important;align-items:center;justify-content:center;background:var(--bg,#fff)}#lock.attesa>*{display:none!important}
+#lock.attesa::after{content:"";width:30px;height:30px;border-radius:50%;border:3px solid var(--line,#ddd);border-top-color:var(--red,#e41519);animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
 #lock{min-height:100vh;min-height:100dvh;background:var(--blk);color:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(400px,.85fr)}
 .lk-art{position:relative;overflow:hidden;background:linear-gradient(180deg,#07080b 0%,#12151c 55%,#1b1f28 100%)}
 .lk-art svg{position:absolute;inset:0;width:100%;height:100%}
@@ -628,7 +631,7 @@ details.imp-sk ul{margin:6px 0 0;padding-left:18px;list-style:disc;color:var(--m
 <div id="v-adm" hidden>
   <div class="wb"><a class="ghost" href="#">← Giri</a><h1>Amministrazione</h1><span class="msg" id="adm-msg"></span></div>
   <div class="adm">
-    <div class="atabs" id="atabs"><button type="button" data-t="giri" aria-pressed="true">Giri</button><button type="button" data-t="team" aria-pressed="false">Team</button><button type="button" data-t="imp" aria-pressed="false">Impostazioni</button></div>
+    <div class="atabs" id="atabs"><button type="button" data-t="giri" aria-pressed="true">Giri</button><button type="button" data-t="team" aria-pressed="false">Team</button><button type="button" data-t="imp" aria-pressed="false">Impostazioni</button><button type="button" data-t="dati" aria-pressed="false">Importa dati</button></div>
     <div id="adm-body"></div>
   </div>
 </div>
@@ -708,7 +711,8 @@ async function avvioLogin(){
   UT = (await RT.daSito("dati/utenti.json")) || [];
   if (!UT.length) { err.textContent = "Impossibile caricare l'elenco degli utenti: controlla la rete."; return; }
   $("#who").innerHTML = UT.map(u => `<button type="button" data-n="${esc(u.nome)}" aria-pressed="false"><span class="av">${esc(u.nome.charAt(0).toUpperCase())}</span><span class="nm">${esc(u.nome)}</span></button>`).join("");
-  const s = RT.sess.get(); if (s && s.nome && s.jwk) { entra(s).catch(() => RT.sess.del()); return; }
+  // con la sessione salvata non si mostra la schermata di accesso: solo un indicatore discreto mentre si caricano i dati
+  const s = RT.sess.get(); if (s && s.nome && s.jwk) { $("#lock").classList.add("attesa"); entra(s).catch(() => { RT.sess.del(); $("#lock").classList.remove("attesa"); }); return; }
   // ricorda l'ultima persona entrata da questo dispositivo
   let ult = null; try { ult = JSON.parse(localStorage.getItem("rt-nome") || "null"); } catch(e) {}
   const bu = ult && [...$$("#who button")].find(b => b.dataset.n === ult); if (bu) scegli(bu, false);
@@ -736,10 +740,8 @@ $("#esci").addEventListener("click", () => { RT.sess.del(); location.hash = ""; 
 async function entra(s){
   CTX = await RT.carica(s);
   if (CTX.pubErrata) await correggiChiave();
-  GIRI = await RT.giri(CTX);
-  try { LISTE = await RT.liste(CTX); } catch(e) { LISTE = []; }
-  try { SPUNTE = await RT.spunte(CTX, true); } catch(e) { SPUNTE = {}; }
-  $("#lock").style.display = "none";
+  [GIRI, LISTE, SPUNTE] = await Promise.all([RT.giri(CTX), RT.liste(CTX).catch(() => []), RT.spunte(CTX, true).catch(() => ({}))]);
+  $("#lock").style.display = "none"; $("#lock").classList.remove("attesa");
   if (CTX.io && CTX.io.cambia) apriCambio(true);
   const m = new URLSearchParams(location.search).get("modifica");
   if (m) { history.replaceState(null, "", location.pathname + "#pianifica/" + encodeURIComponent(m)); }
@@ -2192,6 +2194,21 @@ async function lavora(etichetta, fn){
   amsg(etichetta + "…"); $$("#adm-body button").forEach(b => b.disabled = true);
   try { await fn(); amsg(""); return true; } catch(x) { amsg(""); toast(x.message || "Operazione non riuscita.", true); admin(); return false; }
 }
+// file della pagina una tantum del giro Varesotto → formato generale di importazione
+function daVaresotto(V){
+  const ID = "g-20261130-varesotto", TIT = "Giro Varesotto";
+  const giorni = V.giorni.map(d => Object.assign({}, d, { tappe: d.tappe.map(t => { const o = Object.assign({}, t); delete o.esito; return o; }) }));
+  const ops = [], note = [];
+  V.giorni.forEach(d => d.tappe.filter(t => !t.riga && t.esito).forEach(t => { const [h, m] = t.ora.split(":");
+    ops.push({ k: t.uid, v: true, da: "Pietro", quando: new Date(d.iso + "T" + h.padStart(2, "0") + ":" + m + ":00+01:00").toISOString() });
+    note.push({ nid: "v:" + ID + "|" + t.uid, titolo: "Viaggio PGU", testo: t.esito, data: d.iso, chi: "Pietro", giro: TIT, t: { azienda: t.azienda, indirizzo: t.indirizzo, telefono: "", place_id: "", referente: "", cli: "" } }); }));
+  const clienti = V.recupero.map(r => { const c = RT.clienteDaVisita({ azienda: r.azienda, indirizzo: r.indirizzo, telefono: r.telefono }, "Pietro"); c.id = "c-vr-" + r.azienda.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    c.note = [{ id: "n-recupero-" + c.id, titolo: "Da recuperare PGU", testo: "Non visitato nel giro Varesotto (30 nov – 2 dic 2026): " + r.motivo + ".\nOrari indicativi da Google (novembre 2026), da verificare: " + r.orari + ".", data: "2026-12-03", chi: "Pietro" }]; return c; });
+  return { tipo: "rapid-team-import", versione: 1,
+    giri: [{ id: ID, titolo: TIT, sottotitolo: "Besozzo, Varese, Tradate, Gallarate, Busto Arsizio, Legnano, Saronno", dal: "2026-11-30", al: "2026-12-02", zona: "Varesotto", autore: "Pietro", archiviato: false, per: ["Pietro"], condiviso: [], prima_di_partire: [], giorni }],
+    spunte: { [ID]: ops }, note, clienti,
+    liste: [{ id: "l-20261203-recupero-varesotto", titolo: "Da recuperare Varesotto", zona: "Varesotto", autore: "Pietro", clienti: V.recupero.map(r => ({ azienda: r.azienda, indirizzo: r.indirizzo, telefono: r.telefono, orari: r.orari, note: r.motivo, stato: "passaggio", appuntamento: false })) }] };
+}
 function admin(){
   if (!CTX.admin) { location.hash = ""; return; }
   const B = $("#adm-body");
@@ -2214,6 +2231,41 @@ function admin(){
         if (await lavora(v ? "Archiviazione" : "Ripristino", () => RT.salvaGiro(CTX, Object.assign({}, g, { archiviato: v, modificato: new Date().toISOString(), modificato_da: CTX.nome })))) { g.archiviato = v; toast(v ? "Giro archiviato." : "Giro ripristinato."); admin(); } }
       if (b.dataset.a === "del") { if (!confirm("Eliminare definitivamente «" + g.titolo + "»?")) return;
         if (await lavora("Eliminazione", () => RT.eliminaGiro(CTX, g.id, g.titolo))) { GIRI = GIRI.filter(x => x.id !== g.id); toast("Giro eliminato."); admin(); } }
+    };
+  }
+  else if (ATAB === "dati") {
+    B.innerHTML = `<div class="box"><h3>Importa dati preparati da Claude</h3><p>Giri già fatti con le visite segnate, esiti delle visite nel CRM, clienti e liste clienti, tutto da un file <b>.json</b>. I dati non passano da nessun sito: il file resta sul tuo computer e qui viene cifrato come il resto del programma. Se importi due volte lo stesso file non si creano doppioni.</p>
+      <label class="btn" style="cursor:pointer">Scegli il file…<input type="file" accept=".json,application/json" id="imf" hidden></label><div id="imr" style="margin-top:14px"></div></div>`;
+    $("#imf").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; let X;
+      try { X = JSON.parse(await f.text()); } catch(x) { $("#imr").innerHTML = '<p class="hint">Il file non è leggibile.</p>'; return; }
+      // formato del file della pagina «carica-varesotto»: { giorni, recupero } → lo trasformo nel formato generale
+      if (Array.isArray(X.giorni) && Array.isArray(X.recupero) && !X.giri) X = daVaresotto(X);
+      if (X.tipo !== "rapid-team-import") { $("#imr").innerHTML = '<p class="hint">Questo non è un file di dati per Rapid Team.</p>'; return; }
+      const nV = (X.giri || []).reduce((n, g) => n + g.giorni.reduce((m, d) => m + d.tappe.filter(RT.visita).length, 0), 0), nS = Object.values(X.spunte || {}).reduce((n, o) => n + o.length, 0);
+      $("#imr").innerHTML = `<p><b>${esc(f.name)}</b> contiene:</p><ul class="hint" style="margin:6px 0 12px;padding-left:20px">
+        ${(X.giri || []).map(g => `<li>giro «${esc(g.titolo)}» (${esc(periodo(g))}): ${g.giorni.reduce((m, d) => m + d.tappe.filter(RT.visita).length, 0)} visite</li>`).join("")}
+        ${nS ? `<li>${nS} visite segnate come fatte</li>` : ""}${(X.note || []).length ? `<li>${X.note.length} esiti delle visite nel CRM (i clienti che mancano vengono creati come «Potenziale»)</li>` : ""}
+        ${(X.clienti || []).length ? `<li>${X.clienti.length} clienti nel CRM (quelli che ci sono già non vengono toccati)</li>` : ""}${(X.liste || []).map(l => `<li>lista «${esc(l.titolo)}»: ${l.clienti.length} clienti</li>`).join("")}</ul>
+        <button class="btn pri" type="button" id="imgo">Importa</button><div id="imlog" class="hint" style="margin-top:12px;white-space:pre-line"></div>`;
+      $("#imgo").onclick = async () => { const b = $("#imgo"), lg = $("#imlog"), scrivi = t => { lg.textContent += t + "\n"; };
+        if (!CTX.tok) { scrivi("Manca la chiave GitHub: il salvataggio non è attivo."); return; }
+        b.disabled = true; b.textContent = "Importo…"; lg.textContent = "";
+        try {
+          const ora = new Date().toISOString();
+          for (const g0 of (X.giri || [])) { const v = GIRI.find(x => x.id === g0.id), G = Object.assign({}, g0, { creato: v ? v.creato : ora, modificato: ora, modificato_da: CTX.nome });
+            if (!v) G.creato = G.modificato; await RT.salvaGiro(CTX, G, null); scrivi("✓ Giro «" + G.titolo + "» " + (v ? "aggiornato" : "salvato"));
+            const ops = (X.spunte || {})[G.id] || []; if (ops.length) { await RT.salvaSpunte(CTX, G, ops); scrivi("✓ " + ops.length + " visite segnate come fatte"); } }
+          if ((X.note || []).length) { X.note.forEach(n => RT.codaNote.metti(Object.assign({ foto: [] }, n))); const n = await RT.inviaNote(CTX); scrivi("✓ " + n + " esiti nel CRM"); }
+          if ((X.clienti || []).length) { const L0 = await RT.clienti(CTX), nuovi = X.clienti.filter(c => !L0.some(x => x.id === c.id || RT.stessoCliente(x, { azienda: c.ragione, indirizzo: [c.indirizzo, c.comune].join(", ") })));
+            if (nuovi.length) await RT.salvaClienti(CTX, nuovi.map(c => Object.assign({}, c, { creato: c.creato || ora, modificato: ora, modificato_da: CTX.nome })), null);
+            scrivi("✓ " + nuovi.length + " clienti aggiunti al CRM" + (X.clienti.length - nuovi.length ? " (" + (X.clienti.length - nuovi.length) + " c'erano già)" : "")); }
+          if ((X.liste || []).length) { const LL = await RT.liste(CTX);
+            for (const l0 of X.liste) { const v = LL.find(x => x.id === l0.id), Lx = Object.assign({ condiviso: [], archiviato: false }, l0, { creato: v ? v.creato : ora, modificato: ora, modificato_da: CTX.nome }); if (!v) Lx.creato = Lx.modificato;
+              await RT.salvaLista(CTX, Lx, null); scrivi("✓ Lista «" + Lx.titolo + "» salvata"); } }
+          [GIRI, LISTE, SPUNTE] = await Promise.all([RT.giri(CTX), RT.liste(CTX).catch(() => []), RT.spunte(CTX, true).catch(() => ({}))]); CLI_OK = false;
+          scrivi("\nFatto: giri, statistiche e CRM sono aggiornati."); b.textContent = "Importato";
+        } catch(x) { scrivi("✗ " + (x.message || x) + "\nPuoi premere di nuovo: quello già importato non si duplica."); b.disabled = false; b.textContent = "Riprova"; }
+      };
     };
   }
   else if (ATAB === "team") {
