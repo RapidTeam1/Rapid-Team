@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Rapid Team – carica giro Varesotto</title>
+<style>
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0c0c0d;color:#f4f4f5}
+main{max-width:640px;margin:0 auto;padding:28px 18px 60px}h1{font-size:22px;margin:0 0 6px}p{color:#c7c7cc}
+.box{background:#18181b;border:1px solid #2c2c31;border-radius:14px;padding:16px 18px;margin:18px 0}
+ul{margin:8px 0 0;padding-left:20px;color:#d4d4d8}li{margin:4px 0}
+button{min-height:50px;padding:0 22px;border-radius:12px;border:0;background:#e41519;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+#log{white-space:pre-line;font:14px/1.6 ui-monospace,Menlo,monospace;color:#d4d4d8}.ok{color:#4ade80}.ko{color:#f87171}
+a{color:#fff}
+</style></head><body><main>
+<h1>Carica il giro Varesotto nel programma</h1>
+<p>Pagina da usare una sola volta. Inserisce il giro fatto dal 30 novembre al 2 dicembre 2026, le visite segnate come fatte, gli esiti nel CRM, i 15 clienti non visitati e la lista «Da recuperare Varesotto».</p>
+<div class="box" id="sum">Controllo l'accesso…</div>
+<div class="box" id="fb" hidden><label>Scegli il file <b>dati-varesotto.json</b> (quello che ti ho mandato, salvato sul tuo PC):<br><br><input type="file" accept=".json,application/json" id="fi"></label></div>
+<button id="go" type="button" disabled>Carica nel programma</button>
+<div class="box" id="log" hidden></div>
+</main>
+<script src="rt.js"></script>
+<script>
+"use strict";
+let GIORNI = [], RECUPERO = []; // i dati arrivano dal file scelto: in questa pagina pubblica non c'è nessun dato dei clienti
+const ID_G = "g-20261130-varesotto", ID_L = "l-20261203-recupero-varesotto", TITOLO = "Giro Varesotto";
+const $ = s => document.querySelector(s);
+const log = (t, c) => { const l = $("#log"); l.hidden = false; const s = document.createElement("div"); if (c) s.className = c; s.textContent = t; l.appendChild(s); };
+let CTX = null;
+(async () => {
+  const s = RT.sess.get();
+  if (!s) { $("#sum").innerHTML = 'Prima accedi all\'app da questo browser (<a href="./">apri Rapid Team</a>), poi, nella stessa scheda, riapri questa pagina.'; return; }
+  try { CTX = await RT.carica(s); } catch (e) { $("#sum").textContent = "Accesso non riuscito: " + e.message; return; }
+  if (!CTX.admin || !CTX.tok) { $("#sum").textContent = "Serve un amministratore con la chiave GitHub attiva (sei entrato come " + CTX.nome + ")."; return; }
+  $("#sum").innerHTML = `Sei entrato come <b>${RT.esc(CTX.nome)}</b>. Ora scegli il file dei dati.`; $("#fb").hidden = false;
+  $("#fi").addEventListener("change", async e => { try { const j = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(j.giorni) || !Array.isArray(j.recupero)) throw 0; GIORNI = j.giorni; RECUPERO = j.recupero; riepilogo(); }
+    catch (x) { $("#sum").textContent = "Questo non è il file giusto: scegli dati-varesotto.json."; } });
+})();
+function riepilogo(){
+  const nv = GIORNI.reduce((n, d) => n + d.tappe.filter(t => !t.riga).length, 0);
+  $("#sum").innerHTML = `Sei entrato come <b>${RT.esc(CTX.nome)}</b>. Verrà caricato:<ul>
+    <li>giro «${TITOLO}» intestato a Pietro: 3 giorni, ${nv} visite, 2 hotel e 4 righe di pausa/informazione</li>
+    <li>tutte le ${nv} visite segnate come fatte (statistiche)</li>
+    <li>${nv} esiti nel CRM come note «Viaggio PGU»: i clienti che non ci sono vengono creati come «Potenziale»</li>
+    <li>${RECUPERO.length} clienti non visitati nel CRM come «Potenziale» e nella lista «Da recuperare Varesotto»</li></ul>
+    <p>Se premi due volte non si creano doppioni: le stesse voci vengono aggiornate.</p>`;
+  $("#go").disabled = false;
+}
+$("#go").addEventListener("click", async () => {
+  const b = $("#go"); b.disabled = true; b.textContent = "Caricamento…"; $("#log").innerHTML = "";
+  try {
+    const ora = new Date().toISOString(), giri = await RT.giri(CTX), vecchio = giri.find(g => g.id === ID_G);
+    const G = { id: ID_G, titolo: TITOLO, sottotitolo: "Besozzo, Varese, Tradate, Gallarate, Busto Arsizio, Legnano, Saronno", dal: "2026-11-30", al: "2026-12-02", zona: "Varesotto",
+      autore: "Pietro", archiviato: false, per: ["Pietro"], condiviso: [], creato: vecchio ? vecchio.creato : ora, modificato: ora, modificato_da: CTX.nome, prima_di_partire: [],
+      giorni: GIORNI.map(d => Object.assign({}, d, { tappe: d.tappe.map(t => { const o = Object.assign({}, t); delete o.esito; return o; }) })) };
+    if (!vecchio) G.creato = G.modificato;
+    await RT.salvaGiro(CTX, G, null); log("✓ Giro salvato (" + (vecchio ? "aggiornato" : "nuovo") + ")", "ok");
+    const ops = []; GIORNI.forEach(d => d.tappe.filter(t => !t.riga).forEach(t => { const [h, m] = t.ora.split(":"); ops.push({ k: t.uid, v: true, da: "Pietro", quando: new Date(d.iso + "T" + h.padStart(2, "0") + ":" + m + ":00+01:00").toISOString() }); }));
+    await RT.salvaSpunte(CTX, G, ops); log("✓ " + ops.length + " visite segnate come fatte", "ok");
+    GIORNI.forEach(d => d.tappe.filter(t => !t.riga).forEach(t => RT.codaNote.metti({ nid: "v:" + ID_G + "|" + t.uid, titolo: "Viaggio PGU", testo: t.esito, data: d.iso, chi: "Pietro", giro: TITOLO, foto: [],
+      t: { azienda: t.azienda, indirizzo: t.indirizzo, telefono: "", place_id: "", referente: "", cli: "" } })));
+    const n = await RT.inviaNote(CTX); log("✓ " + n + " esiti nel CRM", "ok");
+    const L0 = await RT.clienti(CTX), nuovi = [];
+    for (const r of RECUPERO) { const t = { azienda: r.azienda, indirizzo: r.indirizzo, telefono: r.telefono };
+      if (L0.some(c => RT.stessoCliente(c, t))) continue;
+      const c = RT.clienteDaVisita(t, "Pietro");
+      c.note = [{ id: "n-recupero-" + c.id, titolo: "Da recuperare PGU", testo: "Non visitato nel giro Varesotto (30 nov – 2 dic 2026): " + r.motivo + ".\nOrari indicativi da Google (novembre 2026), da verificare: " + r.orari + ".", data: "2026-12-03", chi: "Pietro" }];
+      nuovi.push(c); }
+    if (nuovi.length) await RT.salvaClienti(CTX, nuovi, null, "CRM: " + nuovi.length + " clienti da recuperare Varesotto (" + CTX.nome + ")");
+    log("✓ " + nuovi.length + " clienti da recuperare aggiunti al CRM" + (RECUPERO.length - nuovi.length ? " (" + (RECUPERO.length - nuovi.length) + " c'erano già)" : ""), "ok");
+    const liste = await RT.liste(CTX), lv = liste.find(l => l.id === ID_L);
+    const X = { id: ID_L, titolo: "Da recuperare Varesotto", zona: "Varesotto", autore: "Pietro", condiviso: [], archiviato: false, creato: lv ? lv.creato : ora, modificato: ora, modificato_da: CTX.nome,
+      clienti: RECUPERO.map(r => ({ azienda: r.azienda, indirizzo: r.indirizzo, telefono: r.telefono, orari: r.orari, note: r.motivo, stato: "passaggio", appuntamento: false })) };
+    if (!lv) X.creato = X.modificato;
+    await RT.salvaLista(CTX, X, null); log("✓ Lista «Da recuperare Varesotto» salvata (" + RECUPERO.length + " clienti)", "ok");
+    log("\nFatto. Puoi tornare all'app: il giro è nella cartella di Pietro, gli esiti nel CRM.", "ok");
+    b.textContent = "Fatto";
+  } catch (e) { log("✗ Errore: " + (e.message || e) + "\nPuoi premere di nuovo: quello già caricato non si duplica.", "ko"); b.disabled = false; b.textContent = "Riprova"; }
+});
+</script></body></html>
