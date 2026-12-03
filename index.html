@@ -599,6 +599,8 @@ html.rt-dentro #lock::after{content:"";position:fixed;left:50%;top:50%;width:28p
 .spk b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}.spk span{font-size:13px;color:var(--mut)}.spk small{font-size:13px;color:var(--mut);margin-top:4px}
 .spk .big{grid-column:span 2;grid-row:span 2;background:var(--lag);color:#fff;align-content:center}.spk .big b{font-size:clamp(30px,4vw,42px)}.spk .big span,.spk .big small{color:#C6D6E2}
 .spt td.n,.spt th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.spt td small{display:block;color:var(--mut);font-size:12px}
+.spg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:8px 0}
+@media(max-width:700px){.spg2{grid-template-columns:1fr}}
 .btnlink{border:0;background:none;cursor:pointer;font:inherit;font-weight:700;padding:0}
 @media(max-width:700px){.spk{grid-template-columns:1fr 1fr}.spk .big{grid-row:auto}}
 /* sul telefono i campi hanno almeno 16 px: sotto questa misura iPhone ingrandisce da solo la pagina quando si tocca un campo (lo zoom a due dita resta libero) */
@@ -1082,7 +1084,7 @@ async function speseVista(forza){
   const perGiro = giriL.map(id => { const A = L.filter(x => x.giro === id), g = GIRI.find(y => y.id === id); return { id, g, tit: (g && g.titolo) || A[0].giroTitolo || id, dal: g ? g.dal : A.map(x => x.giorno).sort()[0], chi: [...new Set(A.map(x => x.chi))].join(", "), c: Object.fromEntries(cats.map(k => [k, som(A.filter(x => x.cat === k), "netto")])), tot: som(A, "netto"), gg: new Set(A.map(x => x.giorno)).size }; }).sort((a, b) => String(b.dal).localeCompare(String(a.dal)));
   const mesi = [...new Set(L.map(x => String(x.giorno).slice(0, 7)))].sort().reverse();
   const nomeMese = m => new Date(m + "-01T12:00:00").toLocaleDateString("it-IT", { month: "long", year: "numeric" });
-  B.innerHTML = `<div class="sh-top"><div><h2>Quanto abbiamo speso</h2><p>Prezzi senza IVA: l'IVA viene scorporata dal prezzo dello scontrino con l'aliquota della voce (${RT.CAT_SPESA.map(([k, n]) => n.toLowerCase() + " " + RT.aliquote(CTX.config)[k] + "%").join(", ")}).${CTX.tutti ? "" : " Vedi solo le tue spese."}</p></div>
+  B.innerHTML = `<div class="sh-top"><div><h2>Quanto abbiamo speso</h2><button class="btn red" type="button" id="spn-apri" style="margin-top:12px">+ Nuova spesa</button><p>Prezzi senza IVA: l'IVA viene scorporata dal prezzo dello scontrino con l'aliquota della voce (${RT.CAT_SPESA.map(([k, n]) => n.toLowerCase() + " " + RT.aliquote(CTX.config)[k] + "%").join(", ")}).${CTX.tutti ? "" : " Vedi solo le tue spese."}</p></div>
       <div class="sf"><label>Anno ${sel("spa", SPF.anno, anni.map(a => [a, a]), "Tutti")}</label>${CTX.tutti ? `<label>Persona ${sel("spc", SPF.chi, chi.map(n => [n, n]), "Tutto il team")}</label>` : ""}<label>Giro ${sel("spg", SPF.giro, giri, "Tutti i giri")}</label></div></div>
     ${L.length ? `<div class="spk">
       <div class="big"><b>${E(tot)} <em>+ IVA</em></b><span>spesa totale</span><small>IVA scorporata: ${E(iva)}</small></div>
@@ -1102,10 +1104,38 @@ async function speseVista(forza){
       ${L.map(x => `<tr><td class="nw">${esc(dataIt2(x.giorno))}</td><td><b>${esc(NC[x.cat] || x.cat)}</b>${x.nota ? `<small>${esc(x.nota)}</small>` : ""}</td><td>${esc(x.giroTitolo || "")}</td><td>${esc(x.chi)}</td><td class="n">${E(x.lordo)}</td><td class="n">${E(x.iva)}<small>${x.aliquota}%</small></td><td class="n"><b>${E(x.netto)}</b></td></tr>`).join("")}
       </tbody></table></div></div>`
     : `<div class="box"><p>Nessuna spesa${SPF.anno || SPF.chi || SPF.giro ? " con questi filtri" : ""}. Le spese si inseriscono dal telefono, nella pagina del giro: in ogni giornata c'è «+ Spesa».</p></div>`}`;
+  $("#spn-apri").onclick = () => nuovaSpesaPC();
   const f = () => { SPF.anno = $("#spa").value; SPF.chi = $("#spc") ? $("#spc").value : ""; SPF.giro = $("#spg").value; speseVista(); };
   ["#spa", "#spc", "#spg"].forEach(id => { const e = $(id); if (e) e.onchange = f; });
   const x = $("#spx"); if (x) x.onclick = () => RPT.salva(RPT.xlsx({ foglio: "Spese", fotoDa: 99, colonne: [{ t: "Data", w: 12 }, { t: "Giro", w: 30 }, { t: "Persona", w: 14 }, { t: "Voce", w: 15 }, { t: "Nota", w: 30 }, { t: "Scontrino (IVA compresa)", w: 14 }, { t: "Aliquota IVA", w: 10 }, { t: "IVA", w: 11 }, { t: "Senza IVA", w: 12 }],
     righe: L.slice().reverse().map(y => ({ v: [dataIt2(y.giorno), y.giroTitolo || "", y.chi, NC[y.cat] || y.cat, y.nota || "", y.lordo, y.aliquota + "%", y.iva, y.netto] })).concat([{ v: ["Totale", "", "", "", "", Math.round(som(L, "lordo") * 100) / 100, "", Math.round(iva * 100) / 100, Math.round(tot * 100) / 100] }]) }), "Spese_di_viaggio" + (SPF.anno ? "_" + SPF.anno : "") + ".xlsx");
+}
+// inserimento dal computer: stesso calcolo della pagina del giro (scegli giro e giorno)
+function nuovaSpesaPC(){
+  const G0 = GIRI.filter(g => !g.archiviato && (g.giorni || []).length).sort((a, b) => String(b.dal).localeCompare(String(a.dal)));
+  if (!G0.length) { toast("Non ci sono giri a cui collegare la spesa.", true); return; }
+  const AL = RT.aliquote(CTX.config), NC = Object.fromEntries(RT.CAT_SPESA), oggi = new Date().toISOString().slice(0, 10);
+  const gi = Math.max(0, G0.findIndex(g => (g.giorni || []).some(d => d.iso === oggi)));
+  const box = document.createElement("div"); box.className = "box spn";
+  box.innerHTML = `<h3>Nuova spesa</h3>
+    <div class="spg2"><label class="cf2"><span>Giro</span><select class="in" id="sn-g">${G0.map((g, i) => `<option value="${i}"${i === gi ? " selected" : ""}>${esc(g.titolo)} (${esc(periodo(g))} ${esc(String(g.dal).slice(0, 4))})</option>`).join("")}</select></label>
+    <label class="cf2"><span>Giorno</span><select class="in" id="sn-d"></select></label>
+    <label class="cf2"><span>Voce</span><select class="in" id="sn-c">${RT.CAT_SPESA.map(([k, n]) => `<option value="${k}">${n} (IVA ${AL[k]}%)</option>`).join("")}</select></label>
+    <label class="cf2"><span>Prezzo sullo scontrino (IVA compresa)</span><input class="in" id="sn-l" inputmode="decimal" placeholder="0,00"></label>
+    <label class="cf2" style="grid-column:1/-1"><span>Nota (facoltativa)</span><input class="in" id="sn-n" maxlength="120" placeholder="es. Trattoria da Mario, Bis Hotel"></label></div>
+    <p id="sn-v" class="hint" style="font-size:15px;color:var(--ink)">Scrivi il prezzo.</p>
+    <div class="sw"><button class="btn red" type="button" id="sn-s" disabled>Salva spesa</button><button class="btn" type="button" id="sn-x">Annulla</button></div>`;
+  const vecchio = $(".spn"); if (vecchio) vecchio.remove();
+  $("#sp-body").insertBefore(box, $("#sp-body").children[1] || null);
+  const giorni = () => { const g = G0[+$("#sn-g").value]; $("#sn-d").innerHTML = g.giorni.map(d => `<option value="${esc(d.iso)}"${d.iso === oggi ? " selected" : ""}>${esc(d.nome)} ${esc(d.data || dataIt2(d.iso))}</option>`).join(""); };
+  const num = () => { const v = parseFloat(String($("#sn-l").value).replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return isFinite(v) && v > 0 ? Math.round(v * 100) / 100 : 0; };
+  const prev = () => { const l = num(), c = $("#sn-c").value; $("#sn-s").disabled = !l; if (!l) { $("#sn-v").textContent = "Scrivi il prezzo."; return; } const r = RT.scorpora(l, AL[c]); $("#sn-v").innerHTML = `Si conta <b>${RT.euro(r.netto)} + IVA</b> (IVA ${AL[c]}%: ${RT.euro(r.iva)}).`; };
+  giorni(); $("#sn-g").onchange = giorni; $("#sn-l").oninput = $("#sn-c").onchange = prev; $("#sn-x").onclick = () => box.remove(); $("#sn-l").focus();
+  $("#sn-s").onclick = async () => { const l = num(), c = $("#sn-c").value, g = G0[+$("#sn-g").value]; if (!l) return; const r = RT.scorpora(l, AL[c]);
+    const sp = { id: "s-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), giro: g.id, giroTitolo: g.titolo || "", giorno: $("#sn-d").value, cat: c, lordo: l, aliquota: AL[c], netto: r.netto, iva: r.iva, nota: $("#sn-n").value.trim(), chi: CTX.nome, quando: new Date().toISOString() };
+    const b = $("#sn-s"); b.disabled = true; b.textContent = "Salvo…";
+    try { await RT.salvaSpesa(CTX, sp); SPL = (SPL || []).concat(sp); toast(NC[c] + " salvato: " + RT.euro(r.netto) + " + IVA."); speseVista(); }
+    catch(x) { b.disabled = false; b.textContent = "Salva spesa"; toast(x.message || "Spesa non salvata.", true); } };
 }
 function statistiche(){
   const B = $("#st-body"), base = baseStat();
