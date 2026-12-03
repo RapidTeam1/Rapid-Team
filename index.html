@@ -577,6 +577,8 @@ details.inst,.acc{border-radius:6px}
 .dtabs button{border-radius:6px;background:var(--bg);border:1px solid var(--line)}
 .dtabs button[aria-pressed=true],.dtabs button.on{background:var(--lag);border-color:var(--lag);color:#fff}
 #toast{border-radius:8px}
+/* sul telefono i campi hanno almeno 16 px: sotto questa misura iPhone ingrandisce da solo la pagina quando si tocca un campo (lo zoom a due dita resta libero) */
+@media (pointer:coarse),(max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
