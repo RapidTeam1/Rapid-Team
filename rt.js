@@ -551,8 +551,11 @@ window.RT = (() => {
      Si inserisce il prezzo dello scontrino (IVA compresa); l'app scorpora l'IVA con l'aliquota della categoria e conta il prezzo senza IVA.
      Ogni spesa è una busta in dati/spese.json, leggibile da chi l'ha inserita e da amministratori / «vede tutti». */
   const SPESE = "dati/spese.json";
-  const CAT_SPESA = [["pranzo", "Pranzo"], ["cena", "Cena"], ["pernottamento", "Pernottamento"], ["benzina", "Benzina"]];
-  const ALIQUOTE = { pranzo: 10, cena: 10, pernottamento: 10, benzina: 22 };
+  const CAT_SPESA = [["pranzo", "Pranzo"], ["cena", "Cena"], ["pernottamento", "Pernottamento"], ["benzina", "Benzina"], ["autostrada", "Autostrada"]];
+  const ALIQUOTE = { pranzo: 10, cena: 10, pernottamento: 10, benzina: 22, autostrada: 22 };
+  // carburante e pedaggi stimati dal percorso: prezzo benzina (€/l), consumo (l/100 km), pedaggio medio (€/km, IVA compresa), partenza e rientro
+  const VIAGGIO = { prezzo: 1.93, consumo: 6.5, tariffa: 0.09, partenza: "Via Fossombrone 2, Ravenna RA" };
+  const viaggio = cfg => Object.assign({}, VIAGGIO, (cfg && cfg.viaggio) || {});
   const aliquote = cfg => Object.assign({}, ALIQUOTE, (cfg && cfg.aliquote) || {});
   const cent = x => Math.round(x * 100) / 100;
   const scorpora = (lordo, al) => { const netto = cent(lordo / (1 + al / 100)); return { netto, iva: cent(lordo - netto) }; };
@@ -564,6 +567,13 @@ window.RT = (() => {
     await modifica(SPESE, ctx.tok, l => { l = Array.isArray(l) ? l : []; const i = l.findIndex(x => x.id === sp.id); if (i >= 0) l[i] = b; else l.push(b); return l; },
       "Spesa " + sp.cat + " " + sp.giorno + " (" + ctx.nome + ")");
   }
+  // più spese in un solo salvataggio (es. carburante e autostrada di tutto un giro); togli = id da cancellare prima
+  async function salvaSpese(ctx, elenco, togli, messaggio) {
+    const nuove = [];
+    for (const sp of elenco) nuove.push(Object.assign({ id: sp.id }, await chiude(sp, ctx.utenti.filter(u => u.admin || u.tutti || u.nome === sp.chi))));
+    await modifica(SPESE, ctx.tok, l => { l = (Array.isArray(l) ? l : []).filter(x => !(togli || []).includes(x.id));
+      for (const b of nuove) { const i = l.findIndex(x => x.id === b.id); if (i >= 0) l[i] = b; else l.push(b); } return l; }, messaggio || "Spese: " + elenco.length + " (" + ctx.nome + ")");
+  }
   const eliminaSpesa = (ctx, id) => modifica(SPESE, ctx.tok, l => (l || []).filter(x => x.id !== id), "Spesa cancellata (" + ctx.nome + ")");
   // righe del giro che non sono visite: «hotel» (notte, con Waze) e «pausa» (pranzo, informazioni)
   const visita = t => !(t && t.riga);
@@ -572,6 +582,6 @@ window.RT = (() => {
   return { REPO, BRANCH, COLORI, BUSTE, ok, esc, b64, tob64, sess, apriChiave, privata, password, nuovoUtente, ricifraChiave, chiude, apre, riconsegna,
     destinatariGiro, leggi, daAPI, daSito, modifica, carica, giri, liste, salvaGiro, salvaLista, eliminaGiro, eliminaLista, colori,
     CLIENTI, clienti, salvaClienti, normC, codaNote, inviaNote, clienteDaVisita, stessoCliente, eliminaCliente, cartelleDi, SPUNTE, chiaveVisita, chiaveContenuto, spunte, salvaSpunte, coda, applica, fatteGiro,
-    SPESE, CAT_SPESA, ALIQUOTE, aliquote, scorpora, euro, spese, salvaSpesa, eliminaSpesa,
+    SPESE, CAT_SPESA, ALIQUOTE, aliquote, scorpora, euro, spese, salvaSpesa, salvaSpese, eliminaSpesa, VIAGGIO, viaggio,
     idb, riduciFoto, caricaFoto, apriFoto, eliminaFoto, pulisciFoto, segnaTrascritto, vedi, visita, FOTO_REPO, FOTO_GIORNI };
 })();
