@@ -35,10 +35,10 @@ let CTX = null;
     catch (x) { $("#sum").textContent = "Questo non è il file giusto: scegli dati-varesotto.json."; } });
 })();
 function riepilogo(){
-  const nv = GIORNI.reduce((n, d) => n + d.tappe.filter(t => !t.riga).length, 0);
+  const nv = GIORNI.reduce((n, d) => n + d.tappe.filter(t => !t.riga && t.esito).length, 0), nn = GIORNI.reduce((n, d) => n + d.tappe.filter(t => !t.riga && !t.esito).length, 0);
   $("#sum").innerHTML = `Sei entrato come <b>${RT.esc(CTX.nome)}</b>. Verrà caricato:<ul>
-    <li>giro «${TITOLO}» intestato a Pietro: 3 giorni, ${nv} visite, 2 hotel e 4 righe di pausa/informazione</li>
-    <li>tutte le ${nv} visite segnate come fatte (statistiche)</li>
+    <li>giro «${TITOLO}» intestato a Pietro: 3 giorni, ${nv + nn} visite, 2 hotel e 4 righe di pausa/informazione</li>
+    <li>${nv} visite segnate come fatte e ${nn} come non visitate (statistiche)</li>
     <li>${nv} esiti nel CRM come note «Viaggio PGU»: i clienti che non ci sono vengono creati come «Potenziale»</li>
     <li>${RECUPERO.length} clienti non visitati nel CRM come «Potenziale» e nella lista «Da recuperare Varesotto»</li></ul>
     <p>Se premi due volte non si creano doppioni: le stesse voci vengono aggiornate.</p>`;
@@ -53,9 +53,9 @@ $("#go").addEventListener("click", async () => {
       giorni: GIORNI.map(d => Object.assign({}, d, { tappe: d.tappe.map(t => { const o = Object.assign({}, t); delete o.esito; return o; }) })) };
     if (!vecchio) G.creato = G.modificato;
     await RT.salvaGiro(CTX, G, null); log("✓ Giro salvato (" + (vecchio ? "aggiornato" : "nuovo") + ")", "ok");
-    const ops = []; GIORNI.forEach(d => d.tappe.filter(t => !t.riga).forEach(t => { const [h, m] = t.ora.split(":"); ops.push({ k: t.uid, v: true, da: "Pietro", quando: new Date(d.iso + "T" + h.padStart(2, "0") + ":" + m + ":00+01:00").toISOString() }); }));
+    const ops = []; GIORNI.forEach(d => d.tappe.filter(t => !t.riga && t.esito).forEach(t => { const [h, m] = t.ora.split(":"); ops.push({ k: t.uid, v: true, da: "Pietro", quando: new Date(d.iso + "T" + h.padStart(2, "0") + ":" + m + ":00+01:00").toISOString() }); }));
     await RT.salvaSpunte(CTX, G, ops); log("✓ " + ops.length + " visite segnate come fatte", "ok");
-    GIORNI.forEach(d => d.tappe.filter(t => !t.riga).forEach(t => RT.codaNote.metti({ nid: "v:" + ID_G + "|" + t.uid, titolo: "Viaggio PGU", testo: t.esito, data: d.iso, chi: "Pietro", giro: TITOLO, foto: [],
+    GIORNI.forEach(d => d.tappe.filter(t => !t.riga && t.esito).forEach(t => RT.codaNote.metti({ nid: "v:" + ID_G + "|" + t.uid, titolo: "Viaggio PGU", testo: t.esito, data: d.iso, chi: "Pietro", giro: TITOLO, foto: [],
       t: { azienda: t.azienda, indirizzo: t.indirizzo, telefono: "", place_id: "", referente: "", cli: "" } })));
     const n = await RT.inviaNote(CTX); log("✓ " + n + " esiti nel CRM", "ok");
     const L0 = await RT.clienti(CTX), nuovi = [];
