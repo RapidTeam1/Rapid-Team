@@ -1127,9 +1127,12 @@ function tappeViaggio(g){
   const notte = d => { const h = (d.tappe || []).filter(t => t.riga === "hotel").slice(-1)[0]; return (h && wpDi(h)) || (d.notte ? { address: d.notte } : null); };
   const out = []; let prec = casa;
   (g.giorni || []).forEach((d, i) => {
-    const vis = (d.tappe || []).filter(t => RT.visita(t) && S[RT.chiaveVisita(t)]).map(wpDi).filter(Boolean), ultimo = i === g.giorni.length - 1;
+    const fatte = (d.tappe || []).filter(t => RT.visita(t) && S[RT.chiaveVisita(t)]), vis = fatte.map(wpDi).filter(Boolean), ultimo = i === g.giorni.length - 1;
     const fine = ultimo ? casa : (notte(d) || (vis.length ? vis[vis.length - 1] : prec));
-    out.push({ iso: d.iso, punti: [prec, ...vis, fine], nv: vis.length }); prec = fine;
+    // giornata con data futura o senza data ma visite già fatte: vale il giorno in cui sono state segnate
+    const quando = fatte.map(t => String((S[RT.chiaveVisita(t)] || {}).quando || "").slice(0, 10)).filter(Boolean).sort().pop();
+    const oggi = new Date().toISOString().slice(0, 10), iso = d.iso && d.iso <= oggi ? d.iso : (quando || d.iso || g.dal);
+    out.push({ iso, punti: [prec, ...vis, fine], nv: vis.length, senza: fatte.length - vis.length }); prec = fine;
   });
   return out;
 }
@@ -1159,10 +1162,12 @@ async function kmPercorso(punti){
 }
 async function calcolaViaggio(g, avanza){
   const V = RT.viaggio(CTX.config), chi = (g.per || [])[0] || g.autore || CTX.nome, out = [], ora = new Date().toISOString(), N = x => Math.round(x * 100) / 100;
-  const giorni = tappeViaggio(g);
+  const giorni = tappeViaggio(g), K = {};
   for (let i = 0; i < giorni.length; i++) { const d = giorni[i]; avanza && avanza(i + 1, giorni.length);
     if (d.punti.length < 2 || (d.nv === 0 && JSON.stringify(d.punti[0]) === JSON.stringify(d.punti[d.punti.length - 1]))) continue;
-    const { km, kmA } = await kmPercorso(d.punti); if (!km) continue;
+    const r = await kmPercorso(d.punti); if (!r.km) continue;
+    const pre = K[d.iso] || { km: 0, kmA: 0 }; K[d.iso] = { km: pre.km + r.km, kmA: pre.kmA + r.kmA }; // due giornate fatte nello stesso giorno: si sommano
+    const { km, kmA } = K[d.iso]; for (let q = out.length - 1; q >= 0; q--) if (out[q].giorno === d.iso) out.splice(q, 1);
     const lc = N(km * V.consumo / 100 * V.prezzo), rc = RT.scorpora(lc, RT.aliquote(CTX.config).benzina);
     out.push({ id: "s-auto-c-" + g.id + "-" + d.iso, giro: g.id, giroTitolo: g.titolo || "", giorno: d.iso, cat: "benzina", lordo: lc, aliquota: RT.aliquote(CTX.config).benzina, netto: rc.netto, iva: rc.iva, chi, quando: ora, stima: true, km: Math.round(km),
       nota: "Stima: " + Math.round(km) + " km × " + String(V.consumo).replace(".", ",") + " l/100 km × " + String(V.prezzo).replace(".", ",") + " €/l" });
@@ -1177,7 +1182,9 @@ async function calcolaViaggio(g, avanza){
 }
 function pannelloViaggio(){
   const V = RT.viaggio(CTX.config), E = RT.euro;
-  const giri = GIRI.filter(g => !g.archiviato && g.dal && dt(g.dal) <= d0).sort((a, b) => String(b.dal).localeCompare(String(a.dal)));
+  // giri già partiti, oppure con almeno una visita segnata come fatta (anche se archiviati o con date future)
+  const fatto = g => { const S = RT.applica((SPUNTE || {})[g.id], RT.coda.get(g.id)); return (g.giorni || []).some(d => (d.tappe || []).some(t => RT.visita(t) && S[RT.chiaveVisita(t)])); };
+  const giri = GIRI.filter(g => (!g.archiviato && g.dal && dt(g.dal) <= d0) || fatto(g)).sort((a, b) => String(b.dal).localeCompare(String(a.dal)));
   const box = document.createElement("div"); box.className = "panel";
   const riga = g => { const A = (SPL || []).filter(x => x.giro === g.id && /^s-auto-/.test(x.id)), c = A.filter(x => x.cat === "benzina").reduce((n, x) => n + x.netto, 0), a = A.filter(x => x.cat === "autostrada").reduce((n, x) => n + x.netto, 0), km = A.filter(x => x.cat === "benzina").reduce((n, x) => n + (x.km || 0), 0);
     return `<tr data-g="${esc(g.id)}"><td><b>${esc(g.titolo)}</b><small>${esc(periodo(g))} ${esc(String(g.dal).slice(0, 4))}, ${esc(chiGiro(g) || g.autore || "")}</small></td>
@@ -1202,7 +1209,8 @@ function pannelloViaggio(){
     if (!CTX.config.gmaps_key) { toast("Manca la chiave Google Maps nelle Impostazioni.", true); return; }
     b.disabled = true; const t0 = b.textContent;
     try { const out = await calcolaViaggio(g, (i, n) => { b.textContent = "Giorno " + i + " di " + n + "…"; });
-      toast(out.length ? "Calcolato: " + (g.titolo || "") + "." : "Nessuna visita fatta in questo giro: niente da calcolare.");
+      const sa = tappeViaggio(g).reduce((n, d) => n + d.senza, 0);
+      toast((out.length ? "Calcolato: " + (g.titolo || "") + "." : "Nessuna visita fatta in questo giro: niente da calcolare.") + (sa ? " " + sa + (sa === 1 ? " visita fatta senza indirizzo non è entrata" : " visite fatte senza indirizzo non sono entrate") + " nel percorso." : ""));
       SPL = null; speseVista(true); }
     catch(x) { b.disabled = false; b.textContent = t0; toast(x.message || "Calcolo non riuscito.", true); } });
 }
