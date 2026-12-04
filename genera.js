@@ -108,7 +108,9 @@
       if (giorni.length >= N || (d - dt(o.dal)) / 864e5 > 20) break; // i giorni li decide chi prepara il giro
       const F = (fissi[I] || []).slice(), SG = soloGiorno[I] || new Set(), gi = giorni.length;
       // pezzo di anello di oggi + chi non è entrato ieri; l'ultimo giorno tutti quelli che restano
-      const amm = segs && gi < N - 1 ? new Set(carry.concat(segs[gi]).filter(k => !fatti.has(k))) : null;
+      // (l'ultimo giorno: anche chi è rimasto indietro, perché nessuno resti fuori senza motivo)
+      const amm = segs ? new Set(carry.concat(segs[gi] || [], gi === N - 1 ? restano.filter(k => !vincolati.has(k)) : []).filter(k => !fatti.has(k))) : null;
+      if (amm && gi === N - 1) { const ord = carry.concat(segs[gi] || []); carry = ord.concat([...amm].filter(k => !ord.includes(k))); segs[gi] = []; }
       // clienti divisi in modo equilibrato sui giorni che restano
       const quota = amm ? Math.min(max, amm.size + SG.size + F.length)
         : Math.min(max, Math.ceil(restano.filter(k => !vincolati.has(k) || SG.has(k)).length / (N - giorni.length)) + F.length);
@@ -124,6 +126,9 @@
         // candidati: clienti liberi + quelli con appuntamento solo per oggi
         let best = null;
         if (V.length + 1 + F.length <= quota) {
+          // giri a zone: si segue il percorso calcolato per la zona; saltare avanti costa 40 min a posizione (serve solo
+          // quando il prossimo cliente è chiuso o c'è un appuntamento da rispettare)
+          const rango = new Map(); if (amm) carry.concat(segs[gi] || []).filter(k => !fatti.has(k) && !V.some(v => v.k === k)).forEach(k => { if (!rango.has(k)) rango.set(k, rango.size); });
           for (const k of restano) {
             if (fatti.has(k) || V.some(v => v.k === k)) continue;
             if (vincolati.has(k) && !SG.has(k)) continue;
@@ -133,7 +138,7 @@
             if (prossimo && s + dur + T(k, prossimo.k) > limite(prossimo)) continue;
             // costo: viaggio + attesa, con il viaggio che pesa di più (con la stessa attesa, es. pausa pranzo, vince il più vicino);
             // i clienti con appuntamento oggi passano avanti
-            const costo = (s - t) + 0.5 * T(cur, k) - (SG.has(k) ? 600 : 0) - raro[k] * 30;
+            const costo = (s - t) + 0.5 * T(cur, k) - (SG.has(k) ? 600 : 0) - raro[k] * 30 + (rango.has(k) ? rango.get(k) * 40 : 0);
             if (!best || costo < best.costo) best = { k, arr, s, costo };
           }
         }
@@ -174,26 +179,83 @@
     return { giorni, fuori, avvisi };
   }
 
+  // ricalcola gli orari di una proposta corretta a mano (04/12/2026): seq = [[k, k, …] per ogni giorno], date = ["AAAA-MM-GG" per ogni giorno].
+  // Non cambia l'ordine: segnala ritardi sugli appuntamenti, visite oltre l'orario di fine, clienti di solito chiusi e
+  // appuntamenti spostati in un giorno diverso dal loro. Restituisce { giorni:[…come pianifica…], avvisi:[] }.
+  function simula(o, seq, date) {
+    const dur = +o.durata || 30, p0 = min(o.ora) ?? 510, fine = min(o.fine) ?? 1110, rispetta = !!o.orari, N = seq.length;
+    const T = (i, j) => i === j ? 0 : o.tempo(i, j) + MARGINE;
+    const giorni = [], avvisi = []; let pos = 0;
+    seq.forEach((ks, gi) => {
+      const I = date[gi], wd = dt(I).getDay(); let cur = pos, t = p0; const V = [];
+      for (const k of ks) {
+        const c = o.clienti[k - 1], arr = t + T(cur, k), m = min(c.app_ora);
+        const fisso = !!(c.appuntamento && m != null && (c.app_data ? c.app_data === I : N === 1));
+        let v;
+        if (fisso) { const z = fineFascia(c, m), lim = z != null ? z : m, s0 = Math.max(arr, m);
+          v = { k, arrivo: arr, inizio: s0, fine: s0 + dur, viaggio: T(cur, k), attesa: s0 - arr, ritardo: Math.max(0, arr - lim), fisso: true, m, z }; }
+        else { let s0 = rispetta ? inizioUtile(c, wd, arr, dur) : arr; if (s0 == null) s0 = arr;
+          v = { k, arrivo: arr, inizio: s0, fine: s0 + dur, viaggio: T(cur, k), attesa: s0 - arr }; }
+        const f = finestre(c, wd); v.chiuso = f !== null && !f.some(([a, z]) => v.inizio >= a && v.inizio + dur <= z);
+        if (v.fine > fine) v.oltre = true;
+        if (c.appuntamento && c.app_data && c.app_data !== I) v.spostato = c.app_data;
+        V.push(v); cur = k; t = v.fine;
+      }
+      V.forEach(v => { const c = o.clienti[v.k - 1];
+        if (v.ritardo > 0) avvisi.push(`${c.azienda}: si arriva circa ${v.ritardo} min dopo ${v.z != null ? "la fine della fascia dell'appuntamento" : "l'orario dell'appuntamento"}.`);
+        if (v.spostato) avvisi.push(`${c.azienda}: ha l'appuntamento il ${v.spostato.split("-").reverse().join("/")} ma è nel giorno ${I.split("-").reverse().join("/")}.`); });
+      const g = { iso: I, partenza: pos, visite: V };
+      if (V.length) pos = V[V.length - 1].k;
+      giorni.push(g);
+    });
+    const u = [...giorni].reverse().find(g => g.visite.length);
+    if (u) { const l = u.visite[u.visite.length - 1]; u.rientro = { viaggio: T(l.k, 0), ora: l.fine + T(l.k, 0) }; }
+    return { giorni, avvisi };
+  }
+  // riordina un solo giorno di una proposta (bottone «Riordina questo giorno»): percorso più corto che rispetta gli
+  // appuntamenti; la giornata finisce verso il primo cliente del giorno dopo (l'ultimo giorno verso casa)
+  function riordina(o, seq, date, gi) {
+    const S = simula(o, seq, date), g = S.giorni[gi]; if (!g || g.visite.length < 2) return seq[gi].slice();
+    const dur = +o.durata || 30, p0 = min(o.ora) ?? 510, fine = min(o.fine) ?? 1110;
+    const T = (i, j) => i === j ? 0 : o.tempo(i, j) + MARGINE;
+    const dopo = seq.slice(gi + 1).find(x => x.length), ultimo = !dopo;
+    const V = g.visite.map(v => Object.assign({}, v, { ritardo: 0 }));
+    // prima il percorso più corto (senza orari), poi la rifinitura con orari e appuntamenti
+    const liberi = V.filter(v => !v.fisso).map(v => v.k);
+    if (!V.some(v => v.fisso) && liberi.length > 1) {
+      const c = s => { let t = 0, p = g.partenza; for (const k of s) { t += T(p, k); p = k; } return t + (ultimo ? T(p, 0) : T(p, dopo[0])); };
+      const s = liberi.slice(); let base = c(s);
+      for (let it = 0, meglio = true; meglio && it < 30; it++) { meglio = false;
+        for (let i = 0; i < s.length - 1; i++) for (let j = i + 1; j < s.length; j++) { const t = s.slice(0, i).concat(s.slice(i, j + 1).reverse(), s.slice(j + 1)), x = c(t); if (x < base - 0.5) { s.splice(0, s.length, ...t); base = x; meglio = true; } }
+        for (let i = 0; i < s.length; i++) for (let j = 0; j < s.length; j++) { if (i === j) continue; const t = s.slice(); const [x] = t.splice(i, 1); t.splice(j, 0, x); const y = c(t); if (y < base - 0.5) { s.splice(0, s.length, ...t); base = y; meglio = true; } } }
+      V.sort((a, b) => s.indexOf(a.k) - s.indexOf(b.k));
+    }
+    migliora(V, g.partenza, p0, dt(date[gi]).getDay(), o, T, dur, fine, ultimo ? 0 : dopo[0], !!o.orari, true);
+    return V.map(v => v.k);
+  }
+
   // migliora l'ordine del giorno: inverte tratti del giro (2-opt) e sposta singole visite; tiene la soluzione se costa meno
   // e rispetta orari e appuntamenti. ritorno = 0: l'ultimo giorno si conta anche il rientro alla partenza.
-  function migliora(V, p, t0, wd, o, T, dur, fine, ritorno, rispetta) {
+  function migliora(V, p, t0, wd, o, T, dur, fine, ritorno, rispetta, morbido) {
     if (V.length < 2) return;
     const sim = seq => {
-      let cur = p, t = t0, viaggio = 0; const out = [];
+      let cur = p, t = t0, viaggio = 0, pena = 0; const out = [];
       for (const v of seq) {
         const c = o.clienti[v.k - 1], arr = t + T(cur, v.k);
         let s;
-        if (v.fisso) { if (arr > limite(v)) return null; s = Math.max(arr, v.m); }
+        if (v.fisso) { if (arr > limite(v)) { if (!morbido) return null; pena += (arr - limite(v)) * 50; } s = Math.max(arr, v.m); }
         else s = rispetta ? inizioUtile(c, wd, arr, dur) : arr;
-        if (s == null || s + dur > fine) return null;
+        if (morbido && s == null) { s = arr; pena += 500; }
+        if (morbido && s + dur > fine) pena += (s + dur - fine) * 20;
+        else if (s == null || s + dur > fine) return null;
         viaggio += T(cur, v.k);
         out.push(Object.assign({}, v, { arrivo: arr, inizio: s, fine: s + dur, viaggio: T(cur, v.k), attesa: s - arr, ritardo: 0 }));
         cur = v.k; t = s + dur;
       }
       if (ritorno != null) { const r = T(cur, ritorno); t += r; viaggio += r; }
-      return { out, costo: t + viaggio * 0.5 };
+      return { out, costo: t + viaggio * 0.5 + pena };
     };
-    if (V.some(v => v.ritardo > 0)) return; // se c'è già un ritardo non si tocca l'ordine
+    if (!morbido && V.some(v => v.ritardo > 0)) return; // se c'è già un ritardo non si tocca l'ordine
     let base = sim(V); if (!base) return;
     const prova = s => { const r = sim(s); if (r && r.costo < base.costo - 0.5) { base = r; V.splice(0, V.length, ...r.out); return true; } return false; };
     for (let giro = 0, meglio = true; meglio && giro < 30; giro++) {
@@ -351,6 +413,6 @@
     });
   }
 
-  root.GEN = { pianifica, anello, stimaMinuti, daPeriodiGoogle, hhmm, min, MARGINE };
+  root.GEN = { pianifica, simula, riordina, anello, stimaMinuti, daPeriodiGoogle, hhmm, min, MARGINE };
   if (typeof module !== "undefined") module.exports = root.GEN;
 })(typeof window !== "undefined" ? window : globalThis);
