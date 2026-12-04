@@ -16,5 +16,11 @@
   "iv": "AxSoDWd5MhFX4vQM",
   "ct": "dM/O1dUD+tUQnfN6Y+q5B4aDmdBiGwUMD6rjzOgMS7Q2f+OJIyQWhr4ryFJTXBvSQuEhLhaRNyVaGJcuiQHRfDk7JuKaHXrd5QSqsGio4LLw0Ch0uEP95N4eAxUnX0xX/pDc33Fs+0l7iAJi4+6t"
  },
- "gh_scadenza": "2027-07-25"
+ "gh_scadenza": "2027-07-25",
+ "viaggio": {
+  "prezzo": 1.93,
+  "consumo": 6.5,
+  "tariffa": 0.08,
+  "partenza": "Via Fossombrone 2, Ravenna RA"
+ }
 }
