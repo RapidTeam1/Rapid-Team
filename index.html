@@ -415,6 +415,7 @@ textarea.in{min-height:64px;resize:vertical;line-height:1.4}
 /* proposta di giro (04/12/2026): un giorno alla volta */
 .pz-mini{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:14px}
 .pz-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;font-size:15px}
+.pz-st{border:2px solid #dc2626;background:rgba(220,38,38,.08);color:var(--tx,inherit);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}.pz-st b{color:#dc2626}
 .pz-av{border:1px solid #f0b37e;background:rgba(234,88,12,.08);border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:13px}
 .pz-av summary{cursor:pointer;font-weight:700;color:var(--or)}
 .pz-av ul{margin:8px 0 2px;padding-left:18px;list-style:disc}.pz-av li{margin:3px 0}
@@ -841,7 +842,7 @@ const bloccoOra = (nome, fa, k, kDa, kA, vDa, vA, ro) => `<div class="fl"><span>
     <label class="pa${fa ? " on" : ""}${ro ? " ro" : ""}"><input type="radio" name="${esc(nome)}" value="fascia" ${k}="omodo" ${fa ? "checked" : ""} ${ro}>Fascia oraria</label></div></div>
   ${fa ? `<div class="two"><label class="fl"><span>Dalle</span><input class="in" type="time" ${k}="${kDa}" value="${esc(oraInput(vDa))}" ${ro}></label><label class="fl"><span>Alle</span><input class="in" type="time" ${k}="${kA}" value="${esc(oraInput(vA))}" ${ro}></label></div>`
     : `<div class="two"><label class="fl"><span>Ore</span><input class="in" type="time" ${k}="${kDa}" value="${esc(oraInput(vDa))}" ${ro}></label><div></div></div>`}
-  <p class="hint" style="margin:-6px 0 10px">Se l'orario non è ancora deciso lascialo vuoto. Con l'orario «Genera giro» lo rispetta${fa ? " (arriva tra le due ore)" : ""}.</p>`;
+  <p class="hint" style="margin:-6px 0 10px">Se l'orario non è ancora deciso lascialo vuoto. Con l'orario «Genera giro» calcola se si arriva in tempo${fa ? " (tra le due ore)" : ""} e, se no, lo segnala in rosso.</p>`;
 const statoC = c => ["passaggio", "contattare", "appuntamento"].includes(c.stato) ? c.stato : (c.appuntamento ? "appuntamento" : "passaggio");
 const radioStati = (nome, val, attr, voci, ro) => `<div class="stati" role="radiogroup" aria-label="Stato">${voci.map(([v, l]) => { const k = v === "appuntamento" || v === "app" ? "ap" : v === "contattare" ? "ct" : "pa";
   return `<label class="${k}${val === v ? " on" : ""}${ro ? " ro" : ""}"><input type="checkbox" name="${esc(nome)}" value="${v}" ${attr} ${val === v ? "checked" : ""} ${ro}>${esc(l)}</label>`; }).join("")}</div>${ro ? "" : '<p class="hint" style="margin:-4px 0 10px">Tocca di nuovo il bottone scelto per toglierlo (visita senza appuntamento).</p>'}`;
@@ -1910,9 +1911,11 @@ $("#pp").addEventListener("click", e => {
   else if (act === "giu" && i < T.length - 1) { [T[i+1], T[i]] = [T[i], T[i+1]]; OPEN = OPEN === i ? i + 1 : OPEN; salvaBozza(); pannello(); }
   else if (act === "del") { if (T[i]._del) { T.splice(i, 1); OPEN = -1; salvaBozza(); pannello(); } else { T[i]._del = 1; b.textContent = "Tocca di nuovo per togliere"; setTimeout(() => { delete T[i]?._del; }, 4000); } }
 });
-$("#pl-back").addEventListener("click", e => { if (dirty) { e.preventDefault(); if (confirm("Ci sono modifiche non salvate (restano come bozza su questo dispositivo). Uscire?")) { dirty = false; location.hash = ""; } } });
+$("#pl-back").addEventListener("click", e => {
+  if (MODE === "lista" && PREV && !PREV.creato) { e.preventDefault(); if (!confirm("Hai generato un giro ma non l'hai ancora creato: la proposta si perde. Per tenerla premi «Crea il giro». Uscire lo stesso?")) return; PREV.creato = true; if (!dirty) { location.hash = ""; return; } }
+  if (dirty) { e.preventDefault(); if (confirm("Ci sono modifiche non salvate (restano come bozza su questo dispositivo). Uscire?")) { dirty = false; location.hash = ""; } } });
 
-$("#pl-save").addEventListener("click", () => MODE === "lista" ? salvaL() : salvaP());
+$("#pl-save").addEventListener("click", () => MODE === "lista" ? (PVIEW && PREV ? aGiro() : salvaL()) : salvaP());
 async function salvaP(){
   const b = $("#pl-save"), msg = $("#pl-msg");
   const T = P.giorni.flatMap(g => g.tappe);
@@ -1985,7 +1988,7 @@ function pannelloL(bozza){
   // stato di ogni cliente sempre allineato (vale anche per le liste vecchie, le bozze e i clienti importati)
   L.clienti.forEach(c => { c.stato = statoC(c); syncL(c); });
   if (PVIEW && PREV) { proposta(); return; }
-  PVIEW = false;
+  PVIEW = false; $("#pl-save").textContent = "Salva lista"; $("#pl-save").hidden = !LEDIT;
   const ro = LEDIT ? "" : "disabled";
   const altri = CTX.utenti.filter(u => u.nome !== L.autore && !u.admin && !u.tutti);
   const sempre = CTX.utenti.filter(u => u.nome !== L.autore && (u.admin || u.tutti)).map(u => u.nome);
@@ -2013,9 +2016,8 @@ function pannelloL(bozza){
     <div class="two"><label class="fl"><span>Data di inizio</span><input class="in" type="date" data-gs="dal" value="${esc(GS.dal)}"></label><label class="fl"><span>Ora di partenza</span><input class="in" type="time" data-gs="ora" value="${esc(oraInput(GS.ora))}"></label></div>
     <div class="three"><label class="fl"><span>Giorni del giro</span><input class="in" type="number" min="1" max="10" data-gs="giorni" value="${esc(GS.giorni)}"></label><label class="fl"><span>Durata visita (min)</span><input class="in" type="number" min="5" max="240" step="5" data-gs="durata" value="${esc(GS.durata)}"></label><label class="fl"><span>Ultima visita finita entro</span><input class="in" type="time" data-gs="fine" value="${esc(oraInput(GS.fine))}"></label></div>
     <label class="chk"><input type="checkbox" data-gs="sabato" ${GS.sabato ? "checked" : ""}> Lavoro anche il sabato</label>
-    <label class="chk"><input type="checkbox" data-gs="orari" ${GS.orari ? "checked" : ""}> Rispetta gli orari di apertura (se non spunti, gli orari servono solo come avviso)</label>
     <button class="btn red" type="button" id="gen">Genera giro</button>
-    <p class="hint" style="margin:-4px 0 10px">1 giorno: andata e rientro alla città di partenza. Più giorni: i clienti vengono divisi sui giorni scelti, si dorme fuori e il giorno dopo si riparte dalla zona dell'ultima visita. Gli appuntamenti fissati con giorno e ora sono fissi (in un giro di 1 giorno basta l'ora). I clienti con «Prendere appuntamento» entrano come visite normali, segnati in arancione.${C.length > 24 ? " La lista ha più di 24 clienti: per restare nel limite giornaliero di Google conviene dividerla." : ""}</p>
+    <p class="hint" style="margin:-4px 0 10px">L'ordine è lo stesso di «Metti in ordine di percorso» (in linea d'aria, dalla città di partenza e ritorno). Con più giorni il percorso viene tagliato in giorni consecutivi con un carico simile: si dorme fuori e il giorno dopo si riparte dall'ultima visita. Gli appuntamenti con la data restano nel loro giorno (in un giro di 1 giorno basta l'ora). Gli appuntamenti con l'ora vengono messi nel punto del giorno dove si arriva in tempo; gli orari di apertura non cambiano l'ordine. Se qualcosa non torna compare un avviso in rosso e correggi tu.</p>
     <div class="pv" id="genout"></div>
   </fieldset>
   ${LEDIT && LGEST && L.id ? '<div class="pfoot"><button class="btn sm dang" type="button" id="ldel">Elimina lista</button></div>' : ""}`;
@@ -2038,7 +2040,7 @@ function schedaL(c, i){
       <label class="fl"><span>Indirizzo</span><input class="in" data-c="indirizzo" value="${esc(c.indirizzo)}" ${ro}></label>
       <div class="two"><label class="fl"><span>Telefono</span><input class="in" type="tel" data-c="telefono" value="${esc(c.telefono)}" ${ro}></label><label class="fl"><span>Referente</span><input class="in" data-c="referente" value="${esc(c.referente)}" ${ro}></label></div>
       <label class="fl"><span>Orari di apertura</span><textarea class="in" data-c="orari" rows="2" ${ro}>${esc(c.orari)}</textarea></label>
-      <p class="hint" style="margin:-6px 0 10px">${c.periodi && c.periodi.length ? "«Genera giro» usa gli orari letti da Google." : "Orari Google non disponibili: «Genera giro» considera il cliente sempre aperto (da verificare)."}</p>
+      <p class="hint" style="margin:-6px 0 10px">${c.periodi && c.periodi.length ? "«Genera giro» usa gli orari letti da Google solo per avvisare se a quell'ora di solito è chiuso." : "Orari Google non disponibili: da verificare."}</p>
       <label class="fl"><span>Note</span><textarea class="in" data-c="note" rows="3" ${ro}>${esc(c.note)}</textarea></label>
       ${c.aggiunto && c.aggiunto !== L.autore ? `<p class="hint">Aggiunto da ${esc(c.aggiunto)}</p>` : ""}
       <div class="pfoot"><button class="btn sm" type="button" data-act="toggle">▲ Chiudi scheda</button>${LEDIT ? `<button class="btn sm dang" type="button" data-act="del">${c._del ? "Tocca di nuovo per togliere" : "Togli dalla lista"}</button>` : ""}</div>
@@ -2283,33 +2285,49 @@ async function trovaLuogo(testo){
   const r = { pos: { lat: places[0].location.lat(), lng: places[0].location.lng() }, nome: places[0].displayName || testo, indirizzo: indirizzoBreve(places[0].formattedAddress) };
   C[k] = r; try { localStorage.setItem("rt-luoghi", JSON.stringify(C)); } catch(e) {} return r;
 }
-async function matrice(punti, avanza){
-  const T = cacheTempi(), K = punti.map(chiaveP), n = punti.length, B = 25;
-  let nuovi = 0, errore = "";
-  const manca = (i, j) => i !== j && T[K[i] + ">" + K[j]] == null;
-  for (let oi = 0; oi < n; oi += B) for (let di = 0; di < n; di += B) {
-    const O = [...Array(Math.min(B, n - oi)).keys()].map(x => x + oi), D = [...Array(Math.min(B, n - di)).keys()].map(x => x + di);
-    if (!O.some(i => D.some(j => manca(i, j)))) continue;
-    if (errore) continue;
-    avanza && avanza();
+/* tempi di viaggio Google (Routes API, 04/12/2026): si chiedono SOLO le tratte del giro (visita → visita, partenza e rientro),
+   una per richiesta (1 elemento ciascuna): con 36 clienti in 3 giorni sono circa 40 elementi invece di 1.300.
+   I tempi restano salvati su questo dispositivo per coppia di punti; se manca un tempo si usa la stima in linea d'aria. */
+function tempi(punti){
+  const T = cacheTempi(), K = punti.map(chiaveP);
+  const M = { errore: "", nuovi: 0,
+    ha: (i, j) => i === j || (T[K[i] + ">" + K[j]] != null && T[K[i] + ">" + K[j]] >= 0),
+    aria: (i, j) => i === j ? 0 : GEN.stimaMinuti(punti[i], punti[j]),
+    tempo: (i, j) => { if (i === j) return 0; const v = T[K[i] + ">" + K[j]]; return v != null && v >= 0 ? v : GEN.stimaMinuti(punti[i], punti[j]); } };
+  // scarica da Google le coppie che mancano (al massimo 6 richieste insieme); ritorna quante ne ha aggiunte
+  M.scarica = async coppie => {
+    const da = []; coppie.forEach(([i, j]) => { if (i !== j && T[K[i] + ">" + K[j]] == null && !da.some(x => x[0] === i && x[1] === j)) da.push([i, j]); });
+    if (!da.length || M.errore || !CTX.config.gmaps_key) return 0;
     const wp = i => ({ waypoint: { location: { latLng: { latitude: punti[i].lat, longitude: punti[i].lng } } } });
-    try {
-      const r = await fetch("https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix", { method: "POST",
-        headers: { "Content-Type": "application/json", "X-Goog-Api-Key": CTX.config.gmaps_key, "X-Goog-FieldMask": "originIndex,destinationIndex,duration,condition" },
-        body: JSON.stringify({ origins: O.map(wp), destinations: D.map(wp), travelMode: "DRIVE", routingPreference: "TRAFFIC_UNAWARE", languageCode: "it", regionCode: "IT" }) });
-      if (!r.ok) { let m = ""; try { m = (await r.json()).error.message || ""; } catch(e) {}
-        errore = r.status === 403 && /not been used|disabled|blocked|not authorized/i.test(m) ? "La Routes API non è abilitata nel progetto Google o non è consentita dalla chiave: l'amministratore deve abilitarla in Google Cloud."
-          : "Google non ha calcolato i tempi di viaggio (errore " + r.status + (m ? ": " + m : "") + ")."; continue; }
-      const E = await r.json();
-      for (const x of E) { const i = O[x.originIndex || 0], j = D[x.destinationIndex || 0];
-        if (i === j) continue;
-        T[K[i] + ">" + K[j]] = x.condition === "ROUTE_EXISTS" && x.duration ? Math.ceil(parseInt(x.duration, 10) / 60) : -1; nuovi++; }
-    } catch(e) { errore = "Non riesco a contattare Google per i tempi di viaggio (rete o blocco del browser)."; }
-  }
-  salvaTempi(T);
-  let stime = 0;
-  const tempo = (i, j) => { if (i === j) return 0; const v = T[K[i] + ">" + K[j]]; if (v != null && v >= 0) return v; stime++; return GEN.stimaMinuti(punti[i], punti[j]); };
-  return { tempo, nuovi, errore, stime: () => stime };
+    let n = 0;
+    const una = async ([i, j]) => {
+      if (M.errore) return;
+      try {
+        const r = await fetch("https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix", { method: "POST",
+          headers: { "Content-Type": "application/json", "X-Goog-Api-Key": CTX.config.gmaps_key, "X-Goog-FieldMask": "originIndex,destinationIndex,duration,condition" },
+          body: JSON.stringify({ origins: [wp(i)], destinations: [wp(j)], travelMode: "DRIVE", routingPreference: "TRAFFIC_UNAWARE", languageCode: "it", regionCode: "IT" }) });
+        if (!r.ok) { let m = ""; try { m = (await r.json()).error.message || ""; } catch(e) {}
+          M.errore = r.status === 403 && /not been used|disabled|blocked|not authorized/i.test(m) ? "La Routes API non è abilitata nel progetto Google o non è consentita dalla chiave: l'amministratore deve abilitarla in Google Cloud."
+            : r.status === 429 ? "Raggiunto il limite giornaliero di Google per i tempi di viaggio." : "Google non ha calcolato i tempi di viaggio (errore " + r.status + (m ? ": " + m : "") + ")."; return; }
+        const E = await r.json(), x = E && E[0];
+        T[K[i] + ">" + K[j]] = x && x.condition === "ROUTE_EXISTS" && x.duration ? Math.ceil(parseInt(x.duration, 10) / 60) : -1; n++;
+      } catch(e) { M.errore = "Non riesco a contattare Google per i tempi di viaggio (rete o blocco del browser)."; }
+    };
+    for (let x = 0; x < da.length; x += 6) await Promise.all(da.slice(x, x + 6).map(una));
+    if (n) salvaTempi(T); M.nuovi += n; return n;
+  };
+  return M;
+}
+// tratte usate dalla proposta: partenza del giorno → visite → (ultimo giorno) rientro
+function tratte(seq){
+  const c = []; let p = 0, u = -1;
+  seq.forEach((ks, d) => { ks.forEach(k => { c.push([p, k]); p = k; }); if (ks.length) u = d; });
+  if (u >= 0) c.push([p, 0]); return c;
+}
+// dopo ogni modifica: scarica i tempi Google delle tratte nuove e ricalcola gli orari
+async function aggiornaTempi(){
+  if (!PREV) return; const X = PREV, n = await X.M.scarica(tratte(X.seq));
+  if (n && PREV === X) { ricalcola(); if (PVIEW) proposta(); }
 }
 async function genera(){
   const out = $("#genout"), btn = $("#gen");
@@ -2332,14 +2350,12 @@ async function genera(){
     }
     const sel = L.clienti.filter(c => c.pos);
     if (!sel.length) { msg("Nessun cliente ha una posizione sulla mappa: aggiungili dalla ricerca o completa gli indirizzi."); return; }
-    if (sel.length > 24 && !confirm("La lista ha " + sel.length + " clienti con posizione: per i tempi di viaggio Google possono servire fino a " + ((sel.length + 1) * sel.length) + " calcoli, oltre il limite giornaliero di 600 per tutto il team (quelli già fatti su questo dispositivo non si ripetono). Conviene dividere la lista in gruppi da massimo 24 clienti. Continuare lo stesso?")) { out.innerHTML = ""; return; }
-    msg("Calcolo i tempi di viaggio con Google…");
-    const punti = [part.pos, ...sel.map(c => c.pos)];
-    const M = await matrice(punti, () => {});
-    const o = { clienti: sel, tempo: M.tempo, dal: GS.dal, ora: GS.ora, durata: GS.durata, giorni: Math.max(1, +GS.giorni || 1), orari: !!GS.orari, fine: GS.fine, sabato: GS.sabato, partenza: GS.partenza };
+    const punti = [part.pos, ...sel.map(c => c.pos)], M = tempi(punti);
+    const o = { clienti: sel, aria: M.aria, tempo: M.tempo, dal: GS.dal, ora: GS.ora, durata: GS.durata, giorni: Math.max(1, +GS.giorni || 1), orari: false, fine: GS.fine, sabato: GS.sabato, partenza: GS.partenza };
     const r = GEN.pianifica(o);
-    if (!r.giorni.length) { msg("Nessun cliente entra nel giro con questi orari: controlla data, ora di partenza e «Ultima visita finita entro»."); return; }
-    PREV = { o, sel, part, senzaPos, M, stime: M.stime(), seq: r.giorni.map(g => g.visite.map(v => v.k)), date: r.giorni.map(g => g.iso), fuori: r.fuori.slice(), avvisi0: r.avvisi.slice(), gs: 0, vk: null };
+    msg("Calcolo i tempi di viaggio con Google…");
+    await M.scarica(tratte(r.seq));
+    PREV = { o, sel, part, senzaPos, M, seq: r.seq, date: r.date, fuori: r.fuori.slice(), avvisi0: r.avvisi.slice(), gs: 0, vk: null, creato: false };
     ricalcola(); PVIEW = true; pannelloL();
   } catch(e) { out.innerHTML = `<p class="hint">Non è stato possibile generare il giro: ${esc(e.message || "errore")}. Riprova tra poco.</p>`; }
   finally { btn.disabled = false; }
@@ -2350,9 +2366,8 @@ async function ordinaL(){
   if (LIB && GS.partenza.trim()) part = await trovaLuogo(GS.partenza).catch(() => null);
   const p0 = part ? part.pos : { lat: 44.4184, lng: 12.2035 }; // senza città di partenza: Ravenna
   const con = L.clienti.filter(c => c.pos), senza = L.clienti.filter(c => !c.pos), pts = [p0, ...con.map(c => c.pos)];
-  const ord = GEN.anello(con.map((c, i) => i + 1), (i, j) => GEN.stimaMinuti(pts[i], pts[j]));
-  // verso: si parte dal capo dell'anello più vicino alla partenza
-  if (ord.length > 1 && GEN.stimaMinuti(p0, pts[ord[ord.length - 1]]) < GEN.stimaMinuti(p0, pts[ord[0]])) ord.reverse();
+  // stesso ordine di «Genera giro»: anello in linea d'aria, si parte dal capo più vicino alla partenza
+  const ord = GEN.ordine(con.map((c, i) => i + 1), (i, j) => GEN.stimaMinuti(pts[i], pts[j]));
   L.clienti = ord.map(k => con[k - 1]).concat(senza);
   LOPEN = -1; PREV = null; $("#genout") && ($("#genout").innerHTML = ""); salvaBozzaL(); pannelloL(); segnaposti(false);
   toast("Clienti numerati in ordine di percorso" + (part ? " da " + (part.nome || GS.partenza) : " da Ravenna") + ". Ricordati di salvare la lista.");
@@ -2374,13 +2389,11 @@ const durata = m => m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m 
 function ricalcola(){ PREV.S = GEN.simula(PREV.o, PREV.seq, PREV.date); ordinaDaPrev(); }
 const giornoDiK = k => PREV.seq.findIndex(ks => ks.includes(k));
 function avvisiPrev(){
-  const { S, M, stime, fuori, senzaPos, avvisi0 } = PREV, a = [];
-  if (M.errore) a.push(M.errore + " Intanto i tempi mancanti sono stimati in linea d'aria (poco affidabili).");
-  else if (stime) a.push("Per " + stime + " tratte Google non ha trovato un percorso in auto (isole, zone pedonali): il tempo è stimato in linea d'aria ed è probabilmente più corto del vero.");
+  const { S, fuori, senzaPos, avvisi0 } = PREV, a = [];
   // gli avvisi del calcolo sugli appuntamenti valgono solo finché non si tocca nulla; dopo valgono quelli ricalcolati
   (PREV.toccato ? S.avvisi : avvisi0.concat(S.avvisi.filter(x => !avvisi0.includes(x)))).forEach(x => { if (!a.includes(x)) a.push(x); });
   const oltre = S.giorni.reduce((t, g) => t + g.visite.filter(v => v.oltre).length, 0);
-  if (oltre) a.push(oltre + (oltre === 1 ? " visita finisce" : " visite finiscono") + " dopo l'orario di fine (" + PREV.o.fine + "): spostale in un altro giorno o toglile.");
+  if (oltre) a.push(oltre + (oltre === 1 ? " visita finisce" : " visite finiscono") + " dopo l'orario di fine (" + PREV.o.fine + "): spostale in un altro giorno, toglile o aumenta i giorni del giro.");
   const chiusi = S.giorni.reduce((t, g) => t + g.visite.filter(v => v.chiuso).length, 0);
   if (chiusi) a.push(chiusi + (chiusi === 1 ? " visita cade" : " visite cadono") + " quando di solito il cliente è chiuso: nel giro sono segnate «Attenzione: leggere la nota».");
   if (fuori.length + senzaPos.length) a.push((fuori.length + senzaPos.length) + (fuori.length + senzaPos.length === 1 ? " cliente è fuori dal giro" : " clienti sono fuori dal giro") + ": li trovi nella linguetta «Fuori».");
@@ -2391,6 +2404,10 @@ function proposta(){
   const tot = PREV.seq.reduce((t, ks) => t + ks.length, 0), nF = fuori.length + senzaPos.length;
   if (PREV.gs >= PREV.seq.length) PREV.gs = 0;
   const avv = avvisiPrev(), gi = PREV.gs;
+  // tratte senza tempo Google: avviso grande, sempre visibile (gli orari di arrivo sono solo indicativi)
+  const tr = tratte(PREV.seq), st = tr.filter(([i, j]) => !PREV.M.ha(i, j)).length;
+  const stimeH = st ? `<div class="pz-st"><b>Attenzione: ${st} ${st === 1 ? "tratta su " + tr.length + " ha" : "tratte su " + tr.length + " hanno"} il tempo stimato in linea d'aria</b>, quindi gli orari di arrivo sono solo indicativi. ${PREV.M.errore ? esc(PREV.M.errore) : CTX.config.gmaps_key ? "Google non ha trovato un percorso in auto per queste tratte (isole, zone pedonali) oppure non ha ancora risposto." : "La chiave Google non è impostata."}</div>` : "";
+  const prob = S.giorni.some(g => g.visite.some(v => v.ritardo > 0 || v.oltre || v.spostato));
   const tab = (i, g) => { const v = g.visite, col = COLG[i % COLG.length], pb = v.some(x => x.ritardo > 0 || x.oltre || x.spostato);
     return `<button type="button" class="pz-t${i === gi ? " on" : ""}" data-pt="${i}" style="--c:${col}"><i></i><span><b>Giorno ${i + 1}</b><small>${esc(dataBreve(g.iso))} · ${v.length} ${v.length === 1 ? "visita" : "visite"}</small></span>${pb ? '<em title="Da controllare">!</em>' : ""}</button>`; };
   let corpo = "";
@@ -2413,20 +2430,22 @@ function proposta(){
         <div class="ac"><button type="button" data-su="${v.k}" ${j ? "" : "disabled"} aria-label="Sposta prima">↑</button><button type="button" data-giu="${v.k}" ${j < V.length - 1 ? "" : "disabled"} aria-label="Sposta dopo">↓</button>${opzGiorni(v.k)}</div>
       </li>`; }).join("")}</ol>` : '<p class="hint">Questo giorno è vuoto: sposta qui dei clienti dagli altri giorni o dalla linguetta «Fuori».</p>'}
     <div class="pz-end">${ultimo ? (g.rientro ? `Rientro a ${esc(nomeP)} verso le <b>${esc(hh(g.rientro.ora))}</b> (${durata(g.rientro.viaggio)})` : "") : V.length ? `Notte in zona di ${esc(citta(sel[V[V.length - 1].k - 1].indirizzo) || sel[V[V.length - 1].k - 1].azienda)} (da compilare nel pianificatore)` : ""}</div>
-    ${V.length > 2 ? '<button class="btn sm" type="button" id="pz-rio">Riordina questo giorno (percorso più corto)</button>' : ""}`;
+    ${V.length > 2 ? '<button class="btn sm" type="button" id="pz-rio">Riordina questo giorno (ordine di percorso)</button>' : ""}`;
   } else {
     corpo = nF ? `<ol class="pz-l">${fuori.map(f => { const c = sel[f.k - 1];
       return `<li data-pk="${f.k}"><span class="nn" style="background:#8a8b92">×</span><div class="tx"><b>${esc(c.azienda || "Cliente")}</b><small>${esc(citta(c.indirizzo) || c.indirizzo || "")}</small><span class="tg ko">${esc(f.motivo)}</span></div>
         <div class="ac"><select class="pz-mv" data-mv="${f.k}" aria-label="Metti nel giro"><option value="">Metti nel…</option>${PREV.seq.map((_, j) => `<option value="${j}">giorno ${j + 1} (${esc(dataBreve(PREV.date[j]))})</option>`).join("")}</select></div></li>`; }).join("")}
       ${senzaPos.map(c => `<li><span class="nn" style="background:#8a8b92">?</span><div class="tx"><b>${esc(c.azienda || "Cliente senza nome")}</b><span class="tg ko">Non trovato sulla mappa: completa l'indirizzo nella lista</span></div><div class="ac"></div></li>`).join("")}</ol>` : '<p class="hint">Tutti i clienti sono nel giro.</p>';
   }
+  const sv = $("#pl-save"); sv.textContent = "Crea il giro"; sv.hidden = false; sv.disabled = false;
   $("#lp").innerHTML = `<div class="pz">
     <div class="pz-h"><button class="btn sm" type="button" id="pz-back">← Lista e impostazioni</button><span><b>${tot} ${tot === 1 ? "visita" : "visite"} in ${PREV.seq.length} ${PREV.seq.length === 1 ? "giorno" : "giorni"}</b>${nF ? " · " + nF + " fuori" : ""}</span></div>
-    ${avv.length ? `<details class="pz-av"${PREV.avOpen ? " open" : ""}><summary>${avv.length} ${avv.length === 1 ? "cosa da controllare" : "cose da controllare"}</summary><ul>${avv.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
+    ${stimeH}
+    ${avv.length ? `<details class="pz-av"${PREV.avOpen ?? prob ? " open" : ""}><summary>${avv.length} ${avv.length === 1 ? "cosa da controllare" : "cose da controllare"}</summary><ul>${avv.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
     <div class="pz-tabs">${S.giorni.map((g, i) => tab(i, g)).join("")}${nF ? `<button type="button" class="pz-t f${gi < 0 ? " on" : ""}" data-pt="-1" style="--c:#8a8b92"><i></i><span><b>Fuori</b><small>${nF} ${nF === 1 ? "cliente" : "clienti"}</small></span></button>` : ""}</div>
     ${corpo}
-    <p class="hint">Orari stimati: tempi in auto senza traffico più ${GEN.MARGINE} min a spostamento, ${o.durata} min a visita. Frecce ↑ ↓ per cambiare l'ordine, «Sposta…» per cambiare giorno: gli orari si ricalcolano subito. Nel giro salvato l'ora resta scritta solo sugli appuntamenti.</p>
-    <div class="pz-f"><button class="btn red" type="button" id="gen-apri">Apri nel pianificatore</button><button class="btn" type="button" id="pz-rigen">Genera di nuovo</button></div>
+    <p class="hint">Ordine di percorso (come «Metti in ordine di percorso»), diviso in giorni consecutivi. Gli appuntamenti con l'ora sono messi dove si arriva in tempo; gli orari di apertura non cambiano l'ordine. Se qualcosa non torna è segnato in rosso e lo sistemi tu con le frecce ↑ ↓ o con «Sposta…». Orari stimati: tempi in auto senza traffico più ${GEN.MARGINE} min a spostamento, ${o.durata} min a visita. Nel giro creato l'ora resta scritta solo sugli appuntamenti.</p>
+    <div class="pz-f"><button class="btn red" type="button" id="gen-apri">Crea il giro</button><button class="btn" type="button" id="pz-rigen">Genera di nuovo</button></div>
   </div>`;
   segnaposti(true);
 }
@@ -2446,7 +2465,7 @@ function spostaK(k, dove){
     let bi = ks.length, bc = Infinity;
     for (let i = 0; i <= ks.length; i++) { const a = i ? ks[i - 1] : p, b = ks[i]; const c = T(a, k) + (b != null ? T(k, b) - T(a, b) : 0); if (c < bc) { bc = c; bi = i; } }
     ks.splice(bi, 0, k); PREV.gs = j; toast("Spostato al giorno " + (j + 1) + " al posto " + (bi + 1) + ": usa le frecce se vuoi un altro ordine."); }
-  PREV.vk = k; PREV.toccato = true; ricalcola(); proposta();
+  PREV.vk = k; PREV.toccato = true; ricalcola(); proposta(); aggiornaTempi();
 }
 $("#lp").addEventListener("change", e => {
   const s = e.target.closest("[data-mv]"); if (!s || !PREV || s.value === "") return;
@@ -2458,9 +2477,9 @@ $("#lp").addEventListener("click", e => {
   if (b.id === "pz-back") { PVIEW = false; pannelloL(); segnaposti(true); return; }
   if (b.id === "pz-rigen") { PVIEW = false; pannelloL(); genera(); return; }
   if (b.dataset.pt != null) { PREV.gs = +b.dataset.pt; PREV.vk = null; proposta(); return; }
-  if (b.id === "pz-rio") { PREV.seq[PREV.gs] = GEN.riordina(PREV.o, PREV.seq, PREV.date, PREV.gs); PREV.toccato = true; ricalcola(); proposta(); toast("Giorno " + (PREV.gs + 1) + " riordinato."); return; }
+  if (b.id === "pz-rio") { PREV.seq[PREV.gs] = GEN.riordina(PREV.o, PREV.seq, PREV.date, PREV.gs); PREV.toccato = true; ricalcola(); proposta(); aggiornaTempi(); toast("Giorno " + (PREV.gs + 1) + " riordinato in ordine di percorso."); return; }
   if (b.dataset.su || b.dataset.giu) { const k = +(b.dataset.su || b.dataset.giu), ks = PREV.seq[giornoDiK(k)], i = ks.indexOf(k), j = b.dataset.su ? i - 1 : i + 1;
-    if (j < 0 || j >= ks.length) return; [ks[i], ks[j]] = [ks[j], ks[i]]; PREV.vk = k; PREV.toccato = true; ricalcola(); proposta(); return; }
+    if (j < 0 || j >= ks.length) return; [ks[i], ks[j]] = [ks[j], ks[i]]; PREV.vk = k; PREV.toccato = true; ricalcola(); proposta(); aggiornaTempi(); return; }
   if (b.matches("li[data-pk]")) { selezionaK(+b.dataset.pk, false); const c = PREV.sel[+b.dataset.pk - 1]; if (c && c.pos && MAP) MAP.panTo(c.pos); }
 });
 $("#lp").addEventListener("toggle", e => { if (e.target.matches && e.target.matches(".pz-av")) PREV && (PREV.avOpen = e.target.open); }, true);
@@ -2487,7 +2506,7 @@ function aGiro(){
       if (ult && luoghi[luoghi.length - 1] !== nomeP) luoghi.push(nomeP);
       return { iso: i, percorso: luoghi.join(" → ") + (ult && g.rientro ? " (rientro verso le " + hh(g.rientro.ora) + ")" : ""), notte: "", tappe };
     }) };
-  GENERATO = G; dirty = false; location.hash = "pianifica";
+  PREV.creato = true; GENERATO = G; dirty = false; location.hash = "pianifica";
 }
 
 /* ---------------- mappa Google (pianificatore e raccolta) ---------------- */
