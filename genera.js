@@ -259,6 +259,6 @@
     });
   }
 
-  root.GEN = { pianifica, stimaMinuti, daPeriodiGoogle, hhmm, min, MARGINE };
+  root.GEN = { pianifica, anello, stimaMinuti, daPeriodiGoogle, hhmm, min, MARGINE };
   if (typeof module !== "undefined") module.exports = root.GEN;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1974,6 +1974,7 @@ function pannelloL(bozza){
   </fieldset>` : ""}
   <fieldset class="fs"><legend>Clienti (${C.length})${nCt ? ` · <span style="color:var(--or)">${nCt} ${nCt === 1 ? "appuntamento" : "appuntamenti"} da prendere</span>` : ""}</legend>
     ${C.length ? C.map((c, i) => schedaL(c, i)).join("") : `<p class="hint" style="margin:4px 0 10px">${CTX.config.gmaps_key ? "Cerca un'azienda sulla mappa (o premi Invio per vedere tutte quelle della zona) e premi «Aggiungi alla lista», oppure importa un file Excel." : "La mappa non è attiva: aggiungi i clienti a mano o importali da un file."}</p>`}
+    ${LEDIT && C.filter(c => c.pos).length > 2 ? '<button class="btn addm" type="button" id="lord">Metti in ordine di percorso</button>' : ""}
     ${LEDIT ? '<button class="btn addm" type="button" id="laddm">+ Aggiungi cliente a mano</button><button class="btn addm" type="button" id="limp">Importa clienti da Excel o CSV</button>' : ""}
   </fieldset>
   <fieldset class="fs gen"><legend><b>Genera giro</b></legend>
@@ -2049,6 +2050,7 @@ $("#lp").addEventListener("click", e => {
   if (b.id === "laddm") { aggiungiL({}); return; }
   if (b.id === "limp") { scegliFile(); return; }
   if (b.id === "gen") { genera(); return; }
+  if (b.id === "lord") { ordinaL(); return; }
   if (b.id === "gen-apri") { aGiro(); return; }
   if (b.id === "ldel") { eliminaL(); return; }
   const card = b.closest(".stp"); if (!card) return; const i = +card.dataset.i, C = L.clienti;
@@ -2304,9 +2306,31 @@ async function genera(){
     const M = await matrice(punti, () => {});
     const r = GEN.pianifica({ clienti: sel, tempo: M.tempo, dal: GS.dal, ora: GS.ora, durata: GS.durata, giorni: Math.max(1, +GS.giorni || 1), orari: !!GS.orari, fine: GS.fine, sabato: GS.sabato });
     PREV = { r, sel, part, senzaPos, M, stime: M.stime(), opz: Object.assign({}, GS) };
-    mostraPrev(); segnaposti(true);
+    ordinaDaPrev(); pannelloL(); mostraPrev(); segnaposti(true);
   } catch(e) { out.innerHTML = `<p class="hint">Non è stato possibile generare il giro: ${esc(e.message || "errore")}. Riprova tra poco.</p>`; }
   finally { btn.disabled = false; }
+}
+// numeri della lista in ordine di percorso: anello partenza → clienti → partenza (linea d'aria, nessun calcolo Google)
+async function ordinaL(){
+  let part = null;
+  if (LIB && GS.partenza.trim()) part = await trovaLuogo(GS.partenza).catch(() => null);
+  const p0 = part ? part.pos : { lat: 44.4184, lng: 12.2035 }; // senza città di partenza: Ravenna
+  const con = L.clienti.filter(c => c.pos), senza = L.clienti.filter(c => !c.pos), pts = [p0, ...con.map(c => c.pos)];
+  const ord = GEN.anello(con.map((c, i) => i + 1), (i, j) => GEN.stimaMinuti(pts[i], pts[j]));
+  // verso: si parte dal capo dell'anello più vicino alla partenza
+  if (ord.length > 1 && GEN.stimaMinuti(p0, pts[ord[ord.length - 1]]) < GEN.stimaMinuti(p0, pts[ord[0]])) ord.reverse();
+  L.clienti = ord.map(k => con[k - 1]).concat(senza);
+  LOPEN = -1; PREV = null; $("#genout") && ($("#genout").innerHTML = ""); salvaBozzaL(); pannelloL(); segnaposti(false);
+  toast("Clienti numerati in ordine di percorso" + (part ? " da " + (part.nome || GS.partenza) : " da Ravenna") + ". Ricordati di salvare la lista.");
+}
+// dopo «Genera giro» la lista prende l'ordine del giro proposto (giorno per giorno), così i numeri combaciano
+function ordinaDaPrev(){
+  if (!PREV) return;
+  const usati = new Set(), nuovo = [];
+  PREV.r.giorni.forEach(g => g.visite.forEach(v => { const c = PREV.sel[v.k - 1]; if (c && !usati.has(c)) { usati.add(c); nuovo.push(c); } }));
+  if (!nuovo.length) return;
+  L.clienti = nuovo.concat(L.clienti.filter(c => !usati.has(c)));
+  LOPEN = -1; if (LEDIT) salvaBozzaL();
 }
 function mostraPrev(){
   const { r, sel, part, senzaPos, M, stime, opz } = PREV, hh = GEN.hhmm, out = $("#genout"); if (!out) return;
