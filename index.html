@@ -2346,7 +2346,7 @@ function mostraPrev(){
   if (r.giorni.length < (+opz.giorni || 1)) avv.push("Per questi clienti bastano " + r.giorni.length + (r.giorni.length === 1 ? " giorno" : " giorni") + " invece di " + opz.giorni + ".");
   out.innerHTML = `<p class="tot"><b>${tot} ${tot === 1 ? "visita" : "visite"} in ${r.giorni.length} ${r.giorni.length === 1 ? "giorno" : "giorni"}</b>${r.fuori.length + senzaPos.length ? " · " + (r.fuori.length + senzaPos.length) + " fuori dal giro" : ""}</p>
   ${avv.length ? `<ul class="av">${avv.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
-  ${r.giorni.map((g, gi) => { const ult = gi === r.giorni.length - 1, last = sel[g.visite[g.visite.length - 1].k - 1];
+  ${r.giorni.map((g, gi) => { const ult = gi === r.giorni.length - 1, last = sel[g.visite[g.visite.length - 1].k - 1], n0 = r.giorni.slice(0, gi).reduce((t, x) => t + x.visite.length, 0);
     const da = gi === 0 ? nomeP : "zona di " + (citta(sel[g.partenza - 1].indirizzo) || sel[g.partenza - 1].azienda);
     return `<div class="pday"><h4><i style="background:${COLG[gi % COLG.length]}"></i>${esc(dataBreve(g.iso))}<em>${g.visite.length} ${g.visite.length === 1 ? "visita" : "visite"} · partenza ${esc(hh(GEN.min(opz.ora) ?? 510))} da ${esc(da)}</em></h4><ul>
     ${g.visite.map((v, vi) => { const c = sel[v.k - 1];
@@ -2354,7 +2354,7 @@ function mostraPrev(){
       const da = vi ? sel[g.visite[vi - 1].k - 1].azienda : (gi === 0 ? nomeP : "la zona della notte"), partito = vi ? g.visite[vi - 1].fine : (GEN.min(opz.ora) ?? 510);
       const info = ["arrivo verso le " + hh(v.arrivo), v.viaggio + " min di viaggio da " + da, v.attesa > 0 ? "attesa " + v.attesa + " min" : "", "ripartenza verso le " + hh(v.fine)].filter(Boolean).join(" · ");
       const lim = v.fisso ? (v.z != null ? v.z : v.m) : null;
-      return `<li><b>${v.fisso ? hh(v.inizio) : (vi + 1) + "."}</b><div>${esc(c.azienda)}${v.fisso ? ` <span class="ap" style="display:inline">· APPUNTAMENTO ${v.z != null ? "DALLE " + esc(hh(v.m)) + " ALLE " + esc(hh(v.z)) : "ORE " + esc(hh(v.m))}</span>` : c.appuntamento ? ' <span class="ap" style="display:inline">· appuntamento</span>' : statoC(c) === "contattare" ? ' <span class="ct" style="display:inline">· prendere appuntamento</span>' : ""}<span>${esc(citta(c.indirizzo) || c.indirizzo || "")}${info ? " · " + esc(info) : ""}</span>${v.ritardo > 0 ? `<span class="ko">NON CI SI ARRIVA IN TEMPO: da ${esc(da)} si riparte verso le ${hh(partito)}, servono ${v.viaggio} min e si arriva verso le ${hh(v.arrivo)} invece che entro le ${hh(lim)} (${v.ritardo} min di ritardo). Anticipa la partenza, togli una visita prima o sposta l'appuntamento.</span>` : ""}${v.chiuso ? `<span class="ko">Di solito chiuso a quest'ora${c.orari ? " (" + esc(c.orari) + ")" : ""}</span>` : ""}</div></li>`; }).join("")}
+      return `<li><b>${v.fisso ? (n0 + vi + 1) + ". " + hh(v.inizio) : (n0 + vi + 1) + "."}</b><div>${esc(c.azienda)}${v.fisso ? ` <span class="ap" style="display:inline">· APPUNTAMENTO ${v.z != null ? "DALLE " + esc(hh(v.m)) + " ALLE " + esc(hh(v.z)) : "ORE " + esc(hh(v.m))}</span>` : c.appuntamento ? ' <span class="ap" style="display:inline">· appuntamento</span>' : statoC(c) === "contattare" ? ' <span class="ct" style="display:inline">· prendere appuntamento</span>' : ""}<span>${esc(citta(c.indirizzo) || c.indirizzo || "")}${info ? " · " + esc(info) : ""}</span>${v.ritardo > 0 ? `<span class="ko">NON CI SI ARRIVA IN TEMPO: da ${esc(da)} si riparte verso le ${hh(partito)}, servono ${v.viaggio} min e si arriva verso le ${hh(v.arrivo)} invece che entro le ${hh(lim)} (${v.ritardo} min di ritardo). Anticipa la partenza, togli una visita prima o sposta l'appuntamento.</span>` : ""}${v.chiuso ? `<span class="ko">Di solito chiuso a quest'ora${c.orari ? " (" + esc(c.orari) + ")" : ""}</span>` : ""}</div></li>`; }).join("")}
     </ul><span class="end">${ult ? "Rientro a " + esc(nomeP) + " verso le " + hh(g.rientro.ora) + " (" + g.rientro.viaggio + " min)" : "Notte in zona " + esc(citta(last.indirizzo) || last.azienda) + ": da compilare nel pianificatore"}</span></div>`; }).join("")}
   ${r.fuori.length || senzaPos.length ? `<p class="tot"><b>Fuori dal giro</b></p><ul class="av">${r.fuori.map(f => `<li>${esc(sel[f.k - 1].azienda)}: ${esc(f.motivo)}</li>`).join("")}${senzaPos.map(c => `<li>${esc(c.azienda || "Cliente senza nome")}: non trovato sulla mappa, completa l'indirizzo</li>`).join("")}</ul>` : ""}
   ${r.giorni.length ? `<div class="pfoot"><button class="btn red" type="button" id="gen-apri" style="margin:0">Apri nel pianificatore</button></div>` : ""}
@@ -2438,7 +2438,8 @@ function segnaposti(centra){
 function segnapostiL(centra){
   if (!L) return;
   const pts = [], posto = new Map();
-  if (PREV) PREV.r.giorni.forEach((g, gi) => g.visite.forEach((v, j) => posto.set(PREV.sel[v.k - 1], { gi, j })));
+  // numeri di seguito su tutti i giorni (1, 2, 3… come nella lista e nell'anteprima); il colore dice il giorno
+  let nn = 0; if (PREV) PREV.r.giorni.forEach((g, gi) => g.visite.forEach(v => posto.set(PREV.sel[v.k - 1], { gi, j: nn++ })));
   L.clienti.forEach((c, i) => { if (!c.pos) return;
     const p = posto.get(c), st = statoC(c), isApp = st === "appuntamento", isCt = st === "contattare";
     const content = PREV ? (p ? pin(p.j + 1, COLG[p.gi % COLG.length], isApp ? "#22c55e" : isCt ? "#f97316" : "#1118", c.attenzione) : pin("×", "#8a8b92", "#5f6066", c.attenzione))
