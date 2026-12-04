@@ -606,6 +606,7 @@ html.rt-dentro #lock::after{content:"";position:fixed;left:50%;top:50%;width:28p
 @media(max-width:700px){.spk{grid-template-columns:1fr 1fr}.spk .big{grid-row:auto}}
 /* sul telefono i campi hanno almeno 16 px: sotto questa misura iPhone ingrandisce da solo la pagina quando si tocca un campo (lo zoom a due dita resta libero) */
 @media (pointer:coarse),(max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
+.vgd{display:block;margin-top:4px;color:var(--mut,#5b6670);line-height:1.5}.vgd a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -1140,13 +1141,20 @@ function tappeViaggio(g){
 function kmPagamento(st){
   const tx = ((st.navigationInstruction || {}).instructions || ""), m = st.distanceMeters || 0, sec = parseFloat(st.staticDuration) || 0;
   const A = (tx.match(/\bA\s?\d{1,2}\b/g) || []).map(x => x.replace(/\s/g, ""));
-  if (!A.length || A.every(a => A_GRATIS.includes(a)) || /\b(uscita|esci|indicazioni)\b/i.test(tx)) return 0;
+  if (!A.length || A.every(a => A_GRATIS.includes(a)) || /\b(uscita|esci)\b/i.test(tx) && m < 5000) return 0;
   if (m < 2000 || !sec || m / sec * 3.6 < 70) return 0;
   return m;
 }
+// lo stesso percorso su Google Maps, per controllarlo (Maps accetta al massimo 9 tappe intermedie per link)
+function linkPercorso(punti){
+  const t = p => p.location ? p.location.latLng.latitude + "," + p.location.latLng.longitude : p.address, P = punti.map(t), out = [];
+  for (let k = 0; k < P.length - 1; k += 10) { const pz = P.slice(k, k + 11);
+    out.push("https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=" + encodeURIComponent(pz[0]) + "&destination=" + encodeURIComponent(pz[pz.length - 1]) + (pz.length > 2 ? "&waypoints=" + encodeURIComponent(pz.slice(1, -1).join("|")) : "")); }
+  return out;
+}
 async function kmPercorso(punti){
   const P = punti.filter((p, i) => i === 0 || JSON.stringify(p) !== JSON.stringify(punti[i - 1]));
-  let m = 0, mA = 0;
+  let m = 0, mA = 0, mAut = 0;
   for (let k = 0; k < P.length - 1; k += 26) {
     const pz = P.slice(k, k + 27); if (pz.length < 2) break;
     const r = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", { method: "POST",
@@ -1155,10 +1163,12 @@ async function kmPercorso(punti){
     if (!r.ok) { let x = ""; try { x = (await r.json()).error.message || ""; } catch(e) {} throw new Error(r.status === 403 ? "Google ha rifiutato il calcolo del percorso: la chiave deve permettere la Routes API." : "Percorso non calcolato (errore " + r.status + (x ? ": " + x : "") + ")."); }
     const R = ((await r.json()).routes || [])[0]; if (!R) throw new Error("Google non ha trovato un percorso per una delle giornate.");
     m += R.distanceMeters || 0;
-    for (const L of (R.legs || [])) { if (!(L.travelAdvisory && L.travelAdvisory.tollInfo)) continue; // tratta senza pedaggi
-      for (const st of (L.steps || [])) mA += kmPagamento(st); }
+    // se Google segnala pedaggi su qualche tratta, quelle senza segnalazione non si pagano; se non li segnala mai, decidono le strade «A…»
+    const conP = (R.legs || []).some(L => L.travelAdvisory && L.travelAdvisory.tollInfo);
+    for (const L of (R.legs || [])) { const pag = !conP || (L.travelAdvisory && L.travelAdvisory.tollInfo);
+      for (const st of (L.steps || [])) { const x = kmPagamento(st); mAut += x; if (pag) mA += x; } }
   }
-  return { km: m / 1000, kmA: mA / 1000 };
+  return { km: m / 1000, kmA: mA / 1000, kmAut: mAut / 1000 };
 }
 async function calcolaViaggio(g, avanza){
   const V = RT.viaggio(CTX.config), chi = (g.per || [])[0] || g.autore || CTX.nome, out = [], ora = new Date().toISOString(), N = x => Math.round(x * 100) / 100;
@@ -1166,11 +1176,11 @@ async function calcolaViaggio(g, avanza){
   for (let i = 0; i < giorni.length; i++) { const d = giorni[i]; avanza && avanza(i + 1, giorni.length);
     if (d.punti.length < 2 || (d.nv === 0 && JSON.stringify(d.punti[0]) === JSON.stringify(d.punti[d.punti.length - 1]))) continue;
     const r = await kmPercorso(d.punti); if (!r.km) continue;
-    const pre = K[d.iso] || { km: 0, kmA: 0 }; K[d.iso] = { km: pre.km + r.km, kmA: pre.kmA + r.kmA }; // due giornate fatte nello stesso giorno: si sommano
-    const { km, kmA } = K[d.iso]; for (let q = out.length - 1; q >= 0; q--) if (out[q].giorno === d.iso) out.splice(q, 1);
+    const pre = K[d.iso] || { km: 0, kmA: 0, kmAut: 0, url: [] }; K[d.iso] = { km: pre.km + r.km, kmA: pre.kmA + r.kmA, kmAut: pre.kmAut + r.kmAut, url: pre.url.concat(linkPercorso(d.punti)) }; // due giornate fatte nello stesso giorno: si sommano
+    const { km, kmA, kmAut, url } = K[d.iso]; for (let q = out.length - 1; q >= 0; q--) if (out[q].giorno === d.iso) out.splice(q, 1);
     const lc = N(km * V.consumo / 100 * V.prezzo), rc = RT.scorpora(lc, RT.aliquote(CTX.config).benzina);
-    out.push({ id: "s-auto-c-" + g.id + "-" + d.iso, giro: g.id, giroTitolo: g.titolo || "", giorno: d.iso, cat: "benzina", lordo: lc, aliquota: RT.aliquote(CTX.config).benzina, netto: rc.netto, iva: rc.iva, chi, quando: ora, stima: true, km: Math.round(km),
-      nota: "Stima: " + Math.round(km) + " km × " + String(V.consumo).replace(".", ",") + " l/100 km × " + String(V.prezzo).replace(".", ",") + " €/l" });
+    out.push({ id: "s-auto-c-" + g.id + "-" + d.iso, giro: g.id, giroTitolo: g.titolo || "", giorno: d.iso, cat: "benzina", lordo: lc, aliquota: RT.aliquote(CTX.config).benzina, netto: rc.netto, iva: rc.iva, chi, quando: ora, stima: true, km: Math.round(km), kmAut: Math.round(kmAut), percorso: url, tappe: d.punti.length,
+      nota: "Stima: " + Math.round(km) + " km (" + Math.round(kmAut) + " in autostrada) × " + String(V.consumo).replace(".", ",") + " l/100 km × " + String(V.prezzo).replace(".", ",") + " €/l" });
     const vera = (SPL || []).some(x => x.giro === g.id && x.giorno === d.iso && x.cat === "autostrada" && !x.stima); // importo vero già inserito
     if (kmA >= 1 && !vera) { const la = N(kmA * V.tariffa), ra = RT.scorpora(la, RT.aliquote(CTX.config).autostrada);
       out.push({ id: "s-auto-a-" + g.id + "-" + d.iso, giro: g.id, giroTitolo: g.titolo || "", giorno: d.iso, cat: "autostrada", lordo: la, aliquota: RT.aliquote(CTX.config).autostrada, netto: ra.netto, iva: ra.iva, chi, quando: ora, stima: true, km: Math.round(kmA),
@@ -1186,9 +1196,12 @@ function pannelloViaggio(){
   const fatto = g => { const S = RT.applica((SPUNTE || {})[g.id], RT.coda.get(g.id)); return (g.giorni || []).some(d => (d.tappe || []).some(t => RT.visita(t) && S[RT.chiaveVisita(t)])); };
   const giri = GIRI.filter(g => (!g.archiviato && g.dal && dt(g.dal) <= d0) || fatto(g)).sort((a, b) => String(b.dal).localeCompare(String(a.dal)));
   const box = document.createElement("div"); box.className = "panel";
+  const dettaglio = A => `<small class="vgd">${A.filter(x => x.cat === "benzina").sort((x, y) => String(x.giorno).localeCompare(String(y.giorno))).map(x => {
+      const au = A.find(y => y.cat === "autostrada" && y.giorno === x.giorno);
+      return `${esc(String(x.giorno).split("-").reverse().slice(0, 2).join("/"))}: ${x.km} km${x.kmAut != null ? `, di cui ${x.kmAut} in autostrada` : ""}${au ? ` (${au.km} a pagamento)` : ""}${(x.percorso || []).map((u, i) => ` <a href="${esc(u)}" target="_blank" rel="noopener">vedi percorso${x.percorso.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}`; }).join("<br>")}</small>`;
   const riga = g => { const A = (SPL || []).filter(x => x.giro === g.id && /^s-auto-/.test(x.id)), c = A.filter(x => x.cat === "benzina").reduce((n, x) => n + x.netto, 0), a = A.filter(x => x.cat === "autostrada").reduce((n, x) => n + x.netto, 0), km = A.filter(x => x.cat === "benzina").reduce((n, x) => n + (x.km || 0), 0);
     return `<tr data-g="${esc(g.id)}"><td><b>${esc(g.titolo)}</b><small>${esc(periodo(g))} ${esc(String(g.dal).slice(0, 4))}, ${esc(chiGiro(g) || g.autore || "")}</small></td>
-      <td>${ESCLUSI_AUTO.includes(g.id) ? '<span class="hint">Costi già inseriti a mano: non si tocca</span>' : A.length ? `${km} km: benzina <b>${E(c)} + IVA</b>${a ? `, autostrada <b>${E(a)} + IVA</b>` : ""}` : '<span class="hint">Da calcolare</span>'}</td>
+      <td>${ESCLUSI_AUTO.includes(g.id) ? '<span class="hint">Costi già inseriti a mano: non si tocca</span>' : A.length ? `${km} km: benzina <b>${E(c)} + IVA</b>${a ? `, autostrada <b>${E(a)} + IVA</b>` : ""}${dettaglio(A)}` : '<span class="hint">Da calcolare</span>'}</td>
       <td class="n">${ESCLUSI_AUTO.includes(g.id) ? "" : `<button class="btn sm${A.length ? "" : " red"}" type="button" data-calc="${esc(g.id)}">${A.length ? "Ricalcola" : "Calcola"}</button>`}</td></tr>`; };
   box.innerHTML = `<div class="ph"><h2>Carburante e autostrada (stima dal percorso)</h2></div>
     <p class="hint">Per ogni giornata: partenza da ${esc(V.partenza)} (o dall'hotel della sera prima), le visite fatte nell'ordine del giro, l'hotel o il rientro. Benzina = km × consumo × prezzo. Autostrada = km sui tratti a pagamento × pedaggio medio: contano solo le tratte dove Google segnala pedaggi, senza le autostrade gratuite e le strade per arrivare al casello. Quando inserisci l'importo vero (casello o Telepass) la stima di quel giorno sparisce da sola.</p>
