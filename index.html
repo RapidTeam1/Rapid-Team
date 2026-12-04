@@ -325,6 +325,7 @@ main.dash{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);
 .nomap{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:var(--mut)}
 .nomap div{max-width:420px}
 .sbx{position:absolute;top:12px;left:12px;right:12px;z-index:5;max-width:520px}
+.risx{position:absolute;left:12px;bottom:24px;z-index:5;padding:10px 14px;border-radius:12px;border:0;background:#4c1d95;color:#fff;font:700 14px Archivo,system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3);cursor:pointer}
 .sbx input{width:100%;padding:13px 16px;border-radius:12px;border:0;background:var(--bg);font-size:16px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .sug{margin-top:6px;background:var(--bg);border-radius:12px;box-shadow:0 8px 26px rgba(0,0,0,.25);overflow:auto;max-height:55vh}
 .sug button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 14px;cursor:pointer}
@@ -715,6 +716,7 @@ html.rt-dentro #lock::after{content:"";position:fixed;left:50%;top:50%;width:28p
       <div class="nomap" id="nomap" hidden><div id="nomap-t"></div></div>
       <div class="sbx" id="sbx" hidden><input id="cerca" type="search" autocomplete="off" placeholder="Cerca azienda o indirizzo (Invio = cerca nella zona)" aria-label="Cerca azienda o indirizzo"><div class="sug" id="sug" hidden></div></div>
       <div class="pc" id="pc" hidden></div>
+      <button class="risx" id="risx" type="button" hidden>Togli i risultati viola</button>
     </div>
   </div>
 </div>
@@ -2282,7 +2284,7 @@ async function genera(){
   if (!GS.dal) { toast("Indica la data di inizio.", true); return; }
   if (!LIB) { await mappa(); if (!LIB) { toast("Per generare il giro serve la mappa Google attiva.", true); return; } }
   const msg = t => { out.innerHTML = `<p class="hint">${esc(t)}</p>`; };
-  btn.disabled = true;
+  btn.disabled = true; togliRis(); $("#pc").hidden = true;
   try {
     msg("Cerco la città di partenza…");
     const part = await trovaLuogo(GS.partenza);
@@ -2383,7 +2385,7 @@ async function mappa(){
       MAP = new Map($("#map"), { center: { lat: 44.4184, lng: 12.2035 }, zoom: 9, mapId: "DEMO_MAP_ID", mapTypeControl: false, streetViewControl: false, fullscreenControl: false, clickableIcons: true, gestureHandling: "greedy" });
       MAP.addListener("click", e => { if (e.placeId) { e.stop(); dettaglio(e.placeId); } });
     }
-    RIS.forEach(m => m.map = null); RIS = [];
+    togliRis();
     $("#nomap").hidden = true; $("#sbx").hidden = false; segnaposti(true);
   } catch(e) { noMap("La mappa Google non si carica. Controlla la rete; se il problema resta, la chiave Google va controllata."); }
 }
@@ -2431,6 +2433,11 @@ function orariBrevi(desc){
   const gruppi = []; rows.forEach(([g, h]) => { const u = gruppi[gruppi.length - 1]; if (u && u.h === h) u.a = g; else gruppi.push({ da: g, a: g, h }); });
   return gruppi.map(x => (x.da === x.a ? x.da.slice(0, 3) : x.da.slice(0, 3) + "–" + x.a.slice(0, 3)) + " " + x.h).join(" · ");
 }
+// risultati della ricerca (segnaposti viola): sotto i clienti numerati, spariscono quando il cliente viene aggiunto
+const giaPresente = id => !!id && (MODE === "lista" ? !!(L && L.clienti.some(c => c.place_id === id)) : !!(P && P.giorni.some(g => g.tappe.some(t => t.place_id === id))));
+function bottoneRis(){ const b = $("#risx"); if (!b) return; b.hidden = !RIS.length; b.textContent = "Togli " + (RIS.length === 1 ? "il risultato viola" : "i " + RIS.length + " risultati viola"); }
+function togliRis(id){ RIS = RIS.filter(r => { if (id && r.id !== id) return true; r.m.map = null; return false; }); bottoneRis(); }
+$("#risx").addEventListener("click", () => { togliRis(); $("#sug").hidden = true; });
 let deb = null;
 $("#cerca").addEventListener("input", e => { clearTimeout(deb); const q = e.target.value.trim(); if (q.length < 3) { $("#sug").hidden = true; return; } deb = setTimeout(() => suggerisci(q), 280); });
 $("#cerca").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(deb); const q = e.target.value.trim(); if (q) cercaZona(q); } if (e.key === "Escape") $("#sug").hidden = true; });
@@ -2452,13 +2459,16 @@ async function cercaZona(q){
   if (!LIB) return; $("#sug").hidden = true;
   try {
     const { places } = await LIB.pl.Place.searchByText({ textQuery: q, fields: ["id", "displayName", "formattedAddress", "location"], locationBias: MAP.getBounds() || MAP.getCenter(), maxResultCount: 20, language: "it", region: "it" });
-    RIS.forEach(m => m.map = null); RIS = [];
+    togliRis();
     if (!places.length) { toast("Nessun risultato per «" + q + "» in questa zona."); return; }
     const b = new google.maps.LatLngBounds();
-    places.forEach((p, i) => { const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: p.location, title: p.displayName, content: pin("•", "#7c3aed", "#4c1d95") });
-      m.addListener("click", () => dettaglio(null, p)); RIS.push(m); b.extend(p.location); });
-    MAP.fitBounds(b, 60);
-    $("#sug").innerHTML = '<div class="hd">' + places.length + ' risultati: tocca un nome o un segnaposto viola</div>' + places.map((p, i) => `<button type="button" data-r="${i}"><b>${esc(p.displayName)}</b><span>${esc(indirizzoBreve(p.formattedAddress))}</span></button>`).join("");
+    const dove = MODE === "lista" ? "nella lista" : "nel giro";
+    places.forEach((p, i) => { b.extend(p.location); if (giaPresente(p.id)) return;
+      const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: p.location, title: p.displayName, content: pin("•", "#7c3aed", "#4c1d95"), zIndex: 0 });
+      m.addListener("click", () => dettaglio(null, p)); RIS.push({ m, id: p.id }); });
+    bottoneRis(); MAP.fitBounds(b, 60);
+    const nuovi = places.filter(p => !giaPresente(p.id)).length;
+    $("#sug").innerHTML = '<div class="hd">' + places.length + ' risultati' + (nuovi < places.length ? ' (' + (places.length - nuovi) + ' già ' + dove + ')' : '') + ': tocca un nome o un segnaposto viola</div>' + places.map((p, i) => `<button type="button" data-r="${i}"><b>${esc(p.displayName)}</b><span>${giaPresente(p.id) ? "Già " + dove + " · " : ""}${esc(indirizzoBreve(p.formattedAddress))}</span></button>`).join("");
     $("#sug").hidden = false;
     $("#sug").onclick = ev => { const bt = ev.target.closest("button[data-r]"); if (!bt) return; $("#sug").hidden = true; dettaglio(null, places[+bt.dataset.r]); };
   } catch(e) { toast("Ricerca non riuscita. Riprova tra poco.", true); }
@@ -2494,6 +2504,7 @@ async function dettaglio(placeId, place){
     $("#pcx").onclick = () => pc.hidden = true;
     const add = $("#pcadd");
     if (add) add.onclick = () => {
+      togliRis(SEL.place_id);
       if (MODE === "lista") { const c = Object.assign({}, SEL); delete c.etichette; delete c.portare; if (!orari) c.orari = ""; if (periodi) c.periodi = periodi; aggiungiL(c); pc.hidden = true; toast("Aggiunta alla lista: se serve scrivi una nota o segna lo stato (da contattare, appuntamento)."); return; }
       const sd = $("#pcday"); if (sd) CUR = +sd.value; const giorno = P.giorni[CUR] ? etDay(P.giorni[CUR]) : "il giro";
       aggiungi(Object.assign({}, SEL)); pc.hidden = true; toast("Aggiunta a " + giorno + ": completa note e stato della visita nel pannello."); };
