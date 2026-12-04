@@ -412,6 +412,35 @@ textarea.in{min-height:64px;resize:vertical;line-height:1.4}
 .pday li .ko{color:#c2410c;font-weight:600}
 .pday .end{display:block;padding:8px 12px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 .pv ul.av{margin:0 0 10px;padding-left:18px;list-style:disc;font-size:13px}
+/* proposta di giro (04/12/2026): un giorno alla volta */
+.pz-mini{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:14px}
+.pz-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;font-size:15px}
+.pz-av{border:1px solid #f0b37e;background:rgba(234,88,12,.08);border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:13px}
+.pz-av summary{cursor:pointer;font-weight:700;color:var(--or)}
+.pz-av ul{margin:8px 0 2px;padding-left:18px;list-style:disc}.pz-av li{margin:3px 0}
+.pz-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pz-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);position:relative;flex:1 1 0;min-width:104px}
+.pz-t i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.pz-t b{display:block;font-size:14px}.pz-t small{display:block;font-size:12px;color:var(--mut)}
+.pz-t.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.pz-t em{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:#dc2626;color:#fff;font:800 12px/18px system-ui;text-align:center;font-style:normal}
+.pz-sum{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font-size:13px;padding:9px 12px;border:1px solid var(--line);border-radius:12px 12px 0 0;background:var(--card)}
+.pz-l{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-top:0}
+.pz-l li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 10px;border-top:1px solid var(--line);cursor:pointer}
+.pz-l li:first-child{border-top:0}
+.pz-l li:hover{background:var(--card)}.pz-l li.on{background:color-mix(in srgb,var(--blu) 10%,var(--bg));box-shadow:inset 4px 0 0 var(--blu)}
+.pz-l .nn{width:28px;height:28px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.pz-l .tx b{display:block;font-size:14px;line-height:1.25}.pz-l .tx small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.pz-l .tg{display:inline-block;margin:4px 6px 0 0;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px}
+.pz-l .tg.ap{background:rgba(29,138,75,.12);color:var(--ok)}.pz-l .tg.ct{background:rgba(234,88,12,.12);color:var(--or)}.pz-l .tg.ko{background:rgba(220,38,38,.1);color:#b91c1c}
+.pz-l .pz-d{margin-top:6px;font-size:12.5px;color:var(--ink);line-height:1.45}
+.pz-l .ac{display:flex;gap:4px;align-items:center}
+.pz-l .ac button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px}
+.pz-l .ac button:disabled{opacity:.3;cursor:default}
+.pz-mv{height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;max-width:110px}
+.pz-end{font-size:13px;padding:9px 12px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--card);margin:0 0 10px}
+.pz-f{position:sticky;bottom:-60px;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;background:var(--bg);border-top:1px solid var(--line)}
+.pz-f .btn.red{flex:1;min-height:46px}
 @media(max-width:900px){
   .pl{display:flex;flex-direction:column;height:auto}
   .mw{order:-1;height:46vh;height:46dvh}
@@ -1955,6 +1984,8 @@ function pannelloL(bozza){
   if (!L) return;
   // stato di ogni cliente sempre allineato (vale anche per le liste vecchie, le bozze e i clienti importati)
   L.clienti.forEach(c => { c.stato = statoC(c); syncL(c); });
+  if (PVIEW && PREV) { proposta(); return; }
+  PVIEW = false;
   const ro = LEDIT ? "" : "disabled";
   const altri = CTX.utenti.filter(u => u.nome !== L.autore && !u.admin && !u.tutti);
   const sempre = CTX.utenti.filter(u => u.nome !== L.autore && (u.admin || u.tutti)).map(u => u.nome);
@@ -1988,7 +2019,7 @@ function pannelloL(bozza){
     <div class="pv" id="genout"></div>
   </fieldset>
   ${LEDIT && LGEST && L.id ? '<div class="pfoot"><button class="btn sm dang" type="button" id="ldel">Elimina lista</button></div>' : ""}`;
-  if (PREV) mostraPrev();
+  if (PREV) { const t = PREV.seq.reduce((a, ks) => a + ks.length, 0); $("#genout").innerHTML = `<div class="pz-mini"><span>Proposta pronta: <b>${t} ${t === 1 ? "visita" : "visite"} in ${PREV.seq.length} ${PREV.seq.length === 1 ? "giorno" : "giorni"}</b></span><button class="btn sm" type="button" id="pz-vedi">Vedi la proposta</button></div>`; }
   segnaposti();
 }
 const badgeL = c => c.stato === "appuntamento" ? "Appuntamento" + (c.app_data ? " " + dataBreve(c.app_data) : "") + (c.app_ora ? " " + c.app_ora + (c.app_ora_a ? "–" + c.app_ora_a : "") : "") : c.stato === "contattare" ? "Prendere appuntamento" : "";
@@ -2052,6 +2083,7 @@ $("#lp").addEventListener("click", e => {
   if (b.id === "gen") { genera(); return; }
   if (b.id === "lord") { ordinaL(); return; }
   if (b.id === "gen-apri") { aGiro(); return; }
+  if (b.id === "pz-vedi") { PVIEW = true; pannelloL(); return; }
   if (b.id === "ldel") { eliminaL(); return; }
   const card = b.closest(".stp"); if (!card) return; const i = +card.dataset.i, C = L.clienti;
   if (b.dataset.act === "toggle") { LOPEN = LOPEN === i ? -1 : i; pannelloL(); if (LOPEN >= 0 && C[i].pos && MAP) MAP.panTo(C[i].pos); return; }
@@ -2304,9 +2336,11 @@ async function genera(){
     msg("Calcolo i tempi di viaggio con Google…");
     const punti = [part.pos, ...sel.map(c => c.pos)];
     const M = await matrice(punti, () => {});
-    const r = GEN.pianifica({ clienti: sel, tempo: M.tempo, dal: GS.dal, ora: GS.ora, durata: GS.durata, giorni: Math.max(1, +GS.giorni || 1), orari: !!GS.orari, fine: GS.fine, sabato: GS.sabato });
-    PREV = { r, sel, part, senzaPos, M, stime: M.stime(), opz: Object.assign({}, GS) };
-    ordinaDaPrev(); pannelloL(); mostraPrev(); segnaposti(true);
+    const o = { clienti: sel, tempo: M.tempo, dal: GS.dal, ora: GS.ora, durata: GS.durata, giorni: Math.max(1, +GS.giorni || 1), orari: !!GS.orari, fine: GS.fine, sabato: GS.sabato, partenza: GS.partenza };
+    const r = GEN.pianifica(o);
+    if (!r.giorni.length) { msg("Nessun cliente entra nel giro con questi orari: controlla data, ora di partenza e «Ultima visita finita entro»."); return; }
+    PREV = { o, sel, part, senzaPos, M, stime: M.stime(), seq: r.giorni.map(g => g.visite.map(v => v.k)), date: r.giorni.map(g => g.iso), fuori: r.fuori.slice(), avvisi0: r.avvisi.slice(), gs: 0, vk: null };
+    ricalcola(); PVIEW = true; pannelloL();
   } catch(e) { out.innerHTML = `<p class="hint">Non è stato possibile generare il giro: ${esc(e.message || "errore")}. Riprova tra poco.</p>`; }
   finally { btn.disabled = false; }
 }
@@ -2327,63 +2361,137 @@ async function ordinaL(){
 function ordinaDaPrev(){
   if (!PREV) return;
   const usati = new Set(), nuovo = [];
-  PREV.r.giorni.forEach(g => g.visite.forEach(v => { const c = PREV.sel[v.k - 1]; if (c && !usati.has(c)) { usati.add(c); nuovo.push(c); } }));
+  PREV.seq.forEach(ks => ks.forEach(k => { const c = PREV.sel[k - 1]; if (c && !usati.has(c)) { usati.add(c); nuovo.push(c); } }));
   if (!nuovo.length) return;
   L.clienti = nuovo.concat(L.clienti.filter(c => !usati.has(c)));
   LOPEN = -1; if (LEDIT) salvaBozzaL();
 }
-function mostraPrev(){
-  const { r, sel, part, senzaPos, M, stime, opz } = PREV, hh = GEN.hhmm, out = $("#genout"); if (!out) return;
-  const tot = r.giorni.reduce((k, g) => k + g.visite.length, 0);
-  const avv = [...r.avvisi];
-  if (M.errore) avv.unshift(M.errore + " Intanto i tempi mancanti sono stimati in linea d'aria (poco affidabili).");
-  else if (stime) avv.unshift("Per " + stime + " tratte Google non ha trovato un percorso in auto: il tempo è stimato in linea d'aria.");
-  const nomeP = part.nome || opz.partenza;
-  const chiusi = r.giorni.reduce((k, g) => k + g.visite.filter(v => v.chiuso).length, 0);
-  if (chiusi) avv.push(chiusi + (chiusi === 1 ? " visita cade" : " visite cadono") + " in un orario in cui di solito il cliente è chiuso: nel giro sono segnate in rosso «Attenzione: leggere la nota» e l'avviso è scritto nella nota.");
-  const nCt = r.giorni.reduce((k, g) => k + g.visite.filter(v => statoC(sel[v.k - 1]) === "contattare").length, 0);
-  if (nCt) avv.push(nCt + (nCt === 1 ? " cliente ha ancora l'appuntamento da prendere" : " clienti hanno ancora l'appuntamento da prendere") + ": nel giro sono segnati in arancione «Prendere appuntamento».");
-  if (r.giorni.length < (+opz.giorni || 1)) avv.push("Per questi clienti bastano " + r.giorni.length + (r.giorni.length === 1 ? " giorno" : " giorni") + " invece di " + opz.giorni + ".");
-  out.innerHTML = `<p class="tot"><b>${tot} ${tot === 1 ? "visita" : "visite"} in ${r.giorni.length} ${r.giorni.length === 1 ? "giorno" : "giorni"}</b>${r.fuori.length + senzaPos.length ? " · " + (r.fuori.length + senzaPos.length) + " fuori dal giro" : ""}</p>
-  ${avv.length ? `<ul class="av">${avv.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
-  ${r.giorni.map((g, gi) => { const ult = gi === r.giorni.length - 1, last = sel[g.visite[g.visite.length - 1].k - 1], n0 = r.giorni.slice(0, gi).reduce((t, x) => t + x.visite.length, 0);
-    const da = gi === 0 ? nomeP : "zona di " + (citta(sel[g.partenza - 1].indirizzo) || sel[g.partenza - 1].azienda);
-    return `<div class="pday"><h4><i style="background:${COLG[gi % COLG.length]}"></i>${esc(dataBreve(g.iso))}<em>${g.visite.length} ${g.visite.length === 1 ? "visita" : "visite"} · partenza ${esc(hh(GEN.min(opz.ora) ?? 510))} da ${esc(da)}</em></h4><ul>
-    ${g.visite.map((v, vi) => { const c = sel[v.k - 1];
-      // orari stimati: servono a vedere come si è messi prima di ogni appuntamento (nel giro l'ora resta solo sugli appuntamenti)
-      const da = vi ? sel[g.visite[vi - 1].k - 1].azienda : (gi === 0 ? nomeP : "la zona della notte"), partito = vi ? g.visite[vi - 1].fine : (GEN.min(opz.ora) ?? 510);
-      const info = ["arrivo verso le " + hh(v.arrivo), v.viaggio + " min di viaggio da " + da, v.attesa > 0 ? "attesa " + v.attesa + " min" : "", "ripartenza verso le " + hh(v.fine)].filter(Boolean).join(" · ");
-      const lim = v.fisso ? (v.z != null ? v.z : v.m) : null;
-      return `<li><b>${v.fisso ? (n0 + vi + 1) + ". " + hh(v.inizio) : (n0 + vi + 1) + "."}</b><div>${esc(c.azienda)}${v.fisso ? ` <span class="ap" style="display:inline">· APPUNTAMENTO ${v.z != null ? "DALLE " + esc(hh(v.m)) + " ALLE " + esc(hh(v.z)) : "ORE " + esc(hh(v.m))}</span>` : c.appuntamento ? ' <span class="ap" style="display:inline">· appuntamento</span>' : statoC(c) === "contattare" ? ' <span class="ct" style="display:inline">· prendere appuntamento</span>' : ""}<span>${esc(citta(c.indirizzo) || c.indirizzo || "")}${info ? " · " + esc(info) : ""}</span>${v.ritardo > 0 ? `<span class="ko">NON CI SI ARRIVA IN TEMPO: da ${esc(da)} si riparte verso le ${hh(partito)}, servono ${v.viaggio} min e si arriva verso le ${hh(v.arrivo)} invece che entro le ${hh(lim)} (${v.ritardo} min di ritardo). Anticipa la partenza, togli una visita prima o sposta l'appuntamento.</span>` : ""}${v.chiuso ? `<span class="ko">Di solito chiuso a quest'ora${c.orari ? " (" + esc(c.orari) + ")" : ""}</span>` : ""}</div></li>`; }).join("")}
-    </ul><span class="end">${ult ? "Rientro a " + esc(nomeP) + " verso le " + hh(g.rientro.ora) + " (" + g.rientro.viaggio + " min)" : "Notte in zona " + esc(citta(last.indirizzo) || last.azienda) + ": da compilare nel pianificatore"}</span></div>`; }).join("")}
-  ${r.fuori.length || senzaPos.length ? `<p class="tot"><b>Fuori dal giro</b></p><ul class="av">${r.fuori.map(f => `<li>${esc(sel[f.k - 1].azienda)}: ${esc(f.motivo)}</li>`).join("")}${senzaPos.map(c => `<li>${esc(c.azienda || "Cliente senza nome")}: non trovato sulla mappa, completa l'indirizzo</li>`).join("")}</ul>` : ""}
-  ${r.giorni.length ? `<div class="pfoot"><button class="btn red" type="button" id="gen-apri" style="margin:0">Apri nel pianificatore</button></div>` : ""}
-  <p class="hint">È una proposta: l'ordine delle visite è calcolato e gli orari di arrivo sono stimati, per controllare come si è messi prima di ogni appuntamento. Nel giro l'ora resta scritta solo sugli appuntamenti. Controlla appuntamenti e note prima di salvare. Tempi in auto senza traffico più ${GEN.MARGINE} min di margine per ogni spostamento${M.nuovi ? " · " + M.nuovi + " nuovi calcoli Google, gli altri già salvati su questo dispositivo" : ""}.</p>`;
+/* ---------- Proposta di giro (04/12/2026): un giorno alla volta, correzioni a mano ----------
+   PREV = { o (opzioni per GEN), sel (clienti, k = indice+1), part, senzaPos, M, seq [[k…] per giorno], date [iso per giorno],
+            fuori [{k, motivo}], avvisi0 (avvisi del calcolo), S (orari ricalcolati da GEN.simula), gs (giorno aperto, -1 = fuori), vk (cliente scelto) } */
+let PVIEW = false;
+const durata = m => m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0");
+function ricalcola(){ PREV.S = GEN.simula(PREV.o, PREV.seq, PREV.date); ordinaDaPrev(); }
+const giornoDiK = k => PREV.seq.findIndex(ks => ks.includes(k));
+function avvisiPrev(){
+  const { S, M, stime, fuori, senzaPos, avvisi0 } = PREV, a = [];
+  if (M.errore) a.push(M.errore + " Intanto i tempi mancanti sono stimati in linea d'aria (poco affidabili).");
+  else if (stime) a.push("Per " + stime + " tratte Google non ha trovato un percorso in auto (isole, zone pedonali): il tempo è stimato in linea d'aria ed è probabilmente più corto del vero.");
+  // gli avvisi del calcolo sugli appuntamenti valgono solo finché non si tocca nulla; dopo valgono quelli ricalcolati
+  (PREV.toccato ? S.avvisi : avvisi0.concat(S.avvisi.filter(x => !avvisi0.includes(x)))).forEach(x => { if (!a.includes(x)) a.push(x); });
+  const oltre = S.giorni.reduce((t, g) => t + g.visite.filter(v => v.oltre).length, 0);
+  if (oltre) a.push(oltre + (oltre === 1 ? " visita finisce" : " visite finiscono") + " dopo l'orario di fine (" + PREV.o.fine + "): spostale in un altro giorno o toglile.");
+  const chiusi = S.giorni.reduce((t, g) => t + g.visite.filter(v => v.chiuso).length, 0);
+  if (chiusi) a.push(chiusi + (chiusi === 1 ? " visita cade" : " visite cadono") + " quando di solito il cliente è chiuso: nel giro sono segnate «Attenzione: leggere la nota».");
+  if (fuori.length + senzaPos.length) a.push((fuori.length + senzaPos.length) + (fuori.length + senzaPos.length === 1 ? " cliente è fuori dal giro" : " clienti sono fuori dal giro") + ": li trovi nella linguetta «Fuori».");
+  return a;
 }
+function proposta(){
+  const { S, sel, part, fuori, senzaPos, o } = PREV, hh = GEN.hhmm, nomeP = part.nome || o.partenza;
+  const tot = PREV.seq.reduce((t, ks) => t + ks.length, 0), nF = fuori.length + senzaPos.length;
+  if (PREV.gs >= PREV.seq.length) PREV.gs = 0;
+  const avv = avvisiPrev(), gi = PREV.gs;
+  const tab = (i, g) => { const v = g.visite, col = COLG[i % COLG.length], pb = v.some(x => x.ritardo > 0 || x.oltre || x.spostato);
+    return `<button type="button" class="pz-t${i === gi ? " on" : ""}" data-pt="${i}" style="--c:${col}"><i></i><span><b>Giorno ${i + 1}</b><small>${esc(dataBreve(g.iso))} · ${v.length} ${v.length === 1 ? "visita" : "visite"}</small></span>${pb ? '<em title="Da controllare">!</em>' : ""}</button>`; };
+  let corpo = "";
+  if (gi >= 0) {
+    const g = S.giorni[gi], col = COLG[gi % COLG.length], V = g.visite, ultimo = !S.giorni.slice(gi + 1).some(x => x.visite.length);
+    const da = gi === 0 || !g.partenza ? nomeP : "zona della notte (" + (citta(sel[g.partenza - 1].indirizzo) || sel[g.partenza - 1].azienda) + ")";
+    const auto = V.reduce((t, v) => t + v.viaggio, 0) + (g.rientro ? g.rientro.viaggio : 0);
+    const opzGiorni = (k) => `<select class="pz-mv" data-mv="${k}" aria-label="Sposta"><option value="">Sposta…</option>${PREV.seq.map((_, j) => j === gi ? "" : `<option value="${j}">al giorno ${j + 1} (${esc(dataBreve(PREV.date[j]))})</option>`).join("")}<option value="f">fuori dal giro</option></select>`;
+    corpo = `<div class="pz-sum"><span><b>Partenza ${esc(hh(GEN.min(o.ora) ?? 510))}</b> da ${esc(da)}</span><span>${V.length ? "Fine ultima visita <b>" + esc(hh(V[V.length - 1].fine)) + "</b> · in auto <b>" + durata(auto) + "</b>" : "Nessuna visita"}</span></div>
+    ${V.length ? `<ol class="pz-l">${V.map((v, j) => { const c = sel[v.k - 1], st = statoC(c), on = PREV.vk === v.k;
+      const ko = [v.ritardo > 0 ? `In ritardo di ${v.ritardo} min sull'appuntamento` : "", v.oltre ? "Finisce dopo le " + esc(o.fine) : "", v.spostato ? "Appuntamento il " + esc(dataBreve(v.spostato)) : "", v.chiuso ? "Di solito chiuso a quest'ora" : ""].filter(Boolean);
+      return `<li class="${on ? "on" : ""}" data-pk="${v.k}">
+        <span class="nn" style="background:${col}">${j + 1}</span>
+        <div class="tx"><b>${esc(c.azienda || "Cliente")}</b>
+          <small>${esc(citta(c.indirizzo) || c.indirizzo || "")} · arrivo ${esc(hh(v.arrivo))}${v.attesa > 0 ? " (attesa " + v.attesa + " min)" : ""} · ${v.viaggio} min</small>
+          ${v.fisso ? `<span class="tg ap">Appuntamento ${v.z != null ? "dalle " + esc(hh(v.m)) + " alle " + esc(hh(v.z)) : "ore " + esc(hh(v.m))}</span>` : st === "appuntamento" ? '<span class="tg ap">Appuntamento</span>' : st === "contattare" ? '<span class="tg ct">Prendere appuntamento</span>' : ""}
+          ${ko.map(x => `<span class="tg ko">${x}</span>`).join("")}
+          ${on ? `<div class="pz-d">${esc(c.indirizzo || "")}${c.telefono ? "<br>Tel. " + esc(c.telefono) : ""}${c.orari ? "<br>Orari: " + esc(c.orari) : ""}${c.note ? "<br>Note: " + esc(c.note) : ""}</div>` : ""}
+        </div>
+        <div class="ac"><button type="button" data-su="${v.k}" ${j ? "" : "disabled"} aria-label="Sposta prima">↑</button><button type="button" data-giu="${v.k}" ${j < V.length - 1 ? "" : "disabled"} aria-label="Sposta dopo">↓</button>${opzGiorni(v.k)}</div>
+      </li>`; }).join("")}</ol>` : '<p class="hint">Questo giorno è vuoto: sposta qui dei clienti dagli altri giorni o dalla linguetta «Fuori».</p>'}
+    <div class="pz-end">${ultimo ? (g.rientro ? `Rientro a ${esc(nomeP)} verso le <b>${esc(hh(g.rientro.ora))}</b> (${durata(g.rientro.viaggio)})` : "") : V.length ? `Notte in zona di ${esc(citta(sel[V[V.length - 1].k - 1].indirizzo) || sel[V[V.length - 1].k - 1].azienda)} (da compilare nel pianificatore)` : ""}</div>
+    ${V.length > 2 ? '<button class="btn sm" type="button" id="pz-rio">Riordina questo giorno (percorso più corto)</button>' : ""}`;
+  } else {
+    corpo = nF ? `<ol class="pz-l">${fuori.map(f => { const c = sel[f.k - 1];
+      return `<li data-pk="${f.k}"><span class="nn" style="background:#8a8b92">×</span><div class="tx"><b>${esc(c.azienda || "Cliente")}</b><small>${esc(citta(c.indirizzo) || c.indirizzo || "")}</small><span class="tg ko">${esc(f.motivo)}</span></div>
+        <div class="ac"><select class="pz-mv" data-mv="${f.k}" aria-label="Metti nel giro"><option value="">Metti nel…</option>${PREV.seq.map((_, j) => `<option value="${j}">giorno ${j + 1} (${esc(dataBreve(PREV.date[j]))})</option>`).join("")}</select></div></li>`; }).join("")}
+      ${senzaPos.map(c => `<li><span class="nn" style="background:#8a8b92">?</span><div class="tx"><b>${esc(c.azienda || "Cliente senza nome")}</b><span class="tg ko">Non trovato sulla mappa: completa l'indirizzo nella lista</span></div><div class="ac"></div></li>`).join("")}</ol>` : '<p class="hint">Tutti i clienti sono nel giro.</p>';
+  }
+  $("#lp").innerHTML = `<div class="pz">
+    <div class="pz-h"><button class="btn sm" type="button" id="pz-back">← Lista e impostazioni</button><span><b>${tot} ${tot === 1 ? "visita" : "visite"} in ${PREV.seq.length} ${PREV.seq.length === 1 ? "giorno" : "giorni"}</b>${nF ? " · " + nF + " fuori" : ""}</span></div>
+    ${avv.length ? `<details class="pz-av"${PREV.avOpen ? " open" : ""}><summary>${avv.length} ${avv.length === 1 ? "cosa da controllare" : "cose da controllare"}</summary><ul>${avv.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
+    <div class="pz-tabs">${S.giorni.map((g, i) => tab(i, g)).join("")}${nF ? `<button type="button" class="pz-t f${gi < 0 ? " on" : ""}" data-pt="-1" style="--c:#8a8b92"><i></i><span><b>Fuori</b><small>${nF} ${nF === 1 ? "cliente" : "clienti"}</small></span></button>` : ""}</div>
+    ${corpo}
+    <p class="hint">Orari stimati: tempi in auto senza traffico più ${GEN.MARGINE} min a spostamento, ${o.durata} min a visita. Frecce ↑ ↓ per cambiare l'ordine, «Sposta…» per cambiare giorno: gli orari si ricalcolano subito. Nel giro salvato l'ora resta scritta solo sugli appuntamenti.</p>
+    <div class="pz-f"><button class="btn red" type="button" id="gen-apri">Apri nel pianificatore</button><button class="btn" type="button" id="pz-rigen">Genera di nuovo</button></div>
+  </div>`;
+  segnaposti(true);
+}
+function mostraPrev(){ if (PVIEW) proposta(); }
+function selezionaK(k, scorri){
+  if (!PREV) return; const g = giornoDiK(k);
+  PREV.gs = g >= 0 ? g : -1; PREV.vk = PREV.vk === k && !scorri ? null : k; proposta();
+  const el = $(`#lp li[data-pk="${k}"]`); if (el && scorri) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function spostaK(k, dove){
+  const da = giornoDiK(k);
+  if (da >= 0) PREV.seq[da].splice(PREV.seq[da].indexOf(k), 1); else PREV.fuori = PREV.fuori.filter(f => f.k !== k);
+  if (dove === "f") { PREV.fuori.push({ k, motivo: "tolto a mano dalla proposta" }); toast("Cliente tolto dal giro: lo ritrovi nella linguetta «Fuori»."); }
+  else { const j = +dove, ks = PREV.seq[j];
+    // si mette nel punto del giorno dove allunga meno il percorso
+    const T = (a, b) => a === b ? 0 : PREV.o.tempo(a, b), S = GEN.simula(PREV.o, PREV.seq, PREV.date), p = S.giorni[j].partenza;
+    let bi = ks.length, bc = Infinity;
+    for (let i = 0; i <= ks.length; i++) { const a = i ? ks[i - 1] : p, b = ks[i]; const c = T(a, k) + (b != null ? T(k, b) - T(a, b) : 0); if (c < bc) { bc = c; bi = i; } }
+    ks.splice(bi, 0, k); PREV.gs = j; toast("Spostato al giorno " + (j + 1) + " al posto " + (bi + 1) + ": usa le frecce se vuoi un altro ordine."); }
+  PREV.vk = k; PREV.toccato = true; ricalcola(); proposta();
+}
+$("#lp").addEventListener("change", e => {
+  const s = e.target.closest("[data-mv]"); if (!s || !PREV || s.value === "") return;
+  spostaK(+s.dataset.mv, s.value);
+});
+$("#lp").addEventListener("click", e => {
+  if (!PREV || !PVIEW) return;
+  const b = e.target.closest("button,li[data-pk]"); if (!b || e.target.closest("select")) return;
+  if (b.id === "pz-back") { PVIEW = false; pannelloL(); segnaposti(true); return; }
+  if (b.id === "pz-rigen") { PVIEW = false; pannelloL(); genera(); return; }
+  if (b.dataset.pt != null) { PREV.gs = +b.dataset.pt; PREV.vk = null; proposta(); return; }
+  if (b.id === "pz-rio") { PREV.seq[PREV.gs] = GEN.riordina(PREV.o, PREV.seq, PREV.date, PREV.gs); PREV.toccato = true; ricalcola(); proposta(); toast("Giorno " + (PREV.gs + 1) + " riordinato."); return; }
+  if (b.dataset.su || b.dataset.giu) { const k = +(b.dataset.su || b.dataset.giu), ks = PREV.seq[giornoDiK(k)], i = ks.indexOf(k), j = b.dataset.su ? i - 1 : i + 1;
+    if (j < 0 || j >= ks.length) return; [ks[i], ks[j]] = [ks[j], ks[i]]; PREV.vk = k; PREV.toccato = true; ricalcola(); proposta(); return; }
+  if (b.matches("li[data-pk]")) { selezionaK(+b.dataset.pk, false); const c = PREV.sel[+b.dataset.pk - 1]; if (c && c.pos && MAP) MAP.panTo(c.pos); }
+});
+$("#lp").addEventListener("toggle", e => { if (e.target.matches && e.target.matches(".pz-av")) PREV && (PREV.avOpen = e.target.open); }, true);
 function aGiro(){
-  if (!PREV || !PREV.r.giorni.length) return;
-  const { r, sel, part, opz } = PREV, hh = GEN.hhmm, nomeP = part.nome || opz.partenza;
-  const dal = r.giorni[0].iso, al = r.giorni[r.giorni.length - 1].iso;
+  if (!PREV) return;
+  const { S, sel, part, o } = PREV, hh = GEN.hhmm, nomeP = part.nome || o.partenza;
+  const pieni = S.giorni.filter(g => g.visite.length); if (!pieni.length) { toast("La proposta non ha visite.", true); return; }
+  const tardi = S.giorni.reduce((t, g) => t + g.visite.filter(v => v.ritardo > 0 || v.oltre).length, 0);
+  if (tardi && !confirm(tardi + (tardi === 1 ? " visita è" : " visite sono") + " in ritardo sull'appuntamento o dopo l'orario di fine. Aprire lo stesso nel pianificatore?")) return;
+  const dal = PREV.date[0], al = PREV.date[PREV.date.length - 1];
   const ok = new Set(CTX.utenti.filter(u => !u.admin && !u.tutti && u.nome !== CTX.nome).map(u => u.nome));
   const cond = [...new Set([...(L.condiviso || []), L.autore])].filter(n => ok.has(n));
+  const ultimoPieno = S.giorni.indexOf(pieni[pieni.length - 1]);
   const G = { id: "", titolo: L.titolo || "Nuovo giro", sottotitolo: "", dal, al, zona: L.zona || "", prima: "", condiviso: cond, autore: CTX.nome, creato: "", archiviato: false, _generato: true,
     giorni: giorniTra(dal, al).map(i => {
-      const gi = r.giorni.findIndex(g => g.iso === i); if (gi < 0) return { iso: i, percorso: "", notte: "", tappe: [] };
-      const g = r.giorni[gi], ult = gi === r.giorni.length - 1;
+      const gi = S.giorni.findIndex(g => g.iso === i); if (gi < 0 || !S.giorni[gi].visite.length) return { iso: i, percorso: "", notte: "", tappe: [] };
+      const g = S.giorni[gi], ult = gi === ultimoPieno;
       const tappe = g.visite.map(v => { const c = sel[v.k - 1], st = statoC(c);
         // appuntamento con fascia: nel giro resta la fascia (dalle… alle…); con l'ora precisa resta l'ora
         const fa = v.fisso && v.z != null;
         return { ora: v.fisso ? (fa ? hh(v.m) : hh(v.inizio)) : "", ora_a: fa ? hh(v.z) : "", azienda: c.azienda || "", indirizzo: c.indirizzo || "", telefono: c.telefono || "", referente: c.referente || "", orari: c.orari || "(da verificare)", note: [c.note || "", v.chiuso ? "ATTENZIONE: secondo Google a quest'ora di solito è chiuso" + (c.orari ? " (orari: " + c.orari + ")" : "") + "." : ""].filter(Boolean).join("\n"), portare: "",
           etichette: [st === "appuntamento" ? "appuntamento" : st === "contattare" ? "contattare" : "prospezione"].concat(v.chiuso || c.attenzione ? ["attenzione"] : []), pos: c.pos, place_id: c.place_id || "", maps: c.maps || "" }; });
-      const luoghi = []; [gi === 0 ? nomeP : citta(sel[g.partenza - 1].indirizzo), ...g.visite.map(v => citta(sel[v.k - 1].indirizzo))].forEach(x => { if (x && luoghi[luoghi.length - 1] !== x) luoghi.push(x); });
+      const luoghi = []; [gi === 0 || !g.partenza ? nomeP : citta(sel[g.partenza - 1].indirizzo), ...g.visite.map(v => citta(sel[v.k - 1].indirizzo))].forEach(x => { if (x && luoghi[luoghi.length - 1] !== x) luoghi.push(x); });
       if (ult && luoghi[luoghi.length - 1] !== nomeP) luoghi.push(nomeP);
-      return { iso: i, percorso: luoghi.join(" → ") + (ult ? " (rientro verso le " + hh(g.rientro.ora) + ")" : ""), notte: "", tappe };
+      return { iso: i, percorso: luoghi.join(" → ") + (ult && g.rientro ? " (rientro verso le " + hh(g.rientro.ora) + ")" : ""), notte: "", tappe };
     }) };
   GENERATO = G; dirty = false; location.hash = "pianifica";
 }
 
 /* ---------------- mappa Google (pianificatore e raccolta) ---------------- */
-let MAP = null, LIB = null, MK = [], RIS = [], TOKEN = null, SEL = null;
+let MAP = null, LIB = null, MK = [], LINEE = [], RIS = [], TOKEN = null, SEL = null;
 function caricaMaps(key){
   if (window.google && google.maps && google.maps.importLibrary) return Promise.resolve();
   if (caricaMaps.p) return caricaMaps.p;
@@ -2404,8 +2512,8 @@ async function mappa(){
   try {
     await caricaMaps(key);
     if (!MAP) {
-      const [{ Map }, mk, pl] = await Promise.all([google.maps.importLibrary("maps"), google.maps.importLibrary("marker"), google.maps.importLibrary("places")]);
-      LIB = { mk, pl };
+      const [{ Map, Polyline }, mk, pl] = await Promise.all([google.maps.importLibrary("maps"), google.maps.importLibrary("marker"), google.maps.importLibrary("places")]);
+      LIB = { mk, pl, Polyline };
       MAP = new Map($("#map"), { center: { lat: 44.4184, lng: 12.2035 }, zoom: 9, mapId: "DEMO_MAP_ID", mapTypeControl: false, streetViewControl: false, fullscreenControl: false, clickableIcons: true, gestureHandling: "greedy" });
       MAP.addListener("click", e => { if (e.placeId) { e.stop(); dettaglio(e.placeId); } });
     }
@@ -2423,7 +2531,7 @@ function pin(n, colore, bordo, att){ const w = document.createElement("div"); w.
 function adatta(pts){ if (!pts.length) return; if (pts.length === 1) { MAP.setCenter(pts[0]); MAP.setZoom(13); return; } const b = new google.maps.LatLngBounds(); pts.forEach(p => b.extend(p)); MAP.fitBounds(b, 60); }
 function segnaposti(centra){
   if (!MAP || !LIB) return;
-  MK.forEach(m => m.map = null); MK = [];
+  MK.forEach(m => m.map = null); MK = []; LINEE.forEach(l => l.setMap(null)); LINEE = [];
   if (MODE === "lista") return segnapostiL(centra);
   if (!P) return;
   const pts = [];
@@ -2437,18 +2545,45 @@ function segnaposti(centra){
 }
 function segnapostiL(centra){
   if (!L) return;
-  const pts = [], posto = new Map();
-  // numeri di seguito su tutti i giorni (1, 2, 3… come nella lista e nell'anteprima); il colore dice il giorno
-  let nn = 0; if (PREV) PREV.r.giorni.forEach((g, gi) => g.visite.forEach(v => posto.set(PREV.sel[v.k - 1], { gi, j: nn++ })));
+  if (PVIEW && PREV) return segnapostiP(centra);
+  const pts = [];
   L.clienti.forEach((c, i) => { if (!c.pos) return;
-    const p = posto.get(c), st = statoC(c), isApp = st === "appuntamento", isCt = st === "contattare";
-    const content = PREV ? (p ? pin(p.j + 1, COLG[p.gi % COLG.length], isApp ? "#22c55e" : isCt ? "#f97316" : "#1118", c.attenzione) : pin("×", "#8a8b92", "#5f6066", c.attenzione))
-      : pin(i + 1, isApp ? "#16a34a" : isCt ? "#f97316" : "#2563eb", isApp ? "#14532d" : isCt ? "#7c2d12" : "#1e3a8a", c.attenzione);
+    const st = statoC(c), isApp = st === "appuntamento", isCt = st === "contattare";
+    const content = pin(i + 1, isApp ? "#16a34a" : isCt ? "#f97316" : "#2563eb", isApp ? "#14532d" : isCt ? "#7c2d12" : "#1e3a8a", c.attenzione);
     if (isApp || isCt) content.firstChild.style.borderWidth = "3px";
-    const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: c.azienda + (isApp ? " · APPUNTAMENTO" : isCt ? " · PRENDERE APPUNTAMENTO" : "") + (c.attenzione ? " · ATTENZIONE: LEGGERE LA NOTA" : "") + (p ? " · " + dataBreve(PREV.r.giorni[p.gi].iso) : ""), content, zIndex: (p ? 10 : 2) + (isApp || isCt ? 2 : 0) });
+    const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: c.azienda + (isApp ? " · APPUNTAMENTO" : isCt ? " · PRENDERE APPUNTAMENTO" : "") + (c.attenzione ? " · ATTENZIONE: LEGGERE LA NOTA" : ""), content, zIndex: 2 + (isApp || isCt ? 2 : 0) });
     m.addListener("click", () => { LOPEN = i; pannelloL(); const el = $(`#lp .stp[data-i="${i}"]`); if (el) el.scrollIntoView({ block: "nearest" }); });
     MK.push(m); pts.push(c.pos); });
-  if (PREV && PREV.part) { MK.push(new LIB.mk.AdvancedMarkerElement({ map: MAP, position: PREV.part.pos, title: "Partenza: " + PREV.part.nome, content: pin("P", "#0c0c0d", "#000"), zIndex: 20 })); pts.push(PREV.part.pos); }
+  if (centra) adatta(pts);
+}
+// mappa della proposta: il giorno aperto a colori con i numeri e la linea del percorso; gli altri giorni puntini grigi
+function puntino(colore, att){ const d = document.createElement("div"); d.style.cssText = `width:12px;height:12px;border-radius:50%;background:${colore};border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer`; if (att) d.style.background = "#8a8b92"; return d; }
+function segnapostiP(centra){
+  const { S, sel, part, gs, fuori, vk } = PREV, pts = [];
+  const posK = k => sel[k - 1] && sel[k - 1].pos;
+  S.giorni.forEach((g, gi) => g.visite.forEach((v, j) => { const c = sel[v.k - 1]; if (!c.pos) return;
+    const att = gi === gs, st = statoC(c), col = COLG[gi % COLG.length];
+    const content = att ? pin(j + 1, col, vk === v.k ? "#111" : st === "appuntamento" ? "#22c55e" : st === "contattare" ? "#f97316" : "#fff", c.attenzione) : puntino("#9ca3af");
+    if (att && vk === v.k) content.style.transform = "scale(1.25)";
+    const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: (att ? (j + 1) + ". " : "Giorno " + (gi + 1) + ": ") + c.azienda, content, zIndex: att ? (vk === v.k ? 30 : 20) : 1 });
+    m.addListener("click", () => selezionaK(v.k, true));
+    MK.push(m); if (att) pts.push(c.pos); }));
+  fuori.forEach(f => { const c = sel[f.k - 1]; if (!c.pos) return;
+    const content = gs < 0 ? pin("×", "#8a8b92", vk === f.k ? "#111" : "#5f6066") : puntino("#9ca3af");
+    const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: "Fuori dal giro: " + c.azienda, content, zIndex: gs < 0 ? 20 : 1 });
+    m.addListener("click", () => selezionaK(f.k, true)); MK.push(m); if (gs < 0) pts.push(c.pos); });
+  if (part) { MK.push(new LIB.mk.AdvancedMarkerElement({ map: MAP, position: part.pos, title: "Partenza e rientro: " + (part.nome || ""), content: pin("P", "#0c0c0d", "#000"), zIndex: 25 })); }
+  // linea del percorso del giorno aperto: da dove si parte (casa o zona della notte) → visite → rientro o zona del giorno dopo
+  const g = gs >= 0 && S.giorni[gs];
+  if (g && g.visite.length && LIB.Polyline) {
+    const col = COLG[gs % COLG.length], via = g.visite.map(v => posK(v.k)).filter(Boolean);
+    const da = g.partenza ? posK(g.partenza) : part.pos, ultimo = !S.giorni.slice(gs + 1).some(x => x.visite.length);
+    const dopo = ultimo ? part.pos : posK(S.giorni.slice(gs + 1).find(x => x.visite.length).visite[0].k);
+    const freccia = { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 2.6, strokeColor: col, fillColor: col, fillOpacity: 1 };
+    LINEE.push(new LIB.Polyline({ map: MAP, path: [da, ...via], strokeColor: col, strokeOpacity: .9, strokeWeight: 4, icons: [{ icon: freccia, offset: "60px", repeat: "120px" }], zIndex: 5 }));
+    if (dopo) LINEE.push(new LIB.Polyline({ map: MAP, path: [via[via.length - 1], dopo], strokeOpacity: 0, icons: [{ icon: { path: "M 0,-1 0,1", strokeOpacity: .8, strokeColor: col, scale: 3 }, offset: "0", repeat: "14px" }], zIndex: 4 }));
+    if (gs === 0 || !g.partenza) pts.push(part.pos); else if (da) pts.push(da);
+  }
   if (centra) adatta(pts);
 }
 const indirizzoBreve = a => String(a || "").replace(/,\s*(Italia|Italy)$/i, "");
