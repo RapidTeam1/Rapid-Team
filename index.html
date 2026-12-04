@@ -1115,8 +1115,10 @@ async function speseVista(forza){
 }
 /* ---------- carburante e autostrada stimati dal percorso del giro ----------
    Per ogni giornata: partenza (Ravenna o hotel della sera prima) → visite FATTE nell'ordine del giro → hotel della sera o rientro.
-   Google (Routes API) dà i km e le istruzioni di guida: i tratti su autostrade «A…» danno i km di autostrada.
-   Benzina = km × consumo × prezzo al litro; autostrada = km di autostrada × pedaggio medio al km (IVA compresa). Sono stime. */
+   Google (Routes API) dà i km, le istruzioni di guida e, per ogni tratta, se ci sono pedaggi.
+   Km a pagamento = solo i tratti di tratte con pedaggio, su autostrade «A…» non gratuite, a velocità da autostrada
+   (non le strade per arrivarci). Benzina = km × consumo × prezzo; autostrada = km a pagamento × pedaggio medio. Sono stime. */
+const A_GRATIS = ["A2", "A19", "A29", "A90", "A91"]; // autostrade senza pedaggio
 const ESCLUSI_AUTO = ["g-20261130-varesotto"]; // Varesotto: costi già inseriti da Pietro, non toccare
 const wpDi = t => t && t.pos && isFinite(t.pos.lat) && isFinite(t.pos.lng) ? { location: { latLng: { latitude: t.pos.lat, longitude: t.pos.lng } } }
   : t && (t.indirizzo || t.ricerca) ? { address: String(t.indirizzo || t.ricerca).replace(/^da verificare:\s*/i, "") } : null;
@@ -1131,18 +1133,27 @@ function tappeViaggio(g){
   });
   return out;
 }
+// metri di un tratto da pagare: autostrada «A…» non gratuita, non uscite o indicazioni per arrivarci, velocità da autostrada
+function kmPagamento(st){
+  const tx = ((st.navigationInstruction || {}).instructions || ""), m = st.distanceMeters || 0, sec = parseFloat(st.staticDuration) || 0;
+  const A = (tx.match(/\bA\s?\d{1,2}\b/g) || []).map(x => x.replace(/\s/g, ""));
+  if (!A.length || A.every(a => A_GRATIS.includes(a)) || /\b(uscita|esci|indicazioni)\b/i.test(tx)) return 0;
+  if (m < 2000 || !sec || m / sec * 3.6 < 70) return 0;
+  return m;
+}
 async function kmPercorso(punti){
   const P = punti.filter((p, i) => i === 0 || JSON.stringify(p) !== JSON.stringify(punti[i - 1]));
   let m = 0, mA = 0;
   for (let k = 0; k < P.length - 1; k += 26) {
     const pz = P.slice(k, k + 27); if (pz.length < 2) break;
     const r = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", { method: "POST",
-      headers: { "Content-Type": "application/json", "X-Goog-Api-Key": CTX.config.gmaps_key, "X-Goog-FieldMask": "routes.distanceMeters,routes.legs.steps.distanceMeters,routes.legs.steps.navigationInstruction.instructions" },
-      body: JSON.stringify({ origin: pz[0], destination: pz[pz.length - 1], intermediates: pz.slice(1, -1), travelMode: "DRIVE", routingPreference: "TRAFFIC_UNAWARE", languageCode: "it", regionCode: "IT", units: "METRIC" }) });
+      headers: { "Content-Type": "application/json", "X-Goog-Api-Key": CTX.config.gmaps_key, "X-Goog-FieldMask": "routes.distanceMeters,routes.legs.travelAdvisory.tollInfo,routes.legs.steps.distanceMeters,routes.legs.steps.staticDuration,routes.legs.steps.navigationInstruction.instructions" },
+      body: JSON.stringify({ origin: pz[0], destination: pz[pz.length - 1], intermediates: pz.slice(1, -1), travelMode: "DRIVE", routingPreference: "TRAFFIC_UNAWARE", extraComputations: ["TOLLS"], languageCode: "it", regionCode: "IT", units: "METRIC" }) });
     if (!r.ok) { let x = ""; try { x = (await r.json()).error.message || ""; } catch(e) {} throw new Error(r.status === 403 ? "Google ha rifiutato il calcolo del percorso: la chiave deve permettere la Routes API." : "Percorso non calcolato (errore " + r.status + (x ? ": " + x : "") + ")."); }
     const R = ((await r.json()).routes || [])[0]; if (!R) throw new Error("Google non ha trovato un percorso per una delle giornate.");
     m += R.distanceMeters || 0;
-    for (const L of (R.legs || [])) for (const st of (L.steps || [])) { const tx = ((st.navigationInstruction || {}).instructions || ""); if (/\bA\s?\d{1,2}\b/.test(tx) && !/\b(uscita|esci)\b/i.test(tx)) mA += st.distanceMeters || 0; }
+    for (const L of (R.legs || [])) { if (!(L.travelAdvisory && L.travelAdvisory.tollInfo)) continue; // tratta senza pedaggi
+      for (const st of (L.steps || [])) mA += kmPagamento(st); }
   }
   return { km: m / 1000, kmA: mA / 1000 };
 }
@@ -1155,9 +1166,10 @@ async function calcolaViaggio(g, avanza){
     const lc = N(km * V.consumo / 100 * V.prezzo), rc = RT.scorpora(lc, RT.aliquote(CTX.config).benzina);
     out.push({ id: "s-auto-c-" + g.id + "-" + d.iso, giro: g.id, giroTitolo: g.titolo || "", giorno: d.iso, cat: "benzina", lordo: lc, aliquota: RT.aliquote(CTX.config).benzina, netto: rc.netto, iva: rc.iva, chi, quando: ora, stima: true, km: Math.round(km),
       nota: "Stima: " + Math.round(km) + " km × " + String(V.consumo).replace(".", ",") + " l/100 km × " + String(V.prezzo).replace(".", ",") + " €/l" });
-    if (kmA >= 1) { const la = N(kmA * V.tariffa), ra = RT.scorpora(la, RT.aliquote(CTX.config).autostrada);
+    const vera = (SPL || []).some(x => x.giro === g.id && x.giorno === d.iso && x.cat === "autostrada" && !x.stima); // importo vero già inserito
+    if (kmA >= 1 && !vera) { const la = N(kmA * V.tariffa), ra = RT.scorpora(la, RT.aliquote(CTX.config).autostrada);
       out.push({ id: "s-auto-a-" + g.id + "-" + d.iso, giro: g.id, giroTitolo: g.titolo || "", giorno: d.iso, cat: "autostrada", lordo: la, aliquota: RT.aliquote(CTX.config).autostrada, netto: ra.netto, iva: ra.iva, chi, quando: ora, stima: true, km: Math.round(kmA),
-        nota: "Stima: " + Math.round(kmA) + " km di autostrada × " + String(V.tariffa).replace(".", ",") + " €/km" }); }
+        nota: "Stima: " + Math.round(kmA) + " km a pagamento × " + String(V.tariffa).replace(".", ",") + " €/km" }); }
   }
   const vecchie = (SPL || []).filter(x => x.giro === g.id && /^s-auto-/.test(x.id)).map(x => x.id);
   await RT.salvaSpese(CTX, out, vecchie, "Carburante e autostrada stimati: " + (g.titolo || g.id) + " (" + CTX.nome + ")");
@@ -1172,7 +1184,7 @@ function pannelloViaggio(){
       <td>${ESCLUSI_AUTO.includes(g.id) ? '<span class="hint">Costi già inseriti a mano: non si tocca</span>' : A.length ? `${km} km: benzina <b>${E(c)} + IVA</b>${a ? `, autostrada <b>${E(a)} + IVA</b>` : ""}` : '<span class="hint">Da calcolare</span>'}</td>
       <td class="n">${ESCLUSI_AUTO.includes(g.id) ? "" : `<button class="btn sm${A.length ? "" : " red"}" type="button" data-calc="${esc(g.id)}">${A.length ? "Ricalcola" : "Calcola"}</button>`}</td></tr>`; };
   box.innerHTML = `<div class="ph"><h2>Carburante e autostrada (stima dal percorso)</h2></div>
-    <p class="hint">Per ogni giornata: partenza da ${esc(V.partenza)} (o dall'hotel della sera prima), le visite fatte nell'ordine del giro, l'hotel o il rientro. Benzina = km × consumo × prezzo; autostrada = km di autostrada × pedaggio medio. Se inserisci l'importo vero dell'autostrada (casello o Telepass) puoi cancellare la stima.</p>
+    <p class="hint">Per ogni giornata: partenza da ${esc(V.partenza)} (o dall'hotel della sera prima), le visite fatte nell'ordine del giro, l'hotel o il rientro. Benzina = km × consumo × prezzo. Autostrada = km sui tratti a pagamento × pedaggio medio: contano solo le tratte dove Google segnala pedaggi, senza le autostrade gratuite e le strade per arrivare al casello. Quando inserisci l'importo vero (casello o Telepass) la stima di quel giorno sparisce da sola.</p>
     <div class="spg2 spv3"><label class="cf2"><span>Prezzo benzina (€/l)</span><input class="in" id="vp" inputmode="decimal" value="${String(V.prezzo).replace(".", ",")}"></label>
       <label class="cf2"><span>Consumo Fiat Grande Punto (l/100 km)</span><input class="in" id="vc" inputmode="decimal" value="${String(V.consumo).replace(".", ",")}"></label>
       <label class="cf2"><span>Pedaggio medio (€ ogni 100 km, IVA compresa)</span><input class="in" id="vt" inputmode="decimal" value="${String(Math.round(V.tariffa * 10000) / 100).replace(".", ",")}"></label>

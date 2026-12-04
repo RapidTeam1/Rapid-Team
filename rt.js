@@ -554,7 +554,7 @@ window.RT = (() => {
   const CAT_SPESA = [["pranzo", "Pranzo"], ["cena", "Cena"], ["pernottamento", "Pernottamento"], ["benzina", "Benzina"], ["autostrada", "Autostrada"]];
   const ALIQUOTE = { pranzo: 10, cena: 10, pernottamento: 10, benzina: 22, autostrada: 22 };
   // carburante e pedaggi stimati dal percorso: prezzo benzina (€/l), consumo (l/100 km), pedaggio medio (€/km, IVA compresa), partenza e rientro
-  const VIAGGIO = { prezzo: 1.93, consumo: 6.5, tariffa: 0.09, partenza: "Via Fossombrone 2, Ravenna RA" };
+  const VIAGGIO = { prezzo: 1.93, consumo: 6.5, tariffa: 0.08, partenza: "Via Fossombrone 2, Ravenna RA" };
   const viaggio = cfg => Object.assign({}, VIAGGIO, (cfg && cfg.viaggio) || {});
   const aliquote = cfg => Object.assign({}, ALIQUOTE, (cfg && cfg.aliquote) || {});
   const cent = x => Math.round(x * 100) / 100;
@@ -564,7 +564,9 @@ window.RT = (() => {
   async function salvaSpesa(ctx, sp) {
     const dest = ctx.utenti.filter(u => u.admin || u.tutti || u.nome === sp.chi);
     const b = Object.assign({ id: sp.id }, await chiude(sp, dest));
-    await modifica(SPESE, ctx.tok, l => { l = Array.isArray(l) ? l : []; const i = l.findIndex(x => x.id === sp.id); if (i >= 0) l[i] = b; else l.push(b); return l; },
+    // importo vero dell'autostrada: toglie la stima dello stesso giorno dello stesso giro
+    const via = sp.cat === "autostrada" && !sp.stima && sp.giro ? "s-auto-a-" + sp.giro + "-" + sp.giorno : null;
+    await modifica(SPESE, ctx.tok, l => { l = (Array.isArray(l) ? l : []).filter(x => x.id !== via); const i = l.findIndex(x => x.id === sp.id); if (i >= 0) l[i] = b; else l.push(b); return l; },
       "Spesa " + sp.cat + " " + sp.giorno + " (" + ctx.nome + ")");
   }
   // più spese in un solo salvataggio (es. carburante e autostrada di tutto un giro); togli = id da cancellare prima
