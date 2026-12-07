@@ -2,7 +2,7 @@
  {
   "nome": "Susannah",
   "admin": false,
-  "tutti": false,
+  "tutti": true,
   "it": 600000,
   "salt": "sTsvyn3JXX/jp6zCcCFW1Q==",
   "iv": "NLAcJAaww/sX7iVM",
@@ -51,7 +51,7 @@
   "cambia": true
  },
  {
-  "nome": "Claudio","nocart":true,
+  "nome": "Claudio",
   "admin": true,
   "tutti": false,
   "it": 600000,
