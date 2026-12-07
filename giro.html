@@ -537,6 +537,55 @@ nav.days a.oggi.on{border-color:var(--ink)}
 .gl{border-radius:16px;background:var(--sur)}
 #off{background:#8a4b00}
 @media(max-width:620px){.day{border-radius:0;box-shadow:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.st.qui{border-radius:0}}
+/* ===================== Movimento v56 (07/12/2026) =====================
+   Solo CSS, niente librerie. Il movimento spiega cosa è successo: il bottone risponde al tocco, la spunta si disegna,
+   la scheda sale dal basso e ridiscende, la barra avanza. Momento principale: «visita fatta».
+   Con «riduci movimento» restano solo dissolvenze e cambi di colore. */
+:root{--es:cubic-bezier(.16,1,.3,1);--ein:cubic-bezier(.4,0,1,1)}
+/* risposta al tocco */
+.btn,.ghost,.esb,nav.days a,#gl button,.next .esq button{transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,transform .12s var(--es)}
+.btn:active:not(:disabled),.ghost:active,.esb:active,nav.days a:active,#gl button:active{transform:scale(.97)}
+.st{transition:background-color .24s ease-out}
+/* visita fatta: la casella si riempie e la spunta si disegna dal basso a sinistra verso l'alto */
+.ck{transition:background-color .18s ease-out,border-color .18s ease-out,transform .12s var(--es)}
+.ck:active{transform:scale(.92)}
+.ck::after{content:"";position:absolute;left:14px;top:6px;width:10px;height:20px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg);clip-path:inset(100% 100% 0 0);transition:clip-path .1s ease-in}
+.st.done .ck::after{clip-path:inset(0);transition:clip-path .28s var(--es) .06s}
+.st.tic .ck{animation:tic .36s var(--es)}
+@keyframes tic{0%{transform:scale(.86);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 45%,transparent)}100%{transform:none;box-shadow:0 0 0 12px transparent}}
+.st.tic .chi{animation:svela .3s ease-out .1s both}
+/* barre di avanzamento */
+.asta .acqua,.dbar i b{transition:width .5s var(--es)}
+.cnt{transition:background-color .3s ease-out,color .3s ease-out}
+/* prossima visita: quando cambia, il nuovo contenuto entra senza scatto */
+.next.cambia>*{animation:sale-poco .3s var(--es) both}
+@keyframes sale-poco{from{opacity:0;transform:translateY(6px)}}
+/* scheda Naviga: sale dal basso e ridiscende; finestre (Chiama, esito, spese): compaiono al centro */
+#sh,#cw{animation:velo .2s ease-out}
+#sh .sheet{animation:sale .34s var(--es)}
+#cw .call{animation:appare .24s var(--es)}
+#sh.esce,#cw.esce{animation:velo-via .2s var(--ein) forwards;pointer-events:none}
+#sh.esce .sheet{animation:scende .2s var(--ein) forwards}
+#cw.esce .call{animation:sparisce .15s var(--ein) forwards}
+@keyframes velo{from{background-color:transparent}}
+@keyframes velo-via{to{background-color:transparent}}
+@keyframes sale{from{transform:translateY(100%)}}
+@keyframes scende{to{transform:translateY(100%)}}
+@keyframes appare{from{opacity:0;transform:scale(.96)}}
+@keyframes sparisce{to{opacity:0;transform:scale(.98)}}
+@keyframes svela{from{opacity:0}}
+@keyframes sfuma{to{opacity:0}}
+@media(max-width:620px){.ck::after{left:12px;top:5px}}
+@media(prefers-reduced-motion:reduce){
+  .btn:active:not(:disabled),.ghost:active,.esb:active,nav.days a:active,#gl button:active,.ck:active{transform:none}
+  .ck::after,.st.done .ck::after{clip-path:none;opacity:0;transition:opacity .15s ease-out}
+  .st.done .ck::after{opacity:1}
+  .st.tic .ck{animation:none}
+  .asta .acqua,.dbar i b{transition:none}
+  .next.cambia>*{animation:svela .2s ease-out both}
+  #sh .sheet,#cw .call{animation:svela .15s ease-out}
+  #sh.esce .sheet,#cw.esce .call{animation:sfuma .12s ease-in forwards}
+}
 </style>
 </head>
 <body>
@@ -666,6 +715,17 @@ const wazeUrl = t => t.pos && isFinite(t.pos.lat) && isFinite(t.pos.lng) ? "http
 const telHref = n => "tel:" + String(n).replace(/[^\d+]/g, "");
 const telBello = n => { const d = String(n).replace(/[^\d+]/g, ""); return /^3\d{9}$/.test(d) ? d.replace(/^(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3") : String(n).trim(); };
 const inClaude = window.self !== window.top;
+/* ---------- movimento: uscita animata di scheda e finestre, ripresa di un'animazione ---------- */
+const RIDUCI = matchMedia("(prefers-reduced-motion: reduce)");
+function entra(el){ el.classList.remove("esce"); el.hidden = false; }
+function esci(el, dopo){
+  if (el.hidden) { if (dopo) dopo(); return; }
+  el.classList.add("esce");
+  setTimeout(() => { if (!el.classList.contains("esce")) return; el.classList.remove("esce"); el.hidden = true; if (dopo) dopo(); }, RIDUCI.matches ? 130 : 210);
+}
+function anima(el, cls, ms){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el["_t" + cls]); el["_t" + cls] = setTimeout(() => el.classList.remove(cls), ms); }
+// iPhone: senza un ascoltatore di tocco Safari non mostra lo stato :active dei bottoni
+document.addEventListener("touchstart", () => {}, { passive: true });
 function chiama(t){
   const cw = $("#cw");
   $("#cwc").innerHTML = `<div class="ic">${ICO.tel}</div><p>Chiama</p><h2 id="cwn">${esc(t.referente ? t.referente + " · " + t.azienda : t.azienda)}</h2>
@@ -676,7 +736,7 @@ function chiama(t){
     <div class="nm" id="cwnm" hidden><label>Chi sei? Il nome va nell'SMS e resta salvato su questo telefono.</label><div class="team">${TEAM.map(n => `<button class="btn gy" type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div></div>
     <div class="ln"><button class="btn gy" type="button" id="cwk">Copia numero</button><button class="btn gy" type="button" id="cwx">Annulla</button></div>
     ${inClaude ? "<small>Se la chiamata non parte, tieni premuto il numero oppure copialo.</small>" : ""}`;
-  cw.hidden = false; $("#cwg").focus();
+  entra(cw); $("#cwg").focus();
   const num = String(t.telefono).replace(/[^\d+]/g, "");
   const nome = () => ls.get("rt-nome", "");
   const smsHref = () => "sms:" + num + (/iPad|iPhone|iPod|Mac/.test(navigator.userAgent) ? "&" : "?") + "body=" + encodeURIComponent(`Sono ${nome()} della RAPID Antiallagamento, l'ho chiamata ma non ho ricevuto risposta: quando è libero sarebbe così gentile da richiamarmi? Grazie`);
@@ -688,7 +748,7 @@ function chiama(t){
   prep();
   cws.addEventListener("click", e => { if (!nome() || !$("#cwnm").hidden) { e.preventDefault(); $("#cwnm").hidden = false; } });
   $("#cwnm").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b) return; ls.set("rt-nome", b.dataset.n); prep(); location.href = smsHref(); });
-  const chiudi = () => { cw.hidden = true; document.removeEventListener("keydown", k); };
+  const chiudi = () => { esci(cw); document.removeEventListener("keydown", k); };
   const k = e => { if (e.key === "Escape") chiudi(); };
   document.addEventListener("keydown", k);
   $("#cwx").addEventListener("click", chiudi);
@@ -779,17 +839,18 @@ function giro(G, indietro){
   };
   const disegnaNext = () => {
     const nx = $("#nx"); if (!nx) return;
-    const p = prossima();
+    const p = prossima(), prima = nx.dataset.id || "";
     // ultima visita segnata da me oggi senza esito: la domanda compare qui, quando si torna nell'app (mai mentre si guida)
     const ult = tutte.filter(x => S[x.id] && CTX && S[x.id].da === CTX.nome && gm(S[x.id].quando) === gm(Date.now()) && !esSt(x.id)).sort((a, b) => String(S[b.id].quando).localeCompare(String(S[a.id].quando)))[0];
     const esq = ult ? `<p class="esq">Com'è andata da <b>${esc(ult.t.azienda)}</b>? <button type="button" data-a="esi" data-id="${ult.id}">Scrivi l'esito</button><button type="button" data-a="nox" data-id="${ult.id}">No, grazie</button></p>` : "";
-    if (!p) { nx.className = "next fine"; nx.innerHTML = `<p class="k"><b>Giro completato</b></p><h2 class="w">Tutte le ${tutte.length} visite sono fatte.</h2><p class="ad">Buon rientro. Per ricominciare da capo usa «Azzera spunte» in fondo alla pagina.</p>${esq}`; return; }
+    if (!p) { nx.className = "next fine"; nx.innerHTML = `<p class="k"><b>Giro completato</b></p><h2 class="w">Tutte le ${tutte.length} visite sono fatte.</h2><p class="ad">Buon rientro. Per ricominciare da capo usa «Azzera spunte» in fondo alla pagina.</p>${esq}`; nx.dataset.id = "fine"; if (prima && prima !== "fine") anima(nx, "cambia", 400); return; }
     const g = G.giorni[p.i], t = p.t;
     nx.className = "next" + classeSt(t); nx.dataset.id = p.id;
     nx.innerHTML = `<p class="k"><b>Prossima visita</b><span>${esc(g.nome)}${g.data ? " " + esc(g.data) : ""}${t.ora ? " · " + esc(oraTesto(t)) : ""}</span></p>
       <h2>${esc(t.azienda)}</h2>${(t.etichette||[]).length ? `<div class="tags">${tags(t)}</div>` : ""}
       ${indirizzo(t)}${referente(t)}
       <div class="acts"><button class="btn red" type="button" data-a="nav">${ICO.nav}Naviga</button>${t.telefono ? `<button class="btn gr" type="button" data-a="tel">${ICO.tel}Chiama</button>` : ""}</div><a class="lnk" href="#${p.id}">Vedi nella lista ↓</a>${esq}`;
+    if (prima && prima !== p.id) anima(nx, "cambia", 400);
   };
   const upd = () => {
     const n = Object.keys(S).filter(k => mappa[k]).length;
@@ -843,6 +904,7 @@ function giro(G, indietro){
     Object.keys(vec).forEach(id => { if (kOf[id] && !R[kOf[id]]) q.push({ k: kOf[id], v: true, da: CTX.nome, quando: ora }); });
     RT.coda.set(G.id, q); try { localStorage.removeItem(k); } catch(e) {} };
   const set = (id, v) => { if (!!S[id] === !!v) return; const q = RT.coda.get(G.id);
+    const li = document.getElementById(id); if (li && v) anima(li, "tic", 500);
     q.push({ k: kOf[id], v: !!v, da: CTX ? CTX.nome : "", quando: new Date().toISOString() }); RT.coda.set(G.id, q);
     disegnaSpunte(); clearTimeout(invio); invio = setTimeout(invia, 1200); };
   /* esiti: segnati su questo telefono («s» salvato, «x» saltato) per non chiedere due volte; le note vanno in coda e poi nel CRM */
@@ -920,7 +982,7 @@ function giro(G, indietro){
       <p class="spv" id="spv">Scegli la voce e scrivi il prezzo.</p>
       <label class="sl">Nota (facoltativa)<input id="spn" maxlength="120" placeholder="es. Trattoria da Mario, Bis Hotel"></label>
       <div class="l3"><button class="btn red" type="button" id="sps" disabled>Salva spesa</button><button class="btn gy" type="button" id="spa">Annulla</button></div>`;
-    cw.hidden = false;
+    entra(cw);
     const num = () => { const v = parseFloat(String($("#spl").value).replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return isFinite(v) && v > 0 ? Math.round(v * 100) / 100 : 0; };
     const prev = () => { const l = num(), ok = !!cat && l > 0; $("#sps").disabled = !ok;
       if (!cat) { $("#spv").textContent = "Scegli la voce e scrivi il prezzo."; return; }
@@ -928,7 +990,7 @@ function giro(G, indietro){
       const r = RT.scorpora(l, AL[cat]); $("#spv").innerHTML = `Si conta <b>${RT.euro(r.netto)} + IVA</b> (IVA ${AL[cat]}%: ${RT.euro(r.iva)}).`; };
     c.querySelectorAll("[data-c]").forEach(k => k.onclick = () => { cat = k.dataset.c; c.querySelectorAll("[data-c]").forEach(y => y.setAttribute("aria-pressed", y === k)); prev(); $("#spl").focus(); });
     $("#spl").oninput = prev;
-    const chiudi = () => { cw.hidden = true; c.classList.remove("esi"); };
+    const chiudi = () => { esci(cw, () => c.classList.remove("esi")); };
     $("#spa").onclick = chiudi; cw.onclick = e => { if (e.target === cw) chiudi(); };
     $("#sps").onclick = async () => { const l = num(); if (!cat || !l) return; const r = RT.scorpora(l, AL[cat]), bt = $("#sps");
       const sp = { id: "s-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), giro: G.id, giroTitolo: G.titolo || "", giorno: g.iso, cat, lordo: l, aliquota: AL[cat], netto: r.netto, iva: r.iva, nota: $("#spn").value.trim(), chi: CTX.nome, quando: new Date().toISOString() };
@@ -952,7 +1014,7 @@ function giro(G, indietro){
       <small>Va nella scheda del cliente nel CRM come nota «Viaggio ${esc(siglaMia())}»; se il cliente non c'è viene creato come «Potenziale». Le foto si cancellano dopo la trascrizione o da sole dopo ${RT.FOTO_GIORNI} giorni.${CTX.tok ? "" : " Il salvataggio non è attivo su questo telefono (manca la chiave GitHub)."}</small>
       <div class="trz" id="estz" hidden></div>
       <div class="l3"><button class="btn red" type="button" id="esk">Salva e chiudi</button><button class="btn gy" type="button" id="esx">Chiudi</button><button class="btn gy" type="button" id="esn">Non sono passato</button></div>`;
-    cw.hidden = false;
+    entra(cw);
     const ta = $("#est"), sv = $("#esv"), box = $("#esf"); ta.value = B.testo;
     const salvaB = () => { B.testo = ta.value; if (B.testo.trim() || B.foto.length) metti(BZ, nid, { testo: B.testo, foto: B.foto }); else metti(BZ, nid, null); };
     const foto = async () => {
@@ -993,7 +1055,7 @@ function giro(G, indietro){
         elimina: async f => { await RT.eliminaFoto(CTX, [f.id]); SALV = SALV.filter(x => x.id !== f.id); CLI_C = null; },
         chiusa: () => foto() });
     });
-    const chiudi = () => { clearTimeout(tB); cw.hidden = true; c.classList.remove("esi"); document.removeEventListener("keydown", k); disegnaSpunte(); setTimeout(caricaEsiti, 4000); };
+    const chiudi = () => { clearTimeout(tB); esci(cw, () => c.classList.remove("esi")); document.removeEventListener("keydown", k); disegnaSpunte(); setTimeout(caricaEsiti, 4000); };
     const k = e => { if (e.key === "Escape" && !document.getElementById("rt-vis")) { salvaB(); chiudi(); } };
     document.addEventListener("keydown", k);
     $("#esk").addEventListener("click", () => { salvaB(); const testo = ta.value.trim(), gia = esSt(id) === "s";
@@ -1090,6 +1152,10 @@ function giro(G, indietro){
   if (indietro) $("#back").addEventListener("click", () => { voce.stop(); indietro(); scrollTo(0,0); });
   // giorno attivo nelle schede in alto
   const nv = $("#nv"), links = nv ? [...nv.querySelectorAll("a")] : [];
+  // cambio giorno e «Vedi nella lista»: la pagina scorre fino al punto invece di saltare
+  if (!app._scorri) (app._scorri = true, app.addEventListener("click", e => { const a = e.target.closest('nav.days a, .next .lnk'); if (!a) return;
+    const el = document.getElementById(a.getAttribute("href").slice(1)); if (!el) return;
+    e.preventDefault(); el.scrollIntoView({ behavior: RIDUCI.matches ? "auto" : "smooth", block: "start" }); history.replaceState(null, "", a.getAttribute("href")); }));
   if ("IntersectionObserver" in window && links.length){
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ links.forEach(a => { const on = a.getAttribute("href") === "#" + e.target.id; a.classList.toggle("on", on);
       if (on) nv.scrollTo({ left: a.offsetLeft - (nv.clientWidth - a.offsetWidth) / 2, behavior: "smooth" }); }); } }), {rootMargin:"-90px 0px -60% 0px"});
@@ -1127,19 +1193,19 @@ function scheda(t, id, set, G){
       <button class="btn gy" type="button" id="cl">Chiudi</button>
     </div>
     ${voce.ok ? `<label class="sw"><input type="checkbox" id="va" ${auto ? "checked" : ""}> Leggi le note in automatico quando premo «Naviga»</label>` : ""}`;
-  const sh = $("#sh"); sh.hidden = false; $("#shc").scrollTop = 0;
+  const sh = $("#sh"); entra(sh); $("#shc").scrollTop = 0;
   const vx = $("#vx");
   const stato = on => { if (!vx) return; vx.classList.toggle("on", on); vx.querySelector("span").textContent = on ? "Ferma lettura" : "Ascolta note"; };
   const parla = () => { stato(true); voce.leggi(t, () => stato(false)); };
   if (vx) vx.addEventListener("click", () => { if (vx.classList.contains("on")) { voce.stop(); stato(false); } else parla(); });
   const va = $("#va"); if (va) va.addEventListener("change", () => ls.set("voce-auto", va.checked));
-  const chiudi = () => { voce.stop(); sh.hidden = true; document.removeEventListener("keydown", esc_); const b = document.querySelector(`#${id} .nav`); if (b) b.focus({preventScroll:true}); };
+  const chiudi = () => { voce.stop(); esci(sh); document.removeEventListener("keydown", esc_); const b = document.querySelector(`#${id} .nav`); if (b) b.focus({preventScroll:true}); };
   const esc_ = e => { if (e.key === "Escape") chiudi(); };
   document.addEventListener("keydown", esc_);
   $("#cl").addEventListener("click", chiudi);
   const tb = $("#shc .tel"); if (tb) tb.addEventListener("click", () => chiama(t));
   sh.onclick = e => { if (e.target === sh) chiudi(); };
-  $("#shc").querySelectorAll(".nv-go").forEach(a => a.addEventListener("click", () => { set(id, true); setTimeout(() => { sh.hidden = true; }, 300); }));
+  $("#shc").querySelectorAll(".nv-go").forEach(a => a.addEventListener("click", () => { set(id, true); setTimeout(() => esci(sh), 300); }));
   $("#wz").focus({preventScroll:true});
   if (auto && voce.ok) parla();
 }

@@ -857,6 +857,25 @@ details.inst,.acc{background:var(--bg);border:1px solid var(--line);border-radiu
 #toast.err{background:var(--att)}
 #off{background:#8a4b00}
 html.rt-dentro #lock{background:var(--pag)!important}
+/* ===================== Movimento v56 (07/12/2026) =====================
+   Solo CSS: i bottoni rispondono al tocco, finestre e avvisi compaiono senza scatto, il cambio di sezione è una breve dissolvenza
+   (solo opacità: uno spostamento romperebbe per un attimo gli elementi fissi dentro la sezione). Con «riduci movimento» restano le dissolvenze. */
+:root{--es:cubic-bezier(.16,1,.3,1)}
+.btn,.go,.ghost,.tabs button,.atabs button,.dtabs button{transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,transform .12s var(--es)}
+.btn:active:not(:disabled),.go:active,.ghost:active,.tabs button:active,.atabs button:active,.dtabs button:active{transform:scale(.97)}
+.mod,.imp{animation:velo .2s ease-out}
+.modc,.impc{animation:appare .26s var(--es)}
+#toast{animation:avviso .3s var(--es)}
+#v-home,#v-plan,#v-cart,#v-crm,#v-spese,#v-stat,#v-adm{animation:svela .18s ease-out}
+@keyframes velo{from{background-color:transparent}}
+@keyframes appare{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes avviso{from{opacity:0;transform:translate(-50%,12px)}}
+@keyframes svela{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .btn:active:not(:disabled),.go:active,.ghost:active,.tabs button:active,.atabs button:active,.dtabs button:active{transform:none}
+  .modc,.impc{animation:svela .15s ease-out}
+  #toast{animation:svela .15s ease-out}
+}
 </style>
 </head>
 <body>
@@ -1002,6 +1021,7 @@ const dt = s => { const [y,m,d] = String(s).split("-").map(Number); return new D
 const iso = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 let CTX = null, GIRI = [], LISTE = [], MODE = "giro";
 
+document.addEventListener("touchstart", () => {}, { passive: true }); // iPhone: serve per lo stato :active dei bottoni
 function toast(t, errore){ const x = $("#toast"); x.textContent = t; x.classList.toggle("err", !!errore); x.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => x.hidden = true, errore ? 9000 : 5000); }
 
 /* ---------------- stato del cliente (lista) e della visita (giro) ----------------
