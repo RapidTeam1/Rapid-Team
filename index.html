@@ -906,6 +906,32 @@ button.ed{background:var(--bg);font:inherit;font-size:13px;cursor:pointer}
 /* v67: niente frecce di scorrimento nella scheda del pallino (Google mette overflow:scroll) */
 #st-map .gm-style-iw-d{overflow:auto!important;scrollbar-width:thin}
 #st-map .gm-style-iw-d::-webkit-scrollbar-button{display:none}
+/* v68: riquadri della home sotto «Cartelle» */
+main.dash{grid-template-rows:auto 1fr}
+.hgrid{columns:2 290px;column-gap:20px}
+.hgrid>.panel{break-inside:avoid;margin:0 0 16px;display:block}
+.hgrid .panel{padding:16px 18px 12px}
+.hgrid .ph h2{display:flex;align-items:center;gap:8px}
+.hgrid .ph .cnt{font-size:12px;font-weight:600;color:var(--mut)}
+.hgrid .cnt.ct{color:var(--or);background:color-mix(in srgb,var(--or) 14%,transparent);padding:1px 9px;border-radius:999px}
+.hr{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.hr:first-of-type{border-top:0}
+a.hr:hover b{color:var(--red)}
+.hr .q{flex:none;width:78px;text-align:center;line-height:1.2}
+.hr .q b{display:block;font-size:13px}.hr .q span{font-size:12px;color:var(--mut)}
+.hr .x{flex:1;min-width:0}.hr .x b{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr .x span{display:block;font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr .tl{flex:none;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:4px 10px}
+.hr .tl:hover{background:var(--tint)}
+.hr.gb{display:block}.hr.gb .tp{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.hpl{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;background:var(--tint);color:var(--mut)}
+.hpl.c{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.hbar{display:block;height:6px;border-radius:3px;background:var(--tint);margin-top:7px;overflow:hidden}.hbar i{display:block;height:100%;background:var(--ok);border-radius:3px}
+.hsm{font-size:12px;color:var(--mut);margin-top:3px}
+.hvuoto{font-size:13.5px;color:var(--mut);padding:4px 0 8px;margin:0}
+.hpiu{background:none;border:0;padding:8px 0 4px;font:inherit;font-size:13px;font-weight:600;color:var(--red);cursor:pointer}
+.htot{font-size:26px;font-weight:700;margin:2px 0 2px;color:var(--ink)}.htot em{font-style:normal;font-size:13px;font-weight:500;color:var(--mut)}
+.hsp{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.hsp span{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -943,11 +969,14 @@ button.ed{background:var(--bg);font:inherit;font-size:13px;cursor:pointer}
     <ol class="passi"><li><span><b>Raccogli</b> i clienti sulla mappa</span></li><li><span><b>Genera giro</b>: ordine, giorni e orari</span></li><li><span><b>Sistema</b> e salva</span></li></ol></div>
     <div class="acts"><button type="button" id="raccogli">Raccogli clienti sulla mappa</button><button type="button" class="sec" id="importa">Importa clienti da Excel</button><button type="button" class="sec" id="nuovo">Ho già il giro: pianifica</button></div>
   </section>
-  <section class="panel d-g" id="cart-s">
+  <div class="d-g colonna">
+  <section class="panel" id="cart-s">
     <div class="ph"><h2>Cartelle</h2><a class="mini" href="#statistiche">Statistiche dei viaggi →</a></div>
     <div class="cgrid" id="cgrid"></div>
     <p class="note" id="nota"></p>
   </section>
+  <div class="hgrid" id="hgrid"></div>
+  </div>
   <div class="d-l colonna">
   <a class="panel stat-link crm-link" href="#crm"><b class="w">Clienti (CRM)</b><span>Schede clienti condivise con tutto il team: anagrafica, referenti, note, storico contatti e prossime azioni.</span><em id="crm-k">Apri l'anagrafica clienti →</em></a>
   <a class="panel stat-link spe-link" href="#spese"><b class="w">Spese di viaggio</b><span>Pranzi, cene, pernottamenti e benzina, contati senza IVA: per giro, persona e mese.</span><em>Apri le spese →</em></a>
@@ -1309,8 +1338,61 @@ function cruscotto(){
   $("#nota").textContent = (CTX.tutti ? "Entri in tutte le cartelle del team." : "Entri nella tua cartella e in quelle che un amministratore ha aperto per te; i giri e le liste che i colleghi ti condividono uno per uno sono in «Condivisi con me».")
     + " L'avanzamento delle visite («N di M fatte») è condiviso: lo vedono tutti quelli che vedono il giro.";
   disegnaCartelle(G); if (CART) testaCartella();
+  riquadriHome(G);
   const sk = $("#stat-k"); if (sk) { const fatti = baseStat().filter(g => stato(g) === "f").length; sk.textContent = fatti + (fatti === 1 ? " giro concluso" : " giri conclusi") + " · apri le statistiche →"; }
   if (location.protocol === "https:" && navigator.onLine !== false) { try { fetch("giro.html", {cache:"no-cache"}).catch(() => {}); } catch(e) {} }
+}
+/* ---------- home: riquadri sotto «Cartelle» (v68) ----------
+   Mostrano solo i giri e le liste «tuoi»: per te (o creati da te senza «per») e quelli condivisi con te.
+   Le spese: chi vede tutto (admin / «vede tutti») vede il totale del team e la sua parte; gli altri solo le proprie. */
+const HX = { tutti: false, spese: null };
+function riquadriHome(G){
+  const box = $("#hgrid"); if (!box) return;
+  const mioG = g => mio(g) || g.autore === CTX.nome || (g.condiviso || []).includes(CTX.nome);
+  const mioL = l => l.autore === CTX.nome || (l.condiviso || []).includes(CTX.nome);
+  const att = G.filter(g => g._s !== "f" && mioG(g)).sort((a, b) => String(a.dal).localeCompare(String(b.dal)));
+  const LM = LISTE.filter(l => !l.archiviato && mioL(l));
+  const oggi = iso(d0), fra7 = iso(new Date(d0.getTime() + 7 * 864e5));
+  const qG = s => { const d = dt(s), n = gg(d0, d); return n === 0 ? "Oggi" : n === 1 ? "Domani" : cap(GIORNI[d.getDay()]).slice(0, 3) + " " + d.getDate(); };
+  const oraT = (a, b) => a ? a + (b ? "–" + b : "") : "";
+  const sp = g => { try { return RT.applica((SPUNTE || {})[g.id], RT.coda.get(g.id)) || {}; } catch(e) { return {}; } };
+  // appuntamenti dei prossimi 7 giorni (giri e liste), esclusi quelli già fatti
+  const AP = [], CT = [];
+  for (const g of att) { const S = sp(g);
+    (g.giorni || []).forEach((d, di) => (d.tappe || []).forEach((t, j) => { if (!RT.visita(t) || S[RT.chiaveVisita(t)]) return; const et = t.etichette || [];
+      const giorno = d.iso || g.dal, dove = luogo(t).citta;
+      if (et.includes("appuntamento") && giorno >= oggi && giorno <= fra7) AP.push({ giorno, ora: t.ora || "", q: qG(giorno), o: oraT(t.ora, t.ora_a), az: t.azienda, sub: dove + " · " + g.titolo, href: link(g) + "#g" + (di + 1) + "s" + (j + 1) });
+      if (et.includes("contattare")) CT.push({ az: t.azienda, sub: dove + " · " + g.titolo, tel: t.telefono || "", href: link(g) + "#g" + (di + 1) + "s" + (j + 1) }); })); }
+  for (const l of LM) for (const c of (l.clienti || [])) { const st = statoC(c), dove = luogo(c).citta, href = "#raccogli/" + encodeURIComponent(l.id);
+    if (st === "appuntamento" && c.app_data && c.app_data >= oggi && c.app_data <= fra7) AP.push({ giorno: c.app_data, ora: c.app_ora || "", q: qG(c.app_data), o: oraT(c.app_ora, c.app_ora_a), az: c.azienda, sub: dove + " · lista " + l.titolo, href });
+    if (st === "contattare") CT.push({ az: c.azienda, sub: dove + " · lista " + l.titolo, tel: c.telefono || "", href }); }
+  AP.sort((a, b) => a.giorno.localeCompare(b.giorno) || a.ora.localeCompare(b.ora));
+  const NMAX = 5, cv = HX.tutti ? CT : CT.slice(0, NMAX);
+  const pAp = `<section class="panel"><div class="ph"><h2>Prossimi appuntamenti</h2><span class="cnt">7 giorni</span></div>
+    ${AP.length ? AP.slice(0, 8).map(a => `<a class="hr" href="${esc(a.href)}"><span class="q"><b>${esc(a.q)}</b><span>${esc(a.o || "—")}</span></span><span class="x"><b>${esc(a.az)}</b><span>${esc(a.sub)}</span></span></a>`).join("")
+      + (AP.length > 8 ? `<p class="hsm">… e altri ${AP.length - 8}</p>` : "") : '<p class="hvuoto">Nessun appuntamento nei prossimi 7 giorni.</p>'}</section>`;
+  const pCt = `<section class="panel"><div class="ph"><h2>Clienti da contattare</h2>${CT.length ? `<span class="cnt ct">${CT.length}</span>` : ""}</div>
+    ${CT.length ? cv.map(c => `<div class="hr"><a class="x" href="${esc(c.href)}" style="text-decoration:none;color:inherit"><b>${esc(c.az)}</b><span>${esc(c.sub)}</span></a>${c.tel ? `<a class="tl" href="tel:${esc(String(c.tel).replace(/[^\d+]/g, ""))}">Chiama</a>` : ""}</div>`).join("")
+      + (CT.length > NMAX ? `<button class="hpiu" type="button" id="hx-piu">${HX.tutti ? "Mostra meno" : "Vedi tutti e " + CT.length + " →"}</button>` : "")
+      : '<p class="hvuoto">Nessun cliente da contattare per l’appuntamento.</p>'}</section>`;
+  const pGi = `<section class="panel"><div class="ph"><h2>Giri in corso</h2>${att.length ? `<span class="cnt">${att.length}</span>` : ""}</div>
+    ${att.length ? att.slice(0, 4).map(g => { const tot = tappe(g).length, f = Math.min(fatte(g), tot), pc = tot ? Math.round(f / tot * 100) : 0, n = gg(d0, dt(g.dal));
+      const et = g._s === "c" ? "in corso" : n === 1 ? "domani" : "tra " + n + " giorni", chi = (g.per || []).length ? g.per.join(", ") : g.autore || "";
+      return `<a class="hr gb" href="${esc(link(g))}"><span class="tp"><b style="font-size:14px">${esc(g.titolo)}</b><span class="hpl${g._s === "c" ? " c" : ""}">${esc(et)}</span></span>
+        <span class="hsm" style="display:block">${esc(periodo(g))}${chi ? " · " + esc(chi) : ""}</span><span class="hbar"><i style="width:${pc}%"></i></span><span class="hsm" style="display:block">${f} di ${tot} ${tot === 1 ? "visita fatta" : "visite fatte"}</span></a>`; }).join("")
+      + (att.length > 4 ? `<p class="hsm">… e altri ${att.length - 4}</p>` : "") : '<p class="hvuoto">Nessun giro in corso o in programma.</p><a class="mini" href="#raccogli">Organizza un giro →</a>'}</section>`;
+  // spese del mese corrente
+  const mese = oggi.slice(0, 7), E = RT.euro, NC = Object.fromEntries(RT.CAT_SPESA), team = CTX.admin || CTX.tutti;
+  let pSp = `<section class="panel"><div class="ph"><h2>Spese di ${MESI_L[d0.getMonth()]}</h2><span class="cnt">senza IVA</span></div>`;
+  if (!SPL) pSp += '<p class="hvuoto">Carico le spese…</p>';
+  else { const A = SPL.filter(x => String(x.giorno).startsWith(mese) && (team || x.chi === CTX.nome)), som = B => B.reduce((n, x) => n + (Number(x.netto) || 0), 0), tot = som(A), mie = som(A.filter(x => x.chi === CTX.nome));
+    pSp += A.length ? `<div class="htot">${E(tot)} <em>+ IVA</em></div>${team ? `<p class="hsm" style="margin:0 0 8px">${A.some(x => x.chi !== CTX.nome) ? "tutto il team · di cui tue " + E(mie) : "solo tue"}</p>` : '<p class="hsm" style="margin:0 0 8px">le tue spese</p>'}
+      ${RT.CAT_SPESA.map(([k]) => [k, som(A.filter(x => x.cat === k))]).filter(r => r[1]).map(([k, v]) => `<div class="hsp"><span>${esc(NC[k])}</span><b>${E(v)}</b></div>`).join("")}`
+      : `<p class="hvuoto">Nessuna spesa a ${MESI_L[d0.getMonth()]}.</p>`; }
+  pSp += '<a class="mini" href="#spese" style="display:inline-block;margin-top:8px">Apri le spese →</a></section>';
+  box.innerHTML = pAp + pCt + pGi + pSp;
+  const b = $("#hx-piu"); if (b) b.onclick = () => { HX.tutti = !HX.tutti; riquadriHome(G); };
+  if (!SPL && !HX.spese) HX.spese = RT.spese(CTX).then(L => { SPL = L; if (!$("#hgrid").closest("[hidden]")) riquadriHome(G); }).catch(() => { const q = $("#hgrid .panel:last-child .hvuoto"); if (q) q.textContent = "Spese non disponibili in questo momento."; }).finally(() => { HX.spese = null; });
 }
 /* ---------------- statistiche dei viaggi ----------------
    Dai giri visibili: dove siamo andati e quante volte (viaggi = giri distinti, giorni = giornate di giro distinte), per regione, provincia e città.
