@@ -1576,7 +1576,7 @@ function calcolaStat(){
   const G = baseStat().filter(g => (F.prog || String(g.dal) <= oggi) && (!F.chi || RT.cartelleDi(g).includes(F.chi))
     && (!F.anno || (F.anno === "12" ? String(g.al || g.dal) >= iso(unAnno) : String(g.dal).startsWith(F.anno))));
   const agg = () => ({ giri: new Set(), giorni: new Set(), visite: 0, fatte: 0, mancate: 0, clienti: new Set(), ultima: "", extra: "", pos: [] });
-  const R = {}, P = {}, C = {}, U = {}, M = {}, V = [], NV = [], tot = agg();
+  const R = {}, P = {}, C = {}, U = {}, M = {}, V = [], NV = [], PT = [], tot = agg();
   const add = (Mp, k, g, d, t, st, extra) => { const x = Mp[k] || (Mp[k] = agg()); x.giri.add(g.id); x.giorni.add(g.id + d); x.visite++;
     if (st === "f") x.fatte++; else if (st === "m") x.mancate++;
     x.clienti.add(String(t.azienda || "").trim().toLowerCase()); const di = String(d).slice(0, 10); if (di > x.ultima) x.ultima = di; if (extra) x.extra = extra; if (t.pos) x.pos.push(t.pos); };
@@ -1587,7 +1587,7 @@ function calcolaStat(){
       const kc = L.citta + (L.prov ? " (" + L.prov + ")" : L.paese !== "Italia" ? " (" + L.paese + ")" : "");
       add(R, L.reg, g, dd, t, st); add(P, L.prov ? L.provNome + " (" + L.prov + ")" : L.provNome, g, dd, t, st, L.reg); add(C, kc, g, dd, t, st, L.reg);
       RT.cartelleDi(g).forEach(n => add(U, n, g, dd, t, st)); add(M, String(giorno).slice(0, 7), g, dd, t, st);
-      add({ x: tot }, "x", g, dd, t, st); regs.add(L.reg); if (L.prov) provs.add(L.prov); nv++; if (f) nf++; if (st === "m") { nm++; NV.push({ g, d: giorno, t, citta: kc }); } }));
+      add({ x: tot }, "x", g, dd, t, st); regs.add(L.reg); if (L.prov) provs.add(L.prov); if (t.pos && isFinite(t.pos.lat) && isFinite(t.pos.lng)) PT.push({ lat: +t.pos.lat, lng: +t.pos.lng, az: t.azienda || "—", citta: kc, d: giorno, g, st }); nv++; if (f) nf++; if (st === "m") { nm++; NV.push({ g, d: giorno, t, citta: kc }); } }));
     const fine = String(g.al || g.dal) < oggi, inizio = String(g.dal) <= oggi;
     V.push({ g, regs: [...regs].join(", "), provs: [...provs].join(", "), nv, nf, nm, gg: (g.giorni || []).length,
       esito: !inizio ? ["p", "In programma"] : !fine ? ["c", "In corso"] : nm ? ["x", "Incompleto"] : ["ok", "Completato"] });
@@ -1600,7 +1600,7 @@ function calcolaStat(){
   const rR = righe(R), rP = righe(P), rC = righe(C), rU = righe(U);
   const T = { giri: tot.giri.size, giorni: tot.giorni.size, visite: tot.visite, fatte: tot.fatte, mancate: tot.mancate, clienti: tot.clienti.size, pc: pc(tot) };
   V.sort((a, b) => String(b.g.dal).localeCompare(String(a.g.dal))); NV.sort((a, b) => String(b.d).localeCompare(String(a.d)));
-  STATDATI = { rR, rP, rC, rU, V, NV };
+  STATDATI = { rR, rP, rC, rU, V, NV, PT };
   // barra a tre colori: fatte (verde), non visitate (rosso), ancora da fare (grigio)
   const barra = r => { const tot = Math.max(1, r.visite), daf = r.visite - r.fatte - r.mancate;
     return `<span class="sbar" title="${r.fatte} fatte · ${r.mancate} non visitate · ${daf} da fare"><i class="f" style="width:${r.fatte / tot * 100}%"></i><i class="m" style="width:${r.mancate / tot * 100}%"></i><i class="d" style="width:${daf / tot * 100}%"></i></span>`; };
@@ -1627,7 +1627,7 @@ function calcolaStat(){
     <div class="tw"><table class="tb"><thead><tr><th>${nome}</th><th class="n">Viaggi</th><th></th><th class="n">Giorni</th><th class="n">Visite</th><th>Fatte · non visitate · da fare</th><th class="n">% fatte</th><th>Ultima volta</th></tr></thead><tbody>
     ${rv.map((r, i) => `<tr${i >= 25 ? ' class="xtra" hidden' : ""}><td><b>${esc(r.k)}</b>${F.tab !== "reg" && r.extra ? `<small>${esc(r.extra)}</small>` : ""}</td><td class="n"><b>${r.giri}</b></td><td class="bar"><i style="width:${Math.round(r.giri / top * 100)}%"></i></td><td class="n">${r.giorni}</td><td class="n">${r.visite}</td><td>${barra(r)}<small>${r.fatte} · <span class="${r.mancate ? "ko" : ""}">${r.mancate}</span> · ${r.visite - r.fatte - r.mancate}</small></td><td class="n">${pcTxt(r.pc)}</td><td class="nw">${esc(dataIt(r.ultima))}</td></tr>`).join("") || '<tr><td colspan="8" class="hint">Nessun dato.</td></tr>'}
     </tbody></table></div>${rv.length > 25 ? `<button class="btn sm more" type="button" data-more="1">Mostra tutte (${rv.length})</button>` : ""}
-    ${CTX.config.gmaps_key ? `<div class="pfoot"><button class="btn sm" type="button" id="st-map-b">${STATMAPON ? "Chiudi la mappa" : "Mostra sulla mappa"}</button><span class="hint">Cerchi grandi = più visite; verde = tutto fatto, arancione = qualcosa non visitato, grigio = ancora da fare. Aprire la mappa conta come un caricamento Google.</span></div><div id="st-map" class="smap"${STATMAPON ? "" : " hidden"}></div>` : ""}</section>`;
+    ${CTX.config.gmaps_key ? `<div class="pfoot"><button class="btn sm" type="button" id="st-map-b">${STATMAPON ? "Chiudi la mappa" : "Mostra sulla mappa"}</button><span class="hint">Ogni pallino è una visita; il numero raggruppa le visite vicine (tocca per avvicinarti). Verde = fatta, arancione = non visitata, grigio = da fare. Aprire la mappa conta come un caricamento Google.</span></div><div id="st-map" class="smap"${STATMAPON ? "" : " hidden"}></div>` : ""}</section>`;
   // non visitati
   const nonv = `<section class="panel"><div class="ph"><h2>Clienti non visitati (${NV.length})</h2>${NV.length ? '<a class="mini" href="#" data-csv="nv">Scarica per Excel</a>' : ""}</div>
     ${NV.length ? `<p class="hint" style="margin:0 0 8px">Visite di giorni già passati rimaste senza spunta verde: o non sono state fatte, o qualcuno ha dimenticato di segnarle.</p><ul class="nvl">${NV.map((x, i) => `<li${i >= 15 ? ' class="xtra" hidden' : ""}><span class="dot"></span><div><b>${esc(x.t.azienda || "—")}</b><span>${esc(x.citta)} · ${esc(dataIt(x.d))} · <a href="${esc(link(x.g))}">${esc(x.g.titolo)}</a> · ${esc(RT.cartelleDi(x.g).join(", "))}</span></div></li>`).join("")}</ul>${NV.length > 15 ? `<button class="btn sm more" type="button" data-more="1">Mostra tutti (${NV.length})</button>` : ""}`
@@ -1661,25 +1661,46 @@ function scaricaStat(k){
   const blob = new Blob(["﻿" + rows.map(r => r.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
   const u = URL.createObjectURL(blob), l = document.createElement("a"); l.href = u; l.download = "statistiche-" + k + "-" + iso(d0) + ".csv"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
 }
-// mappa delle città: un cerchio per città (posizione media delle sue visite), grande quanto le visite
+// mappa delle visite: un pallino per visita; le visite vicine sullo schermo si raggruppano in un pallino con il numero
+// (si ricalcola a ogni cambio di zoom; toccando un gruppo si avvicina, all'ultimo livello si apre l'elenco)
+const COL_ST = { f: "#16a34a", m: "#ea580c", d: "#8a8b92" };
 async function mappaStat(){
   const box = $("#st-map"); if (!box || !STATDATI) return;
   box.hidden = false;
   try {
     await caricaMaps(CTX.config.gmaps_key);
-    const { Map, Circle } = await google.maps.importLibrary("maps");
-    if (!STATMAP || STATMAP.getDiv() !== box) STATMAP = new Map(box, { center: { lat: 43.5, lng: 12 }, zoom: 6, mapTypeControl: false, streetViewControl: false, fullscreenControl: true, gestureHandling: "cooperative" });
-    (STATMAP._c || []).forEach(c => c.setMap(null)); STATMAP._c = [];
-    const b = new google.maps.LatLngBounds(), max = Math.max(1, ...STATDATI.rC.map(r => r.visite));
-    for (const r of STATDATI.rC) { if (!r.pos.length) continue;
-      const c = { lat: r.pos.reduce((s, p) => s + p.lat, 0) / r.pos.length, lng: r.pos.reduce((s, p) => s + p.lng, 0) / r.pos.length };
-      const col = r.mancate ? "#ea580c" : r.fatte ? "#16a34a" : "#8a8b92";
-      const k = new Circle({ map: STATMAP, center: c, radius: 2500 + 14000 * Math.sqrt(r.visite / max), strokeColor: col, strokeWeight: 1.5, fillColor: col, fillOpacity: .35 });
-      const iw = new google.maps.InfoWindow({ content: `<b>${esc(r.k)}</b><br>${r.giri} viaggi · ${r.visite} visite<br>${r.fatte} fatte · ${r.mancate} non visitate`, position: c });
-      k.addListener("click", () => iw.open({ map: STATMAP })); STATMAP._c.push(k); b.extend(c); }
+    const { Map } = await google.maps.importLibrary("maps");
+    if (!STATMAP || STATMAP.getDiv() !== box) { STATMAP = new Map(box, { center: { lat: 43.5, lng: 12 }, zoom: 6, mapTypeControl: false, streetViewControl: false, fullscreenControl: true, gestureHandling: "cooperative", clickableIcons: false });
+      STATMAP._iw = new google.maps.InfoWindow(); STATMAP.addListener("idle", () => puntiStat(false)); }
+    STATMAP._pt = STATDATI.PT; puntiStat(true);
+    const b = new google.maps.LatLngBounds(); STATDATI.PT.forEach(p => b.extend(p));
     if (!b.isEmpty()) STATMAP.fitBounds(b, 40);
     const bt = $("#st-map-b"); if (bt) bt.textContent = "Chiudi la mappa";
   } catch(e) { box.innerHTML = '<p class="hint" style="padding:16px">La mappa non si carica (rete o limite giornaliero Google raggiunto).</p>'; }
+}
+function puntiStat(forza){
+  const m = STATMAP; if (!m || !m._pt || !window.google) return;
+  const z = m.getZoom(); if (z == null || (!forza && m._z === z)) return; m._z = z;
+  (m._mk || []).forEach(k => k.setMap(null)); m._mk = [];
+  const sc = 256 * Math.pow(2, z), CELLA = 46, G = new Map();
+  for (const p of m._pt) { const si = Math.sin(p.lat * Math.PI / 180), x = (p.lng + 180) / 360 * sc, y = (.5 - Math.log((1 + si) / (1 - si)) / (4 * Math.PI)) * sc;
+    const k = Math.floor(x / CELLA) + ":" + Math.floor(y / CELLA); (G.get(k) || G.set(k, []).get(k)).push(p); }
+  const dataIt = s => { const d = dt(String(s).slice(0, 10)); return isNaN(d) ? "" : d.getDate() + " " + MESI[d.getMonth()] + " " + d.getFullYear(); };
+  const esito = { f: "fatta", m: "non visitata", d: "da fare" };
+  const riga = p => `<div style="margin:4px 0"><b>${esc(p.az)}</b><br><span style="color:${COL_ST[p.st]}">●</span> ${esito[p.st]} · ${esc(dataIt(p.d))}<br><span style="color:#666">${esc(p.citta)} · ${esc(p.g.titolo || "")}</span></div>`;
+  for (const A of G.values()) {
+    const c = { lat: A.reduce((s, p) => s + p.lat, 0) / A.length, lng: A.reduce((s, p) => s + p.lng, 0) / A.length }, n = A.length;
+    const st = A.some(p => p.st === "m") ? "m" : A.some(p => p.st === "f") ? "f" : "d";
+    const k = new google.maps.Marker({ map: m, position: c, zIndex: n, title: n === 1 ? A[0].az : n + " visite",
+      icon: { path: google.maps.SymbolPath.CIRCLE, scale: n === 1 ? 6 : Math.min(20, 11 + Math.sqrt(n) * 1.6), fillColor: COL_ST[st], fillOpacity: n === 1 ? 1 : .92, strokeColor: "#fff", strokeWeight: 2 },
+      label: n === 1 ? null : { text: String(n), color: "#fff", fontSize: "12px", fontWeight: "700" } });
+    k.addListener("click", () => {
+      const b = new google.maps.LatLngBounds(); A.forEach(p => b.extend(p));
+      const stesso = b.getNorthEast().equals(b.getSouthWest());
+      if (n > 1 && !stesso && z < 16) { m.fitBounds(b, 60); return; }
+      m._iw.setContent(`<div style="max-height:240px;overflow:auto;font:13px/1.35 system-ui,sans-serif">${n > 1 ? `<b>${n} visite</b>` : ""}${A.slice().sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 30).map(riga).join("")}</div>`);
+      m._iw.setPosition(c); m._iw.open({ map: m }); });
+    m._mk.push(k); }
 }
 /* ---------------- CRM: anagrafica clienti condivisa con tutto il team ----------------
    Stile «AS400»: elenco denso a sinistra, scheda corta a destra, tutto da tastiera
