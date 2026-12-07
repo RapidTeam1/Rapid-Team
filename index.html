@@ -876,6 +876,11 @@ html.rt-dentro #lock{background:var(--pag)!important}
   .modc,.impc{animation:svela .15s ease-out}
   #toast{animation:svela .15s ease-out}
 }
+/* v58: bottone «Elimina» nelle righe di giri e liste */
+button.ed{background:var(--bg);font:inherit;font-size:13px;cursor:pointer}
+.ed.del{color:var(--att);border-color:color-mix(in srgb,var(--att) 40%,transparent)}
+.ed.del:hover{background:color-mix(in srgb,var(--att) 8%,var(--bg))}
+.ed.del:disabled{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
@@ -1212,6 +1217,19 @@ const chiGiro = g => { const p = (g.per || []).length ? "per " + (g.per.includes
 // dal giro, «indietro» riporta alla cartella da cui lo si è aperto (se aperto da una cartella)
 const link = g => "giro.html?id=" + encodeURIComponent(g.id) + (location.hash.startsWith("#cartella/") ? "&da=" + encodeURIComponent(location.hash.slice(1)) : "");
 let filtro = "tutti";
+// «Elimina» nelle righe di giri e liste (solo per chi li ha creati e per gli amministratori)
+async function eliminaDaRiga(b){
+  const giro = b.dataset.del === "g", id = b.dataset.id, x = (giro ? GIRI : LISTE).find(y => y.id === id); if (!x || !puoGestire(x)) return;
+  const n = giro ? tappe(x).length : (x.clienti || []).length;
+  if (!confirm(giro ? "Eliminare definitivamente il giro «" + x.titolo + "» (" + n + (n === 1 ? " visita" : " visite") + ")?\n\nSi cancella per tutti, insieme alle visite segnate come fatte. Le spese e gli esiti già salvati nel CRM restano."
+    : "Eliminare definitivamente la lista «" + x.titolo + "» (" + n + (n === 1 ? " cliente" : " clienti") + ")?\n\nSi cancella per tutti. I giri già creati da questa lista restano.")) return;
+  b.disabled = true; b.textContent = "Elimino…";
+  try { if (giro) { await RT.eliminaGiro(CTX, x.id, x.titolo); GIRI = GIRI.filter(y => y.id !== id); }
+    else { await RT.eliminaLista(CTX, x.id, x.titolo); LISTE = LISTE.filter(y => y.id !== id); }
+    toast((giro ? "Giro «" : "Lista «") + x.titolo + "» eliminat" + (giro ? "o." : "a.")); cruscotto(); }
+  catch(e) { b.disabled = false; b.textContent = "Elimina"; toast(e.message || "Eliminazione non riuscita.", true); }
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-del]"); if (b && !b.disabled) eliminaDaRiga(b); });
 function cruscotto(){
   const G = GIRI.filter(g => !g.archiviato);
   G.forEach(g => g._s = stato(g));
@@ -1243,7 +1261,7 @@ function cruscotto(){
     const ql = ilGiorno(l);
     const chi = l.autore === CTX.nome ? ((l.condiviso||[]).length ? (ql ? "creata il " + ql + " · " : "") + "condivisa con " + l.condiviso.join(", ") : "creata da te" + (ql ? " il " + ql : "")) : "di " + (l.autore || "—") + (ql ? " · creata il " + ql : "") + ((l.condiviso || []).includes(CTX.nome) ? " · condivisa con te" : "");
     return `<li class="gw"><a class="g" href="#raccogli/${esc(encodeURIComponent(l.id))}"><div class="dt ls"><b>${nc}</b><span>${nc === 1 ? "cliente" : "clienti"}</span></div>
-      <div><h4>${esc(l.titolo)}</h4><p>${l.zona ? esc(l.zona) + " · " : ""}${na ? na + (na === 1 ? " appuntamento · " : " appuntamenti · ") : ""}${nct ? '<span class="ct">' + nct + (nct === 1 ? " appuntamento da prendere" : " appuntamenti da prendere") + "</span> · " : ""}${esc(chi)}</p></div><span class="st p">Lista</span></a></li>`; }).join("")
+      <div><h4>${esc(l.titolo)}</h4><p>${l.zona ? esc(l.zona) + " · " : ""}${na ? na + (na === 1 ? " appuntamento · " : " appuntamenti · ") : ""}${nct ? '<span class="ct">' + nct + (nct === 1 ? " appuntamento da prendere" : " appuntamenti da prendere") + "</span> · " : ""}${esc(chi)}</p></div><span class="st p">Lista</span></a>${puoGestire(l) ? `<button class="ed del" type="button" data-del="l" data-id="${esc(l.id)}" aria-label="Elimina la lista ${esc(l.titolo)}">Elimina</button>` : ""}</li>`; }).join("")
     : '<li class="vuoto">Nessuna lista ancora. Raccogli sulla mappa i clienti da visitare (o importali da un file Excel), condividili con i colleghi e genera il giro.<a href="#raccogli">Crea la prima lista →</a></li>';
   const nC = k => GC.filter(g => g._s === k).length;
   // «Da fare» = in corso + in programma; i giri conclusi si vedono solo in «Conclusi»
@@ -1257,7 +1275,7 @@ function cruscotto(){
       const chi = chiGiro(g);
       return `<li class="gw"><a class="g" href="${esc(link(g))}"><div class="dt"><b>${a.getDate()}</b><span>${MESI[a.getMonth()]}</span></div>
         <div><h4>${esc(g.titolo)}</h4><p>${esc(periodo(g))}${g.zona ? " · " + esc(g.zona) : ""} · ${tot} ${tot === 1 ? "visita" : "visite"}${g._s !== "f" && f ? " · " + f + " fatte" : ""}${nct ? ' · <span class="ct">' + nct + (nct === 1 ? " appuntamento da prendere" : " appuntamenti da prendere") + "</span>" : ""} · ${esc(chi)}</p></div>
-        <span class="st ${g._s}">${NOMI[g._s]}</span></a>${puoModificare(g) ? `<a class="ed" href="#pianifica/${esc(encodeURIComponent(g.id))}">Modifica</a>` : ""}</li>`; }).join("")
+        <span class="st ${g._s}">${NOMI[g._s]}</span></a>${puoModificare(g) ? `<a class="ed" href="#pianifica/${esc(encodeURIComponent(g.id))}">Modifica</a>` : ""}${puoGestire(g) ? `<button class="ed del" type="button" data-del="g" data-id="${esc(g.id)}" aria-label="Elimina il giro ${esc(g.titolo)}">Elimina</button>` : ""}</li>`; }).join("")
       : `<li class="empty">${q ? "Nessun giro trovato." : "Nessun giro in questa sezione."}</li>`;
   };
   $("#tabs").onclick = e => { const b = e.target.closest("button[data-k]"); if (b) { filtro = b.dataset.k; disegna(); } };
