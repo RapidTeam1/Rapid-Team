@@ -3110,8 +3110,8 @@ async function salvaConfig(cambi){
 async function aggiornaTeam(U){
   if (!CTX.tok) throw new Error("Prima inserisci la chiave GitHub nelle impostazioni.");
   if (!U.some(u => u.admin)) throw new Error("Deve restare almeno un amministratore.");
-  const pub = U.map(({ nome, admin, tutti, it, salt, iv, ct, pub, cambia, cartelle }) => Object.assign({ nome, admin: !!admin, tutti: !!tutti, it, salt, iv, ct, pub },
-    cambia ? { cambia: true } : {}, (cartelle || []).length ? { cartelle: cartelle.filter(c => U.some(x => x.nome === c) && c !== nome) } : {}));
+  const pub = U.map(({ nome, admin, tutti, it, salt, iv, ct, pub, cambia, nocart, cartelle }) => Object.assign({ nome, admin: !!admin, tutti: !!tutti, it, salt, iv, ct, pub },
+    cambia ? { cambia: true } : {}, nocart ? { nocart: true } : {}, (cartelle || []).length ? { cartelle: cartelle.filter(c => U.some(x => x.nome === c) && c !== nome) } : {}));
   for (const path of RT.BUSTE) {
     await RT.modifica(path, CTX.tok, async lista => {
       const out = [];
