@@ -169,7 +169,7 @@ window.RT = (() => {
     c = Object.assign({}, COLORI, c || {});
     if (/^#0c0c0d$/i.test(c.scuro)) c.scuro = COLORI.scuro; // il vecchio nero predefinito passa al nuovo blu
     const r = document.documentElement.style; r.setProperty("--red", c.accento); r.setProperty("--blk", c.scuro); r.setProperty("--lag", c.scuro);
-    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", c.scuro);
+    // v54: la barra del telefono segue il fondo chiaro o scuro della pagina (theme-color nell'HTML), non più il colore scuro delle testate
   }
 
   /* salva (crea o sostituisce) un oggetto cifrato in un elenco di buste.
