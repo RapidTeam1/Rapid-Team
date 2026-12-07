@@ -1202,11 +1202,15 @@ const puoGestire = x => CTX.admin || x.autore === CTX.nome;
 const puoModificare = g => puoGestire(g) || coinvolto(g);
 // giro «mio»: assegnato a me con «Il giro è per», oppure creato da me se non è assegnato a nessuno
 const mio = g => (g.per || []).length ? g.per.includes(CTX.nome) : g.autore === CTX.nome;
-const chiGiro = g => { const p = (g.per || []).length ? "per " + (g.per.includes(CTX.nome) && g.per.length === 1 ? "te" : g.per.join(", ")) : "";
-  const c = g.autore === CTX.nome ? (p ? "preparato da te" : "creato da te") : (p ? "preparato da " : "di ") + (g.autore || "—");
+// data di creazione di un giro o di una lista: «4 dic», con l'anno se non è quello in corso
+const ilGiorno = x => { const d = new Date(x && x.creato); if (!x || !x.creato || isNaN(d)) return "";
+  return d.getDate() + " " + MESI[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : ""); };
+const chiGiro = g => { const p = (g.per || []).length ? "per " + (g.per.includes(CTX.nome) && g.per.length === 1 ? "te" : g.per.join(", ")) : "", q = ilGiorno(g);
+  const c = g.autore === CTX.nome ? (p ? "preparato da te" : "creato da te") + (q ? " il " + q : "") : (p ? "preparato da " : "di ") + (g.autore || "—");
   const altri = (g.condiviso || []).filter(n => !(g.per || []).includes(n));
-  return [p, c, g.autore === CTX.nome && altri.length ? "condiviso con " + altri.join(", ") : ""].filter(Boolean).join(" · "); };
-const link = g => "giro.html?id=" + encodeURIComponent(g.id);
+  return [p, c, g.autore !== CTX.nome && q ? "creato il " + q : "", g.autore === CTX.nome && altri.length ? "condiviso con " + altri.join(", ") : ""].filter(Boolean).join(" · "); };
+// dal giro, «indietro» riporta alla cartella da cui lo si è aperto (se aperto da una cartella)
+const link = g => "giro.html?id=" + encodeURIComponent(g.id) + (location.hash.startsWith("#cartella/") ? "&da=" + encodeURIComponent(location.hash.slice(1)) : "");
 let filtro = "tutti";
 function cruscotto(){
   const G = GIRI.filter(g => !g.archiviato);
@@ -1236,7 +1240,8 @@ function cruscotto(){
   const GC = CART ? G.filter(g => nellaCartella(g, CART)) : G;
   const LV = LISTE.filter(l => !l.archiviato && (!CART || nellaCartella(l, CART))).sort((a, b) => String(b.modificato).localeCompare(String(a.modificato)));
   $("#liste").innerHTML = LV.length ? LV.map(l => { const C = l.clienti || [], nc = C.length, na = C.filter(c => statoC(c) === "appuntamento").length, nct = C.filter(c => statoC(c) === "contattare").length;
-    const chi = l.autore === CTX.nome ? ((l.condiviso||[]).length ? "condivisa con " + l.condiviso.join(", ") : "creata da te") : "di " + (l.autore || "—") + ((l.condiviso || []).includes(CTX.nome) ? " · condivisa con te" : "");
+    const ql = ilGiorno(l);
+    const chi = l.autore === CTX.nome ? ((l.condiviso||[]).length ? (ql ? "creata il " + ql + " · " : "") + "condivisa con " + l.condiviso.join(", ") : "creata da te" + (ql ? " il " + ql : "")) : "di " + (l.autore || "—") + (ql ? " · creata il " + ql : "") + ((l.condiviso || []).includes(CTX.nome) ? " · condivisa con te" : "");
     return `<li class="gw"><a class="g" href="#raccogli/${esc(encodeURIComponent(l.id))}"><div class="dt ls"><b>${nc}</b><span>${nc === 1 ? "cliente" : "clienti"}</span></div>
       <div><h4>${esc(l.titolo)}</h4><p>${l.zona ? esc(l.zona) + " · " : ""}${na ? na + (na === 1 ? " appuntamento · " : " appuntamenti · ") : ""}${nct ? '<span class="ct">' + nct + (nct === 1 ? " appuntamento da prendere" : " appuntamenti da prendere") + "</span> · " : ""}${esc(chi)}</p></div><span class="st p">Lista</span></a></li>`; }).join("")
     : '<li class="vuoto">Nessuna lista ancora. Raccogli sulla mappa i clienti da visitare (o importali da un file Excel), condividili con i colleghi e genera il giro.<a href="#raccogli">Crea la prima lista →</a></li>';

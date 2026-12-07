@@ -715,6 +715,8 @@ const wazeUrl = t => t.pos && isFinite(t.pos.lat) && isFinite(t.pos.lng) ? "http
 const telHref = n => "tel:" + String(n).replace(/[^\d+]/g, "");
 const telBello = n => { const d = String(n).replace(/[^\d+]/g, ""); return /^3\d{9}$/.test(d) ? d.replace(/^(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3") : String(n).trim(); };
 const inClaude = window.self !== window.top;
+// da dove si è aperto il giro (es. «cartella/Pietro»): «indietro» riporta lì invece che al cruscotto
+const DA = (() => { const d = new URLSearchParams(location.search).get("da") || ""; return /^cartella\/[^#?<>"]{1,60}$/.test(d) ? d : ""; })();
 /* ---------- movimento: uscita animata di scheda e finestre, ripresa di un'animazione ---------- */
 const RIDUCI = matchMedia("(prefers-reduced-motion: reduce)");
 function entra(el){ el.classList.remove("esce"); el.hidden = false; }
@@ -787,7 +789,7 @@ function giro(G, indietro){
   app.innerHTML = `
   <header class="top">${ONDE}
     <div class="wrap">
-      <div class="row"><a class="lgk" href="./" aria-label="Torna alla home di Rapid Team"><img class="lg" src="${LOGO_B}" alt="RAPID"></a><span class="acts-h">${temaBtn()}${indietro ? `<button class="ghost" id="back">${ICO.bck}<span class="tx">Archivio</span></button>` : (puoModificare ? `<a class="ghost" href="./?modifica=${encodeURIComponent(G.id)}">${ICO.edt}<span class="tx">Modifica</span></a>` : "") + `<a class="ghost" href="./">${ICO.bck}Giri</a>`}${RAW.v === 2 ? "" : '<button class="ghost" id="lk">Blocca</button>'}</span></div>
+      <div class="row"><a class="lgk" href="./" aria-label="Torna alla home di Rapid Team"><img class="lg" src="${LOGO_B}" alt="RAPID"></a><span class="acts-h">${temaBtn()}${indietro ? `<button class="ghost" id="back">${ICO.bck}<span class="tx">Archivio</span></button>` : (puoModificare ? `<a class="ghost" href="./?modifica=${encodeURIComponent(G.id)}">${ICO.edt}<span class="tx">Modifica</span></a>` : "") + `<a class="ghost" href="${esc(DA ? "./#" + DA : "./")}">${ICO.bck}${DA ? "Cartella" : "Giri"}</a>`}${RAW.v === 2 ? "" : '<button class="ghost" id="lk">Blocca</button>'}</span></div>
       <p class="kick">Giro commerciale${kick ? ", " : ""}${kick}</p>
       <h1 class="w">${esc(G.titolo)}</h1>${G.sottotitolo ? `<p class="sub">${esc(G.sottotitolo)}</p>` : ""}
       <!-- asta idrometrica: l'acqua sale a ogni visita fatta -->
