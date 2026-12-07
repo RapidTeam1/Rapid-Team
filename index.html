@@ -626,6 +626,18 @@ html.rt-dentro #lock::after{content:"";position:fixed;left:50%;top:50%;width:28p
 .spk b em{font-style:normal;font-size:.6em;font-weight:600;opacity:.75}
 .spk b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}.spk span{font-size:13px;color:var(--mut)}.spk small{font-size:13px;color:var(--mut);margin-top:4px}
 .spk .big{grid-column:span 2;grid-row:span 2;background:var(--lag);color:#fff;align-content:center}.spk .big b{font-size:clamp(30px,4vw,42px)}.spk .big span,.spk .big small{color:#C6D6E2}
+.spd{border-top:1px solid var(--line)}.spd:first-of-type{border-top:0}
+.spd summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 4px;cursor:pointer;list-style:none}
+.spd summary::-webkit-details-marker{display:none}
+.spd summary::before{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
+.spd[open] summary::before{transform:rotate(45deg)}
+.spd-t{flex:1;display:grid;gap:2px;min-width:0}.spd-t b{font-size:15px}.spd-t small,.spd-n small{color:var(--mut);font-size:12px}
+.spd-n{display:grid;justify-items:end;font-variant-numeric:tabular-nums}.spd-n b{font-size:16px}
+.spd .tw{margin:0 0 12px}
+.spd-no{color:var(--mut);font-weight:400}
+.spd-st{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--line);color:var(--mut);vertical-align:1px}
+.spd-iva small{display:inline!important;font-size:11px}
+@media(max-width:700px){.spd-tb th:nth-child(5),.spd-tb td:nth-child(5){display:none}}
 .spt td.n,.spt th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.spt td small{display:block;color:var(--mut);font-size:12px}
 .spv3{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.spv3{grid-template-columns:1fr 1fr}}
 .spg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:8px 0}
@@ -1364,12 +1376,17 @@ async function speseVista(forza){
       <div class="tw"><table class="t spt"><thead><tr><th>Mese</th>${cats.map(k => `<th class="n">${NC[k]}</th>`).join("")}<th class="n">Totale</th></tr></thead><tbody>
       ${mesi.map(m => { const A = L.filter(x => String(x.giorno).startsWith(m)); return `<tr><td>${esc(nomeMese(m))}</td>${cats.map(k => `<td class="n">${E(som(A.filter(x => x.cat === k), "netto"))}</td>`).join("")}<td class="n"><b>${E(som(A, "netto"))}</b></td></tr>`; }).join("")}
       </tbody></table></div></div>
-    <div class="panel"><div class="ph"><h2>Tutte le spese (${L.length})</h2></div>
-      <div class="tw"><table class="t spt"><thead><tr><th>Data</th><th>Voce</th><th>Giro</th><th>Chi</th><th class="n">Scontrino</th><th class="n">IVA</th><th class="n">Senza IVA</th></tr></thead><tbody>
-      ${L.map(x => `<tr><td class="nw">${esc(dataIt2(x.giorno))}</td><td><b>${esc(NC[x.cat] || x.cat)}</b>${x.nota ? `<small>${esc(x.nota)}</small>` : ""}</td><td>${esc(x.giroTitolo || "")}</td><td>${esc(x.chi)}</td><td class="n">${E(x.lordo)}</td><td class="n">${E(x.iva)}<small>${x.aliquota}%</small></td><td class="n"><b>${E(x.netto)}</b></td></tr>`).join("")}
-      </tbody></table></div></div>`
+    <div class="panel"><div class="ph"><h2>Dettaglio delle spese (${L.length})</h2><button class="mini btnlink" type="button" id="spd-tutti">${perGiro.length > 1 ? "Apri tutti" : ""}</button></div>
+      <p class="hint" style="margin:0 0 10px">Tocca un giro per vedere gli scontrini. Le voci con «stima» sono calcolate dal percorso: si sostituiscono inserendo lo scontrino vero.</p>
+      ${perGiro.map((r, gi) => { const A = L.filter(x => x.giro === r.id).sort((a, b) => String(a.giorno).localeCompare(String(b.giorno)) || cats.indexOf(a.cat) - cats.indexOf(b.cat));
+        return `<details class="spd"${perGiro.length === 1 ? " open" : ""}><summary><span class="spd-t"><b>${esc(r.tit)}</b><small>${r.g ? esc(periodo(r.g)) + " " + esc(String(r.g.dal).slice(0, 4)) + " · " : ""}${esc(r.chi)} · ${A.length} ${A.length === 1 ? "spesa" : "spese"}</small></span><span class="spd-n"><b>${E(r.tot)}</b><small>+ IVA</small></span></summary>
+        <div class="tw"><table class="t spt spd-tb"><thead><tr><th>Data</th><th>Spesa</th><th>Chi</th><th class="n">Scontrino</th><th class="n">IVA</th><th class="n">Senza IVA</th></tr></thead><tbody>
+        ${A.map(x => `<tr><td class="nw">${esc(dataIt2(x.giorno))}</td><td><b>${esc(NC[x.cat] || x.cat)}</b>${x.stima ? ' <span class="spd-st">stima</span>' : x.nota ? ` <span class="spd-no">${esc(x.nota)}</span>` : ""}${x.stima && x.nota ? `<small>${esc(x.nota.replace(/^Stima:\s*/i, ""))}</small>` : ""}</td><td>${esc(x.chi)}</td><td class="n">${E(x.lordo)}</td><td class="n spd-iva">${E(x.iva)} <small>${x.aliquota}%</small></td><td class="n"><b>${E(x.netto)}</b></td></tr>`).join("")}
+        </tbody></table></div></details>`; }).join("")}
+    </div>`
     : `<div class="box"><p>Nessuna spesa${SPF.anno || SPF.chi || SPF.giro ? " con questi filtri" : ""}. Le spese si inseriscono dal telefono, nella pagina del giro: in ogni giornata c'è «+ Spesa».</p></div>`}`;
   $("#spn-apri").onclick = () => nuovaSpesaPC();
+  const st = $("#spd-tutti"); if (st && st.textContent) st.onclick = () => { const D = $$("#sp-body details.spd"), apri = D.some(d => !d.open); D.forEach(d => d.open = apri); st.textContent = apri ? "Chiudi tutti" : "Apri tutti"; };
   if (CTX.admin) pannelloViaggio();
   const f = () => { SPF.anno = $("#spa").value; SPF.chi = $("#spc") ? $("#spc").value : ""; SPF.giro = $("#spg").value; speseVista(); };
   ["#spa", "#spc", "#spg"].forEach(id => { const e = $(id); if (e) e.onchange = f; });
@@ -1535,7 +1552,7 @@ function statistiche(){
 }
 // amministratori: tutti i giri; gli altri: solo quelli della propria cartella
 const baseStat = () => CTX.admin ? GIRI : GIRI.filter(g => RT.cartelleDi(g).includes(CTX.nome));
-let STATMAP = null;
+let STATMAP = null, STATMAPON = false;
 function calcolaStat(){
   if (!$("#st-out")) return;
   imparaCitta();
@@ -1594,7 +1611,7 @@ function calcolaStat(){
     <div class="tw"><table class="tb"><thead><tr><th>${nome}</th><th class="n">Viaggi</th><th></th><th class="n">Giorni</th><th class="n">Visite</th><th>Fatte · non visitate · da fare</th><th class="n">% fatte</th><th>Ultima volta</th></tr></thead><tbody>
     ${rv.map((r, i) => `<tr${i >= 25 ? ' class="xtra" hidden' : ""}><td><b>${esc(r.k)}</b>${F.tab !== "reg" && r.extra ? `<small>${esc(r.extra)}</small>` : ""}</td><td class="n"><b>${r.giri}</b></td><td class="bar"><i style="width:${Math.round(r.giri / top * 100)}%"></i></td><td class="n">${r.giorni}</td><td class="n">${r.visite}</td><td>${barra(r)}<small>${r.fatte} · <span class="${r.mancate ? "ko" : ""}">${r.mancate}</span> · ${r.visite - r.fatte - r.mancate}</small></td><td class="n">${pcTxt(r.pc)}</td><td class="nw">${esc(dataIt(r.ultima))}</td></tr>`).join("") || '<tr><td colspan="8" class="hint">Nessun dato.</td></tr>'}
     </tbody></table></div>${rv.length > 25 ? `<button class="btn sm more" type="button" data-more="1">Mostra tutte (${rv.length})</button>` : ""}
-    ${CTX.config.gmaps_key ? `<div class="pfoot"><button class="btn sm" type="button" id="st-map-b">${STATMAP ? "Aggiorna la mappa" : "Mostra sulla mappa"}</button><span class="hint">Cerchi grandi = più visite; verde = tutto fatto, arancione = qualcosa non visitato, grigio = ancora da fare. Aprire la mappa conta come un caricamento Google.</span></div><div id="st-map" class="smap"${STATMAP ? "" : " hidden"}></div>` : ""}</section>`;
+    ${CTX.config.gmaps_key ? `<div class="pfoot"><button class="btn sm" type="button" id="st-map-b">${STATMAPON ? "Chiudi la mappa" : "Mostra sulla mappa"}</button><span class="hint">Cerchi grandi = più visite; verde = tutto fatto, arancione = qualcosa non visitato, grigio = ancora da fare. Aprire la mappa conta come un caricamento Google.</span></div><div id="st-map" class="smap"${STATMAPON ? "" : " hidden"}></div>` : ""}</section>`;
   // non visitati
   const nonv = `<section class="panel"><div class="ph"><h2>Clienti non visitati (${NV.length})</h2>${NV.length ? '<a class="mini" href="#" data-csv="nv">Scarica per Excel</a>' : ""}</div>
     ${NV.length ? `<p class="hint" style="margin:0 0 8px">Visite di giorni già passati rimaste senza spunta verde: o non sono state fatte, o qualcuno ha dimenticato di segnarle.</p><ul class="nvl">${NV.map((x, i) => `<li${i >= 15 ? ' class="xtra" hidden' : ""}><span class="dot"></span><div><b>${esc(x.t.azienda || "—")}</b><span>${esc(x.citta)} · ${esc(dataIt(x.d))} · <a href="${esc(link(x.g))}">${esc(x.g.titolo)}</a> · ${esc(RT.cartelleDi(x.g).join(", "))}</span></div></li>`).join("")}</ul>${NV.length > 15 ? `<button class="btn sm more" type="button" data-more="1">Mostra tutti (${NV.length})</button>` : ""}`
@@ -1606,12 +1623,12 @@ function calcolaStat(){
     ${V.map(v => `<tr><td class="nw">${esc(periodo(v.g))} ${esc(String(v.g.dal).slice(0, 4))}</td><td><a href="${esc(link(v.g))}"><b>${esc(v.g.titolo)}</b></a><small>${esc(RT.cartelleDi(v.g).join(", "))}</small></td><td><span class="es ${v.esito[0]}">${v.esito[1]}</span></td><td>${barra({ visite: v.nv, fatte: v.nf, mancate: v.nm })}<small>${v.nf} · <span class="${v.nm ? "ko" : ""}">${v.nm}</span> · ${v.nv - v.nf - v.nm} di ${v.nv}</small></td><td>${esc(v.regs)}</td><td class="n">${v.gg}</td></tr>`).join("") || '<tr><td colspan="6" class="hint">Nessun giro in questo periodo.</td></tr>'}
     </tbody></table></div></section>`;
   $("#st-out").innerHTML = kpi + `<div class="s2">${trend}${nonv}</div>` + luoghi + pers + viaggi;
-  if (STATMAP) mappaStat();
+  if (STATMAPON) mappaStat();
   const O = $("#st-out");
   $("#st-q").oninput = e => { STATF.q = e.target.value; const pos = e.target.selectionStart; calcolaStat(); const n = $("#st-q"); n.focus(); try { n.setSelectionRange(pos, pos); } catch(x) {} };
   O.onclick = e => {
     const tb = e.target.closest("#st-tab button[data-t]"); if (tb) { STATF.tab = tb.dataset.t; STATF.q = ""; calcolaStat(); return; }
-    if (e.target.closest("#st-map-b")) { mappaStat(); return; }
+    if (e.target.closest("#st-map-b")) { STATMAPON = !STATMAPON; if (STATMAPON) mappaStat(); else { $("#st-map").hidden = true; e.target.closest("#st-map-b").textContent = "Mostra sulla mappa"; } return; }
     const m = e.target.closest("[data-more]"); if (m) { m.closest("section").querySelectorAll(".xtra").forEach(r => r.hidden = false); m.remove(); return; }
     const a = e.target.closest("[data-csv]"); if (!a) return; e.preventDefault(); scaricaStat(a.dataset.csv);
   };
@@ -1645,7 +1662,7 @@ async function mappaStat(){
       const iw = new google.maps.InfoWindow({ content: `<b>${esc(r.k)}</b><br>${r.giri} viaggi · ${r.visite} visite<br>${r.fatte} fatte · ${r.mancate} non visitate`, position: c });
       k.addListener("click", () => iw.open({ map: STATMAP })); STATMAP._c.push(k); b.extend(c); }
     if (!b.isEmpty()) STATMAP.fitBounds(b, 40);
-    const bt = $("#st-map-b"); if (bt) bt.textContent = "Aggiorna la mappa";
+    const bt = $("#st-map-b"); if (bt) bt.textContent = "Chiudi la mappa";
   } catch(e) { box.innerHTML = '<p class="hint" style="padding:16px">La mappa non si carica (rete o limite giornaliero Google raggiunto).</p>'; }
 }
 /* ---------------- CRM: anagrafica clienti condivisa con tutto il team ----------------
@@ -1917,6 +1934,11 @@ function testaCartella(){
   $("#ct-acc").innerHTML = !CTX.admin || sh || !altri.length ? "" : `<div class="acc"><h3>Chi altro può entrare in questa cartella</h3><p>Chi ha accesso vede e può modificare tutti i giri e le liste della cartella, anche quelli futuri. Per un solo giro o una sola lista usa invece «Condividi» dentro il giro o la lista.</p>
     <div class="share" id="ct-share">${altri.map(u => `<label class="${(u.cartelle || []).includes(c) ? "on" : ""}"><input type="checkbox" value="${esc(u.nome)}" ${(u.cartelle || []).includes(c) ? "checked" : ""}>${esc(u.nome)}</label>`).join("")}</div>
     <div class="pfoot"><button class="btn dk sm" type="button" id="ct-save" disabled>Salva accesso</button></div></div>`;
+  if (CTX.admin && !sh) { $("#ct-acc").insertAdjacentHTML("beforeend", `<div class="acc"><h3>Togli questa cartella</h3><p>La cartella sparisce dal cruscotto. ${esc(c)} resta nel team con il suo account e i suoi permessi; giri e liste non si cancellano. Si rimette da Amministrazione → Team → «Cartella viaggi».</p>
+    <div class="pfoot"><button class="btn sm dang" type="button" id="ct-via">Togli la cartella di ${esc(c)}</button></div></div>`);
+    $("#ct-via").onclick = async () => { if (!confirm("Togliere la cartella di " + c + " dal cruscotto?\n\n" + c + " resta nel team; giri e liste non vengono cancellati.")) return;
+      const U = CTX.utenti.map(u => u.nome === c ? Object.assign({}, u, { nocart: true }) : u);
+      if (await lavora("Aggiornamento del team", () => aggiornaTeam(U))) { toast("La cartella di " + c + " è stata tolta."); location.hash = ""; } }; }
   const sb = $("#ct-share");
   if (sb) { sb.onchange = () => { $$("#ct-share label").forEach(l => l.classList.toggle("on", l.querySelector("input").checked)); $("#ct-save").disabled = false; };
     $("#ct-save").onclick = async () => { const si = $$("#ct-share input:checked").map(x => x.value), b = $("#ct-save");
