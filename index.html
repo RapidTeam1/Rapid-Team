@@ -903,6 +903,9 @@ button.ed{background:var(--bg);font:inherit;font-size:13px;cursor:pointer}
 .pal .sw.on{box-shadow:0 0 0 2px var(--ink)}
 .pal .sw:disabled{cursor:default;opacity:.6}
 @media(prefers-reduced-motion:reduce){.pal .sw:active{transform:none}}
+/* v67: niente frecce di scorrimento nella scheda del pallino (Google mette overflow:scroll) */
+#st-map .gm-style-iw-d{overflow:auto!important;scrollbar-width:thin}
+#st-map .gm-style-iw-d::-webkit-scrollbar-button{display:none}
 </style>
 </head>
 <body>
