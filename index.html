@@ -635,6 +635,7 @@ html.rt-dentro #lock::after{content:"";position:fixed;left:50%;top:50%;width:28p
 .spd-n{display:grid;justify-items:end;font-variant-numeric:tabular-nums}.spd-n b{font-size:16px}
 .spd .tw{margin:0 0 12px}
 .spd-no{color:var(--mut);font-weight:400}
+.spd-a{white-space:nowrap;text-align:right}.spd-a .mini{font-size:13px;margin-left:10px}.spd-a .spd-x{color:var(--mut)}
 .spd-st{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--line);color:var(--mut);vertical-align:1px}
 .spd-iva small{display:inline!important;font-size:11px}
 @media(max-width:700px){.spd-tb th:nth-child(5),.spd-tb td:nth-child(5){display:none}}
@@ -1380,12 +1381,16 @@ async function speseVista(forza){
       <p class="hint" style="margin:0 0 10px">Tocca un giro per vedere gli scontrini. Le voci con «stima» sono calcolate dal percorso: si sostituiscono inserendo lo scontrino vero.</p>
       ${perGiro.map((r, gi) => { const A = L.filter(x => x.giro === r.id).sort((a, b) => String(a.giorno).localeCompare(String(b.giorno)) || cats.indexOf(a.cat) - cats.indexOf(b.cat));
         return `<details class="spd"${perGiro.length === 1 ? " open" : ""}><summary><span class="spd-t"><b>${esc(r.tit)}</b><small>${r.g ? esc(periodo(r.g)) + " " + esc(String(r.g.dal).slice(0, 4)) + " · " : ""}${esc(r.chi)} · ${A.length} ${A.length === 1 ? "spesa" : "spese"}</small></span><span class="spd-n"><b>${E(r.tot)}</b><small>+ IVA</small></span></summary>
-        <div class="tw"><table class="t spt spd-tb"><thead><tr><th>Data</th><th>Spesa</th><th>Chi</th><th class="n">Scontrino</th><th class="n">IVA</th><th class="n">Senza IVA</th></tr></thead><tbody>
-        ${A.map(x => `<tr><td class="nw">${esc(dataIt2(x.giorno))}</td><td><b>${esc(NC[x.cat] || x.cat)}</b>${x.stima ? ' <span class="spd-st">stima</span>' : x.nota ? ` <span class="spd-no">${esc(x.nota)}</span>` : ""}${x.stima && x.nota ? `<small>${esc(x.nota.replace(/^Stima:\s*/i, ""))}</small>` : ""}</td><td>${esc(x.chi)}</td><td class="n">${E(x.lordo)}</td><td class="n spd-iva">${E(x.iva)} <small>${x.aliquota}%</small></td><td class="n"><b>${E(x.netto)}</b></td></tr>`).join("")}
+        <div class="tw"><table class="t spt spd-tb"><thead><tr><th>Data</th><th>Spesa</th><th>Chi</th><th class="n">Scontrino</th><th class="n">IVA</th><th class="n">Senza IVA</th><th></th></tr></thead><tbody>
+        ${A.map(x => `<tr><td class="nw">${esc(dataIt2(x.giorno))}</td><td><b>${esc(NC[x.cat] || x.cat)}</b>${x.stima ? ' <span class="spd-st">stima</span>' : x.nota ? ` <span class="spd-no">${esc(x.nota)}</span>` : ""}${x.stima && x.nota ? `<small>${esc(x.nota.replace(/^Stima:\s*/i, ""))}</small>` : ""}</td><td>${esc(x.chi)}</td><td class="n">${E(x.lordo)}</td><td class="n spd-iva">${E(x.iva)} <small>${x.aliquota}%</small></td><td class="n"><b>${E(x.netto)}</b></td><td class="spd-a">${CTX.admin || x.chi === CTX.nome ? `<button class="mini btnlink" type="button" data-spm="${esc(x.id)}">Modifica</button><button class="mini btnlink spd-x" type="button" data-spx="${esc(x.id)}">Elimina</button>` : ""}</td></tr>`).join("")}
         </tbody></table></div></details>`; }).join("")}
     </div>`
     : `<div class="box"><p>Nessuna spesa${SPF.anno || SPF.chi || SPF.giro ? " con questi filtri" : ""}. Le spese si inseriscono dal telefono, nella pagina del giro: in ogni giornata c'è «+ Spesa».</p></div>`}`;
   $("#spn-apri").onclick = () => nuovaSpesaPC();
+  $$("#sp-body [data-spm]").forEach(b => b.onclick = () => nuovaSpesaPC(SPL.find(x => x.id === b.dataset.spm)));
+  $$("#sp-body [data-spx]").forEach(b => b.onclick = async () => { const x = SPL.find(y => y.id === b.dataset.spx); if (!x) return;
+    if (!confirm("Eliminare questa spesa?\n\n" + (NC[x.cat] || x.cat) + (x.nota && !x.stima ? " – " + x.nota : "") + " · " + dataIt2(x.giorno) + " · " + x.chi + " · " + E(x.lordo))) return;
+    b.disabled = true; try { await RT.eliminaSpesa(CTX, x.id); SPL = SPL.filter(y => y.id !== x.id); toast("Spesa eliminata."); speseVista(); } catch(e) { b.disabled = false; toast(e.message || "Spesa non eliminata.", true); } });
   const st = $("#spd-tutti"); if (st && st.textContent) st.onclick = () => { const D = $$("#sp-body details.spd"), apri = D.some(d => !d.open); D.forEach(d => d.open = apri); st.textContent = apri ? "Chiudi tutti" : "Apri tutti"; };
   if (CTX.admin) pannelloViaggio();
   const f = () => { SPF.anno = $("#spa").value; SPF.chi = $("#spc") ? $("#spc").value : ""; SPF.giro = $("#spg").value; speseVista(); };
@@ -1399,7 +1404,7 @@ async function speseVista(forza){
    Km a pagamento = solo i tratti di tratte con pedaggio, su autostrade «A…» non gratuite, a velocità da autostrada
    (non le strade per arrivarci). Benzina = km × consumo × prezzo; autostrada = km a pagamento × pedaggio medio. Sono stime. */
 const A_GRATIS = ["A2", "A19", "A29", "A90", "A91"]; // autostrade senza pedaggio
-const ESCLUSI_AUTO = ["g-20261130-varesotto"]; // Varesotto: costi già inseriti da Pietro, non toccare
+const ESCLUSI_AUTO = ["g-20261130-varesotto"]; // Varesotto: benzina già inserita a mano da Pietro; si stima solo l'autostrada
 const wpDi = t => t && t.pos && isFinite(t.pos.lat) && isFinite(t.pos.lng) ? { location: { latLng: { latitude: t.pos.lat, longitude: t.pos.lng } } }
   : t && (t.indirizzo || t.ricerca) ? { address: String(t.indirizzo || t.ricerca).replace(/^da verificare:\s*/i, "") } : null;
 function tappeViaggio(g){
@@ -1465,6 +1470,7 @@ async function calcolaViaggio(g, avanza){
       out.push({ id: "s-auto-a-" + g.id + "-" + d.iso, giro: g.id, giroTitolo: g.titolo || "", giorno: d.iso, cat: "autostrada", lordo: la, aliquota: RT.aliquote(CTX.config).autostrada, netto: ra.netto, iva: ra.iva, chi, quando: ora, stima: true, km: Math.round(kmA),
         nota: "Stima: " + Math.round(kmA) + " km a pagamento × " + String(V.tariffa).replace(".", ",") + " €/km" }); }
   }
+  if (ESCLUSI_AUTO.includes(g.id)) for (let q = out.length - 1; q >= 0; q--) if (out[q].cat !== "autostrada") out.splice(q, 1);
   const vecchie = (SPL || []).filter(x => x.giro === g.id && /^s-auto-/.test(x.id)).map(x => x.id);
   await RT.salvaSpese(CTX, out, vecchie, "Carburante e autostrada stimati: " + (g.titolo || g.id) + " (" + CTX.nome + ")");
   return out;
@@ -1480,8 +1486,8 @@ function pannelloViaggio(){
       return `${esc(String(x.giorno).split("-").reverse().slice(0, 2).join("/"))}: ${x.km} km${x.kmAut != null ? `, di cui ${x.kmAut} in autostrada` : ""}${au ? ` (${au.km} a pagamento)` : ""}${(x.percorso || []).map((u, i) => ` <a href="${esc(u)}" target="_blank" rel="noopener">vedi percorso${x.percorso.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}`; }).join("<br>")}</small>`;
   const riga = g => { const A = (SPL || []).filter(x => x.giro === g.id && /^s-auto-/.test(x.id)), c = A.filter(x => x.cat === "benzina").reduce((n, x) => n + x.netto, 0), a = A.filter(x => x.cat === "autostrada").reduce((n, x) => n + x.netto, 0), km = A.filter(x => x.cat === "benzina").reduce((n, x) => n + (x.km || 0), 0);
     return `<tr data-g="${esc(g.id)}"><td><b>${esc(g.titolo)}</b><small>${esc(periodo(g))} ${esc(String(g.dal).slice(0, 4))}, ${esc(chiGiro(g) || g.autore || "")}</small></td>
-      <td>${ESCLUSI_AUTO.includes(g.id) ? '<span class="hint">Costi già inseriti a mano: non si tocca</span>' : A.length ? `${km} km: benzina <b>${E(c)} + IVA</b>${a ? `, autostrada <b>${E(a)} + IVA</b>` : ""}${dettaglio(A)}` : '<span class="hint">Da calcolare</span>'}</td>
-      <td class="n">${ESCLUSI_AUTO.includes(g.id) ? "" : `<button class="btn sm${A.length ? "" : " red"}" type="button" data-calc="${esc(g.id)}">${A.length ? "Ricalcola" : "Calcola"}</button>`}</td></tr>`; };
+      <td>${ESCLUSI_AUTO.includes(g.id) ? (A.length ? `Benzina inserita a mano; autostrada <b>${E(a)} + IVA</b>` : '<span class="hint">Benzina già inserita a mano: si calcola solo l\'autostrada</span>') : A.length ? `${km} km: benzina <b>${E(c)} + IVA</b>${a ? `, autostrada <b>${E(a)} + IVA</b>` : ""}${dettaglio(A)}` : '<span class="hint">Da calcolare</span>'}</td>
+      <td class="n">${`<button class="btn sm${A.length ? "" : " red"}" type="button" data-calc="${esc(g.id)}">${A.length ? "Ricalcola" : "Calcola"}</button>`}</td></tr>`; };
   box.innerHTML = `<div class="ph"><h2>Carburante e autostrada (stima dal percorso)</h2></div>
     <p class="hint">Per ogni giornata: partenza da ${esc(V.partenza)} (o dall'hotel della sera prima), le visite fatte nell'ordine del giro, l'hotel o il rientro. Benzina = km × consumo × prezzo. Autostrada = km sui tratti a pagamento × pedaggio medio: contano solo le tratte dove Google segnala pedaggi, senza le autostrade gratuite e le strade per arrivare al casello. Quando inserisci l'importo vero (casello o Telepass) la stima di quel giorno sparisce da sola.</p>
     <div class="spg2 spv3"><label class="cf2"><span>Prezzo benzina (€/l)</span><input class="in" id="vp" inputmode="decimal" value="${String(V.prezzo).replace(".", ",")}"></label>
@@ -1507,31 +1513,41 @@ function pannelloViaggio(){
     catch(x) { b.disabled = false; b.textContent = t0; toast(x.message || "Calcolo non riuscito.", true); } });
 }
 // inserimento dal computer: stesso calcolo della pagina del giro (scegli giro e giorno)
-function nuovaSpesaPC(){
-  const G0 = GIRI.filter(g => !g.archiviato && (g.giorni || []).length).sort((a, b) => String(b.dal).localeCompare(String(a.dal)));
+// sp0 = spesa da modificare (dal «Dettaglio delle spese»); senza: nuova spesa
+function nuovaSpesaPC(sp0){
+  const G0 = GIRI.filter(g => (!g.archiviato || (sp0 && g.id === sp0.giro)) && (g.giorni || []).length).sort((a, b) => String(b.dal).localeCompare(String(a.dal)));
   if (!G0.length) { toast("Non ci sono giri a cui collegare la spesa.", true); return; }
   const AL = RT.aliquote(CTX.config), NC = Object.fromEntries(RT.CAT_SPESA), oggi = new Date().toISOString().slice(0, 10);
-  const gi = Math.max(0, G0.findIndex(g => (g.giorni || []).some(d => d.iso === oggi)));
+  const gi = sp0 && G0.some(g => g.id === sp0.giro) ? G0.findIndex(g => g.id === sp0.giro) : Math.max(0, G0.findIndex(g => (g.giorni || []).some(d => d.iso === oggi)));
+  const chi0 = sp0 ? sp0.chi : CTX.nome, nomi = [...new Set([...CTX.utenti.map(u => u.nome), chi0])];
   const box = document.createElement("div"); box.className = "box spn";
-  box.innerHTML = `<h3>Nuova spesa</h3>
+  box.innerHTML = `<h3>${sp0 ? "Modifica spesa" : "Nuova spesa"}</h3>
     <div class="spg2"><label class="cf2"><span>Giro</span><select class="in" id="sn-g">${G0.map((g, i) => `<option value="${i}"${i === gi ? " selected" : ""}>${esc(g.titolo)} (${esc(periodo(g))} ${esc(String(g.dal).slice(0, 4))})</option>`).join("")}</select></label>
     <label class="cf2"><span>Giorno</span><select class="in" id="sn-d"></select></label>
-    <label class="cf2"><span>Voce</span><select class="in" id="sn-c">${RT.CAT_SPESA.map(([k, n]) => `<option value="${k}">${n} (IVA ${AL[k]}%)</option>`).join("")}</select></label>
-    <label class="cf2"><span>Prezzo sullo scontrino (IVA compresa)</span><input class="in" id="sn-l" inputmode="decimal" placeholder="0,00"></label>
-    <label class="cf2" style="grid-column:1/-1"><span>Nota (facoltativa)</span><input class="in" id="sn-n" maxlength="120" placeholder="es. Trattoria da Mario, Bis Hotel"></label></div>
+    ${CTX.admin ? `<label class="cf2"><span>Chi ha pagato</span><select class="in" id="sn-p">${nomi.map(n => `<option value="${esc(n)}"${n === chi0 ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>` : ""}
+    <label class="cf2"><span>Voce</span><select class="in" id="sn-c">${RT.CAT_SPESA.map(([k, n]) => `<option value="${k}"${sp0 && sp0.cat === k ? " selected" : ""}>${n} (IVA ${AL[k]}%)</option>`).join("")}</select></label>
+    <label class="cf2"><span>Prezzo sullo scontrino (IVA compresa)</span><input class="in" id="sn-l" inputmode="decimal" placeholder="0,00" value="${sp0 ? esc(String(sp0.lordo).replace(".", ",")) : ""}"></label>
+    <label class="cf2" style="grid-column:1/-1"><span>Nota (facoltativa)</span><input class="in" id="sn-n" maxlength="120" placeholder="es. Trattoria da Mario, Bis Hotel" value="${sp0 && !sp0.stima ? esc(sp0.nota || "") : ""}"></label></div>
     <p id="sn-v" class="hint" style="font-size:15px;color:var(--ink)">Scrivi il prezzo.</p>
-    <div class="sw"><button class="btn red" type="button" id="sn-s" disabled>Salva spesa</button><button class="btn" type="button" id="sn-x">Annulla</button></div>`;
+    <div class="sw"><button class="btn red" type="button" id="sn-s" disabled>${sp0 ? "Salva le modifiche" : "Salva spesa"}</button><button class="btn" type="button" id="sn-x">Annulla</button></div>`;
   const vecchio = $(".spn"); if (vecchio) vecchio.remove();
   $("#sp-body").insertBefore(box, $("#sp-body").children[1] || null);
-  const giorni = () => { const g = G0[+$("#sn-g").value]; $("#sn-d").innerHTML = g.giorni.map(d => `<option value="${esc(d.iso)}"${d.iso === oggi ? " selected" : ""}>${esc(d.nome)} ${esc(d.data || dataIt2(d.iso))}</option>`).join(""); };
+  const giorni = () => { const g = G0[+$("#sn-g").value], vuoi = sp0 && sp0.giro === g.id ? sp0.giorno : oggi;
+    const D = g.giorni.map(d => [d.iso, (d.nome ? d.nome + " " : "") + (d.data || dataIt2(d.iso))]); if (sp0 && sp0.giro === g.id && sp0.giorno && !D.some(d => d[0] === sp0.giorno)) D.unshift([sp0.giorno, dataIt2(sp0.giorno)]);
+    $("#sn-d").innerHTML = D.map(([v, t]) => `<option value="${esc(v)}"${v === vuoi ? " selected" : ""}>${esc(t)}</option>`).join(""); };
   const num = () => { const v = parseFloat(String($("#sn-l").value).replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return isFinite(v) && v > 0 ? Math.round(v * 100) / 100 : 0; };
   const prev = () => { const l = num(), c = $("#sn-c").value; $("#sn-s").disabled = !l; if (!l) { $("#sn-v").textContent = "Scrivi il prezzo."; return; } const r = RT.scorpora(l, AL[c]); $("#sn-v").innerHTML = `Si conta <b>${RT.euro(r.netto)} + IVA</b> (IVA ${AL[c]}%: ${RT.euro(r.iva)}).`; };
-  giorni(); $("#sn-g").onchange = giorni; $("#sn-l").oninput = $("#sn-c").onchange = prev; $("#sn-x").onclick = () => box.remove(); $("#sn-l").focus();
+  giorni(); $("#sn-g").onchange = giorni; $("#sn-l").oninput = $("#sn-c").onchange = prev; $("#sn-x").onclick = () => box.remove(); if (sp0) { prev(); box.scrollIntoView({ block: "center" }); } $("#sn-l").focus();
   $("#sn-s").onclick = async () => { const l = num(), c = $("#sn-c").value, g = G0[+$("#sn-g").value]; if (!l) return; const r = RT.scorpora(l, AL[c]);
-    const sp = { id: "s-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), giro: g.id, giroTitolo: g.titolo || "", giorno: $("#sn-d").value, cat: c, lordo: l, aliquota: AL[c], netto: r.netto, iva: r.iva, nota: $("#sn-n").value.trim(), chi: CTX.nome, quando: new Date().toISOString() };
+    const chi = $("#sn-p") ? $("#sn-p").value : chi0, nota = $("#sn-n").value.trim();
+    // una stima resta stima se cambiano solo persona o giorno; con un altro importo o un'altra voce diventa una spesa vera
+    const resta = sp0 && sp0.stima && l === sp0.lordo && c === sp0.cat;
+    const sp = sp0 ? Object.assign({}, sp0, { giro: g.id, giroTitolo: g.titolo || "", giorno: $("#sn-d").value, cat: c, lordo: l, aliquota: resta ? sp0.aliquota : AL[c], netto: resta ? sp0.netto : r.netto, iva: resta ? sp0.iva : r.iva, chi, modificato: new Date().toISOString(), modificatoDa: CTX.nome }, resta ? {} : { stima: false, nota })
+      : { id: "s-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), giro: g.id, giroTitolo: g.titolo || "", giorno: $("#sn-d").value, cat: c, lordo: l, aliquota: AL[c], netto: r.netto, iva: r.iva, nota, chi, quando: new Date().toISOString() };
+    if (sp0 && !resta) { delete sp.km; delete sp.kmAut; delete sp.percorso; }
     const b = $("#sn-s"); b.disabled = true; b.textContent = "Salvo…";
-    try { await RT.salvaSpesa(CTX, sp); SPL = (SPL || []).concat(sp); toast(NC[c] + " salvato: " + RT.euro(r.netto) + " + IVA."); speseVista(); }
-    catch(x) { b.disabled = false; b.textContent = "Salva spesa"; toast(x.message || "Spesa non salvata.", true); } };
+    try { await RT.salvaSpesa(CTX, sp); SPL = (SPL || []).filter(y => y.id !== sp.id).concat(sp); toast(sp0 ? "Spesa aggiornata." : NC[c] + " salvato: " + RT.euro(r.netto) + " + IVA."); speseVista(); }
+    catch(x) { b.disabled = false; b.textContent = sp0 ? "Salva le modifiche" : "Salva spesa"; toast(x.message || "Spesa non salvata.", true); } };
 }
 function statistiche(){
   const B = $("#st-body"), base = baseStat();
