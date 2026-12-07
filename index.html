@@ -881,6 +881,15 @@ button.ed{background:var(--bg);font:inherit;font-size:13px;cursor:pointer}
 .ed.del{color:var(--att);border-color:color-mix(in srgb,var(--att) 40%,transparent)}
 .ed.del:hover{background:color-mix(in srgb,var(--att) 8%,var(--bg))}
 .ed.del:disabled{opacity:.6;cursor:default}
+/* v59: segnaposto delle liste senza numeri, colore a scelta come My Maps */
+.stp .n.pt{width:14px;height:14px;margin:7px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2)}
+.pal{display:flex;flex-wrap:wrap;gap:8px}
+.pal .sw{width:32px;height:32px;border-radius:50%;border:2px solid var(--sur);box-shadow:0 0 0 1px var(--line2);cursor:pointer;padding:0;transition:transform .12s var(--es),box-shadow .15s}
+.pal .sw:active{transform:scale(.92)}
+.pal .sw.au{width:auto;padding:0 12px;border-radius:999px;background:var(--tint);color:var(--ink);font:inherit;font-size:13px;font-weight:600}
+.pal .sw.on{box-shadow:0 0 0 2px var(--ink)}
+.pal .sw:disabled{cursor:default;opacity:.6}
+@media(prefers-reduced-motion:reduce){.pal .sw:active{transform:none}}
 </style>
 </head>
 <body>
@@ -2250,10 +2259,11 @@ function schedaL(c, i){
   const ap = i === LOPEN, ro = LEDIT ? "" : "disabled";
   const st = statoC(c), isApp = st === "appuntamento", isCt = st === "contattare";
   return `<div class="stp${ap ? " open" : ""}${isApp ? " app" : isCt ? " ctt" : ""}${c.attenzione ? " atn" : ""}" data-i="${i}">
-    <div class="hd" data-act="toggle"><span class="n${isApp ? " ok" : isCt ? " ct" : " gr"}">${i+1}</span><div><div class="tt">${esc(c.azienda || "Nuovo cliente")}</div><div class="ss">${esc(c.indirizzo || "Indirizzo da inserire")}${c.pos ? "" : " · senza posizione"}</div></div><span class="ap${isCt ? " ct" : ""}"><span class="ax">${esc(badgeL(c))}</span> <span class="cv" aria-hidden="true">${ap ? "▲" : "▼"}</span></span></div>
+    <div class="hd" data-act="toggle"><span class="n pt" style="background:${coloreL(c)}" aria-hidden="true"></span><div><div class="tt">${esc(c.azienda || "Nuovo cliente")}</div><div class="ss">${esc(c.indirizzo || "Indirizzo da inserire")}${c.pos ? "" : " · senza posizione"}</div></div><span class="ap${isCt ? " ct" : ""}"><span class="ax">${esc(badgeL(c))}</span> <span class="cv" aria-hidden="true">${ap ? "▲" : "▼"}</span></span></div>
     ${ap ? `<div class="bd">
       <div class="fl"><span>Stato del cliente</span>${radioStati("st-" + i, st, 'data-c="stato"', STATI, ro)}</div>
       ${bottoneAtt('data-c="att"', !!c.attenzione, ro)}
+      <div class="fl"><span>Colore sulla mappa</span><div class="pal" role="radiogroup" aria-label="Colore sulla mappa">${COLORI_L.map(([v, n]) => `<button type="button" class="${v ? "sw" : "sw au"}${(c.colore || "") === v ? " on" : ""}" data-act="col" data-v="${v}" role="radio" aria-checked="${(c.colore || "") === v}" title="${n}" aria-label="${n}" ${v ? `style="background:${v}"` : ""} ${ro}>${v ? "" : "Auto"}</button>`).join("")}</div></div>
       ${isCt ? '<p class="hint" style="margin:-6px 0 10px">Da chiamare per fissare l\'appuntamento. Quando è fissato scegli «Appuntamento» e scrivi giorno e orario.</p>'
         : !isApp ? "" : `<label class="fl"><span>Giorno dell'appuntamento</span><input class="in" type="date" data-c="app_data" value="${esc(c.app_data)}" ${ro}></label>`
           + bloccoOra("om-" + i, !!(c.app_ora_a || c._fa), "data-c", "app_ora", "app_ora_a", c.app_ora, c.app_ora_a, ro)}
@@ -2310,6 +2320,7 @@ $("#lp").addEventListener("click", e => {
   if (b.id === "ldel") { eliminaL(); return; }
   const card = b.closest(".stp"); if (!card) return; const i = +card.dataset.i, C = L.clienti;
   if (b.dataset.act === "toggle") { LOPEN = LOPEN === i ? -1 : i; pannelloL(); if (LOPEN >= 0 && C[i].pos && MAP) MAP.panTo(C[i].pos); return; }
+  if (b.dataset.act === "col" && LEDIT) { const v = b.dataset.v || ""; if (v) C[i].colore = v; else delete C[i].colore; salvaBozzaL(); pannelloL(); return; }
   if (b.dataset.act === "fascia" && LEDIT) { C[i]._fa = true; pannelloL(); const el = $(`#lp .stp[data-i="${i}"] [data-c="app_ora_a"]`); if (el) el.focus(); return; }
   if (b.dataset.act === "nofascia" && LEDIT) { delete C[i].app_ora_a; delete C[i]._fa; PREV = null; salvaBozzaL(); pannelloL(); return; }
   if (b.dataset.act === "del") { if (C[i]._del) { C.splice(i, 1); LOPEN = -1; PREV = null; salvaBozzaL(); pannelloL(); } else { C[i]._del = 1; b.textContent = "Tocca di nuovo per togliere"; setTimeout(() => { delete C[i]?._del; }, 4000); } }
@@ -2324,7 +2335,7 @@ async function salvaL(){
   const ora = new Date().toISOString(), vecchio = L.id;
   const X = { id: L.id || ("l-" + iso(d0).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 8)), titolo: L.titolo.trim(), zona: String(L.zona || "").trim(),
     autore: L.autore || CTX.nome, condiviso: L.condiviso || [], archiviato: !!L.archiviato, creato: L.creato || ora, modificato: ora, modificato_da: CTX.nome,
-    clienti: L.clienti.map(c => { const o = {}; ["azienda","indirizzo","telefono","referente","orari","note","app_data","app_ora","app_ora_a","place_id","maps","aggiunto"].forEach(k => { const v = String(c[k] ?? "").trim(); if (v) o[k] = v; });
+    clienti: L.clienti.map(c => { const o = {}; ["azienda","indirizzo","telefono","referente","orari","note","app_data","app_ora","app_ora_a","place_id","maps","aggiunto","colore"].forEach(k => { const v = String(c[k] ?? "").trim(); if (v) o[k] = v; });
       o.stato = statoC(c); o.appuntamento = o.stato === "appuntamento"; if (!o.appuntamento || !o.app_ora) { delete o.app_ora_a; } if (!o.appuntamento) { delete o.app_data; delete o.app_ora; } if (c.attenzione) o.attenzione = true; if (c.pos) o.pos = c.pos; if (c.periodi) o.periodi = c.periodi; return o; }) };
   if (!L.id) X.creato = X.modificato;
   b.disabled = true; b.textContent = "Salvataggio…";
@@ -2783,14 +2794,19 @@ function segnaposti(centra){
     MK.push(m); if (att) pts.push(t.pos); }));
   if (centra) adatta(pts);
 }
+/* colori dei segnaposto nelle liste clienti, come Google My Maps. «Automatico» = blu, verde se c'è l'appuntamento, arancione se è da prendere */
+const COLORI_L = [["", "Automatico"], ["#2563eb", "Blu"], ["#0891b2", "Azzurro"], ["#16a34a", "Verde"], ["#eab308", "Giallo"], ["#f97316", "Arancione"], ["#dc2626", "Rosso"], ["#db2777", "Rosa"], ["#9333ea", "Viola"], ["#92400e", "Marrone"], ["#6b7280", "Grigio"], ["#111827", "Nero"]];
+const coloreL = c => { if (c.colore && COLORI_L.some(([v]) => v === c.colore)) return c.colore; const st = statoC(c); return st === "appuntamento" ? "#16a34a" : st === "contattare" ? "#f97316" : "#2563eb"; };
+// segnaposto senza numero (goccia con il cerchio bianco), come My Maps
+function goccia(colore, att){ const w = pin("", colore, "color-mix(in srgb," + colore + " 65%,#000)", att), s = w.firstChild.firstChild;
+  s.textContent = ""; s.style.cssText = "width:10px;height:10px;border-radius:50%;background:#fff"; return w; }
 function segnapostiL(centra){
   if (!L) return;
   if (PVIEW && PREV) return segnapostiP(centra);
   const pts = [];
   L.clienti.forEach((c, i) => { if (!c.pos) return;
     const st = statoC(c), isApp = st === "appuntamento", isCt = st === "contattare";
-    const content = pin(i + 1, isApp ? "#16a34a" : isCt ? "#f97316" : "#2563eb", isApp ? "#14532d" : isCt ? "#7c2d12" : "#1e3a8a", c.attenzione);
-    if (isApp || isCt) content.firstChild.style.borderWidth = "3px";
+    const content = goccia(coloreL(c), c.attenzione);
     const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: c.azienda + (isApp ? " · APPUNTAMENTO" : isCt ? " · PRENDERE APPUNTAMENTO" : "") + (c.attenzione ? " · ATTENZIONE: LEGGERE LA NOTA" : ""), content, zIndex: 2 + (isApp || isCt ? 2 : 0) });
     m.addListener("click", () => { LOPEN = i; pannelloL(); const el = $(`#lp .stp[data-i="${i}"]`); if (el) el.scrollIntoView({ block: "nearest" }); });
     MK.push(m); pts.push(c.pos); });
