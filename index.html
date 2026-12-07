@@ -1671,7 +1671,8 @@ async function mappaStat(){
     await caricaMaps(CTX.config.gmaps_key);
     const { Map } = await google.maps.importLibrary("maps");
     if (!STATMAP || STATMAP.getDiv() !== box) { STATMAP = new Map(box, { center: { lat: 43.5, lng: 12 }, zoom: 6, mapTypeControl: false, streetViewControl: false, fullscreenControl: true, gestureHandling: "cooperative", clickableIcons: false });
-      STATMAP._iw = new google.maps.InfoWindow({ maxWidth: 300 }); STATMAP.addListener("idle", () => puntiStat(false)); }
+      STATMAP._iw = new google.maps.InfoWindow({ maxWidth: 300 }); STATMAP.addListener("idle", () => puntiStat(false));
+      STATMAP.addListener("click", () => { STATMAP._iw.close(); STATMAP._iwk = null; }); } // tocco su un punto vuoto = chiude la scheda
     STATMAP._pt = STATDATI.PT; puntiStat(true);
     const b = new google.maps.LatLngBounds(); STATDATI.PT.forEach(p => b.extend(p));
     if (!b.isEmpty()) STATMAP.fitBounds(b, 40);
@@ -1705,10 +1706,14 @@ function puntiStat(forza){
       const b = new google.maps.LatLngBounds(); A.forEach(p => b.extend(p));
       const stesso = b.getNorthEast().equals(b.getSouthWest());
       if (n > 1 && !stesso && z < 16) { m.fitBounds(b, 60); return; }
+      const chiave = A.map(p => p.az + p.d).join("|");
+      if (m._iwk === chiave && m._iw.isOpen) { m._iw.close(); m._iwk = null; return; } // ritoccando lo stesso pallino si chiude
+      m._iwk = chiave;
       const L = A.slice().sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 30);
       m._iw.setOptions({ headerContent: testa(n > 1 ? n + " visite" : A[0].az) });
       m._iw.setContent(`<div style="font:13px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;color:#222;width:250px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;${n > 1 ? "max-height:260px;overflow-y:auto;overflow-x:hidden;padding-right:4px" : ""}">${n > 1 ? L.map((p, i) => riga(p, false, i)).join("") + (n > 30 ? `<div style="padding-top:8px;color:#666;font-size:12px">… e altre ${n - 30}</div>` : "") : riga(A[0], true)}</div>`);
       m._iw.setPosition(c); m._iw.open({ map: m }); });
+    m._iw.addListener && !m._iwc && (m._iwc = m._iw.addListener("closeclick", () => { m._iwk = null; }));
     m._mk.push(k); }
 }
 /* ---------------- CRM: anagrafica clienti condivisa con tutto il team ----------------
