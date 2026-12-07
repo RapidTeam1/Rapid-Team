@@ -2874,7 +2874,7 @@ async function suggerisci(q){
 async function cercaZona(q){
   if (!LIB) return; $("#sug").hidden = true;
   try {
-    const { places } = await LIB.pl.Place.searchByText({ textQuery: q, fields: ["id", "displayName", "formattedAddress", "location"], locationBias: MAP.getBounds() || MAP.getCenter(), maxResultCount: 20, language: "it", region: "it" });
+    const { places } = await LIB.pl.Place.searchByText({ textQuery: q, fields: ["id", "displayName", "formattedAddress", "location", "googleMapsURI", "businessStatus"], locationBias: MAP.getBounds() || MAP.getCenter(), maxResultCount: 20, language: "it", region: "it" });
     togliRis();
     if (!places.length) { toast("Nessun risultato per «" + q + "» in questa zona."); return; }
     const b = new google.maps.LatLngBounds();
@@ -2889,17 +2889,28 @@ async function cercaZona(q){
     $("#sug").onclick = ev => { const bt = ev.target.closest("button[data-r]"); if (!bt) return; $("#sug").hidden = true; dettaglio(null, places[+bt.dataset.r]); };
   } catch(e) { toast("Ricerca non riuscita. Riprova tra poco.", true); }
 }
+/* scheda di un luogo Google. Per non pagare: subito solo nome, indirizzo e posizione (quota Google da 5.000 gratis al mese);
+   telefono e orari (quota da 1.000 gratis al mese) si chiedono solo con «Mostra telefono e orari» o quando il cliente viene aggiunto. */
+const CAMPI_BASE = ["id", "displayName", "formattedAddress", "location", "googleMapsURI", "businessStatus"];
+const CAMPI_CARI = ["nationalPhoneNumber", "internationalPhoneNumber", "regularOpeningHours"];
 async function dettaglio(placeId, place){
   if (!LIB) return;
   const pc = $("#pc"); pc.hidden = false; pc.innerHTML = '<p class="mut">Carico i dati da Google…</p>';
   try {
     const p = place || new LIB.pl.Place({ id: placeId });
-    await p.fetchFields({ fields: ["id", "displayName", "formattedAddress", "location", "nationalPhoneNumber", "internationalPhoneNumber", "regularOpeningHours", "googleMapsURI", "businessStatus"] });
+    if (!place || !p.location || p.googleMapsURI === undefined) await p.fetchFields({ fields: CAMPI_BASE });
     TOKEN = null;
-    const oh = p.regularOpeningHours, orari = orariBrevi(oh && oh.weekdayDescriptions);
-    SEL = { azienda: p.displayName || "", indirizzo: indirizzoBreve(p.formattedAddress), telefono: p.nationalPhoneNumber || p.internationalPhoneNumber || "", orari: orari || "(da verificare)",
+    SEL = { azienda: p.displayName || "", indirizzo: indirizzoBreve(p.formattedAddress), telefono: "", orari: "",
       pos: p.location ? { lat: p.location.lat(), lng: p.location.lng() } : null, place_id: p.id, maps: p.googleMapsURI || "", note: "", portare: "", referente: "", etichette: [] };
-    const periodi = oh && oh.periods ? GEN.daPeriodiGoogle(oh.periods) : null;
+    let caricati = false, periodi = null;
+    // telefono e orari: una sola richiesta per luogo, solo quando servono
+    const carica = async () => { if (caricati) return true;
+      try { await p.fetchFields({ fields: CAMPI_CARI }); } catch(e) { return false; }
+      caricati = true; const oh = p.regularOpeningHours, orari = orariBrevi(oh && oh.weekdayDescriptions);
+      SEL.telefono = p.nationalPhoneNumber || p.internationalPhoneNumber || ""; SEL.orari = orari || ""; periodi = oh && oh.periods ? GEN.daPeriodiGoogle(oh.periods) : null; return true; };
+    const info = () => !caricati ? '<button class="btn sm" type="button" id="pcinfo">Mostra telefono e orari</button>'
+      : `<p>${SEL.telefono ? "Tel. " + esc(SEL.telefono) : '<span class="mut">Telefono non indicato su Google</span>'}</p>
+         <div class="orr">${SEL.orari ? esc(SEL.orari.split(" · ").join("\n")) : "Orari non indicati su Google (da verificare)"}</div>`;
     MAP.panTo(SEL.pos); if (MAP.getZoom() < 13) MAP.setZoom(14);
     let azioni = "", gia = false;
     if (MODE === "lista") {
@@ -2913,17 +2924,22 @@ async function dettaglio(placeId, place){
     pc.innerHTML = `<button class="x" type="button" id="pcx" aria-label="Chiudi">×</button><h3>${esc(SEL.azienda)}</h3>
       <p>${esc(SEL.indirizzo)}</p>
       ${p.businessStatus === "CLOSED_PERMANENTLY" ? '<p class="warn">Google la segnala come chiusa definitivamente.</p>' : p.businessStatus === "CLOSED_TEMPORARILY" ? '<p class="warn">Google la segnala come chiusa temporaneamente.</p>' : ""}
-      <p>${SEL.telefono ? "Tel. " + esc(SEL.telefono) : '<span class="mut">Telefono non indicato su Google</span>'}</p>
-      <div class="orr">${orari ? esc(orari.split(" · ").join("\n")) : "Orari non indicati su Google (da verificare)"}</div>
+      <div id="pcti">${info()}</div>
       ${gia ? `<p class="warn">Questa azienda è già ${MODE === "lista" ? "nella lista" : "nel giro"}.</p>` : ""}
       <div class="acts">${azioni}${SEL.maps ? `<a class="btn" href="${esc(SEL.maps)}" target="_blank" rel="noopener">Apri su Google Maps</a>` : ""}</div>`;
     $("#pcx").onclick = () => pc.hidden = true;
+    const bi = $("#pcinfo");
+    if (bi) bi.onclick = async () => { bi.disabled = true; bi.textContent = "Carico…";
+      if (await carica()) $("#pcti").innerHTML = info(); else { bi.disabled = false; bi.textContent = "Mostra telefono e orari"; toast("Telefono e orari non disponibili adesso da Google: riprova più tardi.", true); } };
     const add = $("#pcadd");
-    if (add) add.onclick = () => {
+    if (add) add.onclick = async () => {
+      add.disabled = true; add.textContent = "Aggiungo…";
+      const ok = await carica(); if (!ok) toast("Aggiunta senza telefono e orari: Google adesso non li dà (puoi scriverli a mano nella scheda).", true);
       togliRis(SEL.place_id);
-      if (MODE === "lista") { const c = Object.assign({}, SEL); delete c.etichette; delete c.portare; if (!orari) c.orari = ""; if (periodi) c.periodi = periodi; aggiungiL(c); pc.hidden = true; toast("Aggiunta alla lista: se serve scrivi una nota o segna lo stato (da contattare, appuntamento)."); return; }
+      if (MODE === "lista") { const c = Object.assign({}, SEL); delete c.etichette; delete c.portare; if (periodi) c.periodi = periodi; aggiungiL(c); pc.hidden = true; if (ok) toast("Aggiunta alla lista: se serve scrivi una nota o segna lo stato (da contattare, appuntamento)."); return; }
       const sd = $("#pcday"); if (sd) CUR = +sd.value; const giorno = P.giorni[CUR] ? etDay(P.giorni[CUR]) : "il giro";
-      aggiungi(Object.assign({}, SEL)); pc.hidden = true; toast("Aggiunta a " + giorno + ": completa note e stato della visita nel pannello."); };
+      const t = Object.assign({}, SEL, { orari: SEL.orari || "(da verificare)" });
+      aggiungi(t); pc.hidden = true; if (ok) toast("Aggiunta a " + giorno + ": completa note e stato della visita nel pannello."); };
   } catch(e) { pc.innerHTML = '<button class="x" type="button" onclick="this.parentNode.hidden=true">×</button><p>Non riesco a leggere i dati di questo luogo da Google.</p>'; }
 }
 
