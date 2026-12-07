@@ -1671,7 +1671,7 @@ async function mappaStat(){
     await caricaMaps(CTX.config.gmaps_key);
     const { Map } = await google.maps.importLibrary("maps");
     if (!STATMAP || STATMAP.getDiv() !== box) { STATMAP = new Map(box, { center: { lat: 43.5, lng: 12 }, zoom: 6, mapTypeControl: false, streetViewControl: false, fullscreenControl: true, gestureHandling: "cooperative", clickableIcons: false });
-      STATMAP._iw = new google.maps.InfoWindow(); STATMAP.addListener("idle", () => puntiStat(false)); }
+      STATMAP._iw = new google.maps.InfoWindow({ maxWidth: 300 }); STATMAP.addListener("idle", () => puntiStat(false)); }
     STATMAP._pt = STATDATI.PT; puntiStat(true);
     const b = new google.maps.LatLngBounds(); STATDATI.PT.forEach(p => b.extend(p));
     if (!b.isEmpty()) STATMAP.fitBounds(b, 40);
@@ -1686,8 +1686,15 @@ function puntiStat(forza){
   for (const p of m._pt) { const si = Math.sin(p.lat * Math.PI / 180), x = (p.lng + 180) / 360 * sc, y = (.5 - Math.log((1 + si) / (1 - si)) / (4 * Math.PI)) * sc;
     const k = Math.floor(x / CELLA) + ":" + Math.floor(y / CELLA); (G.get(k) || G.set(k, []).get(k)).push(p); }
   const dataIt = s => { const d = dt(String(s).slice(0, 10)); return isNaN(d) ? "" : d.getDate() + " " + MESI[d.getMonth()] + " " + d.getFullYear(); };
-  const esito = { f: "fatta", m: "non visitata", d: "da fare" };
-  const riga = p => `<div style="margin:4px 0"><b>${esc(p.az)}</b><br><span style="color:${COL_ST[p.st]}">●</span> ${esito[p.st]} · ${esc(dataIt(p.d))}<br><span style="color:#666">${esc(p.citta)} · ${esc(p.g.titolo || "")}</span></div>`;
+  const esito = { f: "Visita fatta", m: "Non visitata", d: "Da fare" }, FONDO = { f: "#dcfce7", m: "#ffedd5", d: "#ececef" }, SCURO = { f: "#15803d", m: "#c2410c", d: "#55565c" };
+  // scheda leggibile anche con il tema scuro dell'app (colori scritti qui, non ereditati)
+  const pill = p => `<span style="display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;background:${FONDO[p.st]};color:${SCURO[p.st]};font-weight:700;font-size:12px;white-space:nowrap"><i style="width:7px;height:7px;border-radius:50%;background:${COL_ST[p.st]}"></i>${esito[p.st]}</span>`;
+  const riga = (p, solo, i) => `<div style="padding:${solo ? "0" : i ? "9px 0" : "2px 0 9px"};${solo || !i ? "" : "border-top:1px solid #e6e6ea;"}">
+    ${solo ? "" : `<div style="font-size:15px;font-weight:700;color:#111;line-height:1.25;margin-bottom:5px">${esc(p.az)}</div>`}
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px">${pill(p)}<span style="color:#222;font-size:13px;font-weight:600">${esc(dataIt(p.d))}</span></div>
+    <div style="margin-top:6px;color:#444;font-size:13px">📍 ${esc(p.citta || "")}</div>
+    ${p.g && p.g.titolo ? `<div style="margin-top:2px;color:#666;font-size:12.5px">${esc(p.g.titolo)}</div>` : ""}</div>`;
+  const testa = t => { const h = document.createElement("div"); h.textContent = t; h.style.cssText = "font:700 16px/1.25 system-ui,-apple-system,'Segoe UI',sans-serif;color:#111;padding-top:2px"; return h; };
   for (const A of G.values()) {
     const c = { lat: A.reduce((s, p) => s + p.lat, 0) / A.length, lng: A.reduce((s, p) => s + p.lng, 0) / A.length }, n = A.length;
     const st = A.some(p => p.st === "m") ? "m" : A.some(p => p.st === "f") ? "f" : "d";
@@ -1698,7 +1705,9 @@ function puntiStat(forza){
       const b = new google.maps.LatLngBounds(); A.forEach(p => b.extend(p));
       const stesso = b.getNorthEast().equals(b.getSouthWest());
       if (n > 1 && !stesso && z < 16) { m.fitBounds(b, 60); return; }
-      m._iw.setContent(`<div style="max-height:240px;overflow:auto;font:13px/1.35 system-ui,sans-serif">${n > 1 ? `<b>${n} visite</b>` : ""}${A.slice().sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 30).map(riga).join("")}</div>`);
+      const L = A.slice().sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 30);
+      m._iw.setOptions({ headerContent: testa(n > 1 ? n + " visite" : A[0].az) });
+      m._iw.setContent(`<div style="font:13px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;color:#222;width:250px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;${n > 1 ? "max-height:260px;overflow-y:auto;overflow-x:hidden;padding-right:4px" : ""}">${n > 1 ? L.map((p, i) => riga(p, false, i)).join("") + (n > 30 ? `<div style="padding-top:8px;color:#666;font-size:12px">… e altre ${n - 30}</div>` : "") : riga(A[0], true)}</div>`);
       m._iw.setPosition(c); m._iw.open({ map: m }); });
     m._mk.push(k); }
 }
