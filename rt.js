@@ -72,10 +72,16 @@ window.RT = (() => {
     const w = b && b.wraps && b.wraps[nome]; if (!w) return null;
     return new Uint8Array(await S.decrypt({ name: "RSA-OAEP" }, pk, b64(w)));
   }
+  // buste già aperte in questa pagina: stessa busta (stesso iv e contenuto) = niente RSA da rifare (v72)
+  const APERTE = new Map();
   async function apre(b, pk, nome) {
+    const mk = b && b.iv ? nome + "|" + b.iv + "|" + String(b.ct || "").length + "|" + String(b.ct || "").slice(-24) : null;
+    if (mk && APERTE.has(mk)) return JSON.parse(APERTE.get(mk));
     const raw = await chiaveBusta(b, pk, nome); if (!raw) return null;
     const k = await S.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
-    return JSON.parse(dec.decode(await S.decrypt({ name: "AES-GCM", iv: b64(b.iv) }, k, b64(b.ct))));
+    const t = dec.decode(await S.decrypt({ name: "AES-GCM", iv: b64(b.iv) }, k, b64(b.ct)));
+    if (mk) { if (APERTE.size > 2000) APERTE.clear(); APERTE.set(mk, t); }
+    return JSON.parse(t);
   }
   // riconsegna la stessa busta a un altro elenco di persone (senza ricifrare il contenuto)
   async function riconsegna(b, pk, nome, destinatari) {
@@ -101,15 +107,20 @@ window.RT = (() => {
     return null;
   }
   const hdr = tok => ({ Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" });
+  // ultima copia letta di ogni file: se su GitHub non è cambiato (ETag) arriva solo «304», senza riscaricare il file (v72)
+  const LETTI = new Map();
   async function daAPI(path, tok) {
-    const r = await fetch(API + path + "?ref=" + BRANCH + "&t=" + Date.now(), { headers: hdr(tok), cache: "no-store" });
-    if (r.status === 404) return { data: null, sha: null };
+    const h = hdr(tok), pre = LETTI.get(path); if (pre) h["If-None-Match"] = pre.etag;
+    const r = await fetch(API + path + "?ref=" + BRANCH, { headers: h, cache: "no-store" });
+    if (r.status === 304 && pre) return { data: JSON.parse(pre.testo), sha: pre.sha };
+    if (r.status === 404) { LETTI.delete(path); return { data: null, sha: null }; }
     if (!r.ok) throw errore(r.status);
     const j = await r.json(); let testo;
     if (j.content && j.encoding === "base64") testo = dec.decode(b64(j.content.replace(/\n/g, "")));
     else { const r2 = await fetch(API + path + "?ref=" + BRANCH + "&t=" + Date.now(), { headers: Object.assign(hdr(tok), { Accept: "application/vnd.github.raw+json" }), cache: "no-store" });
       if (!r2.ok) throw errore(r2.status); testo = await r2.text(); }
     salvaCache(path, testo);
+    const et = r.headers.get("ETag"); if (et) LETTI.set(path, { etag: et, testo, sha: j.sha }); else LETTI.delete(path);
     return { data: JSON.parse(testo), sha: j.sha };
   }
   // legge dalla API (sempre aggiornata) se c'è la chiave GitHub, altrimenti dal sito o dalla copia sul telefono
@@ -133,8 +144,8 @@ window.RT = (() => {
       const testo = JSON.stringify(nuovo, null, 1);
       const body = { message: messaggio, content: utf8b64(testo), branch: BRANCH }; if (sha) body.sha = sha;
       const r = await fetch(API + path, { method: "PUT", headers: Object.assign(hdr(tok), { "Content-Type": "application/json" }), body: JSON.stringify(body) });
-      if (r.ok) { salvaCache(path, testo); return nuovo; }
-      if (r.status === 409 || (r.status === 422 && i < 4)) { await new Promise(x => setTimeout(x, 400 + 600 * i)); continue; }
+      if (r.ok) { salvaCache(path, testo); LETTI.delete(path); return nuovo; }
+      if (r.status === 409 || (r.status === 422 && i < 4)) { LETTI.delete(path); await new Promise(x => setTimeout(x, 400 + 600 * i)); continue; }
       throw errore(r.status);
     }
     throw new Error("Un collega sta salvando nello stesso momento: riprova tra qualche secondo.");
@@ -159,9 +170,8 @@ window.RT = (() => {
   }
   async function buste(ctx, path) {
     const lista = (await leggi(path, ctx.tok)) || [];
-    const out = [];
-    for (const b of lista) { try { const G = await apre(b, ctx.pk, ctx.nome); if (G) out.push(G); } catch (e) {} }
-    return out;
+    const R = await Promise.all(lista.map(b => apre(b, ctx.pk, ctx.nome).catch(() => null)));
+    return R.filter(Boolean);
   }
   const giri = ctx => buste(ctx, "dati/giri.json");
   const liste = ctx => buste(ctx, "dati/liste.json");
@@ -353,8 +363,7 @@ window.RT = (() => {
     const fatte = [];
     await modifica(CLIENTI, ctx.tok, async lista => {
       lista = Array.isArray(lista) ? lista : []; fatte.length = 0;
-      const aperti = [];
-      for (const b of lista) { let c = null; try { c = await apre(b, ctx.pk, ctx.nome); } catch (e) {} aperti.push(c); }
+      const aperti = await Promise.all(lista.map(b => apre(b, ctx.pk, ctx.nome).catch(() => null)));
       let max = lista.reduce((m, b) => Math.max(m, parseInt(String(b.cod || "").replace(/\D/g, ""), 10) || 0), 0);
       const toccati = new Set();
       for (const x of q) {
@@ -456,8 +465,9 @@ window.RT = (() => {
     const tolte = [];
     await modifica(CLIENTI, ctx.tok, async lista => {
       lista = Array.isArray(lista) ? lista : []; tolte.length = 0;
+      const AP = await Promise.all(lista.map(b => apre(b, ctx.pk, ctx.nome).catch(() => null)));
       for (let i = 0; i < lista.length; i++) {
-        let c = null; try { c = await apre(lista[i], ctx.pk, ctx.nome); } catch (e) {}
+        const c = AP[i];
         if (!c || !Array.isArray(c.foto) || !c.foto.some(f => ids.includes(f.id))) continue;
         tolte.push(...c.foto.filter(f => ids.includes(f.id))); c.foto = c.foto.filter(f => !ids.includes(f.id)); c.modificato = new Date().toISOString(); c.modificato_da = ctx.nome;
         lista[i] = Object.assign({ id: c.id, cod: c.codice || lista[i].cod }, await chiude(c, ctx.utenti));
@@ -472,8 +482,9 @@ window.RT = (() => {
     const tolte = [], quando = new Date().toISOString();
     await modifica(CLIENTI, ctx.tok, async lista => {
       lista = Array.isArray(lista) ? lista : []; tolte.length = 0;
+      const AP = await Promise.all(lista.map(b => apre(b, ctx.pk, ctx.nome).catch(() => null)));
       for (let i = 0; i < lista.length; i++) {
-        let c = null; try { c = await apre(lista[i], ctx.pk, ctx.nome); } catch (e) {}
+        const c = AP[i];
         if (!c) continue;
         const n = (Array.isArray(c.note) ? c.note : []).find(x => x.id === nid), fs = (Array.isArray(c.foto) ? c.foto : []).filter(f => f.vis === nid);
         if (!n && !fs.length) continue;
@@ -492,8 +503,9 @@ window.RT = (() => {
     const tolte = [];
     await modifica(CLIENTI, ctx.tok, async lista => {
       lista = Array.isArray(lista) ? lista : []; tolte.length = 0;
+      const AP = await Promise.all(lista.map(b => apre(b, ctx.pk, ctx.nome).catch(() => null)));
       for (let i = 0; i < lista.length; i++) {
-        let c = null; try { c = await apre(lista[i], ctx.pk, ctx.nome); } catch (e) {}
+        const c = AP[i];
         if (!c) continue;
         const hn = Array.isArray(c.note) && c.note.some(x => x && x.id === nid), fs = (Array.isArray(c.foto) ? c.foto : []).filter(f => f.vis === nid);
         if (!hn && !fs.length) continue;

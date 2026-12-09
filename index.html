@@ -1473,9 +1473,10 @@ function riquadriHome(G){
   const nTr = TRL ? daTrascrivere(TRL).length : 0;
   const pTr = CTX.admin && nTr ? `<a class="panel htr stat-link" href="#trascrivi" style="display:block;text-decoration:none;color:inherit"><div class="ph"><h2>Da trascrivere</h2></div><div class="n">${nTr}</div><span class="hsm" style="display:block">${nTr === 1 ? "esito di visita" : "esiti di visita"} da copiare nel CRM aziendale</span><em class="mini" style="display:inline-block;margin-top:8px;font-style:normal">Apri e trascrivi →</em></a>` : "";
   box.innerHTML = pTr + pAp + pCt + pGi + pSp;
-  if (CTX.admin && !TRL && !HX.tr) HX.tr = RT.clienti(CTX).then(L => { TRL = L; if (nTr !== daTrascrivere(L).length && !$("#v-home").hidden) riquadriHome(G); }).catch(() => {}).finally(() => { HX.tr = null; });
+  if (CTX.admin && !TRL && !HX.tr) HX.tr = new Promise(r => setTimeout(r, 1800)).then(() => RT.clienti(CTX)).then(L => { TRL = L; if (nTr !== daTrascrivere(L).length && !$("#v-home").hidden) riquadriHome(G); }).catch(() => {}).finally(() => { HX.tr = null; });
   const b = $("#hx-piu"); if (b) b.onclick = () => { HX.tutti = !HX.tutti; riquadriHome(G); };
-  if (!SPL && !HX.spese) HX.spese = RT.spese(CTX).then(L => { SPL = L; if (!$("#hgrid").closest("[hidden]")) riquadriHome(G); }).catch(() => { const q = $("#hgrid .panel:last-child .hvuoto"); if (q) q.textContent = "Spese non disponibili in questo momento."; }).finally(() => { HX.spese = null; });
+  // dati secondari della home: partono dopo che la pagina è già disegnata (v72)
+  if (!SPL && !HX.spese) HX.spese = new Promise(r => setTimeout(r, 1200)).then(() => RT.spese(CTX)).then(L => { SPL = L; if (!$("#hgrid").closest("[hidden]")) riquadriHome(G); }).catch(() => { const q = $("#hgrid .panel:last-child .hvuoto"); if (q) q.textContent = "Spese non disponibili in questo momento."; }).finally(() => { HX.spese = null; });
 }
 /* ---------------- statistiche dei viaggi ----------------
    Dai giri visibili: dove siamo andati e quante volte (viaggi = giri distinti, giorni = giornate di giro distinte), per regione, provincia e città.
