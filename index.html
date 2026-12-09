@@ -1070,16 +1070,18 @@ button:active:not(:disabled),.btn:active,.ghost:active,.cf:active,a.g:active{tra
 .rv{opacity:0;transform:translateY(28px)}
 .rv.vista{animation:rv-in .7s cubic-bezier(.23,1,.32,1) calc(var(--i,0) * 70ms) both}
 @keyframes rv-in{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.sx-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 22px;margin:0 0 22px;align-items:stretch}
-.sx-big{padding:24px 26px;border-radius:var(--r3);background:var(--bg);box-shadow:var(--sh1);display:grid;gap:8px}
-.sx-l{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
-.sx-big .odo-n{font-size:clamp(64px,9vw,104px);letter-spacing:-.04em;color:var(--ink)}
+.sx-hero{display:grid;gap:14px;margin:0 0 22px}
+.sx-big{padding:26px 28px;border-radius:var(--r3);background:var(--bg);box-shadow:var(--sh1);display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.62fr);gap:28px;align-items:center}
+.sx-main{display:grid;gap:8px;min-width:0}
+.sx-big .odo-n{font-size:clamp(72px,9vw,112px);letter-spacing:-.04em;line-height:.9;color:var(--ink)}
 .sx-d{font-size:15px;color:var(--mut)}.sx-d b{color:var(--ink)}.sx-d em{font-style:normal;color:var(--att)}
-.sx-big .sbar{margin-top:6px}
-.sx-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sx-3>div{align-content:end}
-.sx-3>div{padding:16px 18px;border-radius:var(--r3);background:var(--bg);box-shadow:var(--sh1);display:grid;gap:4px}
-.sx-n .odo-n{font-size:clamp(30px,3.6vw,42px)}.sx-3 small{font-size:13px;color:var(--mut)}
-.sx-luoghi{grid-column:1/-1;margin:0;font-size:15px;color:var(--mut)}
+.sx-l{font-weight:600}
+.sx-big .sbar{margin-top:8px}
+.sx-3{margin:0;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-self:stretch;align-content:center;border-left:1px solid var(--line);padding-left:28px}
+.sx-3>div{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.sx-3>div:first-child{border-top:0}
+.sx-n .odo-n{font-size:clamp(30px,3vw,38px);letter-spacing:-.03em;text-align:right;color:var(--ink)}.sx-3 small{font-size:15px;color:var(--mut)}
+.sx-luoghi{grid-column:1/-1;margin:0;padding:0 6px;font-size:15px;color:var(--mut)}
 .sx-road{grid-column:1/-1;padding:18px 22px 26px;border-radius:var(--r3);background:var(--bg);box-shadow:var(--sh1)}
 .sx-rl b{display:block;font-size:16px}.sx-rl span{font-size:13px;color:var(--mut)}
 .sx-rw{position:relative;margin:18px 14px 0}
@@ -1090,7 +1092,7 @@ button:active:not(:disabled),.btn:active,.ghost:active,.cf:active,a.g:active{tra
 .sx-mesi{position:relative;height:18px;margin-top:10px}
 .sx-mesi span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--mut)}
 .strip.big .sfill{background:color-mix(in srgb,var(--ink) 16%,transparent)}
-@media(max-width:800px){.sx-hero{grid-template-columns:1fr}.sx-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sx-3>div{padding:12px}.sx-mesi span:nth-child(even){display:none}}
+@media(max-width:800px){.sx-big{grid-template-columns:1fr;gap:18px;padding:22px 20px}.sx-3{border-left:0;padding:16px 0 0;border-top:1px solid var(--line);grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sx-3>div{grid-column:auto;display:grid;grid-template-columns:none;gap:2px;padding:0;border:0}.sx-n .odo-n{text-align:left}.sx-3 small{font-size:13px;line-height:1.3}.sx-mesi span:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.rv.vista{animation:none}}
 </style>
 </head>
@@ -1988,12 +1990,12 @@ function calcolaStat(){
       <span class="scar" data-pc="${(iOra < 0 ? 11 : iOra) / 11 * 100}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></svg></span></span>
       <div class="sx-mesi">${mesiA.map((m, i) => `<span style="left:${i / 11 * 100}%">${MESI[+m.slice(5) - 1]}</span>`).join("")}</div></div></div>` : "";
   const kpi = `<section class="sx-hero">
-    <div class="sx-big rv"><span class="sx-l">Visite fatte</span>${odometro(T.fatte, "st-f-" + Date.now())}<span class="sx-d">su ${T.visite} ${T.visite === 1 ? "visita" : "visite"}${T.pc != null ? ` · <b>${T.pc}%</b>` : ""}${T.mancate ? ` · <em>${T.mancate} non ${T.mancate === 1 ? "visitata" : "visitate"}</em>` : ""}</span>${T.visite ? barra(T) : ""}</div>
-    <div class="sx-3">
-      <div class="rv"><span class="sx-n">${odometro(T.giri)}</span><small>${T.giri === 1 ? "viaggio" : "viaggi"}</small></div>
-      <div class="rv"><span class="sx-n">${odometro(T.giorni)}</span><small>${T.giorni === 1 ? "giorno in viaggio" : "giorni in viaggio"}</small></div>
-      <div class="rv"><span class="sx-n">${odometro(T.clienti)}</span><small>clienti diversi</small></div>
-    </div>
+    <div class="sx-big rv"><div class="sx-main">${odometro(T.fatte, "st-f-" + Date.now())}<span class="sx-d"><b class="sx-l">${T.fatte === 1 ? "visita fatta" : "visite fatte"}</b> su ${T.visite} ${T.visite === 1 ? "visita" : "visite"}${T.pc != null ? ` · <b>${T.pc}%</b>` : ""}${T.mancate ? ` · <em>${T.mancate} non ${T.mancate === 1 ? "visitata" : "visitate"}</em>` : ""}</span>${T.visite ? barra(T) : ""}</div>
+    <dl class="sx-3">
+      <div><span class="sx-n">${odometro(T.giri)}</span><small>${T.giri === 1 ? "viaggio" : "viaggi"}</small></div>
+      <div><span class="sx-n">${odometro(T.giorni)}</span><small>${T.giorni === 1 ? "giorno in viaggio" : "giorni in viaggio"}</small></div>
+      <div><span class="sx-n">${odometro(T.clienti)}</span><small>clienti diversi</small></div>
+    </dl></div>
     <p class="sx-luoghi rv">${rC.length} ${rC.length === 1 ? "città" : "città"} · ${nProv} ${nProv === 1 ? "provincia" : "province"} · ${nReg} ${nReg === 1 ? "regione" : "regioni"}${daf ? ` · ${daf} visite ancora da fare` : ""}</p>
     ${stradaAnno}</section>`;
   // andamento per mese
