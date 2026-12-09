@@ -1,4 +1,5 @@
-# RAPID Giri
+# Rapid Team
 
-App web dei giri commerciali RAPID (pagina installabile sul telefono).
-I dati di ogni giro sono cifrati e si aprono solo con il PIN.
+App web interna dei giri commerciali RAPID (installabile sul telefono): https://rapidteam1.github.io/Rapid-Team/
+
+I dati sono cifrati e si aprono solo con l'account personale. Istruzioni per lo sviluppo: `CLAUDE.md`.

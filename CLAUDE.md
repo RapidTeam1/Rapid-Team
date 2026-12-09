@@ -1,0 +1,50 @@
+# Rapid Team: istruzioni per Claude Code
+
+App web interna (PWA) per i giri commerciali: raccolta clienti su mappa, generazione del giro, pagina del giro per telefono, esiti delle visite, spese, statistiche. Pubblicata con GitHub Pages: https://rapidteam1.github.io/Rapid-Team/ (link da dare sempre senza numero di versione).
+
+Le note interne (persone, decisioni, cose da fare) stanno in `CLAUDE.local.md`, che resta solo sul computer e non va mai su GitHub. **Il repository è pubblico**: in questo file e nei messaggi di commit niente nomi di clienti, dati personali, costi o informazioni interne.
+
+## Lingua e stile
+- Tutto in italiano: interfaccia, testi, commenti, messaggi di commit.
+- Testi dell'app brevi e concreti, per colleghi non tecnici. Nessuna libreria nuova senza motivo: tutto è JavaScript semplice dentro le pagine.
+
+## File
+| File | Contenuto |
+|---|---|
+| `index.html` | accesso, cruscotto (cartelle e riquadri della home), raccolta clienti su mappa, importazione Excel, Genera giro, pianificatore, «Da trascrivere», statistiche, spese, amministrazione. HTML, CSS e JS in un solo file. |
+| `giro.html` | pagina del giro per telefono (Waze, chiama, SMS, esito della visita con foto, visite fatte in tempo reale, spese del giorno, report Excel/PDF, stampa A4) |
+| `rt.js` | libreria comune `window.RT`: sessione, cifratura, lettura/scrittura dei dati su GitHub, spunte, esiti, foto, spese |
+| `genera.js` | motore di «Genera giro» (`GEN.pianifica`, `GEN.ordine`, `GEN.riordina`) |
+| `importa.js` | lettura e riconoscimento dei file Excel/CSV da importare |
+| `report.js` | report del giorno in Excel e PDF |
+| `sw.js`, `manifest.webmanifest`, icone | app installabile e aggiornamenti |
+| `PRODUCT.md` | descrizione del prodotto per il lavoro grafico |
+| `dati/` | **dati veri dell'app**: li scrive l'app stessa. Non modificarli a mano. |
+
+## Come funziona dietro
+- **Nessun server.** Le pagine stanno su GitHub Pages; i dati sono file JSON in `dati/`, letti e scritti dal browser con l'API di GitHub (`RT.leggi`, `RT.daAPI`, `RT.modifica`: rilegge il file, applica la modifica, riscrive; su conflitto 409 riprova).
+- **Tutto cifrato.** Ogni giro, lista, avanzamento, spesa ed esito è una «busta» `{ id, wraps: { nome: chiave RSA-OAEP }, iv, ct (AES-GCM) }` aperta solo da chi ha il permesso (`RT.chiude`, `RT.apre`). La chiave privata di ogni utente è cifrata con la sua password (PBKDF2 600.000 iterazioni) in `dati/utenti.json`.
+- File in `dati/`: `utenti.json`, `config.json` (colori, chiave Google, chiave GitHub cifrata, parametri viaggio), `giri.json`, `liste.json`, `spunte.json` (visite fatte), `esiti.json` (nota + foto della visita, una busta per visita con id `v:<giro>|<visita>`), `spese.json`. Le foto sono file cifrati a parte (repository privato `RapidTeam1/Rapid-Team-foto`, altrimenti `foto/` di questo).
+- Chi vede cosa: giri e liste → autore, «Il giro è per», condivisi, cartelle aperte, amministratori, «vede tutti» (`RT.destinatariGiro`); esiti → chi l'ha scritto + amministratori + «vede tutti» (`RT.destEsito`).
+- Velocità: `daAPI` usa l'ETag (304 = file non riscaricato); `apre` ricorda le buste già aperte nella pagina. Ogni salvataggio è un commit: evitare salvataggi inutili.
+- Google: Maps JavaScript, Places API (New), Routes API, con una chiave limitata al dominio del sito. Restare nelle quote gratuite: telefono e orari dei luoghi (campi più cari) solo a richiesta.
+- Il CRM interno è stato tolto (v73-v74): in azienda si usa il CRM aziendale. Gli esiti delle visite si trascrivono lì dalla pagina «Da trascrivere» (`#trascrivi`).
+
+## Regole di lavoro
+1. **Prima di toccare qualsiasi file: `git pull --rebase`.** L'app fa commit continui su `dati/` (spunte, esiti, spese) mentre i colleghi la usano.
+2. **A ogni rilascio alza la versione della cache in `sw.js`** (`const CACHE = "rapid-team-vNN"`) e scrivi il commit come `vNN: <cosa cambia>`. È così che gli aggiornamenti arrivano da soli ai telefoni.
+3. Prima del push: `git pull --rebase` di nuovo, poi `git push`. Mai `--force`, mai riscrivere la cronologia, mai cancellare rami remoti.
+4. Cambiamenti grandi o che toccano il formato dei dati: prima spiegarli e avere l'ok di Pietro.
+5. Non modificare a mano i file in `dati/` e non cancellare dati senza una richiesta esplicita.
+6. Messaggi di commit e testi salvati dall'app: **mai nomi di clienti** (il repository è pubblico).
+7. Mai scrivere chiavi, token o password nei file o in chat: si inseriscono solo in Amministrazione → Impostazioni.
+
+## Come provare
+- Controllo della sintassi: estrarre gli `<script>` senza `src` di `index.html` / `giro.html` in un file `.mjs` e fare `node --check`; per `rt.js` direttamente `node --check rt.js`.
+- Prova nel browser: `python -m http.server 8765` nella cartella e aprire `http://127.0.0.1:8765/index.html`. Per vedere le schermate senza accesso vero si possono aggiungere in coda a `rt.js` (solo nella prova, con Playwright `page.route`) delle versioni finte di `RT.sess.get`, `RT.carica`, `RT.giri`, `RT.liste`, `RT.spunte`, `RT.esiti`, `RT.spese`.
+- Per provare le funzioni di salvataggio con la crittografia vera: una pagina di prova (con `<meta charset="utf-8">`) che sostituisce `window.fetch` per `api.github.com` con un archivio in memoria (GET con ETag/304, PUT con controllo dello sha → 409, DELETE).
+- Google non risponde fuori dal dominio del sito: le parti con la mappa si verificano sul sito vero, chiedendo a Pietro.
+- Pagine utili: `index.html#cartella/<nome>`, `#raccogli/<id>`, `#pianifica/<id>`, `#statistiche`, `#spese`, `#trascrivi`, `#admin`, `giro.html?id=<id>`.
+
+## Grafica
+Stile «standard da gestionale» (riferimenti: app Google e Apple), logo e rosso RAPID, tema chiaro e scuro (variabili CSS `--bg`, `--ink`, `--mut`, `--line`, `--card`, `--tint`, `--ok`, `--or`, `--red`). Animazioni leggere che rispettano «Riduci movimento». Da fare: icone vere al posto dei caratteri, ripulire i vecchi stili (anche quelli del CRM tolto).
