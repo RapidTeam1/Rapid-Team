@@ -1005,7 +1005,6 @@ a.hr:hover b{color:var(--red)}
   <div class="hgrid" id="hgrid"></div>
   </div>
   <div class="d-l colonna">
-  <a class="panel stat-link crm-link" href="#crm"><b class="w">Clienti (CRM)</b><span>Schede clienti condivise con tutto il team: anagrafica, referenti, note, storico contatti e prossime azioni.</span><em id="crm-k">Apri l'anagrafica clienti →</em></a>
   <a class="panel stat-link spe-link" href="#spese"><b class="w">Spese di viaggio</b><span>Pranzi, cene, pernottamenti e benzina, contati senza IVA: per giro, persona e mese.</span><em>Apri le spese →</em></a>
   <a class="panel stat-link" href="#statistiche"><b class="w">Statistiche dei viaggi</b><span>Dove siamo andati e quante volte: per regione, provincia e città, per persona e per anno.</span><em id="stat-k"></em></a>
   <details class="inst" id="inst">
@@ -1192,7 +1191,7 @@ async function entra(s){
   if (m) { history.replaceState(null, "", location.pathname + "#pianifica/" + encodeURIComponent(m)); }
   instrada();
   // esiti delle visite rimasti in coda sul telefono (scritti senza rete): entrano nel CRM appena si apre l'app
-  if (RT.codaNote.tutte().length) RT.inviaNote(CTX).then(n => { if (n) { CLI_OK = false; toast(n === 1 ? "Un esito di visita è entrato nel CRM." : n + " esiti di visita sono entrati nel CRM."); } }).catch(() => {});
+  if (RT.codaNote.tutte().length) RT.inviaNote(CTX).then(n => { if (n) { CLI_OK = false; toast(n === 1 ? "Un esito di visita è stato salvato." : n + " esiti di visita sono stati salvati."); } }).catch(() => {});
   // foto più vecchie di 60 giorni: controllo una volta al giorno anche se nessuno apre il CRM
   try { if (CTX.tok && localStorage.getItem("rt-pulizia-foto") !== new Date().toISOString().slice(0, 10)) setTimeout(() => RT.clienti(CTX).then(L => RT.pulisciFoto(CTX, L)).then(n => { if (n) CLI_OK = false; }).catch(() => {}), 8000); } catch(e) {}
 }
@@ -1250,7 +1249,8 @@ function instrada(){
   else if (h.startsWith("raccogli")) { MODE = "lista"; $("#pp").hidden = true; $("#lp").hidden = false; const id = h.split("/")[1] || ""; apriLista(id); $("#v-plan").hidden = false; }
   else if (h === "admin" && CTX.admin) { $("#v-adm").hidden = false; admin(); }
   else if (h.startsWith("cartella/")) { CART = h.slice(9); filtro = "tutti"; $("#q").value = ""; $("#v-cart").hidden = false; cruscotto(); }
-  else if (h === "crm" || h.startsWith("crm/")) { $("#v-crm").hidden = false; crm(h.split("/")[1] || ""); }
+  // v73: CRM tolto dall'app (in azienda si usa il CRM aziendale): #crm porta alla home
+  else if (h === "crm" || h.startsWith("crm/")) { history.replaceState(null, "", location.pathname); CART = ""; $("#v-home").hidden = false; cruscotto(); }
   else if (h === "statistiche") { $("#v-stat").hidden = false; statistiche(); }
   else if (h === "spese") { $("#v-spese").hidden = false; speseVista(true); }
   else if (h === "trascrivi") { $("#v-tr").hidden = false; trascrivi(true); }
@@ -1390,7 +1390,7 @@ function daTrascrivere(L){
 }
 async function trascrivi(forza){
   const B = $("#tr-body"); if (!B) return;
-  if (!TRL || forza) { if (!TRL) B.innerHTML = '<p class="hint">Carico gli esiti delle visite…</p>'; try { TRL = await RT.clienti(CTX); } catch(e) { B.innerHTML = '<div class="box"><p>CRM non disponibile: ' + esc(e.message || "errore") + '</p></div>'; return; } }
+  if (!TRL || forza) { if (!TRL) B.innerHTML = '<p class="hint">Carico gli esiti delle visite…</p>'; try { TRL = await RT.clienti(CTX); } catch(e) { B.innerHTML = '<div class="box"><p>Esiti non disponibile: ' + esc(e.message || "errore") + '</p></div>'; return; } }
   const X = daTrascrivere(TRL).filter(x => !TRP.has(x.nid) || TRP.get(x.nid).stato !== "fatto");
   X.sort((a, b) => String((a.n && a.n.data) || (a.foto[0] && a.foto[0].quando) || "").localeCompare(String((b.n && b.n.data) || (b.foto[0] && b.foto[0].quando) || "")));
   const nTot = X.filter(x => !TRP.has(x.nid)).length;

@@ -833,7 +833,7 @@ function giro(G, indietro){
       <div class="btns"><button class="btn" type="button" id="pr">${ICO.prn}Stampa A4</button><button class="btn" type="button" id="rs">${ICO.rst}Azzera spunte per tutti</button></div>
       <div class="rep">${G.giorni.length > 1 ? `<select id="rg" aria-label="Giorno del report">${G.giorni.map((g,i) => `<option value="${i}"${i === Math.max(0, iOggi) ? " selected" : ""}>${esc(g.nome)}${g.data ? " " + esc(g.data) : ""}</option>`).join("")}</select>` : ""}<button class="btn" type="button" id="rx">${ICO.doc}Excel del giorno</button><button class="btn" type="button" id="rp">${ICO.doc}PDF del giorno</button></div>
       <p id="msg" role="status"></p>
-      <p class="help">«Naviga» apre la scheda della visita e legge le note; da lì «Waze» avvia la navigazione e la visita diventa verde. Dopo la visita tocca «Com'è andata?» per scrivere l'esito e aggiungere le foto (es. biglietti da visita): l'esito va nel CRM. Excel e PDF del giorno contengono le visite fatte o con esito. Le visite fatte si vedono uguali su tutti i telefoni di chi può vedere il giro (si aggiornano da sole ogni mezzo minuto). Orari indicativi. Colori: verde appuntamento preso, arancione prendere appuntamento, blu senza appuntamento, rosso «!» leggere la nota.</p>
+      <p class="help">«Naviga» apre la scheda della visita e legge le note; da lì «Waze» avvia la navigazione e la visita diventa verde. Dopo la visita tocca «Com'è andata?» per scrivere l'esito e aggiungere le foto (es. biglietti da visita): l'esito va in «Da trascrivere» e Andrea lo copia nel CRM aziendale. Excel e PDF del giorno contengono le visite fatte o con esito. Le visite fatte si vedono uguali su tutti i telefoni di chi può vedere il giro (si aggiornano da sole ogni mezzo minuto). Orari indicativi. Colori: verde appuntamento preso, arancione prendere appuntamento, blu senza appuntamento, rosso «!» leggere la nota.</p>
     </div>
   </main>`;
   stampa(G);
@@ -885,8 +885,8 @@ function giro(G, indietro){
     const nc = RT.coda.get(G.id).length, m = $("#msg");
     if (m && !m.dataset.fisso) m.textContent = !CTX || !CTX.tok ? "Le spunte restano su questo telefono: il salvataggio condiviso non è attivo (manca la chiave GitHub)." : nc ? (navigator.onLine === false ? "Senza rete: " : "") + nc + (nc === 1 ? " spunta da inviare" : " spunte da inviare") + ": partono da sole appena possibile." : "";
     if (m && !m.dataset.fisso && CTX && CTX.tok) { const nn = RT.codaNote.tutte().length;
-      if (nn) m.textContent += (m.textContent ? " " : "") + (navigator.onLine === false && !m.textContent ? "Senza rete: " : "") + nn + (nn === 1 ? " esito da inviare al CRM." : " esiti da inviare al CRM.");
-      else if (Date.now() - esOk < 6000) m.textContent += (m.textContent ? " " : "") + "Esito salvato nel CRM."; }
+      if (nn) m.textContent += (m.textContent ? " " : "") + (navigator.onLine === false && !m.textContent ? "Senza rete: " : "") + nn + (nn === 1 ? " esito da inviare." : " esiti da inviare.");
+      else if (Date.now() - esOk < 6000) m.textContent += (m.textContent ? " " : "") + "Esito salvato."; }
     upd();
   };
   const invia = async () => {
@@ -1017,7 +1017,7 @@ function giro(G, indietro){
       <span class="sv" id="esv"></span>
       <div class="fts" id="esf"></div>
       <label class="up">${ICO.cam}Aggiungi foto (es. biglietto da visita)<input type="file" accept="image/*" multiple id="esu"></label>
-      <small>Va nella scheda del cliente nel CRM come nota «Viaggio ${esc(siglaMia())}»; se il cliente non c'è viene creato come «Potenziale». Le foto si cancellano dopo la trascrizione o da sole dopo ${RT.FOTO_GIORNI} giorni.${CTX.tok ? "" : " Il salvataggio non è attivo su questo telefono (manca la chiave GitHub)."}</small>
+      <small>Va in «Da trascrivere»: Andrea lo copia nel CRM aziendale. Le foto si cancellano dopo la trascrizione o da sole dopo ${RT.FOTO_GIORNI} giorni.${CTX.tok ? "" : " Il salvataggio non è attivo su questo telefono (manca la chiave GitHub)."}</small>
       <div class="trz" id="estz" hidden></div>
       <div class="l3"><button class="btn red" type="button" id="esk">Salva e chiudi</button><button class="btn gy" type="button" id="esx">Chiudi</button><button class="btn gy" type="button" id="esn">Non sono passato</button></div>`;
     entra(cw);
@@ -1031,9 +1031,9 @@ function giro(G, indietro){
       SALV.forEach(async (f, i) => { try { const u = await RT.apriFoto(CTX, f), b = box.querySelector(`[data-sv="${i}"]`); if (b) b.innerHTML = `<img src="${esc(u)}" alt="">`; } catch(e) {} });
     };
     foto();
-    if (CTX.tok && navigator.onLine !== false) (async () => { sv.textContent = "Controllo il CRM…"; try { const x = await dalCRM(id, true); SALV = x.foto;
+    if (CTX.tok && navigator.onLine !== false) (async () => { sv.textContent = "Controllo l'esito salvato…"; try { const x = await dalCRM(id, true); SALV = x.foto;
         if (!toccato && !bz && !q && x.nota && ta.value !== x.nota.testo) { ta.value = x.nota.testo; B.testo = x.nota.testo; }
-        sv.textContent = x.nota ? "Esito già nel CRM: se lo modifichi si aggiorna." : ""; foto();
+        sv.textContent = x.nota ? "Esito già salvato: se lo modifichi si aggiorna." : ""; foto();
         const tz = $("#estz"); if (tz && (x.nota || x.foto.length)) { tz.hidden = false;
           tz.innerHTML = x.nota && x.nota.trascritto ? `<p>✓ Trascritto nel CRM aziendale da ${esc(x.nota.trascritto.da)} il ${esc(gm(x.nota.trascritto.quando))} alle ${esc(hm(x.nota.trascritto.quando))}.</p>`
             : `<button class="btn gr" type="button" id="estr">Trascritto nel nostro CRM</button><small>Segna l'esito come copiato${x.foto.length ? " e cancella " + (x.foto.length === 1 ? "la foto" : "le " + x.foto.length + " foto") + " di questa visita" : ""}.</small>`;
@@ -1105,7 +1105,7 @@ function giro(G, indietro){
   const chiQuando = v => v ? (v.da || "") + (v.quando ? " alle " + hm(v.quando) : "") : "";
   async function report(tipo){
     const di = $("#rg") ? +$("#rg").value : 0, g = G.giorni[di], b = $(tipo === "x" ? "#rx" : "#rp"), et = b.innerHTML;
-    b.disabled = true; b.textContent = "Preparo…"; avviso("Preparo il " + (tipo === "x" ? "file Excel" : "PDF") + " di " + g.nome.toLowerCase() + (CTX && CTX.tok ? " (leggo note e foto dal CRM)…" : "…"), false);
+    b.disabled = true; b.textContent = "Preparo…"; avviso("Preparo il " + (tipo === "x" ? "file Excel" : "PDF") + " di " + g.nome.toLowerCase() + (CTX && CTX.tok ? " (leggo note e foto)…" : "…"), false);
     try {
       const D = await datiGiorno(di), gg = g.nome + (g.data ? " " + g.data : "");
       if (!D.length) { avviso("Nessuna visita fatta o con esito " + (g.data ? "il " + g.data : "in questo giorno") + ": niente da esportare."); return; }
