@@ -1066,6 +1066,32 @@ button:active:not(:disabled),.btn:active,.ghost:active,.cf:active,a.g:active{tra
 .odo-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .odo-v{display:block}.odo-s{display:block;font-size:13px;color:var(--mut);margin-top:4px}
 .odo-0{color:var(--mut)}
+/* v83: statistiche che si raccontano scorrendo */
+.rv{opacity:0;transform:translateY(28px)}
+.rv.vista{animation:rv-in .7s cubic-bezier(.23,1,.32,1) calc(var(--i,0) * 70ms) both}
+@keyframes rv-in{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.sx-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 22px;margin:0 0 22px;align-items:stretch}
+.sx-big{padding:24px 26px;border-radius:var(--r3);background:var(--bg);box-shadow:var(--sh1);display:grid;gap:8px}
+.sx-l{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.sx-big .odo-n{font-size:clamp(64px,9vw,104px);letter-spacing:-.04em;color:var(--ink)}
+.sx-d{font-size:15px;color:var(--mut)}.sx-d b{color:var(--ink)}.sx-d em{font-style:normal;color:var(--att)}
+.sx-big .sbar{margin-top:6px}
+.sx-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sx-3>div{align-content:end}
+.sx-3>div{padding:16px 18px;border-radius:var(--r3);background:var(--bg);box-shadow:var(--sh1);display:grid;gap:4px}
+.sx-n .odo-n{font-size:clamp(30px,3.6vw,42px)}.sx-3 small{font-size:13px;color:var(--mut)}
+.sx-luoghi{grid-column:1/-1;margin:0;font-size:15px;color:var(--mut)}
+.sx-road{grid-column:1/-1;padding:18px 22px 26px;border-radius:var(--r3);background:var(--bg);box-shadow:var(--sh1)}
+.sx-rl b{display:block;font-size:16px}.sx-rl span{font-size:13px;color:var(--mut)}
+.sx-rw{position:relative;margin:18px 14px 0}
+.strip.big{height:18px;border-radius:9px;margin:0}
+.strip.big::before{top:8px}
+.strip.big .tk{width:calc(10px * var(--z,1));height:calc(10px * var(--z,1));margin:calc(-5px * var(--z,1)) 0 0 calc(-5px * var(--z,1))}
+.strip.big .tk.vuoto{opacity:.5}
+.sx-mesi{position:relative;height:18px;margin-top:10px}
+.sx-mesi span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--mut)}
+.strip.big .sfill{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+@media(max-width:800px){.sx-hero{grid-template-columns:1fr}.sx-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sx-3>div{padding:12px}.sx-mesi span:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.rv.vista{animation:none}}
 </style>
 </head>
 <body>
@@ -1554,6 +1580,14 @@ function avviaOdometri(root, prima){ root.querySelectorAll(".odo-n").forEach(n =
   n.querySelectorAll(".od").forEach(el => { const c = el.firstElementChild, d = +el.dataset.d, prima = nuovo;
   if (prima) { c.style.transition = "none"; c.style.transform = "translateY(0)"; void c.offsetWidth; c.style.transition = ""; requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transform = `translateY(${-d * 10}%)`; })); }
   else c.style.transform = `translateY(${-d * 10}%)`; }); }); }
+// v83: quello che ha la classe .rv entra quando arriva nello schermo (numeri e strade partono in quel momento)
+function rivela(root){
+  const R = [...root.querySelectorAll(".rv")], rid = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const via = el => { el.classList.add("vista"); avviaOdometri(el, !rid); requestAnimationFrame(() => avviaStrisce(el, !rid)); };
+  if (rid || !window.IntersectionObserver) { R.forEach(via); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); via(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .12 });
+  R.forEach((el, i) => { el.style.setProperty("--i", i % 4); io.observe(el); });
+}
 // striscia di strada orizzontale: tacche = visite, verde = fatte, auto = dove siamo
 function striscia(n, f, auto){ const pc = n ? f / n * 100 : 0;
   return `<span class="strip" style="--n:${n}"><span class="sfill" data-pc="${pc}"></span>${Array.from({ length: n }, (_, i) => `<i class="tk${i < f ? " ok" : ""}" style="left:${n > 1 ? i / (n - 1) * 100 : 50}%"></i>`).join("")}${auto ? `<span class="scar" data-pc="${n > 1 ? Math.min(f, n - 1) / (n - 1) * 100 : 50}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></svg></span>` : ""}</span>`; }
@@ -1891,7 +1925,7 @@ function statistiche(){
   const persone = [...new Set(base.flatMap(g => RT.cartelleDi(g)))].filter(Boolean).sort();
   STATF = STATF || { anno: "", chi: "", prog: false, tab: "reg", q: "" };
   B.innerHTML = `<section class="sh-top">
-    <div><h2 class="w">${CTX.admin ? "Dove siamo andati" : "Dove sono andato"}</h2><p>${CTX.admin ? "Tutti i giri del team. Si aggiorna da solo a ogni visita segnata come fatta." : "I tuoi giri. Si aggiorna da solo a ogni visita segnata come fatta."}</p></div>
+    <div><h2 class="w">${CTX.admin ? "I nostri viaggi" : "I miei viaggi"}</h2><p>${CTX.admin ? "Tutti i giri del team. Si aggiorna da solo a ogni visita segnata come fatta." : "I tuoi giri. Si aggiorna da solo a ogni visita segnata come fatta."}</p></div>
     <div class="sf">
       <label>Periodo<select class="in" id="sf-a"><option value="">Tutti gli anni</option><option value="12">Ultimi 12 mesi</option>${anni.map(a => `<option value="${a}">${a}</option>`).join("")}</select></label>
       ${CTX.admin ? `<label>Persona<select class="in" id="sf-p"><option value="">Tutto il team</option>${persone.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("")}</select></label>` : ""}
@@ -1900,11 +1934,12 @@ function statistiche(){
     <p class="hint">«Viaggi» = in quanti giri ci siamo andati; «Giorni» = in quante giornate; «Fatte» = visite segnate come fatte; «Non visitate» = visite di giorni già passati rimaste senza spunta; «% fatte» = visite fatte su tutte le visite, comprese quelle ancora da fare (100% solo quando sono fatte tutte). Il luogo si legge dall'indirizzo della visita: gli indirizzi incompleti finiscono in «Non riconosciuta». ${CTX.admin ? "Le statistiche di tutto il team le vedono solo gli amministratori; gli altri vedono solo le proprie." : "Vedi solo le statistiche dei tuoi giri."}</p>`;
   $("#sf-a").value = STATF.anno; if ($("#sf-p")) $("#sf-p").value = STATF.chi; $("#sf-g").checked = STATF.prog;
   B.onchange = e => { if (!e.target.closest(".sf")) return; STATF = Object.assign(STATF, { anno: $("#sf-a").value, chi: $("#sf-p") ? $("#sf-p").value : "", prog: $("#sf-g").checked }); calcolaStat(); };
-  calcolaStat(); rileggiSpunte(true);
+  STAT_PRIMA = true; calcolaStat(); rileggiSpunte(true);
 }
 // amministratori: tutti i giri; gli altri: solo quelli della propria cartella
 const baseStat = () => CTX.admin ? GIRI : GIRI.filter(g => RT.cartelleDi(g).includes(CTX.nome));
 let STATMAP = null, STATMAPON = false;
+let STAT_PRIMA = false;
 function calcolaStat(){
   if (!$("#st-out")) return;
   imparaCitta();
@@ -1942,13 +1977,25 @@ function calcolaStat(){
     return `<span class="sbar" title="${r.fatte} fatte · ${r.mancate} non visitate · ${daf} da fare"><i class="f" style="width:${r.fatte / tot * 100}%"></i><i class="m" style="width:${r.mancate / tot * 100}%"></i><i class="d" style="width:${daf / tot * 100}%"></i></span>`; };
   const pcTxt = v => v == null ? '<span class="mut">—</span>' : `<b class="${v === 100 ? "ok" : v >= 80 ? "" : "ko"}">${v}%</b>`;
   const anello = T.pc == null ? 0 : T.pc, daf = T.visite - T.fatte - T.mancate;
-  const kpi = `<div class="sk">
-    <div class="ring"><div class="rw"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9155" class="r0"/><circle cx="21" cy="21" r="15.9155" class="r1" stroke-dasharray="${anello} ${100 - anello}" stroke-dashoffset="25"/></svg><b>${T.pc == null ? "—" : T.pc + "%"}</b></div>
-      <span><b class="n2">${T.fatte} di ${T.visite}</b> visite fatte</span>${T.visite ? barra(T) : ""}</div>
-    <div><b>${T.giri}</b><span>${T.giri === 1 ? "viaggio" : "viaggi"}</span></div><div><b>${T.giorni}</b><span>${T.giorni === 1 ? "giorno in viaggio" : "giorni in viaggio"}</span></div>
-    <div><b>${T.visite}</b><span>visite in totale</span></div><div class="ok"><b>${T.fatte}</b><span>fatte</span></div>
-    <div class="${T.mancate ? "ko" : ""}"><b>${T.mancate}</b><span>non visitate (giorni passati)</span></div><div><b>${daf}</b><span>ancora da fare</span></div>
-    <div><b>${T.clienti}</b><span>clienti diversi</span></div><div><b>${rC.length}</b><span>${rC.length === 1 ? "città" : "città"} · ${rP.filter(r => !/Non riconosciuta/.test(r.k)).length} province</span></div></div>`;
+  // v83: apertura — un numero protagonista, tre secondari, la strada dell'anno; tutto scorre quando entra nello schermo
+  const nProv = rP.filter(r => !/Non riconosciuta/.test(r.k)).length, nReg = rR.filter(r => !/Non riconosciuta/.test(r.k)).length;
+  const mesiA = (() => { const ks = Object.keys(M).sort(); if (!ks.length) return []; const ult = ks[ks.length - 1], [y, mm] = ult.split("-").map(Number), out = [];
+    for (let i = 11; i >= 0; i--) { const d = new Date(y, mm - 1 - i, 1); out.push(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0")); } return out; })();
+  const maxMA = Math.max(1, ...mesiA.map(m => (M[m] || {}).visite || 0)), meseOra = oggi.slice(0, 7), iOra = mesiA.findIndex(m => m >= meseOra);
+  const stradaAnno = mesiA.length ? `<div class="sx-road rv"><div class="sx-rl"><b>La strada degli ultimi 12 mesi</b><span>ogni tacca è un mese: più è grande, più visite</span></div>
+    <div class="sx-rw"><span class="strip big"><span class="sfill" data-pc="${(iOra < 0 ? 11 : iOra) / 11 * 100}"></span>${mesiA.map((m, i) => { const v = (M[m] || {}).visite || 0, f = (M[m] || {}).fatte || 0;
+      return `<i class="tk${f ? " ok" : ""}${v ? "" : " vuoto"}" style="left:${i / 11 * 100}%;--z:${v ? .7 + v / maxMA * 1.3 : .6}" title="${MESI_L[+m.slice(5) - 1]} ${m.slice(0, 4)}: ${v} visite, ${f} fatte"></i>`; }).join("")}
+      <span class="scar" data-pc="${(iOra < 0 ? 11 : iOra) / 11 * 100}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></svg></span></span>
+      <div class="sx-mesi">${mesiA.map((m, i) => `<span style="left:${i / 11 * 100}%">${MESI[+m.slice(5) - 1]}</span>`).join("")}</div></div></div>` : "";
+  const kpi = `<section class="sx-hero">
+    <div class="sx-big rv"><span class="sx-l">Visite fatte</span>${odometro(T.fatte, "st-f-" + Date.now())}<span class="sx-d">su ${T.visite} ${T.visite === 1 ? "visita" : "visite"}${T.pc != null ? ` · <b>${T.pc}%</b>` : ""}${T.mancate ? ` · <em>${T.mancate} non ${T.mancate === 1 ? "visitata" : "visitate"}</em>` : ""}</span>${T.visite ? barra(T) : ""}</div>
+    <div class="sx-3">
+      <div class="rv"><span class="sx-n">${odometro(T.giri)}</span><small>${T.giri === 1 ? "viaggio" : "viaggi"}</small></div>
+      <div class="rv"><span class="sx-n">${odometro(T.giorni)}</span><small>${T.giorni === 1 ? "giorno in viaggio" : "giorni in viaggio"}</small></div>
+      <div class="rv"><span class="sx-n">${odometro(T.clienti)}</span><small>clienti diversi</small></div>
+    </div>
+    <p class="sx-luoghi rv">${rC.length} ${rC.length === 1 ? "città" : "città"} · ${nProv} ${nProv === 1 ? "provincia" : "province"} · ${nReg} ${nReg === 1 ? "regione" : "regioni"}${daf ? ` · ${daf} visite ancora da fare` : ""}</p>
+    ${stradaAnno}</section>`;
   // andamento per mese
   const mesi = Object.keys(M).sort().slice(-12), maxM = Math.max(1, ...mesi.map(m => M[m].visite));
   const trend = mesi.length ? `<section class="panel"><div class="ph"><h2>Mese per mese</h2><span class="leg"><i class="f"></i>fatte <i class="m"></i>non visitate <i class="d"></i>da fare</span></div>
@@ -1975,6 +2022,8 @@ function calcolaStat(){
     ${V.map(v => `<tr><td class="nw">${esc(periodo(v.g))} ${esc(String(v.g.dal).slice(0, 4))}</td><td><a href="${esc(link(v.g))}"><b>${esc(v.g.titolo)}</b></a><small>${esc(RT.cartelleDi(v.g).join(", "))}</small></td><td><span class="es ${v.esito[0]}">${v.esito[1]}</span></td><td>${barra({ visite: v.nv, fatte: v.nf, mancate: v.nm })}<small>${v.nf} · <span class="${v.nm ? "ko" : ""}">${v.nm}</span> · ${v.nv - v.nf - v.nm} di ${v.nv}</small></td><td>${esc(v.regs)}</td><td class="n">${v.gg}</td></tr>`).join("") || '<tr><td colspan="6" class="hint">Nessun giro in questo periodo.</td></tr>'}
     </tbody></table></div></section>`;
   $("#st-out").innerHTML = kpi + `<div class="s2">${trend}${nonv}</div>` + luoghi + pers + viaggi;
+  if (STAT_PRIMA) { STAT_PRIMA = false; $$("#st-out > .s2 > section, #st-out > section.panel").forEach(x => x.classList.add("rv")); rivela($("#st-out")); }
+  else { $$("#st-out .rv").forEach(x => x.classList.remove("rv")); avviaOdometri($("#st-out"), false); requestAnimationFrame(() => avviaStrisce($("#st-out"), false)); } // ricerca, schede, aggiornamenti: niente animazione
   if (STATMAPON) mappaStat();
   const O = $("#st-out");
   $("#st-q").oninput = e => { STATF.q = e.target.value; const pos = e.target.selectionStart; calcolaStat(); const n = $("#st-q"); n.focus(); try { n.setSelectionRange(pos, pos); } catch(x) {} };
