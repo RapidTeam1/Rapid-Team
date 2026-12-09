@@ -960,14 +960,14 @@ a.hr:hover b{color:var(--red)}
 .htr .n{font-size:34px;font-weight:750;color:var(--or);line-height:1.1}
 /* ===================== v78 «Strada»: home sala comandi, icone, movimento (09/12/2026) ===================== */
 /* testata con il mare: due onde lente (RAPID tiene fuori l'acqua); ferme con «Riduci movimento» */
-.top.hero{position:relative;overflow:hidden;padding-bottom:64px}
+.top.hero{position:relative;overflow:hidden;padding-bottom:84px}
 .top.hero .wrap{position:relative;z-index:1}
-.mare{position:absolute;left:0;bottom:0;width:200%;height:72px;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent);mask-image:linear-gradient(to bottom,#000 35%,transparent)}
+.mare{position:absolute;left:0;bottom:0;width:200%;height:110px;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
 .mare{--mare:#1a6fd6}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mare{--mare:#4d94ff}}
 :root[data-theme=dark] .mare{--mare:#4d94ff}
-.mare .m1{fill:color-mix(in srgb,var(--mare) 16%,transparent);animation:onda 26s linear infinite}
-.mare .m2{fill:color-mix(in srgb,var(--mare) 10%,transparent);animation:onda 18s linear infinite reverse}
+.mare .m1{fill:color-mix(in srgb,var(--mare) 38%,transparent);animation:onda 26s linear infinite}
+.mare .m2{fill:color-mix(in srgb,var(--mare) 26%,transparent);animation:onda 18s linear infinite reverse}
 @keyframes onda{to{transform:translateX(-50%)}}
 .hero-g{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px 22px;margin-top:20px;align-items:stretch}
 .ho{display:grid;gap:6px;padding:18px 20px;border-radius:var(--r3);background:var(--bg);box-shadow:var(--sh1);color:var(--ink);text-decoration:none;position:relative;transition:box-shadow .2s,transform .16s cubic-bezier(.23,1,.32,1)}
