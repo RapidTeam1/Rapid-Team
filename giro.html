@@ -627,6 +627,14 @@ ol.stops>.road::before{content:"";position:absolute;left:10px;top:12px;bottom:12
 .ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;flex:none}.ico.dx{margin-left:.25em}.ico.sx{margin-right:.3em}
 @view-transition{navigation:auto}
 .top h1.w{view-transition-name:titolo-giro}
+/* v85: l'oceano dietro la pagina (oceano.js) */
+#oceano{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;display:block;pointer-events:none;opacity:0;transition:opacity 1.4s cubic-bezier(.23,1,.32,1)}
+#oceano.su{opacity:1}
+html.oceano{background:var(--bg)}
+html.oceano body,html.oceano #lock{background:transparent}
+html.oceano .top{background:transparent;border-bottom-color:transparent}
+html.oceano nav.days{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom-color:color-mix(in srgb,var(--line) 60%,transparent)}
+html.oceano .top h1,html.oceano .top .sub{text-shadow:0 1px 14px color-mix(in srgb,var(--bg) 85%,transparent)}
 ::view-transition-old(root){animation:.18s cubic-bezier(.4,0,1,1) both vt-via}
 ::view-transition-new(root){animation:.32s cubic-bezier(.23,1,.32,1) both vt-arriva}
 @keyframes vt-via{to{opacity:0;transform:translateY(-6px)}}
@@ -651,6 +659,7 @@ ol.stops>.road::before{content:"";position:absolute;left:10px;top:12px;bottom:12
 <div id="sh" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shn" id="shc"></div></div>
 <div id="cw" hidden><div class="call" role="dialog" aria-modal="true" aria-labelledby="cwn" id="cwc"></div></div>
 <div id="stampa"></div>
+<script src="oceano.js"></script>
 <script src="rt.js"></script>
 <script src="report.js"></script>
 <script>{
