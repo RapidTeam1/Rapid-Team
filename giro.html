@@ -937,8 +937,8 @@ function giro(G, indietro){
   const clientiCRM = async forza => { if (!CTX || !CTX.tok) return []; if (!CLI_C || forza || Date.now() - CLI_T > 60000) { try { CLI_C = await RT.clienti(CTX); CLI_T = Date.now(); } catch(e) { CLI_C = CLI_C || []; } } return CLI_C; };
   // nota e foto già nel CRM per questa visita
   const dalCRM = async (id, forza) => { const t = mappa[id], nid = nidDi(id), L = await clientiCRM(forza);
-    const c = L.find(c => RT.stessoCliente(c, t) && ((c.note || []).some(n => n.id === nid) || (c.foto || []).some(f => f.vis === nid))) || L.find(c => RT.stessoCliente(c, t));
-    return { c, nota: c && (c.note || []).find(n => n.id === nid), foto: c ? (c.foto || []).filter(f => f.vis === nid) : [] }; };
+    const c = L.find(c => RT.stessoCliente(c, t) && ((Array.isArray(c.note) ? c.note.filter(Boolean) : []).some(n => n.id === nid) || (Array.isArray(c.foto) ? c.foto : []).some(f => f.vis === nid))) || L.find(c => RT.stessoCliente(c, t));
+    return { c, nota: c && (Array.isArray(c.note) ? c.note.filter(Boolean) : []).find(n => n.id === nid), foto: c ? (Array.isArray(c.foto) ? c.foto : []).filter(f => f.vis === nid) : [] }; };
   const LOC = new Map(); // fid → indirizzo locale della foto scattata
   const urlLoc = async fid => { if (LOC.has(fid)) return LOC.get(fid); const x = await RT.idb.get(fid); if (!x || !x.blob) return ""; const u = URL.createObjectURL(x.blob); LOC.set(fid, u); return u; };
   /* esiti già nel CRM, per tutte le visite del giro: anteprima sotto ogni visita (testo, foto, trascritto sì/no).
@@ -948,8 +948,8 @@ function giro(G, indietro){
     if (!CTX || !CTX.tok || navigator.onLine === false) return;
     const L = await clientiCRM(true), pre = "v:" + G.id + "|", E = {};
     for (const c of L) {
-      for (const n of (c.note || [])) if (String(n.id).startsWith(pre)) E[n.id] = Object.assign(E[n.id] || { foto: 0 }, { testo: n.testo, chi: n.chi, trascritto: n.trascritto || null });
-      for (const f of (c.foto || [])) if (String(f.vis).startsWith(pre)) { E[f.vis] = E[f.vis] || { foto: 0 }; E[f.vis].foto++; }
+      for (const n of (Array.isArray(c.note) ? c.note.filter(Boolean) : [])) if (String(n.id).startsWith(pre)) E[n.id] = Object.assign(E[n.id] || { foto: 0 }, { testo: n.testo, chi: n.chi, trascritto: n.trascritto || null });
+      for (const f of (Array.isArray(c.foto) ? c.foto : [])) if (String(f.vis).startsWith(pre)) { E[f.vis] = E[f.vis] || { foto: 0 }; E[f.vis].foto++; }
     }
     ESITI = E; app.querySelectorAll(".st.vs").forEach(li => { try { disegnaEsito(li); } catch(e) {} });
   }
@@ -1090,10 +1090,10 @@ function giro(G, indietro){
     const L = await clientiCRM(true), out = [];
     for (const x of tutte.filter(x => x.i === di)) {
       const t = x.t, nid = nidDi(x.id), v = S[x.id];
-      const c = L.find(c => RT.stessoCliente(c, t) && ((c.note || []).some(n => n.id === nid) || (c.foto || []).some(f => f.vis === nid)));
-      const nota = c && (c.note || []).find(n => n.id === nid), q = RT.codaNote.get(nid), bz = bozza(nid);
+      const c = L.find(c => RT.stessoCliente(c, t) && ((Array.isArray(c.note) ? c.note.filter(Boolean) : []).some(n => n.id === nid) || (Array.isArray(c.foto) ? c.foto : []).some(f => f.vis === nid)));
+      const nota = c && (Array.isArray(c.note) ? c.note.filter(Boolean) : []).find(n => n.id === nid), q = RT.codaNote.get(nid), bz = bozza(nid);
       const testo = (q ? q.testo : nota ? nota.testo : bz ? bz.testo : "") || "";
-      const fs = c ? (c.foto || []).filter(f => f.vis === nid) : [], loc = [...new Set([...(q ? (q.foto || []).filter(f => !(q.fotoOk || {})[f]) : []), ...(bz ? bz.foto || [] : [])])];
+      const fs = c ? (Array.isArray(c.foto) ? c.foto : []).filter(f => f.vis === nid) : [], loc = [...new Set([...(q ? (q.foto || []).filter(f => !(q.fotoOk || {})[f]) : []), ...(bz ? bz.foto || [] : [])])];
       if (!v && !testo.trim() && !fs.length && !loc.length) continue;
       const foto = [];
       for (const f of fs) { try { foto.push(new Uint8Array(await (await fetch(await RT.apriFoto(CTX, f))).arrayBuffer())); } catch(e) {} }

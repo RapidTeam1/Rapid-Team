@@ -475,7 +475,7 @@ window.RT = (() => {
       for (let i = 0; i < lista.length; i++) {
         let c = null; try { c = await apre(lista[i], ctx.pk, ctx.nome); } catch (e) {}
         if (!c) continue;
-        const n = (c.note || []).find(x => x.id === nid), fs = (c.foto || []).filter(f => f.vis === nid);
+        const n = (Array.isArray(c.note) ? c.note : []).find(x => x.id === nid), fs = (Array.isArray(c.foto) ? c.foto : []).filter(f => f.vis === nid);
         if (!n && !fs.length) continue;
         if (n) n.trascritto = { da: ctx.nome, quando };
         if (fs.length) { tolte.push(...fs); c.foto = c.foto.filter(f => f.vis !== nid); }
@@ -495,9 +495,9 @@ window.RT = (() => {
       for (let i = 0; i < lista.length; i++) {
         let c = null; try { c = await apre(lista[i], ctx.pk, ctx.nome); } catch (e) {}
         if (!c) continue;
-        const hn = (c.note || []).some(x => x.id === nid), fs = (c.foto || []).filter(f => f.vis === nid);
+        const hn = Array.isArray(c.note) && c.note.some(x => x && x.id === nid), fs = (Array.isArray(c.foto) ? c.foto : []).filter(f => f.vis === nid);
         if (!hn && !fs.length) continue;
-        c.note = (c.note || []).filter(x => x.id !== nid); if (fs.length) { tolte.push(...fs); c.foto = c.foto.filter(f => f.vis !== nid); }
+        if (hn) c.note = c.note.filter(x => !x || x.id !== nid); if (fs.length) { tolte.push(...fs); c.foto = c.foto.filter(f => f.vis !== nid); }
         c.modificato = new Date().toISOString(); c.modificato_da = ctx.nome;
         lista[i] = Object.assign({ id: c.id, cod: c.codice || lista[i].cod }, await chiude(c, ctx.utenti));
       }
@@ -511,7 +511,7 @@ window.RT = (() => {
     if (!ctx.tok || navigator.onLine === false) return 0;
     const oggi = new Date().toISOString().slice(0, 10); try { if (localStorage.getItem("rt-pulizia-foto") === oggi) return 0; } catch (e) {}
     const lim = Date.now() - FOTO_GIORNI * 864e5;
-    const ids = (clienti || []).flatMap(c => (c.foto || []).filter(f => new Date(f.quando || 0).getTime() < lim).map(f => f.id));
+    const ids = (clienti || []).flatMap(c => (Array.isArray(c.foto) ? c.foto : []).filter(f => new Date(f.quando || 0).getTime() < lim).map(f => f.id));
     try { localStorage.setItem("rt-pulizia-foto", oggi); } catch (e) {}
     if (!ids.length) return 0;
     return (await eliminaFoto(ctx, ids)).length;

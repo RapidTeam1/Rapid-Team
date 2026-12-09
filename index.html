@@ -1383,9 +1383,9 @@ const TR_GIA = ["g-20261130-varesotto"];
 const nidGiro = nid => String(nid).slice(2).split("|")[0];
 function daTrascrivere(L){
   const out = [];
-  for (const c of (L || [])) { const fs = c.foto || [], viste = new Set();
-    for (const n of (c.note || [])) if (String(n.id).startsWith("v:") && !n.trascritto) { viste.add(n.id); out.push({ c, nid: n.id, n, foto: fs.filter(f => f.vis === n.id) }); }
-    for (const f of fs) if (f.vis && !viste.has(f.vis) && !(c.note || []).some(n => n.id === f.vis && n.trascritto)) { viste.add(f.vis); out.push({ c, nid: f.vis, n: null, foto: fs.filter(x => x.vis === f.vis) }); } }
+  for (const c of (L || [])) { const fs = Array.isArray(c.foto) ? c.foto : [], NN = Array.isArray(c.note) ? c.note.filter(Boolean) : [], viste = new Set();
+    for (const n of NN) if (String(n.id).startsWith("v:") && !n.trascritto) { viste.add(n.id); out.push({ c, nid: n.id, n, foto: fs.filter(f => f.vis === n.id) }); }
+    for (const f of fs) if (f.vis && !viste.has(f.vis) && !NN.some(n => n.id === f.vis && n.trascritto)) { viste.add(f.vis); out.push({ c, nid: f.vis, n: null, foto: fs.filter(x => x.vis === f.vis) }); } }
   return out.filter(x => !TR_GIA.includes(nidGiro(x.nid)));
 }
 async function trascrivi(forza){
