@@ -765,7 +765,7 @@ function chiama(t){
     catch(x) { b.textContent = "Copia non riuscita: tieni premuto il numero"; }
   });
 }
-/* ---------- «Com'è andata?»: esito della visita, va nel CRM come nota «Viaggio <sigla>» ---------- */
+/* ---------- «Com'è andata?»: esito della visita, va negli esiti (dati/esiti.json) come nota «Viaggio <sigla>» ---------- */
 const siglaMia = () => { const n = CTX ? CTX.nome : ""; try { return (localStorage.getItem("rt-sigla-" + n) || n.slice(0, 3)).toUpperCase(); } catch(e) { return n.slice(0, 3).toUpperCase(); } };
 // righe che non sono visite: hotel (con Waze e telefono, senza spunta) e pausa/informazioni
 const rigaExtra = t => t.riga === "hotel"
@@ -913,7 +913,7 @@ function giro(G, indietro){
     const li = document.getElementById(id); if (li && v) anima(li, "tic", 500);
     q.push({ k: kOf[id], v: !!v, da: CTX ? CTX.nome : "", quando: new Date().toISOString() }); RT.coda.set(G.id, q);
     disegnaSpunte(); clearTimeout(invio); invio = setTimeout(invia, 1200); };
-  /* esiti: segnati su questo telefono («s» salvato, «x» saltato) per non chiedere due volte; le note vanno in coda e poi nel CRM */
+  /* esiti: segnati su questo telefono («s» salvato, «x» saltato) per non chiedere due volte; le note vanno in coda e poi negli esiti */
   const chiaveEs = id => G.id + "|" + kOf[id];
   const esSt = id => (ls.get("rt-esiti", {}) || {})[chiaveEs(id)] || "";
   const esSet = (id, v) => { const o = ls.get("rt-esiti", {}) || {}; o[chiaveEs(id)] = v; ls.set("rt-esiti", o); };
@@ -926,31 +926,29 @@ function giro(G, indietro){
     inN = false; disegnaSpunte(); if (esOk) setTimeout(disegnaSpunte, 6100);
   };
   /* ---------- «Com'è andata?»: esito della visita (nota + foto), si apre solo dal bottone ----------
-     Una sola nota per visita nel CRM (id «v:<giro>|<visita>»): se la si corregge, si aggiorna la stessa.
-     Mentre si scrive il testo resta sul telefono (bozza); va nel CRM con «Salva e chiudi».
+     Una sola nota per visita negli esiti (id «v:<giro>|<visita>»): se la si corregge, si aggiorna la stessa.
+     Mentre si scrive il testo resta sul telefono (bozza); va negli esiti con «Salva e chiudi».
      Le foto scattate restano sul telefono finché non vengono inviate (anche senza rete). */
   const nidDi = id => "v:" + G.id + "|" + kOf[id];
   const BZ = "rt-esito-bozze", TXT = "rt-esiti-txt";
   const bozza = nid => (ls.get(BZ, {}) || {})[nid] || null;
   const metti = (k, nid, v) => { const o = ls.get(k, {}) || {}; if (v == null) delete o[nid]; else o[nid] = v; ls.set(k, o); };
   let CLI_C = null, CLI_T = 0;
-  const clientiCRM = async forza => { if (!CTX || !CTX.tok) return []; if (!CLI_C || forza || Date.now() - CLI_T > 60000) { try { CLI_C = await RT.clienti(CTX); CLI_T = Date.now(); } catch(e) { CLI_C = CLI_C || []; } } return CLI_C; };
-  // nota e foto già nel CRM per questa visita
-  const dalCRM = async (id, forza) => { const t = mappa[id], nid = nidDi(id), L = await clientiCRM(forza);
-    const c = L.find(c => RT.stessoCliente(c, t) && ((Array.isArray(c.note) ? c.note.filter(Boolean) : []).some(n => n.id === nid) || (Array.isArray(c.foto) ? c.foto : []).some(f => f.vis === nid))) || L.find(c => RT.stessoCliente(c, t));
-    return { c, nota: c && (Array.isArray(c.note) ? c.note.filter(Boolean) : []).find(n => n.id === nid), foto: c ? (Array.isArray(c.foto) ? c.foto : []).filter(f => f.vis === nid) : [] }; };
+  // v74: esiti delle visite (dati/esiti.json, una busta per visita) al posto del CRM tolto
+  const clientiCRM = async forza => { if (!CTX || !CTX.tok) return []; if (!CLI_C || forza || Date.now() - CLI_T > 60000) { try { CLI_C = await RT.esiti(CTX); CLI_T = Date.now(); } catch(e) { CLI_C = CLI_C || []; } } return CLI_C; };
+  const esitoDi = (L, nid) => (L || []).find(e => e && e.id === nid) || null;
+  // nota e foto già salvate per questa visita
+  const dalCRM = async (id, forza) => { const e = esitoDi(await clientiCRM(forza), nidDi(id));
+    return { c: null, nota: e && (e.testo || e.trascritto) ? { testo: e.testo || "", trascritto: e.trascritto || null } : null, foto: e && Array.isArray(e.foto) ? e.foto : [] }; };
   const LOC = new Map(); // fid → indirizzo locale della foto scattata
   const urlLoc = async fid => { if (LOC.has(fid)) return LOC.get(fid); const x = await RT.idb.get(fid); if (!x || !x.blob) return ""; const u = URL.createObjectURL(x.blob); LOC.set(fid, u); return u; };
-  /* esiti già nel CRM, per tutte le visite del giro: anteprima sotto ogni visita (testo, foto, trascritto sì/no).
+  /* esiti già salvati, per tutte le visite del giro: anteprima sotto ogni visita (testo, foto, trascritto sì/no).
      Così chi trascrive nel CRM aziendale (Andrea) apre il giro e vede subito cosa c'è da copiare. */
   let ESITI = {};
   async function caricaEsiti(){
     if (!CTX || !CTX.tok || navigator.onLine === false) return;
     const L = await clientiCRM(true), pre = "v:" + G.id + "|", E = {};
-    for (const c of L) {
-      for (const n of (Array.isArray(c.note) ? c.note.filter(Boolean) : [])) if (String(n.id).startsWith(pre)) E[n.id] = Object.assign(E[n.id] || { foto: 0 }, { testo: n.testo, chi: n.chi, trascritto: n.trascritto || null });
-      for (const f of (Array.isArray(c.foto) ? c.foto : [])) if (String(f.vis).startsWith(pre)) { E[f.vis] = E[f.vis] || { foto: 0 }; E[f.vis].foto++; }
-    }
+    for (const e of L) if (e && String(e.id).startsWith(pre)) E[e.id] = { testo: e.testo || "", chi: e.chi, trascritto: e.trascritto || null, foto: Array.isArray(e.foto) ? e.foto.length : 0 };
     ESITI = E; app.querySelectorAll(".st.vs").forEach(li => { try { disegnaEsito(li); } catch(e) {} });
   }
   function disegnaEsito(li){
@@ -1083,17 +1081,16 @@ function giro(G, indietro){
   });
   app.querySelectorAll(".st.rg .tel").forEach(b => b.addEventListener("click", () => chiama({ azienda: b.dataset.az, telefono: b.dataset.tel })));
 
-  /* ---------- report del giorno: Excel e PDF (visite fatte o con esito), con note e foto dal CRM ---------- */
+  /* ---------- report del giorno: Excel e PDF (visite fatte o con esito), con note e foto degli esiti ---------- */
   const avviso = (t, fisso) => { const m = $("#msg"); m.dataset.fisso = fisso === false ? "" : "1"; m.textContent = t; if (fisso !== false) setTimeout(() => { if (m.textContent === t) { m.dataset.fisso = ""; disegnaSpunte(); } }, 7000); };
   const nomeFile = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w\- ]+/g, " ").trim().replace(/\s+/g, "_");
   async function datiGiorno(di){
     const L = await clientiCRM(true), out = [];
     for (const x of tutte.filter(x => x.i === di)) {
       const t = x.t, nid = nidDi(x.id), v = S[x.id];
-      const c = L.find(c => RT.stessoCliente(c, t) && ((Array.isArray(c.note) ? c.note.filter(Boolean) : []).some(n => n.id === nid) || (Array.isArray(c.foto) ? c.foto : []).some(f => f.vis === nid)));
-      const nota = c && (Array.isArray(c.note) ? c.note.filter(Boolean) : []).find(n => n.id === nid), q = RT.codaNote.get(nid), bz = bozza(nid);
+      const e = esitoDi(L, nid), nota = e && e.testo ? e : null, q = RT.codaNote.get(nid), bz = bozza(nid);
       const testo = (q ? q.testo : nota ? nota.testo : bz ? bz.testo : "") || "";
-      const fs = c ? (Array.isArray(c.foto) ? c.foto : []).filter(f => f.vis === nid) : [], loc = [...new Set([...(q ? (q.foto || []).filter(f => !(q.fotoOk || {})[f]) : []), ...(bz ? bz.foto || [] : [])])];
+      const fs = e && Array.isArray(e.foto) ? e.foto : [], loc = [...new Set([...(q ? (q.foto || []).filter(f => !(q.fotoOk || {})[f]) : []), ...(bz ? bz.foto || [] : [])])];
       if (!v && !testo.trim() && !fs.length && !loc.length) continue;
       const foto = [];
       for (const f of fs) { try { foto.push(new Uint8Array(await (await fetch(await RT.apriFoto(CTX, f))).arrayBuffer())); } catch(e) {} }

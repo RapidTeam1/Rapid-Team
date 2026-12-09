@@ -9,9 +9,10 @@ window.RT = (() => {
   const COLORI = { accento: "#e41519", scuro: "#0F3550" }; // scuro = colore delle testate (blu laguna dalla v36)
   // dati/spunte.json: avanzamento dei giri (visite fatte), una busta per giro con gli stessi destinatari del giro
   const SPUNTE = "dati/spunte.json";
-  // dati/clienti.json: il CRM, condiviso con tutto il team (una busta per cliente, aperta da tutti; «cod» = codice cliente in chiaro per la numerazione)
-  const CLIENTI = "dati/clienti.json";
-  const BUSTE = ["dati/giri.json", "dati/liste.json", SPUNTE, CLIENTI];
+  // dati/esiti.json: esiti delle visite (nota + foto) da trascrivere nel CRM aziendale; una busta per visita (v74, prima stavano nel CRM dell'app, tolto)
+  // v74: niente più CRM nell'app. Gli esiti delle visite (nota + foto) stanno in un file loro, una busta per visita (id «v:<giro>|<visita>»)
+  const ESITI = "dati/esiti.json";
+  const BUSTE = ["dati/giri.json", "dati/liste.json", SPUNTE, ESITI];
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const tob64 = buf => { const u = buf instanceof Uint8Array ? buf : new Uint8Array(buf); let s = "";
     for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
@@ -207,28 +208,9 @@ window.RT = (() => {
     try { await destSpunte(ctx, G); } catch (e) {} // l'avanzamento segue la condivisione del giro
   }
   /* ---------- CRM ---------- */
-  const clienti = ctx => buste(ctx, CLIENTI);
-  // salva uno o più clienti; i nuovi ricevono il codice C0001, C0002… (numerato dentro il salvataggio, così due colleghi non prendono lo stesso)
-  async function salvaClienti(ctx, elenco, base, messaggio) {
-    const out = [];
-    await modifica(CLIENTI, ctx.tok, async lista => {
-      lista = Array.isArray(lista) ? lista : []; out.length = 0;
-      let max = lista.reduce((m, b) => Math.max(m, parseInt(String(b.cod || "").replace(/\D/g, ""), 10) || 0), 0);
-      for (const c0 of elenco) {
-        const c = Object.assign({}, c0), i = lista.findIndex(b => b.id === c.id);
-        if (base != null && i >= 0 && elenco.length === 1) {
-          let cur = null; try { cur = await apre(lista[i], ctx.pk, ctx.nome); } catch (e) {}
-          if (cur && String(cur.modificato || "") !== String(base)) { const e = new Error("Nel frattempo " + (cur.modificato_da || "un collega") + " ha salvato questo cliente."); e.conflitto = { da: cur.modificato_da || "", quando: cur.modificato || "" }; throw e; }
-        }
-        if (!c.codice) c.codice = i >= 0 && lista[i].cod ? lista[i].cod : "C" + String(++max).padStart(4, "0");
-        const b = Object.assign({ id: c.id, cod: c.codice }, await chiude(c, ctx.utenti));
-        if (i >= 0) lista[i] = b; else lista.push(b); out.push(c);
-      }
-      return lista;
-    }, messaggio || (elenco.length === 1 ? "CRM: " + (elenco[0].ragione || "cliente") + " (" + ctx.nome + ")" : "CRM: " + elenco.length + " clienti (" + ctx.nome + ")"));
-    return out;
-  }
-  const eliminaCliente = (ctx, id, nome) => modifica(CLIENTI, ctx.tok, lista => (lista || []).filter(b => b.id !== id), "CRM: eliminato " + nome + " (" + ctx.nome + ")");
+  const esiti = ctx => buste(ctx, ESITI);
+  // chi vede un esito: chi l'ha scritto, gli amministratori e chi «vede tutti»
+  const destEsito = (chi, utenti) => utenti.filter(u => u.admin || u.tutti || u.nome === chi);
   const salvaLista = (ctx, L, base) => salvaBusta(ctx, "dati/liste.json", L, (L.creato === L.modificato ? "Nuova lista clienti: " : "Lista clienti aggiornata: ") + L.titolo + " (" + ctx.nome + ")", base);
   async function eliminaGiro(ctx, id, titolo) {
     await modifica("dati/giri.json", ctx.tok, lista => (lista || []).filter(b => b.id !== id), "Giro eliminato: " + titolo + " (" + ctx.nome + ")");
@@ -308,10 +290,9 @@ window.RT = (() => {
   // quante visite del giro risultano fatte (avanzamento condiviso + spunte di questo dispositivo non ancora inviate)
   const fatteGiro = (G, M) => { const S = applica((M || {})[G.id], coda.get(G.id));
     return (G.giorni || []).reduce((n, d) => n + (d.tappe || []).filter(t => !t.riga && S[chiaveVisita(t)]).length, 0); };
-  /* ---------- esito della visita dal telefono → nota nel CRM ----------
-     La nota si mette in una coda sul telefono (funziona anche senza rete) e poi entra nella scheda del cliente giusto:
-     stesso cliente del CRM (t.cli), stesso luogo Google (place_id) oppure stesso nome con il comune dentro l'indirizzo.
-     Se il cliente non c'è, lo crea come «Potenziale» con i dati della visita. Nessuna chiamata a Google. */
+  /* ---------- esito della visita dal telefono → dati/esiti.json ----------
+     La nota si mette in una coda sul telefono (funziona anche senza rete) e poi diventa l'esito della visita (una busta per visita,
+     id «v:<giro>|<visita>»), con i dati del cliente presi dalla visita. Andrea lo copia nel CRM aziendale da «Da trascrivere». */
   const normC = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\b(s\.?r\.?l\.?s?|s\.?p\.?a\.?|s\.?n\.?c\.?|s\.?a\.?s\.?|di|e|&)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
   const CODA_NOTE = "rt-coda-note";
   const codaNote = {
@@ -324,27 +305,6 @@ window.RT = (() => {
     get(nid) { return this.tutte().find(y => y.nid === nid) || null; },
     del(ids) { this.set(this.tutte().filter(x => !ids.includes(x.nid))); }
   };
-  const NAZ = { italia: "Italia", italy: "Italia", "san marino": "San Marino", rsm: "San Marino", francia: "Francia", france: "Francia", germania: "Germania", deutschland: "Germania", germany: "Germania",
-    svizzera: "Svizzera", schweiz: "Svizzera", suisse: "Svizzera", switzerland: "Svizzera", austria: "Austria", "österreich": "Austria", spagna: "Spagna", "españa": "Spagna", spain: "Spagna",
-    belgio: "Belgio", belgique: "Belgio", "paesi bassi": "Paesi Bassi", nederland: "Paesi Bassi", slovenia: "Slovenia", croazia: "Croazia", hrvatska: "Croazia", "regno unito": "Regno Unito", "united kingdom": "Regno Unito", uk: "Regno Unito" };
-  // scheda nuova dai dati della visita (la regione la ricava il CRM dalla provincia)
-  function clienteDaVisita(t, chi) {
-    const ind = String(t.indirizzo || "").replace(/^da verificare:\s*/i, "").trim();
-    let parti = ind.split(",").map(x => x.trim()).filter(Boolean), nazione = "Italia";
-    const u = (parti[parti.length - 1] || "").toLowerCase(); if (NAZ[u]) { nazione = NAZ[u]; parti.pop(); }
-    let comune = "", prov = "", cap = (ind.match(/\b(\d{5})\b/) || [])[1] || "", via = parti.slice();
-    for (let i = parti.length - 1; i >= 0; i--) {
-      const m = parti[i].match(/^(?:[A-Z]{0,2}-?\d{4,5}\s+)?(.+?)(?:\s+\(?([A-Z]{2})\)?)?$/);
-      if (i > 0 || /\d{4,5}/.test(parti[i])) { if (m) { comune = m[1].replace(/^\d{4,5}\s*/, ""); prov = nazione === "Italia" ? (m[2] || "") : ""; } via = parti.slice(0, i); break; }
-    }
-    if (!comune && parti.length === 1 && !/\d/.test(parti[0])) { comune = parti[0]; via = []; }
-    const ora = new Date().toISOString();
-    return { id: "c-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), codice: "", ragione: String(t.azienda || "").trim(), tipo: "", stato: "potenziale", piva: "", sdi: "",
-      indirizzo: via.join(", "), cap, comune, prov, regione: "", nazione, tel: t.telefono || "", email: "", resp: chi, place_id: t.place_id || "",
-      referenti: t.referente ? [{ nome: t.referente, ruolo: "", tel: "", email: "" }] : [], sconto: "", scontoProd: {}, note: [], creato: ora, modificato: ora, modificato_da: chi };
-  }
-  const stessoCliente = (c, t) => (t.cli && c.id === t.cli) || (t.place_id && c.place_id === t.place_id)
-    || (normC(c.ragione) && normC(c.ragione) === normC(t.azienda) && (!normC(c.comune) || (" " + normC(t.indirizzo) + " ").includes(" " + normC(c.comune) + " ")));
   // invia le note in coda (tutte in un solo salvataggio); restituisce quante ne sono entrate nel CRM.
   // Prima carica le foto scattate (file cifrati a parte), poi nel CRM: la nota della visita (una sola, si aggiorna) e i riferimenti alle foto.
   async function inviaNote(ctx) {
@@ -361,25 +321,24 @@ window.RT = (() => {
     }
     const q = codaNote.tutte(); if (!q.length) return 0;
     const fatte = [];
-    await modifica(CLIENTI, ctx.tok, async lista => {
+    await modifica(ESITI, ctx.tok, async lista => {
       lista = Array.isArray(lista) ? lista : []; fatte.length = 0;
-      const aperti = await Promise.all(lista.map(b => apre(b, ctx.pk, ctx.nome).catch(() => null)));
-      let max = lista.reduce((m, b) => Math.max(m, parseInt(String(b.cod || "").replace(/\D/g, ""), 10) || 0), 0);
-      const toccati = new Set();
       for (const x of q) {
-        let i = aperti.findIndex(c => c && stessoCliente(c, x.t));
-        if (i < 0) { const n = clienteDaVisita(x.t, x.chi); n.codice = "C" + String(++max).padStart(4, "0"); lista.push({ id: n.id, cod: n.codice }); aperti.push(n); i = aperti.length - 1; }
-        const c = aperti[i]; if (!Array.isArray(c.note)) c.note = c.note ? [{ id: "n-v" + i, titolo: "Note", testo: String(c.note), data: "", chi: "" }] : [];
-        const j = c.note.findIndex(n => n.id === x.nid), testo = String(x.testo || "").trim();
-        // nota corretta dopo la trascrizione: torna «da trascrivere»
-        if (j >= 0) { if (testo) { if (c.note[j].testo !== testo) delete c.note[j].trascritto; Object.assign(c.note[j], { testo, modificato: new Date().toISOString() }); } else c.note.splice(j, 1); }
-        else if (testo) c.note.unshift({ id: x.nid, titolo: x.titolo, testo, data: x.data, chi: x.chi, giro: x.giro || "" });
-        const refs = Object.values(x.fotoOk || {}); if (refs.length) { c.foto = Array.isArray(c.foto) ? c.foto : []; refs.forEach(r => { if (!c.foto.some(f => f.id === r.id)) c.foto.push(r); }); }
-        c.modificato = new Date().toISOString(); c.modificato_da = x.chi; toccati.add(i); fatte.push(x.nid);
+        const i = lista.findIndex(b => b.id === x.nid);
+        let e = null; if (i >= 0) { try { e = await apre(lista[i], ctx.pk, ctx.nome); } catch (er) {} }
+        const testo = String(x.testo || "").trim(), vecchie = (e && Array.isArray(e.foto)) ? e.foto : [];
+        const foto = vecchie.concat(Object.values(x.fotoOk || {}).filter(r => !vecchie.some(f => f.id === r.id)));
+        if (!testo && !foto.length) { if (i >= 0) lista.splice(i, 1); fatte.push(x.nid); continue; }
+        const ora = new Date().toISOString(), t = x.t || {}, E = e || {};
+        const o = Object.assign({}, E, { id: x.nid, nid: x.nid, titolo: x.titolo || E.titolo || "", testo, data: x.data || E.data || ora.slice(0, 10), chi: E.chi || x.chi, giro: x.giro || E.giro || "",
+          azienda: t.azienda || E.azienda || "", indirizzo: t.indirizzo || E.indirizzo || "", telefono: t.telefono || E.telefono || "", foto, modificato: ora });
+        if (E.trascritto && E.testo !== testo) delete o.trascritto; // nota corretta dopo la trascrizione: torna «da trascrivere»
+        const b = Object.assign({ id: x.nid }, await chiude(o, destEsito(o.chi, ctx.utenti)));
+        if (i >= 0) lista[i] = b; else lista.push(b);
+        fatte.push(x.nid);
       }
-      for (const i of toccati) lista[i] = Object.assign({ id: aperti[i].id, cod: aperti[i].codice || lista[i].cod }, await chiude(aperti[i], ctx.utenti));
       return lista;
-    }, "CRM: " + (q.length === 1 ? "esito visita " + (q[0].t.azienda || "") : q.length + " esiti visita") + " (" + ctx.nome + ")");
+    }, "Esiti: " + (q.length === 1 ? (q[0].t && q[0].t.azienda || "visita") : q.length + " visite") + " (" + ctx.nome + ")");
     // tolgo dalla coda solo quello che è stato davvero salvato (se nel frattempo è stata scritta una correzione, resta in coda)
     const ora = codaNote.tutte(), inviati = q.filter(x => fatte.includes(x.nid));
     codaNote.set(ora.filter(y => { const s = inviati.find(x => x.nid === y.nid); return !s || JSON.stringify(s) !== JSON.stringify(y); }));
@@ -389,7 +348,7 @@ window.RT = (() => {
 
   /* ---------- foto (es. biglietti da visita) ----------
      Servono per un periodo (Andrea le trascrive nell'altro CRM), poi si cancellano: «Trascritta» oppure da sole dopo 60 giorni.
-     Ogni foto è un file cifrato a parte (busta come il CRM: la apre tutto il team), così clienti.json resta leggero.
+     Ogni foto è un file cifrato a parte (busta aperta da tutto il team), così esiti.json resta leggero.
      Prima scelta: repository privato RapidTeam1/Rapid-Team-foto; se non c'è o la chiave GitHub non ci arriva, cartella foto/ del repository dell'app.
      Nel CRM la scheda cliente tiene solo il riferimento: c.foto = [{ id, r: repository, p: percorso, sha, w, h, quando, chi, vis: id nota della visita, giro, azienda }]. */
   const FOTO_REPO = "RapidTeam1/Rapid-Team-foto", FOTO_GIORNI = 60;
@@ -460,75 +419,58 @@ window.RT = (() => {
       if (r.status !== 409 && r.status !== 422) throw errore(r.status);
     }
   }
-  // toglie le foto dal CRM (un solo salvataggio) e poi cancella i file; restituisce le foto tolte
+  // toglie delle foto dagli esiti (un solo salvataggio) e poi cancella i file; restituisce le foto tolte
   async function eliminaFoto(ctx, ids) {
     const tolte = [];
-    await modifica(CLIENTI, ctx.tok, async lista => {
+    await modifica(ESITI, ctx.tok, async lista => {
       lista = Array.isArray(lista) ? lista : []; tolte.length = 0;
       const AP = await Promise.all(lista.map(b => apre(b, ctx.pk, ctx.nome).catch(() => null)));
       for (let i = 0; i < lista.length; i++) {
-        const c = AP[i];
-        if (!c || !Array.isArray(c.foto) || !c.foto.some(f => ids.includes(f.id))) continue;
-        tolte.push(...c.foto.filter(f => ids.includes(f.id))); c.foto = c.foto.filter(f => !ids.includes(f.id)); c.modificato = new Date().toISOString(); c.modificato_da = ctx.nome;
-        lista[i] = Object.assign({ id: c.id, cod: c.codice || lista[i].cod }, await chiude(c, ctx.utenti));
+        const e = AP[i]; if (!e || !Array.isArray(e.foto) || !e.foto.some(f => ids.includes(f.id))) continue;
+        tolte.push(...e.foto.filter(f => ids.includes(f.id))); e.foto = e.foto.filter(f => !ids.includes(f.id)); e.modificato = new Date().toISOString();
+        lista[i] = Object.assign({ id: lista[i].id }, await chiude(e, destEsito(e.chi, ctx.utenti)));
       }
       return lista;
-    }, "CRM: " + (ids.length === 1 ? "foto cancellata" : ids.length + " foto cancellate") + " (" + ctx.nome + ")");
+    }, "Esiti: " + (ids.length === 1 ? "foto cancellata" : ids.length + " foto cancellate") + " (" + ctx.nome + ")");
     for (const f of tolte) { try { await cancellaFile(ctx, f); } catch (e) {} const u = FOTO_URL.get(f.id); if (u) { URL.revokeObjectURL(u); FOTO_URL.delete(f.id); } }
     return tolte;
   }
-  // Andrea (o chiunque) ha copiato l'esito nel CRM aziendale: la nota della visita diventa «trascritta» e le sue foto si cancellano
+  // Andrea (o chiunque) ha copiato l'esito nel CRM aziendale: l'esito diventa «trascritto» (resta come archivio) e le sue foto si cancellano
   async function segnaTrascritto(ctx, nid) {
-    const tolte = [], quando = new Date().toISOString();
-    await modifica(CLIENTI, ctx.tok, async lista => {
-      lista = Array.isArray(lista) ? lista : []; tolte.length = 0;
-      const AP = await Promise.all(lista.map(b => apre(b, ctx.pk, ctx.nome).catch(() => null)));
-      for (let i = 0; i < lista.length; i++) {
-        const c = AP[i];
-        if (!c) continue;
-        const n = (Array.isArray(c.note) ? c.note : []).find(x => x.id === nid), fs = (Array.isArray(c.foto) ? c.foto : []).filter(f => f.vis === nid);
-        if (!n && !fs.length) continue;
-        if (n) n.trascritto = { da: ctx.nome, quando };
-        if (fs.length) { tolte.push(...fs); c.foto = c.foto.filter(f => f.vis !== nid); }
-        c.modificato = quando; c.modificato_da = ctx.nome;
-        lista[i] = Object.assign({ id: c.id, cod: c.codice || lista[i].cod }, await chiude(c, ctx.utenti));
-      }
+    let tolte = []; const quando = new Date().toISOString();
+    await modifica(ESITI, ctx.tok, async lista => {
+      lista = Array.isArray(lista) ? lista : []; tolte = [];
+      const i = lista.findIndex(b => b.id === nid); if (i < 0) return lista;
+      const e = await apre(lista[i], ctx.pk, ctx.nome); if (!e) throw new Error("Questo esito non si apre con il tuo account.");
+      tolte = Array.isArray(e.foto) ? e.foto : []; e.foto = []; e.trascritto = { da: ctx.nome, quando }; e.modificato = quando;
+      lista[i] = Object.assign({ id: nid }, await chiude(e, destEsito(e.chi, ctx.utenti)));
       return lista;
-    }, "CRM: esito trascritto (" + ctx.nome + ")");
+    }, "Esito trascritto (" + ctx.nome + ")");
     for (const f of tolte) { try { await cancellaFile(ctx, f); } catch (e) {} }
     return tolte.length;
   }
-  // esito di prova o sbagliato: toglie dal CRM la nota della visita e le sue foto (solo amministratori dall'app)
+  // esito di prova o sbagliato: lo toglie con le sue foto
   async function eliminaEsito(ctx, nid) {
-    const tolte = [];
-    await modifica(CLIENTI, ctx.tok, async lista => {
-      lista = Array.isArray(lista) ? lista : []; tolte.length = 0;
-      const AP = await Promise.all(lista.map(b => apre(b, ctx.pk, ctx.nome).catch(() => null)));
-      for (let i = 0; i < lista.length; i++) {
-        const c = AP[i];
-        if (!c) continue;
-        const hn = Array.isArray(c.note) && c.note.some(x => x && x.id === nid), fs = (Array.isArray(c.foto) ? c.foto : []).filter(f => f.vis === nid);
-        if (!hn && !fs.length) continue;
-        if (hn) c.note = c.note.filter(x => !x || x.id !== nid); if (fs.length) { tolte.push(...fs); c.foto = c.foto.filter(f => f.vis !== nid); }
-        c.modificato = new Date().toISOString(); c.modificato_da = ctx.nome;
-        lista[i] = Object.assign({ id: c.id, cod: c.codice || lista[i].cod }, await chiude(c, ctx.utenti));
-      }
-      return lista;
-    }, "CRM: esito eliminato (" + ctx.nome + ")");
+    let tolte = [];
+    await modifica(ESITI, ctx.tok, async lista => {
+      lista = Array.isArray(lista) ? lista : []; tolte = [];
+      const i = lista.findIndex(b => b.id === nid); if (i < 0) return lista;
+      let e = null; try { e = await apre(lista[i], ctx.pk, ctx.nome); } catch (er) {}
+      tolte = e && Array.isArray(e.foto) ? e.foto : []; lista.splice(i, 1); return lista;
+    }, "Esito eliminato (" + ctx.nome + ")");
     for (const f of tolte) { try { await cancellaFile(ctx, f); } catch (e) {} }
     return tolte.length;
   }
   // foto più vecchie di 60 giorni: si cancellano da sole (controllo una volta al giorno per dispositivo, da chi ha la chiave GitHub)
-  async function pulisciFoto(ctx, clienti) {
+  async function pulisciFoto(ctx, elenco) {
     if (!ctx.tok || navigator.onLine === false) return 0;
     const oggi = new Date().toISOString().slice(0, 10); try { if (localStorage.getItem("rt-pulizia-foto") === oggi) return 0; } catch (e) {}
     const lim = Date.now() - FOTO_GIORNI * 864e5;
-    const ids = (clienti || []).flatMap(c => (Array.isArray(c.foto) ? c.foto : []).filter(f => new Date(f.quando || 0).getTime() < lim).map(f => f.id));
+    const ids = (elenco || []).flatMap(e => (Array.isArray(e.foto) ? e.foto : []).filter(f => new Date(f.quando || 0).getTime() < lim).map(f => f.id));
     try { localStorage.setItem("rt-pulizia-foto", oggi); } catch (e) {}
     if (!ids.length) return 0;
     return (await eliminaFoto(ctx, ids)).length;
   }
-
   /* ---------- visore delle foto: schermo intero, ingrandimento con due dita (o doppio tocco), Scarica, Trascritta ---------- */
   function vedi(foto, i0, op) {
     op = op || {};
@@ -612,9 +554,9 @@ window.RT = (() => {
   const visita = t => !(t && t.riga);
   const eliminaLista = (ctx, id, titolo) => modifica("dati/liste.json", ctx.tok, lista => (lista || []).filter(b => b.id !== id), "Lista clienti eliminata: " + titolo + " (" + ctx.nome + ")");
 
-  return { REPO, BRANCH, COLORI, BUSTE, ok, esc, b64, tob64, sess, apriChiave, privata, password, nuovoUtente, ricifraChiave, chiude, apre, riconsegna,
+  return { REPO, BRANCH, COLORI, BUSTE, ESITI, esiti, destEsito, ok, esc, b64, tob64, sess, apriChiave, privata, password, nuovoUtente, ricifraChiave, chiude, apre, riconsegna,
     destinatariGiro, leggi, daAPI, daSito, modifica, carica, giri, liste, salvaGiro, salvaLista, eliminaGiro, eliminaLista, colori,
-    CLIENTI, clienti, salvaClienti, normC, codaNote, inviaNote, clienteDaVisita, stessoCliente, eliminaCliente, cartelleDi, SPUNTE, chiaveVisita, chiaveContenuto, spunte, salvaSpunte, coda, applica, fatteGiro,
+    normC, codaNote, inviaNote, cartelleDi, SPUNTE, chiaveVisita, chiaveContenuto, spunte, salvaSpunte, coda, applica, fatteGiro,
     SPESE, CAT_SPESA, ALIQUOTE, aliquote, scorpora, euro, spese, salvaSpesa, salvaSpese, eliminaSpesa, VIAGGIO, viaggio,
     idb, riduciFoto, caricaFoto, apriFoto, eliminaFoto, pulisciFoto, segnaTrascritto, eliminaEsito, vedi, visita, FOTO_REPO, FOTO_GIORNI };
 })();
