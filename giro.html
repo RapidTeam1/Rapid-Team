@@ -590,6 +590,39 @@ nav.days a.oggi.on{border-color:var(--ink)}
 .esp .esb2{justify-self:start;font-size:12.5px;font-weight:800;letter-spacing:.03em;padding:4px 11px;border-radius:999px;color:#fff;background:#c2410c}
 .esp .esb2.ok{background:var(--ok)}.esp .esb2.in{background:#a16207}
 .esp:has(.esb2.da){border-left:5px solid #c2410c}
+/* ===================== v77 «Strada» (09/12/2026) =====================
+   Le visite di ogni giornata sono tappe su una strada: il tratto fatto è verde, l'auto rossa sta sulla visita di adesso.
+   Rosso pieno solo per l'azione principale (Naviga della prossima visita); nelle righe i bottoni sono leggeri. */
+ol.stops{position:relative}
+ol.stops>.road{position:absolute;list-style:none;width:22px;border-radius:11px;background:color-mix(in srgb,var(--ink) 9%,transparent);pointer-events:none;z-index:1;padding:0;margin:0;top:0;height:0}
+ol.stops>.road::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:2px;background:repeating-linear-gradient(to bottom,var(--line2) 0 7px,transparent 7px 15px)}
+.road .rf{position:absolute;left:0;right:0;top:0;height:0;border-radius:11px;background:color-mix(in srgb,var(--ok) 85%,transparent)}
+.road .car{position:absolute;left:50%;top:0;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--sur),0 4px 12px rgba(0,0,0,.25);z-index:3;will-change:transform}
+.road .car svg{width:20px;height:20px}
+.road .car[hidden]{display:none}
+.st{z-index:auto}.st .dot{z-index:2}.st .ck,.st .act,.st h3,.st .esp,.st .esb{position:relative;z-index:2}
+.st.done .dot{box-shadow:0 0 0 3px var(--sur)}
+.st.qui .dot{opacity:0}
+.st.qui{outline:0!important;border-radius:0 14px 14px 0!important;background:color-mix(in srgb,var(--red) 4%,var(--sur))!important;box-shadow:inset 3px 0 0 var(--red)!important}
+.stops .act .btn.red,.stops .act .btn.gr{background:var(--sur);color:var(--ink);border-color:var(--line2);box-shadow:none;min-height:44px;font-size:14px}
+.stops .act .btn.red svg{color:var(--red)}.stops .act .btn.gr svg{color:#188038}
+.stops .act .btn.red:hover,.stops .act .btn.gr:hover{background:var(--tint)}
+.st.done h3{color:var(--mut)}
+.dfine{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 12px;margin:10px 0 4px;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,var(--ok) 10%,var(--sur));border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}
+.dfine b{grid-column:1/-1;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+.dfine .dfn{font-size:34px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dfine .dfl{font-size:14px;color:var(--mut)}
+.dfine em{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--ink);margin-top:2px}
+.dfine.arriva{animation:arriva .6s var(--es) both}
+@keyframes arriva{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.spe{margin-top:12px}
+.altro{position:relative;display:inline-block}
+.altro>summary{list-style:none;cursor:pointer}.altro>summary::-webkit-details-marker{display:none}
+.altro .altro-m{position:absolute;left:0;bottom:calc(100% + 8px);z-index:5;padding:6px;border-radius:16px;background:var(--sur);box-shadow:var(--sh3);transform-origin:bottom left;animation:appare .18s var(--es)}
+.altro .altro-m .btn{white-space:nowrap;color:var(--att)}
+.sheet{touch-action:pan-y}
+.sheet .grip{cursor:grab;touch-action:none}
+@media(prefers-reduced-motion:reduce){.dfine.arriva,.altro .altro-m{animation:svela .2s ease-out both}}
 </style>
 </head>
 <body>
@@ -626,6 +659,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const ls = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const ss = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 const ICO = {
+  car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
   nav:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg>',
   tel:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>',
   clk:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16m.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7z"/></svg>',
@@ -729,6 +764,28 @@ function esci(el, dopo){
   el.classList.add("esce");
   setTimeout(() => { if (!el.classList.contains("esce")) return; el.classList.remove("esce"); el.hidden = true; if (dopo) dopo(); }, RIDUCI.matches ? 130 : 210);
 }
+// molla (fisica alla Apple): parte dal valore attuale, si può interrompere e riprendere; z = 1 senza rimbalzo, < 1 con un piccolo rimbalzo
+function molla(da, a, set, o, fine){
+  o = o || {}; if (RIDUCI.matches || !isFinite(da) || Math.abs(da - a) < .5) { set(a); if (fine) fine(); return null; }
+  const k = o.k || 170, c = 2 * (o.z == null ? 1 : o.z) * Math.sqrt(k); let x = da, v = o.v || 0, t0 = performance.now(), id = 0;
+  const f = t => { const dt = Math.min(.032, (t - t0) / 1000); t0 = t; v += (-k * (x - a) - c * v) * dt; x += v * dt; set(x);
+    if (Math.abs(v) < 2 && Math.abs(x - a) < .5) { set(a); if (fine) fine(); return; } id = requestAnimationFrame(f); };
+  id = requestAnimationFrame(f); return () => cancelAnimationFrame(id);
+}
+// scheda dal basso: si chiude trascinandola giù col dito (segue il dito, se la lanci prende lo slancio); in alto fa resistenza
+function trascinaGiu(el, chiudi){
+  if (el._tg) return; el._tg = true;
+  let y0 = 0, dy = 0, on = false, pronto = false, H = [], stop = null;
+  const metti = y => { el.style.transform = y ? `translateY(${y}px)` : ""; };
+  el.addEventListener("touchstart", e => { if (e.touches.length !== 1) return; pronto = !!e.target.closest(".grip") || el.scrollTop <= 0; y0 = e.touches[0].clientY; dy = 0; on = false; H = [[y0, e.timeStamp]]; if (stop) { stop(); stop = null; } }, { passive: true });
+  el.addEventListener("touchmove", e => { if (!pronto) return; const y = e.touches[0].clientY; dy = y - y0;
+    if (!on) { if (dy > 8 && (el.scrollTop <= 0 || e.target.closest(".grip"))) { on = true; el.style.animation = "none"; y0 = y; dy = 0; } else if (dy < -4) { pronto = false; return; } else return; }
+    e.preventDefault(); const h = el.offsetHeight; metti(dy >= 0 ? dy : -(-dy * h * .55) / (h + .55 * -dy)); H.push([y, e.timeStamp]); if (H.length > 5) H.shift(); }, { passive: false });
+  el.addEventListener("touchend", () => { if (!on) return; on = false; const a = H[0], b = H[H.length - 1], v = b[1] > a[1] ? (b[0] - a[0]) / (b[1] - a[1]) * 1000 : 0, h = el.offsetHeight;
+    const proj = dy + (v / 1000) * .998 / (1 - .998);
+    if (proj > h * .35) stop = molla(Math.max(0, dy), h, metti, { k: 260, z: 1, v: Math.max(v, 0) }, () => chiudi());
+    else stop = molla(dy, 0, metti, { k: 300, z: .9, v }, () => metti(0)); });
+}
 function anima(el, cls, ms){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el["_t" + cls]); el["_t" + cls] = setTimeout(() => el.classList.remove(cls), ms); }
 // iPhone: senza un ascoltatore di tocco Safari non mostra lo stato :active dei bottoni
 document.addEventListener("touchstart", () => {}, { passive: true });
@@ -814,8 +871,7 @@ function giro(G, indietro){
           ${[g.percorso, g.notte].filter(Boolean).length ? `<p class="route">${esc(g.percorso || "")}${g.percorso && g.notte ? ". " : ""}${g.notte ? "Notte: " + esc(g.notte) : ""}</p>` : ""}
         </div><span class="cnt"></span></div>
         ${g.tappe.some(RT.visita) ? '<div class="dbar"><i><b></b></i><span></span></div>' : ""}
-        ${CTX ? `<div class="spe" data-g="${i}"></div>` : ""}
-        <ol class="stops">${g.tappe.map((t,j) => t.riga ? rigaExtra(t) : `<li class="st vs${classeSt(t)}" id="g${i+1}s${j+1}">
+        <ol class="stops">${g.tappe.some(RT.visita) ? '<li class="road" aria-hidden="true"><i class="rf"></i><span class="car">' + ICO.car + '</span></li>' : ""}${g.tappe.map((t,j) => t.riga ? rigaExtra(t) : `<li class="st vs${classeSt(t)}" id="g${i+1}s${j+1}">
           <div class="tm"><time>${esc(t.ora)}${t.ora && t.ora_a ? "<small>–" + esc(t.ora_a) + "</small>" : ""}</time><i class="dot" aria-hidden="true"></i></div>
           <div>
             <h3>${esc(t.azienda)}</h3><p class="chi" hidden></p><button class="esb" type="button" hidden></button><button class="esp" type="button" hidden></button>
@@ -828,12 +884,14 @@ function giro(G, indietro){
           </div>
           <button class="ck" type="button" aria-label="Segna ${esc(t.azienda)} come visitata"></button>
         </li>`).join("")}</ol>
+        <div class="dfine" hidden></div>
+        ${CTX ? `<div class="spe" data-g="${i}"></div>` : ""}
       </section>`).join("")}
     <div class="foot">
-      <div class="btns"><button class="btn" type="button" id="pr">${ICO.prn}Stampa A4</button><button class="btn" type="button" id="rs">${ICO.rst}Azzera spunte per tutti</button></div>
+      <div class="btns"><button class="btn" type="button" id="pr">${ICO.prn}Stampa A4</button><details class="altro"><summary class="btn">${ICO.dots}Altro</summary><div class="altro-m"><button class="btn" type="button" id="rs">${ICO.rst}Azzera spunte per tutti</button></div></details></div>
       <div class="rep">${G.giorni.length > 1 ? `<select id="rg" aria-label="Giorno del report">${G.giorni.map((g,i) => `<option value="${i}"${i === Math.max(0, iOggi) ? " selected" : ""}>${esc(g.nome)}${g.data ? " " + esc(g.data) : ""}</option>`).join("")}</select>` : ""}<button class="btn" type="button" id="rx">${ICO.doc}Excel del giorno</button><button class="btn" type="button" id="rp">${ICO.doc}PDF del giorno</button></div>
       <p id="msg" role="status"></p>
-      <p class="help">«Naviga» apre la scheda della visita e legge le note; da lì «Waze» avvia la navigazione e la visita diventa verde. Dopo la visita tocca «Com'è andata?» per scrivere l'esito e aggiungere le foto (es. biglietti da visita): l'esito va in «Da trascrivere» e Andrea lo copia nel CRM aziendale. Excel e PDF del giorno contengono le visite fatte o con esito. Le visite fatte si vedono uguali su tutti i telefoni di chi può vedere il giro (si aggiornano da sole ogni mezzo minuto). Orari indicativi. Colori: verde appuntamento preso, arancione prendere appuntamento, blu senza appuntamento, rosso «!» leggere la nota.</p>
+      <p class="help">Tocca la casella quando hai fatto la visita: la strada diventa verde per tutti. Dopo la visita, «Com'è andata?» manda l'esito ad Andrea.</p>
     </div>
   </main>`;
   stampa(G);
@@ -869,7 +927,36 @@ function giro(G, indietro){
       const pl = app.querySelector(`nav.days a[data-i="${i}"]`); if (pl) { pl.querySelector(".dn").textContent = `${f}/${a}`; pl.classList.toggle("tutto", !!a && f === a); } });
     disegnaNext();
     const p = prossima(); app.querySelectorAll(".st.qui").forEach(li => li.classList.remove("qui")); if (p) { const li = document.getElementById(p.id); if (li) li.classList.add("qui"); }
+    giornate(); requestAnimationFrame(strade);
   };
+  /* v77 «Strada»: le visite di ogni giornata sono tappe su una strada; il tratto fatto è verde, l'auto sta sulla visita di adesso */
+  const giornate = () => app.querySelectorAll(".day").forEach((d, i) => {
+    const a = d.querySelectorAll(".st.vs").length, f = d.querySelectorAll(".st.vs.done").length, df = d.querySelector(".dfine"); if (!df) return;
+    const chiusa = !!a && f === a, era = d.classList.contains("chiusa"); d.classList.toggle("chiusa", chiusa);
+    if (!chiusa) { df.hidden = true; return; }
+    const ids = [...d.querySelectorAll(".st.vs")].map(li => li.id), nAp = ids.filter(id => ha(mappa[id], "appuntamento")).length;
+    let E0 = {}; try { E0 = ESITI; } catch(e) {}
+    const nEs = ids.filter(id => { const k = "v:" + G.id + "|" + kOf[id]; return (E0[k] && !E0[k].trascritto && (E0[k].testo || E0[k].foto)) || RT.codaNote.get(k); }).length;
+    df.innerHTML = `<b>Giornata chiusa</b><span class="dfn">${f} di ${a}</span><span class="dfl">${a === 1 ? "visita fatta" : "visite fatte"}${nAp ? ` · ${nAp} con appuntamento` : ""}${nEs ? ` · ${nEs} ${nEs === 1 ? "esito" : "esiti"} per Andrea` : ""}</span><em>${i === G.giorni.length - 1 ? "Buon rientro." : "A domani."}</em>`;
+    df.hidden = false; if (!era && !RIDUCI.matches) anima(df, "arriva", 700);
+  });
+  const STR = new Map();
+  const strade = () => app.querySelectorAll("ol.stops").forEach(ol => {
+    const rd = ol.querySelector(".road"); if (!rd) return;
+    const vis = [...ol.querySelectorAll(".st.vs")], dots = vis.map(li => li.querySelector(".dot")).filter(Boolean); if (!dots.length) return;
+    const o = ol.getBoundingClientRect(), cy = el => { const r = el.getBoundingClientRect(); return r.top - o.top + r.height / 2; }, cx = dots[0].getBoundingClientRect(), x = cx.left - o.left + cx.width / 2;
+    const y0 = cy(dots[0]), y1 = cy(dots[dots.length - 1]);
+    rd.style.left = (x - 11) + "px"; rd.style.top = (y0 - 11) + "px"; rd.style.height = Math.max(22, y1 - y0 + 22) + "px";
+    const qi = vis.findIndex(li => li.classList.contains("qui")), tutte_ = vis.every(li => li.classList.contains("done")), nf = vis.filter(li => li.classList.contains("done")).length;
+    const fino = tutte_ ? y1 - y0 + 22 : qi >= 0 ? cy(dots[qi]) - y0 + 11 : nf ? (() => { const ul = vis.map(li => li.classList.contains("done")).lastIndexOf(true); return cy(dots[ul]) - y0 + 11; })() : 0;
+    const car = rd.querySelector(".car"), cyCar = qi >= 0 ? cy(dots[qi]) - y0 : -1; // l'auto solo sulla giornata della visita di adesso
+    car.hidden = cyCar < 0;
+    const st = STR.get(ol) || { f: 0, c: cyCar < 0 ? 0 : cyCar, sf: null, sc: null }; STR.set(ol, st);
+    const rf = rd.querySelector(".rf");
+    if (st.sf) st.sf(); st.sf = molla(st.f, fino, v => { st.f = v; rf.style.height = Math.max(0, v) + "px"; }, { k: 120, z: 1 });
+    if (cyCar >= 0) { if (st.sc) st.sc(); st.sc = molla(st.c, cyCar, v => { st.c = v; car.style.transform = `translate(-50%,-50%) translateY(${v}px)`; }, { k: 210, z: .78 }); }
+  });
+  if (window.ResizeObserver) { let tR = null; new ResizeObserver(() => { cancelAnimationFrame(tR); tR = requestAnimationFrame(strade); }).observe(app); }
   /* ---------- avanzamento condiviso: R = quello salvato su GitHub, la coda = tocchi di questo telefono non ancora inviati ---------- */
   let R = {}, invio = null, inCorso = false, letto = false;
   const hm = q => { const d = new Date(q); return isNaN(d) ? "" : d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }); };
@@ -910,7 +997,7 @@ function giro(G, indietro){
     Object.keys(vec).forEach(id => { if (kOf[id] && !R[kOf[id]]) q.push({ k: kOf[id], v: true, da: CTX.nome, quando: ora }); });
     RT.coda.set(G.id, q); try { localStorage.removeItem(k); } catch(e) {} };
   const set = (id, v) => { if (!!S[id] === !!v) return; const q = RT.coda.get(G.id);
-    const li = document.getElementById(id); if (li && v) anima(li, "tic", 500);
+    const li = document.getElementById(id); if (li && v) { anima(li, "tic", 500); try { if (navigator.vibrate) navigator.vibrate(12); } catch(e) {} }
     q.push({ k: kOf[id], v: !!v, da: CTX ? CTX.nome : "", quando: new Date().toISOString() }); RT.coda.set(G.id, q);
     disegnaSpunte(); clearTimeout(invio); invio = setTimeout(invia, 1200); };
   /* esiti: segnati su questo telefono («s» salvato, «x» saltato) per non chiedere due volte; le note vanno in coda e poi negli esiti */
@@ -949,7 +1036,7 @@ function giro(G, indietro){
     if (!CTX || !CTX.tok || navigator.onLine === false) return;
     const L = await clientiCRM(true), pre = "v:" + G.id + "|", E = {};
     for (const e of L) if (e && String(e.id).startsWith(pre)) E[e.id] = { testo: e.testo || "", chi: e.chi, trascritto: e.trascritto || null, foto: Array.isArray(e.foto) ? e.foto.length : 0 };
-    ESITI = E; app.querySelectorAll(".st.vs").forEach(li => { try { disegnaEsito(li); } catch(e) {} });
+    ESITI = E; app.querySelectorAll(".st.vs").forEach(li => { try { disegnaEsito(li); } catch(e) {} }); try { giornate(); } catch(e) {}
   }
   function disegnaEsito(li){
     const b = li.querySelector(".esp"); if (!b) return;
@@ -1196,7 +1283,7 @@ function scheda(t, id, set, G){
       <button class="btn gy" type="button" id="cl">Chiudi</button>
     </div>
     ${voce.ok ? `<label class="sw"><input type="checkbox" id="va" ${auto ? "checked" : ""}> Leggi le note in automatico quando premo «Naviga»</label>` : ""}`;
-  const sh = $("#sh"); entra(sh); $("#shc").scrollTop = 0;
+  const sh = $("#sh"); $("#shc").style.transform = ""; $("#shc").style.animation = ""; entra(sh); $("#shc").scrollTop = 0;
   const vx = $("#vx");
   const stato = on => { if (!vx) return; vx.classList.toggle("on", on); vx.querySelector("span").textContent = on ? "Ferma lettura" : "Ascolta note"; };
   const parla = () => { stato(true); voce.leggi(t, () => stato(false)); };
@@ -1206,6 +1293,7 @@ function scheda(t, id, set, G){
   const esc_ = e => { if (e.key === "Escape") chiudi(); };
   document.addEventListener("keydown", esc_);
   $("#cl").addEventListener("click", chiudi);
+  $("#shc")._chiudi = chiudi; trascinaGiu($("#shc"), () => $("#shc")._chiudi && $("#shc")._chiudi());
   const tb = $("#shc .tel"); if (tb) tb.addEventListener("click", () => chiama(t));
   sh.onclick = e => { if (e.target === sh) chiudi(); };
   $("#shc").querySelectorAll(".nv-go").forEach(a => a.addEventListener("click", () => { set(id, true); setTimeout(() => esci(sh), 300); }));
