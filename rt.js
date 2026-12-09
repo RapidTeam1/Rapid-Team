@@ -487,6 +487,25 @@ window.RT = (() => {
     for (const f of tolte) { try { await cancellaFile(ctx, f); } catch (e) {} }
     return tolte.length;
   }
+  // esito di prova o sbagliato: toglie dal CRM la nota della visita e le sue foto (solo amministratori dall'app)
+  async function eliminaEsito(ctx, nid) {
+    const tolte = [];
+    await modifica(CLIENTI, ctx.tok, async lista => {
+      lista = Array.isArray(lista) ? lista : []; tolte.length = 0;
+      for (let i = 0; i < lista.length; i++) {
+        let c = null; try { c = await apre(lista[i], ctx.pk, ctx.nome); } catch (e) {}
+        if (!c) continue;
+        const hn = (c.note || []).some(x => x.id === nid), fs = (c.foto || []).filter(f => f.vis === nid);
+        if (!hn && !fs.length) continue;
+        c.note = (c.note || []).filter(x => x.id !== nid); if (fs.length) { tolte.push(...fs); c.foto = c.foto.filter(f => f.vis !== nid); }
+        c.modificato = new Date().toISOString(); c.modificato_da = ctx.nome;
+        lista[i] = Object.assign({ id: c.id, cod: c.codice || lista[i].cod }, await chiude(c, ctx.utenti));
+      }
+      return lista;
+    }, "CRM: esito eliminato (" + ctx.nome + ")");
+    for (const f of tolte) { try { await cancellaFile(ctx, f); } catch (e) {} }
+    return tolte.length;
+  }
   // foto più vecchie di 60 giorni: si cancellano da sole (controllo una volta al giorno per dispositivo, da chi ha la chiave GitHub)
   async function pulisciFoto(ctx, clienti) {
     if (!ctx.tok || navigator.onLine === false) return 0;
@@ -585,5 +604,5 @@ window.RT = (() => {
     destinatariGiro, leggi, daAPI, daSito, modifica, carica, giri, liste, salvaGiro, salvaLista, eliminaGiro, eliminaLista, colori,
     CLIENTI, clienti, salvaClienti, normC, codaNote, inviaNote, clienteDaVisita, stessoCliente, eliminaCliente, cartelleDi, SPUNTE, chiaveVisita, chiaveContenuto, spunte, salvaSpunte, coda, applica, fatteGiro,
     SPESE, CAT_SPESA, ALIQUOTE, aliquote, scorpora, euro, spese, salvaSpesa, salvaSpese, eliminaSpesa, VIAGGIO, viaggio,
-    idb, riduciFoto, caricaFoto, apriFoto, eliminaFoto, pulisciFoto, segnaTrascritto, vedi, visita, FOTO_REPO, FOTO_GIORNI };
+    idb, riduciFoto, caricaFoto, apriFoto, eliminaFoto, pulisciFoto, segnaTrascritto, eliminaEsito, vedi, visita, FOTO_REPO, FOTO_GIORNI };
 })();

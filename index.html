@@ -932,6 +932,33 @@ a.hr:hover b{color:var(--red)}
 .hpiu{background:none;border:0;padding:8px 0 4px;font:inherit;font-size:13px;font-weight:600;color:var(--red);cursor:pointer}
 .htot{font-size:26px;font-weight:700;margin:2px 0 2px;color:var(--ink)}.htot em{font-style:normal;font-size:13px;font-weight:500;color:var(--mut)}
 .hsp{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.hsp span{color:var(--mut)}
+/* v69: pagina «Da trascrivere» (esiti delle visite da copiare nel CRM aziendale) */
+.twrap{max-width:860px;padding-top:18px;padding-bottom:60px}
+.tr-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.tr-top .n{font-size:40px;font-weight:750;line-height:1;color:var(--or)}
+.tr-top .n.ok{color:var(--ok)}
+.tr-top p{margin:0;color:var(--mut);font-size:14px;max-width:560px}
+.tr-g{margin:22px 0 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.trc{background:var(--bg);border-radius:var(--r3);box-shadow:var(--sh1);border-left:6px solid #c2410c;padding:16px 18px;margin:0 0 14px;transition:opacity .3s,border-color .3s}
+.trc.fatto{border-left-color:var(--ok);opacity:.75}
+.trc .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.trc h3{margin:0;font-size:19px;line-height:1.25}
+.trc .sub{font-size:13px;color:var(--mut);margin-top:3px}
+.trbad{flex:none;font-size:13px;font-weight:800;letter-spacing:.03em;padding:5px 12px;border-radius:999px;background:#c2410c;color:#fff;white-space:nowrap}
+.trc.fatto .trbad{background:var(--ok)}
+.trc .tx{white-space:pre-line;font-size:16px;line-height:1.5;margin:12px 0 0;padding:12px 14px;background:var(--card);border-radius:var(--r2);user-select:text}
+.trc .tx.vuoto{color:var(--mut);font-style:italic}
+.trf{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.trf button{all:unset;cursor:pointer;width:120px;height:90px;border-radius:10px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.trf img{width:100%;height:100%;object-fit:contain;background:#fff}
+.tra{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.tra .ok{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--ok);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.tra .cp{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.tra .an{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.tra .sp{flex:1}
+.tra .del{background:none;border:0;color:var(--mut);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.tra .st{font-size:14px;font-weight:600;color:var(--ok)}
+.htr .n{font-size:34px;font-weight:750;color:var(--or);line-height:1.1}
 </style>
 </head>
 <body>
@@ -1030,6 +1057,10 @@ a.hr:hover b{color:var(--red)}
 </div>
 
 <!-- STATISTICHE DEI VIAGGI -->
+<div id="v-tr" hidden>
+  <div class="wb"><a class="ghost" href="#">← Cartelle</a><h1>Da trascrivere</h1><span class="msg" id="tr-msg"></span></div>
+  <div class="wrap twrap" id="tr-body"></div>
+</div>
 <div id="v-spese" hidden>
   <div class="wb"><a class="ghost" href="#">← Cartelle</a><h1>Spese di viaggio</h1><span class="msg" id="sp-msg"></span></div>
   <div class="wrap swrap" id="sp-body"></div>
@@ -1212,7 +1243,7 @@ addEventListener("hashchange", () => { if (CTX) instrada(); });
 function instrada(){
   const h = decodeURIComponent(location.hash.slice(1));
   if (!$("#v-crm").hidden && CRM.dirtyC && !h.startsWith("crm")) { if (!confirm("Ci sono modifiche non salvate a un cliente. Uscire lo stesso?")) { history.replaceState(null, "", "#crm"); return; } CRM.dirtyC = false; dirty = false; CRM.aperto = null; }
-  ["#v-home","#v-plan","#v-adm","#v-cart","#v-stat","#v-crm","#v-spese"].forEach(v => $(v).hidden = true);
+  ["#v-home","#v-plan","#v-adm","#v-cart","#v-stat","#v-crm","#v-spese","#v-tr"].forEach(v => $(v).hidden = true);
   $("#pc").hidden = true; $("#sug").hidden = true;
   if (IMPP) { IMPP.stop = true; IMPP = null; } $("#imp").hidden = true;
   if (h.startsWith("pianifica")) { MODE = "giro"; $("#pp").hidden = false; $("#lp").hidden = true; const id = h.split("/")[1] || ""; apriPiano(id); $("#v-plan").hidden = false; }
@@ -1222,6 +1253,7 @@ function instrada(){
   else if (h === "crm" || h.startsWith("crm/")) { $("#v-crm").hidden = false; crm(h.split("/")[1] || ""); }
   else if (h === "statistiche") { $("#v-stat").hidden = false; statistiche(); }
   else if (h === "spese") { $("#v-spese").hidden = false; speseVista(true); }
+  else if (h === "trascrivi") { $("#v-tr").hidden = false; trascrivi(true); }
   else { CART = ""; $("#v-home").hidden = false; cruscotto(); }
   scrollTo(0, 0);
 }
@@ -1342,10 +1374,56 @@ function cruscotto(){
   const sk = $("#stat-k"); if (sk) { const fatti = baseStat().filter(g => stato(g) === "f").length; sk.textContent = fatti + (fatti === 1 ? " giro concluso" : " giri conclusi") + " · apri le statistiche →"; }
   if (location.protocol === "https:" && navigator.onLine !== false) { try { fetch("giro.html", {cache:"no-cache"}).catch(() => {}); } catch(e) {} }
 }
+/* ---------- «Da trascrivere» (v69) ----------
+   Tutti gli esiti delle visite (note «Viaggio …» dal telefono, con le foto) non ancora copiati nel CRM aziendale.
+   Una scheda per visita: testo intero, foto, «Copia testo» e un solo bottone «Trascritto» (6 secondi per annullare). */
+let TRL = null; const TRP = new Map();
+const nidGiro = nid => String(nid).slice(2).split("|")[0];
+function daTrascrivere(L){
+  const out = [];
+  for (const c of (L || [])) { const fs = c.foto || [], viste = new Set();
+    for (const n of (c.note || [])) if (String(n.id).startsWith("v:") && !n.trascritto) { viste.add(n.id); out.push({ c, nid: n.id, n, foto: fs.filter(f => f.vis === n.id) }); }
+    for (const f of fs) if (f.vis && !viste.has(f.vis) && !(c.note || []).some(n => n.id === f.vis && n.trascritto)) { viste.add(f.vis); out.push({ c, nid: f.vis, n: null, foto: fs.filter(x => x.vis === f.vis) }); } }
+  return out;
+}
+async function trascrivi(forza){
+  const B = $("#tr-body"); if (!B) return;
+  if (!TRL || forza) { if (!TRL) B.innerHTML = '<p class="hint">Carico gli esiti delle visite…</p>'; try { TRL = await RT.clienti(CTX); } catch(e) { B.innerHTML = '<div class="box"><p>CRM non disponibile: ' + esc(e.message || "errore") + '</p></div>'; return; } }
+  const X = daTrascrivere(TRL).filter(x => !TRP.has(x.nid) || TRP.get(x.nid).stato !== "fatto");
+  X.sort((a, b) => String((a.n && a.n.data) || (a.foto[0] && a.foto[0].quando) || "").localeCompare(String((b.n && b.n.data) || (b.foto[0] && b.foto[0].quando) || "")));
+  const nTot = X.filter(x => !TRP.has(x.nid)).length;
+  const grp = new Map(); for (const x of X) { const gid = nidGiro(x.nid), g = GIRI.find(y => y.id === gid), k = (g && g.titolo) || (x.n && x.n.giro) || (x.foto[0] && x.foto[0].giro) || "Altre visite"; (grp.get(k) || grp.set(k, { g, L: [] }).get(k)).L.push(x); }
+  const dataN = x => { const s = (x.n && x.n.data) || (x.foto[0] && String(x.foto[0].quando).slice(0, 10)) || ""; return s ? dataIt2(s) : ""; };
+  const card = x => { const c = x.c, p = TRP.get(x.nid), dove = [c.comune, c.prov ? "(" + c.prov + ")" : ""].filter(Boolean).join(" "), chi = (x.n && x.n.chi) || (x.foto[0] && x.foto[0].chi) || "";
+    return `<article class="trc${p ? " fatto" : ""}" data-nid="${esc(x.nid)}"><div class="hd"><div><h3>${esc(c.ragione || (x.foto[0] && x.foto[0].azienda) || "Cliente")}</h3>
+      <div class="sub">${[dove, dataN(x), chi ? "di " + (chi === CTX.nome ? "te" : chi) : ""].filter(Boolean).map(esc).join(" · ")}</div></div><span class="trbad">${p ? "TRASCRITTO" : "DA TRASCRIVERE"}</span></div>
+      <div class="tx${x.n && x.n.testo ? "" : " vuoto"}">${x.n && x.n.testo ? esc(x.n.testo) : "Nessuna nota scritta: solo foto."}</div>
+      ${x.foto.length ? `<div class="trf">${x.foto.map((f, i) => `<button type="button" data-tf="${i}" aria-label="Apri foto ${i + 1}">Foto ${i + 1}</button>`).join("")}</div>` : ""}
+      <div class="tra">${p ? `<span class="st">✓ Segnato come trascritto</span><button class="an" type="button" data-tan>Annulla</button>`
+        : `<button class="ok" type="button" data-tok>✓ Trascritto${x.foto.length ? " (cancella " + (x.foto.length === 1 ? "la foto" : "le " + x.foto.length + " foto") + ")" : ""}</button>${x.n && x.n.testo ? '<button class="cp" type="button" data-tcp>Copia testo</button>' : ""}`}
+        <span class="sp"></span>${CTX.admin && !p ? '<button class="del" type="button" data-tdel>Elimina (era una prova)</button>' : ""}</div></article>`; };
+  B.innerHTML = `<div class="tr-top"><span class="n${nTot ? "" : " ok"}">${nTot}</span><p>${nTot ? (nTot === 1 ? "visita da copiare" : "visite da copiare") + " nel CRM aziendale. Copia nota e foto, poi premi «Trascritto»: la visita sparisce da qui e le sue foto si cancellano." : "Tutto trascritto. Gli esiti nuovi dei giri compaiono qui da soli."}</p></div>`
+    + [...grp.entries()].map(([k, v]) => `<h2 class="tr-g">${esc(k)}${v.g ? " · " + esc(periodo(v.g)) : ""}</h2>` + v.L.map(card).join("")).join("");
+  $("#tr-msg").textContent = "";
+  const trova = el => { const a = el.closest(".trc"); return a && X.find(x => x.nid === a.dataset.nid); };
+  B.querySelectorAll(".trf").forEach(box => { const x = trova(box); if (!x) return;
+    x.foto.forEach(async (f, i) => { try { const u = await RT.apriFoto(CTX, f), b = box.querySelector(`[data-tf="${i}"]`); if (b) b.innerHTML = `<img src="${esc(u)}" alt="">`; } catch(e) { const b = box.querySelector(`[data-tf="${i}"]`); if (b) b.textContent = e.message || "Foto non disponibile"; } }); });
+  B.onclick = async e => { const b = e.target.closest("button"); if (!b) return; const x = trova(b); if (!x) return;
+    if (b.dataset.tf != null) { RT.vedi(x.foto.slice(), +b.dataset.tf, { apri: f => RT.apriFoto(CTX, f) }); return; }
+    if ("tcp" in b.dataset) { try { await navigator.clipboard.writeText((x.n && x.n.testo) || ""); b.textContent = "✓ Copiato"; } catch(err) { const r = document.createRange(); r.selectNodeContents(b.closest(".trc").querySelector(".tx")); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Testo selezionato: Ctrl+C"; } setTimeout(() => { b.textContent = "Copia testo"; }, 2500); return; }
+    if ("tok" in b.dataset) { const t = setTimeout(() => confermaTr(x), 6000); TRP.set(x.nid, { t, stato: "attesa" }); trascrivi(); return; }
+    if ("tan" in b.dataset) { const p = TRP.get(x.nid); if (p && p.stato === "attesa") { clearTimeout(p.t); TRP.delete(x.nid); trascrivi(); } return; }
+    if ("tdel" in b.dataset) { if (!confirm("Eliminare l'esito di «" + (x.c.ragione || "questa visita") + "»" + (x.foto.length ? " e " + (x.foto.length === 1 ? "la sua foto" : "le sue " + x.foto.length + " foto") : "") + "?\n\nSi cancella dal CRM per tutti e non si recupera.")) return;
+      b.disabled = true; b.textContent = "Elimino…"; try { await RT.eliminaEsito(CTX, x.nid); CLI_OK = false; toast("Esito eliminato."); trascrivi(true); } catch(err) { b.disabled = false; b.textContent = "Elimina (era una prova)"; toast(err.message || "Non eliminato.", true); } } };
+}
+let TRQ = Promise.resolve();
+function confermaTr(x){ const p = TRP.get(x.nid); if (!p) return; p.stato = "invio";
+  TRQ = TRQ.then(() => RT.segnaTrascritto(CTX, x.nid)).then(() => { p.stato = "fatto"; CLI_OK = false; if (!$("#v-tr").hidden) { const el = $(`#tr-body .trc[data-nid="${CSS.escape(x.nid)}"]`); if (el) { el.style.opacity = "0"; setTimeout(() => trascrivi(true), 300); } } })
+    .catch(err => { TRP.delete(x.nid); toast("«" + (x.c.ragione || "Visita") + "» non segnata: " + (err.message || "riprova"), true); if (!$("#v-tr").hidden) trascrivi(); }); }
 /* ---------- home: riquadri sotto «Cartelle» (v68) ----------
    Mostrano solo i giri e le liste «tuoi»: per te (o creati da te senza «per») e quelli condivisi con te.
    Le spese: chi vede tutto (admin / «vede tutti») vede il totale del team e la sua parte; gli altri solo le proprie. */
-const HX = { tutti: false, spese: null };
+const HX = { tutti: false, spese: null, tr: null };
 function riquadriHome(G){
   const box = $("#hgrid"); if (!box) return;
   const mioG = g => mio(g) || g.autore === CTX.nome || (g.condiviso || []).includes(CTX.nome);
@@ -1390,7 +1468,10 @@ function riquadriHome(G){
       ${RT.CAT_SPESA.map(([k]) => [k, som(A.filter(x => x.cat === k))]).filter(r => r[1]).map(([k, v]) => `<div class="hsp"><span>${esc(NC[k])}</span><b>${E(v)}</b></div>`).join("")}`
       : `<p class="hvuoto">Nessuna spesa a ${MESI_L[d0.getMonth()]}.</p>`; }
   pSp += '<a class="mini" href="#spese" style="display:inline-block;margin-top:8px">Apri le spese →</a></section>';
-  box.innerHTML = pAp + pCt + pGi + pSp;
+  const nTr = TRL ? daTrascrivere(TRL).length : 0;
+  const pTr = CTX.admin && nTr ? `<a class="panel htr stat-link" href="#trascrivi" style="display:block;text-decoration:none;color:inherit"><div class="ph"><h2>Da trascrivere</h2></div><div class="n">${nTr}</div><span class="hsm" style="display:block">${nTr === 1 ? "esito di visita" : "esiti di visita"} da copiare nel CRM aziendale</span><em class="mini" style="display:inline-block;margin-top:8px;font-style:normal">Apri e trascrivi →</em></a>` : "";
+  box.innerHTML = pTr + pAp + pCt + pGi + pSp;
+  if (CTX.admin && !TRL && !HX.tr) HX.tr = RT.clienti(CTX).then(L => { TRL = L; if (nTr !== daTrascrivere(L).length && !$("#v-home").hidden) riquadriHome(G); }).catch(() => {}).finally(() => { HX.tr = null; });
   const b = $("#hx-piu"); if (b) b.onclick = () => { HX.tutti = !HX.tutti; riquadriHome(G); };
   if (!SPL && !HX.spese) HX.spese = RT.spese(CTX).then(L => { SPL = L; if (!$("#hgrid").closest("[hidden]")) riquadriHome(G); }).catch(() => { const q = $("#hgrid .panel:last-child .hvuoto"); if (q) q.textContent = "Spese non disponibili in questo momento."; }).finally(() => { HX.spese = null; });
 }
