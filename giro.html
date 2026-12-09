@@ -623,6 +623,16 @@ ol.stops>.road::before{content:"";position:absolute;left:10px;top:12px;bottom:12
 .sheet{touch-action:pan-y}
 .sheet .grip{cursor:grab;touch-action:none}
 @media(prefers-reduced-motion:reduce){.dfine.arriva,.altro .altro-m{animation:svela .2s ease-out both}}
+/* v78: icone vere, transizione tra le pagine (il titolo del giro arriva dalla lista) */
+.ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;flex:none}.ico.dx{margin-left:.25em}.ico.sx{margin-right:.3em}
+@view-transition{navigation:auto}
+.top h1.w{view-transition-name:titolo-giro}
+::view-transition-old(root){animation:.18s cubic-bezier(.4,0,1,1) both vt-via}
+::view-transition-new(root){animation:.32s cubic-bezier(.23,1,.32,1) both vt-arriva}
+@keyframes vt-via{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vt-arriva{from{opacity:0;transform:translateY(10px)}}
+::view-transition-group(titolo-giro){animation-duration:.42s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-group(*){animation:none}}
 </style>
 </head>
 <body>
@@ -1387,6 +1397,35 @@ else (async () => {
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   } catch(e) { vai("Non è stato possibile aprire il giro: rifai l'accesso."); }
 })();
-}</script>
+}
+/* ---------- v78: icone vere al posto dei caratteri ← → ↓ ↑ ↗ ▼ ✓ × (tratto uniforme; si applica da sola a tutto ciò che si disegna) ---------- */
+const ICOP = { "←": "M5 12h14M5 12l6 6M5 12l6-6", "→": "M5 12h14M13 18l6-6M13 6l6 6", "↓": "M12 5v14M18 13l-6 6M6 13l6 6", "↑": "M12 19V5M18 11l-6-6M6 11l6-6",
+  "↗": "M17 7 7 17M8 7h9v9", "▼": "M6 9l6 6 6-6", "▾": "M6 9l6 6 6-6", "✓": "M5 12l5 5L20 7", "×": "M18 6 6 18M6 6l12 12" };
+const RE_ICO = /[←→↓↑↗▼▾✓×]/;
+function iconizza(root){
+  if (!root || (root.nodeType !== 1 && root.nodeType !== 11)) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => RE_ICO.test(n.data) && n.parentElement && !n.parentElement.closest("script,style,textarea,input,option,select,title,svg,.noico,[contenteditable]") ? 1 : 2 });
+  const L = []; while (w.nextNode()) L.push(w.currentNode);
+  for (const n of L) {
+    const solo = n.data.trim(), parti = n.data.split(/([←→↓↑↗▼▾✓×])/); if (parti.length < 2) continue;
+    if (parti.every((p, i) => i % 2 === 0 || (p === "×" && solo !== "×"))) continue;
+    const fr = document.createDocumentFragment();
+    parti.forEach((p, i) => { if (i % 2 === 0) { if (p) fr.appendChild(document.createTextNode(p)); return; }
+      if (p === "×" && solo !== "×") { fr.appendChild(document.createTextNode(p)); return; }
+      const prima = parti.slice(0, i).join("").trim(), dopo = parti.slice(i + 1).join("").trim();
+      const pos = !prima && dopo ? "sx" : prima && !dopo ? "dx" : "";
+      const sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("class", "ico" + (pos ? " " + pos : "")); sv.setAttribute("aria-hidden", "true");
+      sv.setAttribute("fill", "none"); sv.setAttribute("stroke", "currentColor"); sv.setAttribute("stroke-width", "2.2"); sv.setAttribute("stroke-linecap", "round"); sv.setAttribute("stroke-linejoin", "round");
+      const pa = document.createElementNS("http://www.w3.org/2000/svg", "path"); pa.setAttribute("d", ICOP[p]); sv.appendChild(pa);
+      if (pos === "dx" && fr.lastChild && fr.lastChild.nodeType === 3) fr.lastChild.data = fr.lastChild.data.replace(/\s+$/, "");
+      fr.appendChild(sv);
+      if (pos === "sx") { const nx = parti[i + 1]; if (nx) parti[i + 1] = nx.replace(/^\s+/, ""); } });
+    n.replaceWith(fr);
+  }
+}
+iconizza(document.body);
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType === 1) iconizza(n); else if (n.nodeType === 3 && n.parentElement && RE_ICO.test(n.data)) iconizza(n.parentElement); } })
+  .observe(document.body, { childList: true, subtree: true });
+</script>
 </body>
 </html>
