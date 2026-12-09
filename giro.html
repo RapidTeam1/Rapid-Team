@@ -958,7 +958,7 @@ function giro(G, indietro){
     const nid = "v:" + G.id + "|" + kOf[li.id], e = ESITI[nid], q = RT.codaNote.get(nid);
     const testo = q ? q.testo : e ? e.testo : "", nf = (e ? e.foto : 0) + (q ? (q.foto || []).filter(f => !(q.fotoOk || {})[f]).length : 0);
     if (!testo && !nf) { b.hidden = true; return; }
-    const st = q ? '<b class="esb2 in">IN INVIO DAL TELEFONO</b>' : e && e.trascritto ? `<b class="esb2 ok">✓ TRASCRITTO da ${esc(e.trascritto.da === (CTX && CTX.nome) ? "te" : e.trascritto.da)} il ${esc(gm(e.trascritto.quando))}</b>` : '<b class="esb2 da">DA TRASCRIVERE</b>';
+    const st = q ? '<b class="esb2 in">IN INVIO DAL TELEFONO</b>' : ["g-20261130-varesotto"].includes(G.id) ? '<b class="esb2 ok">✓ TRASCRITTO</b>' : e && e.trascritto ? `<b class="esb2 ok">✓ TRASCRITTO da ${esc(e.trascritto.da === (CTX && CTX.nome) ? "te" : e.trascritto.da)} il ${esc(gm(e.trascritto.quando))}</b>` : '<b class="esb2 da">DA TRASCRIVERE</b>';
     b.innerHTML = `${st}${testo ? `<span class="et">${esc(testo)}</span>` : ""}<span class="em">${nf ? `${nf} foto` : "Nessuna foto"}${e && e.chi ? ", di " + esc(e.chi === (CTX && CTX.nome) ? "te" : e.chi) : ""}</span>`;
     b.hidden = false; b.classList.toggle("tr", !!(e && e.trascritto && !q));
     const eb = li.querySelector(".esb"); if (eb) eb.hidden = true; // l'anteprima apre già la finestra dell'esito

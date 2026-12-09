@@ -1378,13 +1378,15 @@ function cruscotto(){
    Tutti gli esiti delle visite (note «Viaggio …» dal telefono, con le foto) non ancora copiati nel CRM aziendale.
    Una scheda per visita: testo intero, foto, «Copia testo» e un solo bottone «Trascritto» (6 secondi per annullare). */
 let TRL = null; const TRP = new Map();
+// giri i cui esiti sono già stati copiati nel CRM aziendale prima della pagina «Da trascrivere» (Pietro, 09/12): non si mostrano
+const TR_GIA = ["g-20261130-varesotto"];
 const nidGiro = nid => String(nid).slice(2).split("|")[0];
 function daTrascrivere(L){
   const out = [];
   for (const c of (L || [])) { const fs = c.foto || [], viste = new Set();
     for (const n of (c.note || [])) if (String(n.id).startsWith("v:") && !n.trascritto) { viste.add(n.id); out.push({ c, nid: n.id, n, foto: fs.filter(f => f.vis === n.id) }); }
     for (const f of fs) if (f.vis && !viste.has(f.vis) && !(c.note || []).some(n => n.id === f.vis && n.trascritto)) { viste.add(f.vis); out.push({ c, nid: f.vis, n: null, foto: fs.filter(x => x.vis === f.vis) }); } }
-  return out;
+  return out.filter(x => !TR_GIA.includes(nidGiro(x.nid)));
 }
 async function trascrivi(forza){
   const B = $("#tr-body"); if (!B) return;
