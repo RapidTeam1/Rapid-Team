@@ -338,7 +338,7 @@ window.RT = (() => {
         fatte.push(x.nid);
       }
       return lista;
-    }, "Esiti: " + (q.length === 1 ? (q[0].t && q[0].t.azienda || "visita") : q.length + " visite") + " (" + ctx.nome + ")");
+    }, "Esiti: " + (q.length === 1 ? "1 visita" : q.length + " visite") + " (" + ctx.nome + ")");
     // tolgo dalla coda solo quello che è stato davvero salvato (se nel frattempo è stata scritta una correzione, resta in coda)
     const ora = codaNote.tutte(), inviati = q.filter(x => fatte.includes(x.nid));
     codaNote.set(ora.filter(y => { const s = inviati.find(x => x.nid === y.nid); return !s || JSON.stringify(s) !== JSON.stringify(y); }));
@@ -390,7 +390,7 @@ window.RT = (() => {
     const id = "f-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), p = "foto/" + id + ".json";
     const prova = FOTO_DOVE ? [FOTO_DOVE] : [FOTO_REPO, REPO];
     for (const repo of prova) {
-      const body = { message: "Foto " + (meta.azienda || "") + " (" + ctx.nome + ")", content: utf8b64(JSON.stringify(busta)) }; if (repo === REPO) body.branch = BRANCH;
+      const body = { message: "Foto (" + ctx.nome + ")", content: utf8b64(JSON.stringify(busta)) }; if (repo === REPO) body.branch = BRANCH;
       const r = await fetch(apiDi(repo) + p, { method: "PUT", headers: Object.assign(hdr(ctx.tok), { "Content-Type": "application/json" }), body: JSON.stringify(body) });
       if (r.ok) { let sha = ""; try { sha = ((await r.json()).content || {}).sha || ""; } catch (e) {} FOTO_DOVE = repo; return Object.assign({ id, r: repo, p, sha }, meta); }
       if (repo !== REPO && !FOTO_DOVE && (r.status === 404 || r.status === 403)) continue;
