@@ -1738,7 +1738,7 @@ function calcolaStat(){
   const G = baseStat().filter(g => (F.prog || String(g.dal) <= oggi) && (!F.chi || RT.cartelleDi(g).includes(F.chi))
     && (!F.anno || (F.anno === "12" ? String(g.al || g.dal) >= iso(unAnno) : String(g.dal).startsWith(F.anno))));
   const agg = () => ({ giri: new Set(), giorni: new Set(), visite: 0, fatte: 0, mancate: 0, clienti: new Set(), ultima: "", extra: "", pos: [] });
-  const R = {}, P = {}, C = {}, U = {}, M = {}, V = [], NV = [], PT = [], tot = agg();
+  const R = {}, P = {}, C = {}, K = {}, U = {}, M = {}, V = [], NV = [], PT = [], tot = agg();
   const add = (Mp, k, g, d, t, st, extra) => { const x = Mp[k] || (Mp[k] = agg()); x.giri.add(g.id); x.giorni.add(g.id + d); x.visite++;
     if (st === "f") x.fatte++; else if (st === "m") x.mancate++;
     x.clienti.add(String(t.azienda || "").trim().toLowerCase()); const di = String(d).slice(0, 10); if (di > x.ultima) x.ultima = di; if (extra) x.extra = extra; if (t.pos) x.pos.push(t.pos); };
@@ -1747,7 +1747,7 @@ function calcolaStat(){
     (g.giorni || []).forEach((d, i) => (d.tappe || []).filter(RT.visita).forEach(t => {
       const L = luogo(t), giorno = d.iso || g.dal, f = !!S[RT.chiaveVisita(t)], st = f ? "f" : giorno < oggi ? "m" : "d", dd = giorno + "#" + i;
       const kc = L.citta + (L.prov ? " (" + L.prov + ")" : L.paese !== "Italia" ? " (" + L.paese + ")" : "");
-      add(R, L.reg, g, dd, t, st); add(P, L.prov ? L.provNome + " (" + L.prov + ")" : L.provNome, g, dd, t, st, L.reg); add(C, kc, g, dd, t, st, L.reg);
+      add(R, L.reg, g, dd, t, st); add(P, L.prov ? L.provNome + " (" + L.prov + ")" : L.provNome, g, dd, t, st, L.reg); add(C, kc, g, dd, t, st, L.reg); add(K, String(t.azienda || "—").trim() + "\u0001" + kc, g, dd, t, st);
       RT.cartelleDi(g).forEach(n => add(U, n, g, dd, t, st)); add(M, String(giorno).slice(0, 7), g, dd, t, st);
       add({ x: tot }, "x", g, dd, t, st); regs.add(L.reg); if (L.prov) provs.add(L.prov); if (t.pos && isFinite(t.pos.lat) && isFinite(t.pos.lng)) PT.push({ lat: +t.pos.lat, lng: +t.pos.lng, az: t.azienda || "—", citta: kc, d: giorno, g, st }); nv++; if (f) nf++; if (st === "m") { nm++; NV.push({ g, d: giorno, t, citta: kc }); } }));
     const fine = String(g.al || g.dal) < oggi, inizio = String(g.dal) <= oggi;
@@ -1759,10 +1759,10 @@ function calcolaStat(){
   const righe = Mp => Object.entries(Mp).map(([k, x]) => ({ k, giri: x.giri.size, giorni: x.giorni.size, visite: x.visite, fatte: x.fatte, mancate: x.mancate, clienti: x.clienti.size, ultima: x.ultima, extra: x.extra, pc: pc(x), pos: x.pos }))
     .sort((a, b) => b.giri - a.giri || b.visite - a.visite || a.k.localeCompare(b.k));
   const dataIt = s => { if (!s) return ""; const d = dt(String(s).slice(0, 10)); return isNaN(d) ? "" : d.getDate() + " " + MESI[d.getMonth()] + " " + d.getFullYear(); };
-  const rR = righe(R), rP = righe(P), rC = righe(C), rU = righe(U);
+  const rR = righe(R), rP = righe(P), rC = righe(C), rU = righe(U), rK = righe(K).map(r => { const [a, c] = r.k.split("\u0001"); return Object.assign(r, { k: a, extra: c }); });
   const T = { giri: tot.giri.size, giorni: tot.giorni.size, visite: tot.visite, fatte: tot.fatte, mancate: tot.mancate, clienti: tot.clienti.size, pc: pc(tot) };
   V.sort((a, b) => String(b.g.dal).localeCompare(String(a.g.dal))); NV.sort((a, b) => String(b.d).localeCompare(String(a.d)));
-  STATDATI = { rR, rP, rC, rU, V, NV, PT };
+  STATDATI = { rR, rP, rC, rU, rK, V, NV, PT };
   // barra a tre colori: fatte (verde), non visitate (rosso), ancora da fare (grigio)
   const barra = r => { const tot = Math.max(1, r.visite), daf = r.visite - r.fatte - r.mancate;
     return `<span class="sbar" title="${r.fatte} fatte · ${r.mancate} non visitate · ${daf} da fare"><i class="f" style="width:${r.fatte / tot * 100}%"></i><i class="m" style="width:${r.mancate / tot * 100}%"></i><i class="d" style="width:${daf / tot * 100}%"></i></span>`; };
@@ -1781,11 +1781,11 @@ function calcolaStat(){
     <div class="trend">${mesi.map(m => { const x = M[m], [y, mm] = m.split("-"), h = v => v / maxM * 100;
       return `<div class="tc" title="${MESI_L[+mm - 1]} ${y}: ${x.giri.size} viaggi, ${x.giorni.size} giorni, ${x.visite} visite, ${x.fatte} fatte, ${x.mancate} non visitate"><div class="col"><i class="d" style="height:${h(x.visite - x.fatte - x.mancate)}%"></i><i class="m" style="height:${h(x.mancate)}%"></i><i class="f" style="height:${h(x.fatte)}%"></i></div><b>${x.visite}</b><span>${MESI[+mm - 1]}${mesi.length > 1 && (m.endsWith("-01") || m === mesi[0]) ? " " + y.slice(2) : ""}</span></div>`; }).join("")}</div></section>` : "";
   // luoghi: regioni / province / città, con ricerca
-  const TAB = { reg: ["Regioni e Paesi", "Regione", rR], prov: ["Province", "Provincia", rP], cit: ["Città", "Città", rC] };
+  const TAB = { reg: ["Regioni e Paesi", "Regione", rR], prov: ["Province", "Provincia", rP], cit: ["Città", "Città", rC], cli: ["Clienti visitati", "Cliente", rK] };
   const [, nome, rr] = TAB[F.tab] || TAB.reg, q = (F.q || "").toLowerCase(), rv = rr.filter(r => !q || (r.k + " " + r.extra).toLowerCase().includes(q)), top = Math.max(1, ...rr.map(r => r.giri));
   const luoghi = `<section class="panel"><div class="ph"><h2>Dove siamo andati</h2><a class="mini" href="#" data-csv="${F.tab}">Scarica per Excel</a></div>
     <div class="tabs" id="st-tab">${Object.entries(TAB).map(([k, v]) => `<button type="button" data-t="${k}" aria-pressed="${(F.tab || "reg") === k}">${v[0]}<em>${v[2].length}</em></button>`).join("")}</div>
-    <input class="srch" id="st-q" type="search" placeholder="Cerca regione, provincia o città" value="${esc(F.q || "")}">
+    <input class="srch" id="st-q" type="search" placeholder="Cerca regione, provincia, città o cliente" value="${esc(F.q || "")}">
     <div class="tw"><table class="tb"><thead><tr><th>${nome}</th><th class="n">Viaggi</th><th></th><th class="n">Giorni</th><th class="n">Visite</th><th>Fatte · non visitate · da fare</th><th class="n">% fatte</th><th>Ultima volta</th></tr></thead><tbody>
     ${rv.map((r, i) => `<tr${i >= 25 ? ' class="xtra" hidden' : ""}><td><b>${esc(r.k)}</b>${F.tab !== "reg" && r.extra ? `<small>${esc(r.extra)}</small>` : ""}</td><td class="n"><b>${r.giri}</b></td><td class="bar"><i style="width:${Math.round(r.giri / top * 100)}%"></i></td><td class="n">${r.giorni}</td><td class="n">${r.visite}</td><td>${barra(r)}<small>${r.fatte} · <span class="${r.mancate ? "ko" : ""}">${r.mancate}</span> · ${r.visite - r.fatte - r.mancate}</small></td><td class="n">${pcTxt(r.pc)}</td><td class="nw">${esc(dataIt(r.ultima))}</td></tr>`).join("") || '<tr><td colspan="8" class="hint">Nessun dato.</td></tr>'}
     </tbody></table></div>${rv.length > 25 ? `<button class="btn sm more" type="button" data-more="1">Mostra tutte (${rv.length})</button>` : ""}
@@ -1818,8 +1818,8 @@ function scaricaStat(k){
   const riga = r => [r.giri, r.giorni, r.visite, r.fatte, r.mancate, r.pc ?? "", r.clienti, r.ultima];
   if (k === "via") rows = [["Dal", "Al", "Giro", "Per", "Esito", "Visite", "Fatte", "Non visitate", "Regioni", "Province", "Giorni"], ...D.V.map(v => [v.g.dal, v.g.al || v.g.dal, v.g.titolo, RT.cartelleDi(v.g).join(", "), v.esito[1], v.nv, v.nf, v.nm, v.regs, v.provs, v.gg])];
   else if (k === "nv") rows = [["Data", "Cliente", "Città", "Indirizzo", "Giro", "Per"], ...D.NV.map(x => [x.d, x.t.azienda, x.citta, x.t.indirizzo || "", x.g.titolo, RT.cartelleDi(x.g).join(", ")])];
-  else { const [n, rr, conReg] = { reg: ["Regione", D.rR], prov: ["Provincia", D.rP, 1], cit: ["Città", D.rC, 1], per: ["Persona", D.rU] }[k];
-    rows = [[n, ...(conReg ? ["Regione"] : []), ...testa], ...rr.map(r => [r.k, ...(conReg ? [r.extra] : []), ...riga(r)])]; }
+  else { const [n, rr, conReg] = { reg: ["Regione", D.rR], prov: ["Provincia", D.rP, 1], cit: ["Città", D.rC, 1], cli: ["Cliente", D.rK, 1], per: ["Persona", D.rU] }[k];
+    rows = [[n, ...(conReg ? [k === "cli" ? "Città" : "Regione"] : []), ...testa], ...rr.map(r => [r.k, ...(conReg ? [r.extra] : []), ...riga(r)])]; }
   const blob = new Blob(["﻿" + rows.map(r => r.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
   const u = URL.createObjectURL(blob), l = document.createElement("a"); l.href = u; l.download = "statistiche-" + k + "-" + iso(d0) + ".csv"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
 }
