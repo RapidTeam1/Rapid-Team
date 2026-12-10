@@ -1063,6 +1063,22 @@ button:active:not(:disabled),.btn:active,.ghost:active,.cf:active,a.g:active{tra
 html.oceano{background:var(--pag)}
 html.oceano body,html.oceano .top,html.oceano #lock{background:transparent}
 html.oceano .mare{display:none}
+/* v86: allagamenti */
+.al-tab{display:flex;gap:6px;margin:10px 0 4px}
+.al-tab button{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 inherit;cursor:pointer}
+.al-tab button span{color:var(--mut);font-weight:500;margin-left:4px;font-variant-numeric:tabular-nums}
+.al-tab button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.al-tab button[aria-selected=true] span{color:inherit;opacity:.7}
+.al-l{list-style:none;margin:6px 0 0;padding:0}
+.al-v{position:relative;padding:12px 0 12px 14px;border-top:1px solid var(--line)}.al-v:first-child{border-top:0}
+.al-v::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--mut)}
+.al-ALTA::before{background:var(--att)}.al-MEDIA::before{background:var(--or)}.al-ALLERTA::before{background:var(--blu)}
+.al-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}.al-h b{font-size:15.5px}.al-p{font-size:13px;color:var(--mut)}
+.al-g{margin-left:auto;font-size:12px;font-weight:700;color:var(--mut)}.al-ALTA .al-g{color:var(--att)}.al-MEDIA .al-g{color:var(--or)}.al-ALLERTA .al-g{color:var(--blu)}
+.al-t{display:block;margin-top:3px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(hover:hover){.al-t:hover{text-decoration:underline}}
+.al-m{margin-top:4px;font-size:12.5px;color:var(--mut)}.al-m a{color:inherit}
+.al-piu{margin:4px 0 0;min-height:40px;padding:0;border:0;background:none;color:var(--red);font:700 14px inherit;cursor:pointer}
+.al-agg{margin:8px 0 2px;font-size:12px;color:var(--mut);line-height:1.45}
 html.oceano .wb{background:color-mix(in srgb,var(--pag) 68%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
 html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh>h2{text-shadow:0 1px 14px color-mix(in srgb,var(--pag) 85%,transparent)}
 .odo.anno{gap:10px;height:100%;align-content:start}
@@ -1153,6 +1169,7 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
       <div class="acts"><button type="button" id="raccogli">Raccogli clienti sulla mappa</button><button type="button" class="sec" id="importa">Importa clienti da Excel</button><button type="button" class="sec" id="nuovo">Ho già il giro: pianifica</button></div>
     </section>
     <div id="h-sp" class="o7"></div>
+    <div id="h-al" class="o7"></div>
     <nav class="scorc o8" aria-label="Altre sezioni">
       <a href="#statistiche"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><b>Statistiche</b><small id="stat-k">viaggi e clienti visitati</small></a>
       <a href="#spese"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Spese</b><small>per giro, persona e mese</small></a>
@@ -1572,6 +1589,35 @@ function confermaTr(x){ const p = TRP.get(x.nid); if (!p) return; p.stato = "inv
    Mostrano solo i giri e le liste «tuoi»: per te (o creati da te senza «per») e quelli condivisi con te.
    Le spese: chi vede tutto (admin / «vede tutti») vede il totale del team e la sua parte; gli altri solo le proprie. */
 const HX = { tutti: false, spese: null, tr: null, visto: false };
+// ---- allagamenti degli ultimi 7 giorni (v86): li prepara GitHub due volte al giorno in notizie/allagamenti.json (strumenti/allagamenti.mjs)
+const AL = { dati: null, quando: 0, carica: null, area: "it", tutte: false };
+function allagamenti(){
+  const box = $("#h-al"); if (!box) return;
+  if (!AL.carica && Date.now() - AL.quando > 30 * 60e3) AL.carica = fetch("notizie/allagamenti.json?t=" + Math.floor(Date.now() / 6e5), { cache: "no-cache" })
+    .then(r => r.ok ? r.json() : null).then(j => { if (j) AL.dati = j; AL.quando = Date.now(); }).catch(() => {}).finally(() => { AL.carica = null; if (!$("#v-home").hidden) disegnaAll(); });
+  disegnaAll();
+}
+function disegnaAll(){
+  const box = $("#h-al"); if (!box) return;
+  const D = AL.dati;
+  if (!D || !D.aggiornato) { box.innerHTML = AL.quando ? "" : '<section class="panel al"><div class="ph"><h2>Allagamenti</h2><span class="cnt">ultimi 7 giorni</span></div><p class="hvuoto">Carico le notizie…</p></section>'; return; }
+  const L = (AL.area === "it" ? D.italia : D.europa) || [], max = AL.tutte ? L.length : 5;
+  const GR = { ALTA: "Alta", MEDIA: "Media", ALLERTA: "Allerta" };
+  const quando = s => { const d = new Date(s), n = gg(d0, new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+    return (n === 0 ? "oggi" : n === -1 ? "ieri" : d.getDate() + " " + MESI_L[d.getMonth()].slice(0, 3)) + " " + d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }); };
+  const url = u => /^https?:\/\//.test(u || "") ? esc(u) : "#";
+  const voce = v => `<li class="al-v al-${esc(v.gravita)}"><div class="al-h"><b>${esc(v.luogo)}</b>${AL.area === "eu" && v.luogo !== v.paese ? `<span class="al-p">${esc(v.paese)}</span>` : ""}<span class="al-g">${GR[v.gravita] || esc(v.gravita)} · ${esc(String(v.tipo || "").toLowerCase())}</span></div>
+    <a class="al-t" href="${url(v.link)}" target="_blank" rel="noopener">${esc(v.titolo)}</a>
+    <div class="al-m">${quando(v.data)} · ${(v.fonti || []).slice(0, 2).map(f => `<a href="${url(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>`).join(", ")}${v.n > 1 ? ` · ${v.n} articoli` : ""}</div></li>`;
+  const agg = new Date(D.aggiornato);
+  box.innerHTML = `<section class="panel al"><div class="ph"><h2>Allagamenti</h2><span class="cnt">ultimi ${D.giorni || 7} giorni</span></div>
+    <div class="al-tab" role="tablist">${[["it", "Italia", D.italia], ["eu", "Europa", D.europa]].map(([k, t, A]) => `<button type="button" role="tab" data-al="${k}" aria-selected="${AL.area === k}">${t} <span>${(A || []).length}</span></button>`).join("")}</div>
+    ${L.length ? `<ol class="al-l">${L.slice(0, max).map(voce).join("")}</ol>` : `<p class="hvuoto">Nessun allagamento nelle notizie ${AL.area === "it" ? "italiane" : "europee"} degli ultimi ${D.giorni || 7} giorni.</p>`}
+    ${L.length > 5 ? `<button type="button" class="al-piu">${AL.tutte ? "Mostra meno" : "Mostra tutte (" + L.length + ")"}</button>` : ""}
+    <p class="al-agg">Aggiornato ${quando(D.aggiornato)} · dalle notizie di Google News. La gravità è stimata dalle parole del titolo: aprite l'articolo prima di usarla.</p></section>`;
+  box.querySelectorAll("[data-al]").forEach(b => b.onclick = () => { AL.area = b.dataset.al; AL.tutte = false; disegnaAll(); });
+  const piu = box.querySelector(".al-piu"); if (piu) piu.onclick = () => { AL.tutte = !AL.tutte; disegnaAll(); };
+}
 // molla (fisica alla Apple, come nella pagina del giro): parte dal valore attuale, z = 1 senza rimbalzo
 function molla(da, a, set, o, fine){
   o = o || {}; const rid = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1676,6 +1722,7 @@ function riquadriHome(G){
     pSp += A.length ? `<div class="htot">${odometro(Math.floor(Math.round(tot * 100) / 100), "spese")}<em>,${String(Math.round(tot * 100) % 100).padStart(2, "0")} € + IVA</em></div>${team ? `<p class="hsm" style="margin:0 0 8px">${A.some(x => x.chi !== CTX.nome) ? "tutto il team · di cui tue " + E(mie) : "solo tue"}</p>` : '<p class="hsm" style="margin:0 0 8px">le tue spese</p>'}
       ${RT.CAT_SPESA.map(([k]) => [k, som(A.filter(x => x.cat === k))]).filter(r => r[1]).map(([k, v]) => `<div class="hsp"><span>${esc(NC[k])}</span><b>${E(v)}</b></div>`).join("")}`
       : `<p class="hvuoto">Nessuna spesa a ${MESI_L[d0.getMonth()]}.</p>`; }
+  allagamenti();
   $("#h-sp").innerHTML = pSp + '<a class="mini" href="#spese" style="display:inline-block;margin-top:8px">Apri le spese →</a></section>';
 
   // ---- movimento: la prima volta i riquadri entrano a cascata, le strade si riempiono e i numeri scorrono
