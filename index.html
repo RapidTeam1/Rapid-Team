@@ -1690,11 +1690,11 @@ function rivela(root){
 }
 // striscia di strada orizzontale: tacche = visite, verde = fatte, auto = dove siamo
 // v88: la striscia di avanzamento. Tacche e auto stanno su una «rotaia» rientrata di mezza altezza (--I), così la prima e l'ultima tacca
-// cadono dentro gli angoli arrotondati; il verde arriva esattamente fino all'ultima visita fatta (niente stacchi). Con tante visite le tacche spariscono.
+// cadono dentro gli angoli arrotondati; il verde arriva esattamente fino all'ultima visita fatta (niente stacchi) e l'auto sta in punta al verde. Con tante visite le tacche spariscono.
 const AUTO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></svg>';
 function striscia(n, f, auto){
   const pos = i => n > 1 ? i / (n - 1) : .5, p = f ? (f >= n ? 1 : pos(f - 1)) : -1;
-  return `<span class="strip${auto ? " con-auto" : ""}" style="--n:${n}" role="img" aria-label="${f} di ${n} visite fatte"><span class="sfill" data-p="${p}"></span><span class="srail">${Array.from({ length: n }, (_, i) => `<i class="tk${i < f ? " ok" : ""}" style="left:${pos(i) * 100}%"></i>`).join("")}${auto ? `<span class="scar" data-p="${pos(Math.min(f, n - 1))}">${AUTO_SVG}</span>` : ""}</span></span>`; }
+  return `<span class="strip${auto ? " con-auto" : ""}" style="--n:${n}" role="img" aria-label="${f} di ${n} visite fatte"><span class="sfill" data-p="${p}"></span><span class="srail">${Array.from({ length: n }, (_, i) => `<i class="tk${i < f ? " ok" : ""}" style="left:${pos(i) * 100}%"></i>`).join("")}${auto ? `<span class="scar" data-p="${Math.max(p, 0)}">${AUTO_SVG}</span>` : ""}</span></span>`; }
 function avviaStrisce(root, prima){ root.querySelectorAll(".strip").forEach(st => {
   const fl = st.querySelector(".sfill"), car = st.querySelector(".scar"), p = +fl.dataset.p, I = parseFloat(getComputedStyle(st).getPropertyValue("--I")) || 4, w = Math.max(1, st.clientWidth - 2 * I), n = +st.style.getPropertyValue("--n") || 1;
   const larg = v => v < 0 ? "0px" : `calc(${v} * (100% - ${2 * I}px) + ${2 * I}px)`;
