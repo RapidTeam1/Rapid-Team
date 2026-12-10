@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-10T13:02:30.860Z",
+ "aggiornato": "2026-12-10T15:05:35.058Z",
  "giorni": 7,
  "italia": [
   {
@@ -218,7 +218,7 @@
    "titolo": "Cheias nos Açores arrastam dezenas de carros, inundam casas e deixam quase 100 pessoas desalojadas",
    "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQd1U5aVJSSUNYbjZlbXRmVHZDdHMwTGl6QkJsTzhuUHlNb25meHEwdVRBOG91Z2Q0czRjVkMwWnNKM0x1enVTVC1EWmdic3pPdjZ0MThERGtoUXhrNjc2S1U3THlwdzhLTjFvSDFvLTBxdnRzSFpCLU9wb1QtNFlETmxpSnhmbHhJOS1LMEo0R2NrYjFVa1hKaTBDbUJYeDIzMVpyamUxenFqd2NuckE2UFhmbHRkYVZXRTNqMDhfQ1JCQWp2SnR2cFFPZDFTNWpTVTZQV0lVUEtzVFRWZ3c?oc=5",
    "data": "2026-12-06T15:00:00.000Z",
-   "n": 10,
+   "n": 9,
    "fonti": [
     {
      "nome": "SAPO",
@@ -248,7 +248,7 @@
    "titolo": "São Miguel: Casas inundadas e carros destruídos como consequência do mau tempo",
    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNU053N1c1YmtPMWJiX3ZCTlhvNWZ0TTVTek94eHYxbzg0RUY5X0planNPQkNYSzlnN01pT1cxdFhsN3ZpV0k4ZUo2OXZEaTUwbmZSNF90ZzNzNkNIRURrLXRENjZEeVdFYUNqZkUzLW1zb29tTS1WTlJZb3pPeUlFa0dBb3I4TkxuejZlWWMyVzRzWjFzRWsxUENiS0lFX09VSHFraE44R2V6T0lqNDJKSUVqLXBjX2NvREE?oc=5",
    "data": "2026-12-05T15:06:00.000Z",
-   "n": 7,
+   "n": 8,
    "fonti": [
     {
      "nome": "Now Canal",
@@ -358,7 +358,7 @@
    "titolo": "Wateroverlast op Transvaalstraat in Rotterdam",
    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVlJtbElwaDZ1NmZFY1hXZEpUOVRNTVllUlFhTzFQOWwwRGh5bHIxazVfSWpYdndhMXF4WmdraUx6NTdQQTRvU200N3dMOEVfTnlTSTg1dUZjYnZjc2dJRVVLRzFvMzR3Z3VJR0hMUFNsd05SVFhEU0NnUXIwR2VKR0t5SGp4c2JQbW1BekUwTnI?oc=5",
    "data": "2026-12-08T12:56:48.000Z",
-   "n": 8,
+   "n": 7,
    "fonti": [
     {
      "nome": "112Meldkamer.nl",
@@ -389,6 +389,24 @@
     {
      "nome": "Antena 3 Noticias",
      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQam53QnZnemcxSmNGRXd2OWROZXBSb2RQdW96ckh2c1FxNFU5QzBfNDd3Nm1aR2R6RjJqMm5nby1aOThlYW5palEtM3dzTmRkS1hfZ09xT2g0MmdzVzhBTVM2Zk9LMkk3aXA5eEJlQjQ0WVZwamdRRno4eXhqOUdBTUx0cmgzRjRjUGpWWVVJUWM3ZWlZancyOGxLN3EzRlhCNEljM0VxMlF5OEN4ODVydGRlSHBwUkJSRWdtR19WYU81M2hHN3cxVlBtcmFRWWt1MHpOd2RFNjJZTE5mV1ZRckhMV0NTR0IwV2d4U1ZVVTNtbnZDdVHSAfYBQVVfeXFMT0NqU0dIX05xd2JNM3NWRnZubTZvd09kckFCTFpYaklLZE53Z0QwejdEZUVvWnJ6Vjd4MnF0SE9wVnpHMmR0Z0dIYW9HUHR2V2huSlFtV3VDR05XVzVzYUtPNzNTbS1VLVgwMDNoLVh0bXhaeTI5MmxUekJfdmFrUWwzcDR0V0dIalg5bDFPaTlFNEZNZFZLZ0NuR0NCZWVjQVlwb0RuQ09taWdFX1hGQnQyM2s1SDdhM05LLWdfdTFmX1pfWktHWUNONEplWWZpR3dnM3k5RWNoV0c1OUt2cGJydVFqZnVvdjJ4dFB2T1c0cEVYTkp3?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Surrey",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Watch 'horrifying' moment Surrey leaseholder finds flat flooded with sewage in wet wipe disaster",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZW1NWThXWm9LWXhjLURDUkluYngtZ0k0Q0ZmMmozUUl4aUF4ZGJDT3Q3b1FpSVZuOUs3cjVYRWFMYkVtMW1nOGRtYjUxbl81NjJIanUwRFNqd1QzZXk2RVZSTkZlS0tyTzNiS3FlUkZjMkVOUDVJTFU5dW1wMThfZ3p2TXVaLUh0ckY4bl9mVnZsYjF5MU5Ha1NLaGvSAaIBQVVfeXFMTzNOZkZTc2hOWFVaVGdzcHNBbzNCNFhqd1BHc3lCZTItblRRNUh6S2dtRkN3OF94dTlCbTAwZjlGendyZjFKQ0hQUmZzTVpIN3NfT2lKNGg4MW5CODkzTVNxYTlhZWFGSnFPc1ZFUmNtdnNmbGhnRnhMMlVlXzN6ZGNuc21XbjI4SGhFTUprb1FxNDJuUFpSQzhjVnRmbXBhWEtB?oc=5",
+   "data": "2026-12-08T06:00:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Surrey Live",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZW1NWThXWm9LWXhjLURDUkluYngtZ0k0Q0ZmMmozUUl4aUF4ZGJDT3Q3b1FpSVZuOUs3cjVYRWFMYkVtMW1nOGRtYjUxbl81NjJIanUwRFNqd1QzZXk2RVZSTkZlS0tyTzNiS3FlUkZjMkVOUDVJTFU5dW1wMThfZ3p2TXVaLUh0ckY4bl9mVnZsYjF5MU5Ha1NLaGvSAaIBQVVfeXFMTzNOZkZTc2hOWFVaVGdzcHNBbzNCNFhqd1BHc3lCZTItblRRNUh6S2dtRkN3OF94dTlCbTAwZjlGendyZjFKQ0hQUmZzTVpIN3NfT2lKNGg4MW5CODkzTVNxYTlhZWFGSnFPc1ZFUmNtdnNmbGhnRnhMMlVlXzN6ZGNuc21XbjI4SGhFTUprb1FxNDJuUFpSQzhjVnRmbXBhWEtB?oc=5"
     }
    ]
   },
@@ -465,6 +483,24 @@
    ]
   },
   {
+   "luogo": "Cumbria",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "One flood alert remains in force for Cumbria",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZm9TOVhjQkhELWpsTG5Bd3pnR19lU2JkSnRPX0s5Z3gwYWtTeW9HbW1wNTVQbUlDVHdndEJ0UUxadXp6dEgyd05raTBjMm1LM0xsa2NoZGoxOEctUG5YYUMyaFpoR19ZNlFxN2dKYkdzbzlKSzh3cDRXTHVsYVpKN1Znb0lyXzhx?oc=5",
+   "data": "2026-12-06T12:58:53.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Cumbria Crack",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZm9TOVhjQkhELWpsTG5Bd3pnR19lU2JkSnRPX0s5Z3gwYWtTeW9HbW1wNTVQbUlDVHdndEJ0UUxadXp6dEgyd05raTBjMm1LM0xsa2NoZGoxOEctUG5YYUMyaFpoR19ZNlFxN2dKYkdzbzlKSzh3cDRXTHVsYVpKN1Znb0lyXzhx?oc=5"
+    }
+   ]
+  },
+  {
    "luogo": "Açores",
    "paese": "Portogallo",
    "c": "PT",
@@ -515,24 +551,6 @@
     {
      "nome": "SIC Notícias",
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWNDZkpGM2pGVk0wT2tld3ZhTDVMMFVuRFVkcGZPcHF5bTBoRFJxN1QwZDR6bFhwZ0RGR2RZTFhsby01YTg0LUNNR3dUMFV3OFRvOV94WTkxbnY1QWlFLWt0SnZTWFEwUFVvN0dtN29UNldnakdUWjhSWDBKUUIwRUVZMWxQUWdwMjV0cVNxRE0zVzg5ZW9oaHVyN3p0QlRpdzVZZ1dJaFg4U3VTcDdSNE9GWlF1ZzZMWXhKcA?oc=5"
-    }
-   ]
-  },
-  {
-   "luogo": "Cumbria",
-   "paese": "Regno Unito",
-   "c": "GB",
-   "area": "eu",
-   "gravita": "MEDIA",
-   "tipo": "TERRITORIO",
-   "titolo": "Updated flood alerts for Cumbria",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFByNjI4WVNRMFIweXlWeWZ4YlBaWC16MTBNWTNZSFBBZFI3R1BWT2N1Z3Z0RlF3MDg4OUo0QWFOSkNDc3htcE5RQmRiN28tdmp1T2F6dXdNejZKZDdsZFVsOXVQUXRmNFZidldGdnZndkV0OWl2YjE2UA?oc=5",
-   "data": "2026-12-04T07:15:54.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "Cumbria Crack",
-     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFByNjI4WVNRMFIweXlWeWZ4YlBaWC16MTBNWTNZSFBBZFI3R1BWT2N1Z3Z0RlF3MDg4OUo0QWFOSkNDc3htcE5RQmRiN28tdmp1T2F6dXdNejZKZDdsZFVsOXVQUXRmNFZidldGdnZndkV0OWl2YjE2UA?oc=5"
     }
    ]
   },
