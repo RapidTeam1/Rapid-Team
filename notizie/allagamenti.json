@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-10T12:37:22.832Z",
+ "aggiornato": "2026-12-10T12:38:59.156Z",
  "giorni": 7,
  "italia": [
   {
@@ -248,7 +248,7 @@
    "titolo": "São Miguel: Casas inundadas e carros destruídos como consequência do mau tempo",
    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNU053N1c1YmtPMWJiX3ZCTlhvNWZ0TTVTek94eHYxbzg0RUY5X0planNPQkNYSzlnN01pT1cxdFhsN3ZpV0k4ZUo2OXZEaTUwbmZSNF90ZzNzNkNIRURrLXRENjZEeVdFYUNqZkUzLW1zb29tTS1WTlJZb3pPeUlFa0dBb3I4TkxuejZlWWMyVzRzWjFzRWsxUENiS0lFX09VSHFraE44R2V6T0lqNDJKSUVqLXBjX2NvREE?oc=5",
    "data": "2026-12-05T15:06:00.000Z",
-   "n": 7,
+   "n": 8,
    "fonti": [
     {
      "nome": "Now Canal",
@@ -291,24 +291,6 @@
     {
      "nome": "Nieuwskoerier.nl",
      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNNHNZVjcwV3V5NnFTUGdReGx3cUdxdTFqSG5ieC1scExTVHN2M25vYUduUkFmVjJJS3FXdkNPQ0duMU9GOTBQX2tmNTR5VjBSLUtwNGxGVU9hbWx2alllbGJtUUNPWl94MUd1b3UwZEhFa29OeVFwV1lOTG5lU3lIaW9JQ1Y4VFlZNzdFU1A2Um1VM09uUzcwcEtWSE5PLVlNY0Y2SkxSMEt4ZFczUkNBTC1jMk9yd2hsSTdUdThR?oc=5"
-    }
-   ]
-  },
-  {
-   "luogo": "Gelderland",
-   "paese": "Paesi Bassi",
-   "c": "NL",
-   "area": "eu",
-   "gravita": "MEDIA",
-   "tipo": "TERRITORIO",
-   "titolo": "Flinke wateroverlast in Twello door kapotte leiding",
-   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOX2RiMDQ1Q1JDb3FCMFdqdVpsNXhGTHlsOGlqWkpaQ2ZaRDJjVV82ZTc5RmMtOXR6dUh3b2lla2xfWGRDbG9WU0NXTy1BYlJ5MnJiazE2Z2ZqUkowdkN5S3B3RTYzUHpBTE9PSVcyV1daQmNuSGwzUWVJaWxTcWMxelZNT0lRYS1KMFlRMA?oc=5",
-   "data": "2026-12-10T10:44:37.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "Omroep Gelderland",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOX2RiMDQ1Q1JDb3FCMFdqdVpsNXhGTHlsOGlqWkpaQ2ZaRDJjVV82ZTc5RmMtOXR6dUh3b2lla2xfWGRDbG9WU0NXTy1BYlJ5MnJiazE2Z2ZqUkowdkN5S3B3RTYzUHpBTE9PSVcyV1daQmNuSGwzUWVJaWxTcWMxelZNT0lRYS1KMFlRMA?oc=5"
     }
    ]
   },
@@ -376,7 +358,7 @@
    "titolo": "Wateroverlast op Transvaalstraat in Rotterdam",
    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVlJtbElwaDZ1NmZFY1hXZEpUOVRNTVllUlFhTzFQOWwwRGh5bHIxazVfSWpYdndhMXF4WmdraUx6NTdQQTRvU200N3dMOEVfTnlTSTg1dUZjYnZjc2dJRVVLRzFvMzR3Z3VJR0hMUFNsd05SVFhEU0NnUXIwR2VKR0t5SGp4c2JQbW1BekUwTnI?oc=5",
    "data": "2026-12-08T12:56:48.000Z",
-   "n": 8,
+   "n": 7,
    "fonti": [
     {
      "nome": "112Meldkamer.nl",
@@ -407,24 +389,6 @@
     {
      "nome": "Antena 3 Noticias",
      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQam53QnZnemcxSmNGRXd2OWROZXBSb2RQdW96ckh2c1FxNFU5QzBfNDd3Nm1aR2R6RjJqMm5nby1aOThlYW5palEtM3dzTmRkS1hfZ09xT2g0MmdzVzhBTVM2Zk9LMkk3aXA5eEJlQjQ0WVZwamdRRno4eXhqOUdBTUx0cmgzRjRjUGpWWVVJUWM3ZWlZancyOGxLN3EzRlhCNEljM0VxMlF5OEN4ODVydGRlSHBwUkJSRWdtR19WYU81M2hHN3cxVlBtcmFRWWt1MHpOd2RFNjJZTE5mV1ZRckhMV0NTR0IwV2d4U1ZVVTNtbnZDdVHSAfYBQVVfeXFMT0NqU0dIX05xd2JNM3NWRnZubTZvd09kckFCTFpYaklLZE53Z0QwejdEZUVvWnJ6Vjd4MnF0SE9wVnpHMmR0Z0dIYW9HUHR2V2huSlFtV3VDR05XVzVzYUtPNzNTbS1VLVgwMDNoLVh0bXhaeTI5MmxUekJfdmFrUWwzcDR0V0dIalg5bDFPaTlFNEZNZFZLZ0NuR0NCZWVjQVlwb0RuQ09taWdFX1hGQnQyM2s1SDdhM05LLWdfdTFmX1pfWktHWUNONEplWWZpR3dnM3k5RWNoV0c1OUt2cGJydVFqZnVvdjJ4dFB2T1c0cEVYTkp3?oc=5"
-    }
-   ]
-  },
-  {
-   "luogo": "Pas-de-Calais",
-   "paese": "Francia",
-   "c": "FR",
-   "area": "eu",
-   "gravita": "MEDIA",
-   "tipo": "TERRITORIO",
-   "titolo": "Inondations dans le Pas-de-Calais : l'heure est aux indemnisations et démarches auprès des assureurs",
-   "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNa0F5M3BwT0FzeW9IaTZYUUlsNjE3SDRVZ0p4T1lnMUNkQVRGQzhZNjhkXzRuRFpJSHBpTTlyeWQ3ZFBEcl9tOFFyZnRmMFlzbFFOd2pZQ0JVOFRVNTczVWw2dExhVF9BUFp6bE9fQ09DTVNaSVpDLXQ1d3Y2YjlsVTczNUE0VFdsU3JZZHpDdFFWOUJfeUR6ZXE5Q3pSdUwteF9rUy1ENE90eG40VEdVRW1jT0ozWkVKZXpPbU1SaGxRZ3dkLWUxT3AyLXBPRGE2aFpBajl2dmQySWN0MU13RUpyZzl1OG9aMUljQ2JaSVFMeFM0WEJvTHdGQXBFUVZnZXdsZ3FZQQ?oc=5",
-   "data": "2026-12-07T16:21:32.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "France 3 Régions",
-     "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNa0F5M3BwT0FzeW9IaTZYUUlsNjE3SDRVZ0p4T1lnMUNkQVRGQzhZNjhkXzRuRFpJSHBpTTlyeWQ3ZFBEcl9tOFFyZnRmMFlzbFFOd2pZQ0JVOFRVNTczVWw2dExhVF9BUFp6bE9fQ09DTVNaSVpDLXQ1d3Y2YjlsVTczNUE0VFdsU3JZZHpDdFFWOUJfeUR6ZXE5Q3pSdUwteF9rUy1ENE90eG40VEdVRW1jT0ozWkVKZXpPbU1SaGxRZ3dkLWUxT3AyLXBPRGE2aFpBajl2dmQySWN0MU13RUpyZzl1OG9aMUljQ2JaSVFMeFM0WEJvTHdGQXBFUVZnZXdsZ3FZQQ?oc=5"
     }
    ]
   },
@@ -465,36 +429,6 @@
    ]
   },
   {
-   "luogo": "Paris",
-   "paese": "Francia",
-   "c": "FR",
-   "area": "eu",
-   "gravita": "MEDIA",
-   "tipo": "TERRITORIO",
-   "titolo": "Paris : les images des importantes inondations près de la tour Eiffel après la rupture d’une canalisation, le RER C perturbé",
-   "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPYUtRb3BhYXhUZEFVUFI0TXI5UlhubjhSOGVqeHU2dnloSDRSWVZxcmc4ZXdsclVYMDc0cHZmVUtoMWg4aTVOTDlxS3otUmxhdi10R3ZmNkJTTjlURTBwY1dXQ1VyNjNMcFo4WlNXMmN6RWktMHloZnl3dFl5U0ViYUlJME9mR0lJWW53VHBoQkFUc1ZqQlRySTkwZWQyQkZkV0dWbGlQUk1sMFdkUGtsU2ZsdFRMekMydlR1TG1VV3diNkd2X2F6dnNuNURpdlIxVGl3TzNDcnRPcmN3dWR2dGJyS2d0OFN3MFByN2p2ajJhNzFDV3lv?oc=5",
-   "data": "2026-12-07T06:46:14.000Z",
-   "n": 4,
-   "fonti": [
-    {
-     "nome": "Le Figaro",
-     "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPYUtRb3BhYXhUZEFVUFI0TXI5UlhubjhSOGVqeHU2dnloSDRSWVZxcmc4ZXdsclVYMDc0cHZmVUtoMWg4aTVOTDlxS3otUmxhdi10R3ZmNkJTTjlURTBwY1dXQ1VyNjNMcFo4WlNXMmN6RWktMHloZnl3dFl5U0ViYUlJME9mR0lJWW53VHBoQkFUc1ZqQlRySTkwZWQyQkZkV0dWbGlQUk1sMFdkUGtsU2ZsdFRMekMydlR1TG1VV3diNkd2X2F6dnNuNURpdlIxVGl3TzNDcnRPcmN3dWR2dGJyS2d0OFN3MFByN2p2ajJhNzFDV3lv?oc=5"
-    },
-    {
-     "nome": "Ouest-France",
-     "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxORmRnRlNGc0NmQU41cWRpR3RrNXJFOUtJOGJfbE9UQ1JHSnh0Q1Zjb2ZqZEFGNVBjWmtlb0ZpSFF5T3lVbkNhZllBN3g1eFZCUndtTVYybU1jQ3RkcVBhQm92bkVFT0ZpYldVd3N1WWt0anZRX0pVT2VXRDVqamxhQTR0RFdIN3pFdk5neUxNaXZ5SENEUGdoWlJvVl9VMEFJWFhORGhqTkpiZk5uYXdyYnNad2VQUVRUUDlxOW5XWVlGLWNLMTN2MXhxVExia0Z4aC1tSW5TbWwwOVRnaGdOLXNycG91REdfbGFaSkYya1BaQm9UTXFjdWdTSVBwS0FWZHN3cGJQTGxXc203SjhHcS00cjl3MEVrdG5pT1M2b3F0SENCSFpYNGx2QnFSOF80YTQ0?oc=5"
-    },
-    {
-     "nome": "20 Minutes",
-     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPZWhWa2ZWTzRTa3RYVTRveE1yVGMzbUJJUC12X2dxZGpvUWJPYkVERHREaUl1ZWRGbVZLd3Q5Y3hnc3ppRlhMYnJZYnBUVFRNczNGRGw0UWlIZFRkVTJnYW8yWFlUalBuVkR3RmRHZFFIN0dpbVlyODZVUmJLVVJLS2I1cThmVlljcE1YMGoyU1k2aUItY29ITU5pemFkSnZDMjhMQnpNOTg1cmVXYzJkWUROOFlpeWxQOVBWb2R5Y3V6Z054MEpqekR4QXVvY3loYVNQWGlUS1RRMDJP?oc=5"
-    },
-    {
-     "nome": "TF1 Info",
-     "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOS0RleW41bmE5bWdHc2V4Q2RWMTJYMU1WR0F6THE2blNKVHl0aU5XZ2RCQm1QOEl1UWlFVmRtai1rOWlmeVFyU2xkT2VjcGZLTXFlaVBjVG1lNzVMNXN1eWVPVkc5ZFpBWlVJaTBMME9LX0tLNDRzMEE3dTB0X1VFU2VuRzdCWFFvdHFYdUE3T3ByWFRSLUs1X3I0M25RNFJGaHF1c29zQm1ETXVLVnp6N0JVM3RhdHYtRnNCamR2dE5PTGItMm5fWjJYRlNNQ2hkNG5RaGpjeVhxQmdlYU1BUkloUVN5M2o0RGpIWmhLaw?oc=5"
-    }
-   ]
-  },
-  {
    "luogo": "Haarlem",
    "paese": "Paesi Bassi",
    "c": "NL",
@@ -513,20 +447,20 @@
    ]
   },
   {
-   "luogo": "Normandie",
+   "luogo": "Paris",
    "paese": "Francia",
    "c": "FR",
    "area": "eu",
    "gravita": "MEDIA",
    "tipo": "TERRITORIO",
-   "titolo": "Le pipit spioncelle quitte les alpages l’hiver : en Normandie, c’est dans les prairies inondées qu’il faut le chercher",
-   "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQcUJfaG80aHhxMldHTWVZQnFYNTYxUnJNelViTmRudUs3SlRuYUtIejQzV2FoSEVlSkw4SFQ4Q19ZbkZBUGVHYjB5a2VzSEFjbjNINU10MTdJeVRiODFRM1RwY0luVDBhLXM4ZkpxQ2RBT1RqWGFEVE1SblVqT1BjemRQZWRXWFZYSnZ1RDg4TElXMENsR2RlQ2k0SmNmc1F5OVBLT2xOZTZIWEkzSHhCN0t0TmF3d25aeGlrUjByalJCUW9HSUl3eVNJUHU3ODhid3JsRFRaV05CbXlhTjBtVWZ6XzkzVzIwTVo3SVhQOFBqbGtwRFBEeFNWQQ?oc=5",
-   "data": "2026-12-06T04:54:26.000Z",
+   "titolo": "Inondation, « accès impossible à la tour Eiffel »… Que s’est-il passé dans le 15e arrondissement de Paris ?",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPZWhWa2ZWTzRTa3RYVTRveE1yVGMzbUJJUC12X2dxZGpvUWJPYkVERHREaUl1ZWRGbVZLd3Q5Y3hnc3ppRlhMYnJZYnBUVFRNczNGRGw0UWlIZFRkVTJnYW8yWFlUalBuVkR3RmRHZFFIN0dpbVlyODZVUmJLVVJLS2I1cThmVlljcE1YMGoyU1k2aUItY29ITU5pemFkSnZDMjhMQnpNOTg1cmVXYzJkWUROOFlpeWxQOVBWb2R5Y3V6Z054MEpqekR4QXVvY3loYVNQWGlUS1RRMDJP?oc=5",
+   "data": "2026-12-06T16:35:00.000Z",
    "n": 1,
    "fonti": [
     {
-     "nome": "Mon Jardin ma maison",
-     "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQcUJfaG80aHhxMldHTWVZQnFYNTYxUnJNelViTmRudUs3SlRuYUtIejQzV2FoSEVlSkw4SFQ4Q19ZbkZBUGVHYjB5a2VzSEFjbjNINU10MTdJeVRiODFRM1RwY0luVDBhLXM4ZkpxQ2RBT1RqWGFEVE1SblVqT1BjemRQZWRXWFZYSnZ1RDg4TElXMENsR2RlQ2k0SmNmc1F5OVBLT2xOZTZIWEkzSHhCN0t0TmF3d25aeGlrUjByalJCUW9HSUl3eVNJUHU3ODhid3JsRFRaV05CbXlhTjBtVWZ6XzkzVzIwTVo3SVhQOFBqbGtwRFBEeFNWQQ?oc=5"
+     "nome": "20 Minutes",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPZWhWa2ZWTzRTa3RYVTRveE1yVGMzbUJJUC12X2dxZGpvUWJPYkVERHREaUl1ZWRGbVZLd3Q5Y3hnc3ppRlhMYnJZYnBUVFRNczNGRGw0UWlIZFRkVTJnYW8yWFlUalBuVkR3RmRHZFFIN0dpbVlyODZVUmJLVVJLS2I1cThmVlljcE1YMGoyU1k2aUItY29ITU5pemFkSnZDMjhMQnpNOTg1cmVXYzJkWUROOFlpeWxQOVBWb2R5Y3V6Z054MEpqekR4QXVvY3loYVNQWGlUS1RRMDJP?oc=5"
     }
    ]
   },
@@ -585,38 +519,20 @@
    ]
   },
   {
-   "luogo": "Valencia",
-   "paese": "Spagna",
-   "c": "ES",
+   "luogo": "Cumbria",
+   "paese": "Regno Unito",
+   "c": "GB",
    "area": "eu",
    "gravita": "MEDIA",
    "tipo": "TERRITORIO",
-   "titolo": "El alcalde de Massanassa afirma que el Es_Alert llegó con el municipio inundado",
-   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5mMnZkZG9sbENhMWVkSWU1TUtmQkFJd2lHV3drWXRCd0JWM1NmazhIVy1mWVI3clBFYWpVQ3ZEQkhGR0lqUng3MGpEZWtJTWNNVGdIZmhkTGY1QXVwRmthbHFCOF9Vb1AyZ3ZtaHgzZkZMQVY5WUNZNmphRFJldw?oc=5",
-   "data": "2026-12-04T12:28:30.000Z",
+   "titolo": "Updated flood alerts for Cumbria",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFByNjI4WVNRMFIweXlWeWZ4YlBaWC16MTBNWTNZSFBBZFI3R1BWT2N1Z3Z0RlF3MDg4OUo0QWFOSkNDc3htcE5RQmRiN28tdmp1T2F6dXdNejZKZDdsZFVsOXVQUXRmNFZidldGdnZndkV0OWl2YjE2UA?oc=5",
+   "data": "2026-12-04T07:15:54.000Z",
    "n": 1,
    "fonti": [
     {
-     "nome": "Actualidad Valencia",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5mMnZkZG9sbENhMWVkSWU1TUtmQkFJd2lHV3drWXRCd0JWM1NmazhIVy1mWVI3clBFYWpVQ3ZEQkhGR0lqUng3MGpEZWtJTWNNVGdIZmhkTGY1QXVwRmthbHFCOF9Vb1AyZ3ZtaHgzZkZMQVY5WUNZNmphRFJldw?oc=5"
-    }
-   ]
-  },
-  {
-   "luogo": "Gard",
-   "paese": "Francia",
-   "c": "FR",
-   "area": "eu",
-   "gravita": "MEDIA",
-   "tipo": "TERRITORIO",
-   "titolo": "FAIT DU JOUR Sinistré par les inondations, le manadier Florent Chapelle attend des actes",
-   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZTdoLVUwUjhNcVNaUDNhNFJOeWhBWThFUjhoT3pkMzEwQ0NpSENmT2psUFd2TURjLTBraTI0bVFDWDRBS2ppYVFmNXN3bWo4ZHZyTUxxcUE5XzE0ZDI2SWJ0c2RNVW1ZWHJyZ253SlZ4WHNZcF81SXNqZ05oMWw3dEpkbFRJUkZ6RkRKNlpRVjQxYU1LdXZ5aGtFUG1RT0hsMmYyRnRjczhCWENUcnJFWlZDWUtvdWtUWjZzaldNSXJsaWdwQU9pZ0wwOXdqSjJsM2c?oc=5",
-   "data": "2026-12-04T06:06:07.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "Objectif Gard",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZTdoLVUwUjhNcVNaUDNhNFJOeWhBWThFUjhoT3pkMzEwQ0NpSENmT2psUFd2TURjLTBraTI0bVFDWDRBS2ppYVFmNXN3bWo4ZHZyTUxxcUE5XzE0ZDI2SWJ0c2RNVW1ZWHJyZ253SlZ4WHNZcF81SXNqZ05oMWw3dEpkbFRJUkZ6RkRKNlpRVjQxYU1LdXZ5aGtFUG1RT0hsMmYyRnRjczhCWENUcnJFWlZDWUtvdWtUWjZzaldNSXJsaWdwQU9pZ0wwOXdqSjJsM2c?oc=5"
+     "nome": "Cumbria Crack",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFByNjI4WVNRMFIweXlWeWZ4YlBaWC16MTBNWTNZSFBBZFI3R1BWT2N1Z3Z0RlF3MDg4OUo0QWFOSkNDc3htcE5RQmRiN28tdmp1T2F6dXdNejZKZDdsZFVsOXVQUXRmNFZidldGdnZndkV0OWl2YjE2UA?oc=5"
     }
    ]
   },
