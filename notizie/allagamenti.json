@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-10T12:33:09.393Z",
+ "aggiornato": "2026-12-10T12:37:22.832Z",
  "giorni": 7,
  "italia": [
   {
@@ -171,6 +171,24 @@
    ]
   },
   {
+   "luogo": "Firenze",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALLERTA",
+   "tipo": "PREVISIONI",
+   "titolo": "Allerta arancione, pioggia intensa nel fiorentino: allagamenti e cadute di rami",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeGdNeldHVU1HUV94LS1rRHF3RldHb2oyYk1rRGM3aHd3YVYzU3J2MlZQbEl3THlmQlVOMmJTY1ZwOXZvaXp6OFN2SnlwdWwzNWpFcDM5OHM4WmJJRFVIZ3ctbC1HVmtTT2pCLWpSMkFjS29TZllPS2JNN0tGcjNlV0RGc3BVaGFBaW1vRnVkbWxIMURMUl9NcFVYNnZPTlBRRHBfVk5JQWZzVkZTeW9RRG1R?oc=5",
+   "data": "2026-12-10T00:06:14.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "055 Firenze",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeGdNeldHVU1HUV94LS1rRHF3RldHb2oyYk1rRGM3aHd3YVYzU3J2MlZQbEl3THlmQlVOMmJTY1ZwOXZvaXp6OFN2SnlwdWwzNWpFcDM5OHM4WmJJRFVIZ3ctbC1HVmtTT2pCLWpSMkFjS29TZllPS2JNN0tGcjNlV0RGc3BVaGFBaW1vRnVkbWxIMURMUl9NcFVYNnZPTlBRRHBfVk5JQWZzVkZTeW9RRG1R?oc=5"
+    }
+   ]
+  },
+  {
    "luogo": "Genova",
    "paese": "Italia",
    "c": "IT",
@@ -185,60 +203,6 @@
     {
      "nome": "Primocanale",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQTdaOXdhZTNZSzBIUjFmNTZRLUFBS3VFbnd5Nkk5ZDZZX2RKNDRQcVhFd2ZDMXJoSnFCMnNnQld2dXdpUnJoMDJSS2VkRVRqSGdRel9OdUJmZExjaWJhVHEyanA0X2t1d3VfMElFVktrTXFFaGlPSVhaeTVtazVBVy1MZ05QUzJydW5iaU1PdFdndGV4WUh3dDBIeVZvNUNFR2xNOWxiMTAxd2MtTG5FQXJKdUNRQdIBuwFBVV95cUxQeDg3ZC15c3pNQkhLRm91SWVuRkdvLXRMRnNrQndYb1VPVFJrYW5nbTV5SmNMbW00UVBydzFrRlBidVJ4TExKTGlYbFEtRnduVlhWZTVRU21rekVWZ2VWQW5FRHVlWUdGaXpsYkRQeFFncUVPWWpHLVVWbWJ5cHduQ1NoR3FrMjBIMnc4N3k3bzRmMGRya2dVQjhGRHpFZU5FM1BNN0VvT0Rwck1MZWZRdmpMemVPdWhTdUVF?oc=5"
-    }
-   ]
-  },
-  {
-   "luogo": "Sicilia",
-   "paese": "Italia",
-   "c": "IT",
-   "area": "it",
-   "gravita": "ALLERTA",
-   "tipo": "PREVISIONI",
-   "titolo": "Maltempo Sicilia: allerta gialla per vento mercoledì 9 dicembre",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN3E4NjBQWS1TenozeXM1Uk1MU0JFTTQ5M2VPQVJzZVdBeDlhUGROMjlVV0hnSU54a2FtMkxuakFlczQzSjB5NW9VZHVPbTlHMWFvY1NrQ3k4WWZqNkFvcm9VMmtpMWVlVVRyVjdpdDJNaUM4a3pjZ0xOb3VRcFBzODhoMk9qMHpwR3QxT2I3V0h4NHVuZFFsTGlR?oc=5",
-   "data": "2026-12-08T19:25:32.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "Quotidiano di Ragusa",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN3E4NjBQWS1TenozeXM1Uk1MU0JFTTQ5M2VPQVJzZVdBeDlhUGROMjlVV0hnSU54a2FtMkxuakFlczQzSjB5NW9VZHVPbTlHMWFvY1NrQ3k4WWZqNkFvcm9VMmtpMWVlVVRyVjdpdDJNaUM4a3pjZ0xOb3VRcFBzODhoMk9qMHpwR3QxT2I3V0h4NHVuZFFsTGlR?oc=5"
-    }
-   ]
-  },
-  {
-   "luogo": "Firenze",
-   "paese": "Italia",
-   "c": "IT",
-   "area": "it",
-   "gravita": "ALLERTA",
-   "tipo": "PREVISIONI",
-   "titolo": "Allerta arancione, pioggia intensa nel fiorentino: allagamenti e cadute di rami",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeGdNeldHVU1HUV94LS1rRHF3RldHb2oyYk1rRGM3aHd3YVYzU3J2MlZQbEl3THlmQlVOMmJTY1ZwOXZvaXp6OFN2SnlwdWwzNWpFcDM5OHM4WmJJRFVIZ3ctbC1HVmtTT2pCLWpSMkFjS29TZllPS2JNN0tGcjNlV0RGc3BVaGFBaW1vRnVkbWxIMURMUl9NcFVYNnZPTlBRRHBfVk5JQWZzVkZTeW9RRG1R?oc=5",
-   "data": "2026-12-08T11:57:09.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "055 Firenze",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeGdNeldHVU1HUV94LS1rRHF3RldHb2oyYk1rRGM3aHd3YVYzU3J2MlZQbEl3THlmQlVOMmJTY1ZwOXZvaXp6OFN2SnlwdWwzNWpFcDM5OHM4WmJJRFVIZ3ctbC1HVmtTT2pCLWpSMkFjS29TZllPS2JNN0tGcjNlV0RGc3BVaGFBaW1vRnVkbWxIMURMUl9NcFVYNnZPTlBRRHBfVk5JQWZzVkZTeW9RRG1R?oc=5"
-    }
-   ]
-  },
-  {
-   "luogo": "Calabria",
-   "paese": "Italia",
-   "c": "IT",
-   "area": "it",
-   "gravita": "ALLERTA",
-   "tipo": "PREVISIONI",
-   "titolo": "Allerta Meteo Calabria e Sicilia per il weekend: tre giorni di maltempo, Grecale in tempesta sullo Ionio, neve in collina e Immacolata gelida sotto zero",
-   "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxOTDUyZjFXdnN5bHZSVUNUU21zZUdrMHh3QXVHcHNvcmV3Y3diOVFCQkhUSWZBbjdXNl9wamsxeDViM2hUSWwwUGIxWDF5T2hBQWtVcXNGeXAyMHZHUUNFeTFMYkxWbGJFbU81dVNQWWNUMHE4Z2pkOUNGNlpKWjFtTHNhcXN5Tl9UckdkMWVxdTZqZEQyMHI4QkQxdzlmS3lsdUdycmNSR1BGYl9DWktsREJad0FjZ0NaSS1XYzgzblVKQnlPZnc2UGpsclduQ2JXellickRyczd4cVRpX0FRT21oRnVjUnA4cUdFbFhPR1Yza3lfTW4wMzBTTFhoVzVpWlJKVTFZZmtpcEtZeWpPQWIyakdabXVZQy1zRWxB0gGjAkFVX3lxTE40dkRQRjdEdGhDOFRHY3lCY0xEWGNFTW8takVqc0x1ZU1TQ0ZJakhTcS14YXhGY25TN2YtM1M4NTRFakpmVFZXZ2E1S1lrSEpqYlJoRkVTajhBZHBMVGhNWHNrc3ViOWswS0xzd0xaa1djT21WLVBtRm9NeHhnV1BNamQxVkU0aTBWTmo2X2ZjblBIMjJCSVVIR3FtMmpOR3BOc25yOE5vaGl1Mkd3aXVBenktMlJfVnBqSUNNdjVRNFkzZVIwVWszYVZDMXZlNEstQzVCZVVoRzI5N3BzNG5udmdxNzlEbmpvWmZ4c0RKX3p6Y0pHeFN1MUlPc1lnZl9EZWZ5ZUxYd0J2cFpybHd4RzBwNml1Ry1PeHV5cUZwRzB0aw?oc=5",
-   "data": "2026-12-04T15:06:00.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "StrettoWeb",
-     "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxOTDUyZjFXdnN5bHZSVUNUU21zZUdrMHh3QXVHcHNvcmV3Y3diOVFCQkhUSWZBbjdXNl9wamsxeDViM2hUSWwwUGIxWDF5T2hBQWtVcXNGeXAyMHZHUUNFeTFMYkxWbGJFbU81dVNQWWNUMHE4Z2pkOUNGNlpKWjFtTHNhcXN5Tl9UckdkMWVxdTZqZEQyMHI4QkQxdzlmS3lsdUdycmNSR1BGYl9DWktsREJad0FjZ0NaSS1XYzgzblVKQnlPZnc2UGpsclduQ2JXellickRyczd4cVRpX0FRT21oRnVjUnA4cUdFbFhPR1Yza3lfTW4wMzBTTFhoVzVpWlJKVTFZZmtpcEtZeWpPQWIyakdabXVZQy1zRWxB0gGjAkFVX3lxTE40dkRQRjdEdGhDOFRHY3lCY0xEWGNFTW8takVqc0x1ZU1TQ0ZJakhTcS14YXhGY25TN2YtM1M4NTRFakpmVFZXZ2E1S1lrSEpqYlJoRkVTajhBZHBMVGhNWHNrc3ViOWswS0xzd0xaa1djT21WLVBtRm9NeHhnV1BNamQxVkU0aTBWTmo2X2ZjblBIMjJCSVVIR3FtMmpOR3BOc25yOE5vaGl1Mkd3aXVBenktMlJfVnBqSUNNdjVRNFkzZVIwVWszYVZDMXZlNEstQzVCZVVoRzI5N3BzNG5udmdxNzlEbmpvWmZ4c0RKX3p6Y0pHeFN1MUlPc1lnZl9EZWZ5ZUxYd0J2cFpybHd4RzBwNml1Ry1PeHV5cUZwRzB0aw?oc=5"
     }
    ]
   }
@@ -284,7 +248,7 @@
    "titolo": "São Miguel: Casas inundadas e carros destruídos como consequência do mau tempo",
    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNU053N1c1YmtPMWJiX3ZCTlhvNWZ0TTVTek94eHYxbzg0RUY5X0planNPQkNYSzlnN01pT1cxdFhsN3ZpV0k4ZUo2OXZEaTUwbmZSNF90ZzNzNkNIRURrLXRENjZEeVdFYUNqZkUzLW1zb29tTS1WTlJZb3pPeUlFa0dBb3I4TkxuejZlWWMyVzRzWjFzRWsxUENiS0lFX09VSHFraE44R2V6T0lqNDJKSUVqLXBjX2NvREE?oc=5",
    "data": "2026-12-05T15:06:00.000Z",
-   "n": 8,
+   "n": 7,
    "fonti": [
     {
      "nome": "Now Canal",
@@ -412,7 +376,7 @@
    "titolo": "Wateroverlast op Transvaalstraat in Rotterdam",
    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVlJtbElwaDZ1NmZFY1hXZEpUOVRNTVllUlFhTzFQOWwwRGh5bHIxazVfSWpYdndhMXF4WmdraUx6NTdQQTRvU200N3dMOEVfTnlTSTg1dUZjYnZjc2dJRVVLRzFvMzR3Z3VJR0hMUFNsd05SVFhEU0NnUXIwR2VKR0t5SGp4c2JQbW1BekUwTnI?oc=5",
    "data": "2026-12-08T12:56:48.000Z",
-   "n": 7,
+   "n": 8,
    "fonti": [
     {
      "nome": "112Meldkamer.nl",
@@ -453,15 +417,11 @@
    "area": "eu",
    "gravita": "MEDIA",
    "tipo": "TERRITORIO",
-   "titolo": "Inondations dans le Pas-de-Calais : faut-il revoir les pratiques agricoles ?",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQQS1ra2FIUTRvZ0FLSmtiY2NTN0xreUJydFNUXzFRa003Zm5xeTRwVHh0RWRjaVRkbFR5MVdHNGNSMXZTQURuSnhEOVlKRFNvbFJUOHRfVEctRmZuMVMtZmx1OVVMSnJoNDJzZ051R1RFS0s5RklIYXR0dFR6dk13cF9DQU95UXRpQTRoaU9UY1Qya2Y4X2d4aS1mNExxeDNyLVFGM05jMEkyTXdJMjUwYUU1N3ctdTlscTh2cnlEaXAzdnlD?oc=5",
-   "data": "2026-12-07T20:30:00.000Z",
-   "n": 2,
+   "titolo": "Inondations dans le Pas-de-Calais : l'heure est aux indemnisations et démarches auprès des assureurs",
+   "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNa0F5M3BwT0FzeW9IaTZYUUlsNjE3SDRVZ0p4T1lnMUNkQVRGQzhZNjhkXzRuRFpJSHBpTTlyeWQ3ZFBEcl9tOFFyZnRmMFlzbFFOd2pZQ0JVOFRVNTczVWw2dExhVF9BUFp6bE9fQ09DTVNaSVpDLXQ1d3Y2YjlsVTczNUE0VFdsU3JZZHpDdFFWOUJfeUR6ZXE5Q3pSdUwteF9rUy1ENE90eG40VEdVRW1jT0ozWkVKZXpPbU1SaGxRZ3dkLWUxT3AyLXBPRGE2aFpBajl2dmQySWN0MU13RUpyZzl1OG9aMUljQ2JaSVFMeFM0WEJvTHdGQXBFUVZnZXdsZ3FZQQ?oc=5",
+   "data": "2026-12-07T16:21:32.000Z",
+   "n": 1,
    "fonti": [
-    {
-     "nome": "Nord Littoral",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQQS1ra2FIUTRvZ0FLSmtiY2NTN0xreUJydFNUXzFRa003Zm5xeTRwVHh0RWRjaVRkbFR5MVdHNGNSMXZTQURuSnhEOVlKRFNvbFJUOHRfVEctRmZuMVMtZmx1OVVMSnJoNDJzZ051R1RFS0s5RklIYXR0dFR6dk13cF9DQU95UXRpQTRoaU9UY1Qya2Y4X2d4aS1mNExxeDNyLVFGM05jMEkyTXdJMjUwYUU1N3ctdTlscTh2cnlEaXAzdnlD?oc=5"
-    },
     {
      "nome": "France 3 Régions",
      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNa0F5M3BwT0FzeW9IaTZYUUlsNjE3SDRVZ0p4T1lnMUNkQVRGQzhZNjhkXzRuRFpJSHBpTTlyeWQ3ZFBEcl9tOFFyZnRmMFlzbFFOd2pZQ0JVOFRVNTczVWw2dExhVF9BUFp6bE9fQ09DTVNaSVpDLXQ1d3Y2YjlsVTczNUE0VFdsU3JZZHpDdFFWOUJfeUR6ZXE5Q3pSdUwteF9rUy1ENE90eG40VEdVRW1jT0ozWkVKZXpPbU1SaGxRZ3dkLWUxT3AyLXBPRGE2aFpBajl2dmQySWN0MU13RUpyZzl1OG9aMUljQ2JaSVFMeFM0WEJvTHdGQXBFUVZnZXdsZ3FZQQ?oc=5"
@@ -643,42 +603,6 @@
    ]
   },
   {
-   "luogo": "Marne",
-   "paese": "Francia",
-   "c": "FR",
-   "area": "eu",
-   "gravita": "MEDIA",
-   "tipo": "TERRITORIO",
-   "titolo": "Inondation : à Saint-Dizier, on anticipe les prochaines crues de la Marne",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQa1FtRnFFNURSc3FTbXpnWC13S0VjaFVKdVRQNlJuaFktcFdXSUhabmdINjlFdGxnaGhjRVhIWWpqSTR2RXVOR1IxNWxQbFR5clRIeDNLdDE5a3NXeUhaZU1INTBZamdOemoxbHZmYnRlUWpHdVRiU0R1bTJCWnM3eHMxWC04RHdCVUFXUUhjbG1XN0gycTJKLUpWQkRkYUhhWHJyc0NIUkJFSFYzUF9SY295eTlFaHR5?oc=5",
-   "data": "2026-12-04T08:57:00.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "Puissance Télévision",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQa1FtRnFFNURSc3FTbXpnWC13S0VjaFVKdVRQNlJuaFktcFdXSUhabmdINjlFdGxnaGhjRVhIWWpqSTR2RXVOR1IxNWxQbFR5clRIeDNLdDE5a3NXeUhaZU1INTBZamdOemoxbHZmYnRlUWpHdVRiU0R1bTJCWnM3eHMxWC04RHdCVUFXUUhjbG1XN0gycTJKLUpWQkRkYUhhWHJyc0NIUkJFSFYzUF9SY295eTlFaHR5?oc=5"
-    }
-   ]
-  },
-  {
-   "luogo": "Cumbria",
-   "paese": "Regno Unito",
-   "c": "GB",
-   "area": "eu",
-   "gravita": "MEDIA",
-   "tipo": "TERRITORIO",
-   "titolo": "Updated flood alerts for Cumbria",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFByNjI4WVNRMFIweXlWeWZ4YlBaWC16MTBNWTNZSFBBZFI3R1BWT2N1Z3Z0RlF3MDg4OUo0QWFOSkNDc3htcE5RQmRiN28tdmp1T2F6dXdNejZKZDdsZFVsOXVQUXRmNFZidldGdnZndkV0OWl2YjE2UA?oc=5",
-   "data": "2026-12-04T07:15:54.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "Cumbria Crack",
-     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFByNjI4WVNRMFIweXlWeWZ4YlBaWC16MTBNWTNZSFBBZFI3R1BWT2N1Z3Z0RlF3MDg4OUo0QWFOSkNDc3htcE5RQmRiN28tdmp1T2F6dXdNejZKZDdsZFVsOXVQUXRmNFZidldGdnZndkV0OWl2YjE2UA?oc=5"
-    }
-   ]
-  },
-  {
    "luogo": "Gard",
    "paese": "Francia",
    "c": "FR",
@@ -693,24 +617,6 @@
     {
      "nome": "Objectif Gard",
      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZTdoLVUwUjhNcVNaUDNhNFJOeWhBWThFUjhoT3pkMzEwQ0NpSENmT2psUFd2TURjLTBraTI0bVFDWDRBS2ppYVFmNXN3bWo4ZHZyTUxxcUE5XzE0ZDI2SWJ0c2RNVW1ZWHJyZ253SlZ4WHNZcF81SXNqZ05oMWw3dEpkbFRJUkZ6RkRKNlpRVjQxYU1LdXZ5aGtFUG1RT0hsMmYyRnRjczhCWENUcnJFWlZDWUtvdWtUWjZzaldNSXJsaWdwQU9pZ0wwOXdqSjJsM2c?oc=5"
-    }
-   ]
-  },
-  {
-   "luogo": "Verviers",
-   "paese": "Belgio",
-   "c": "BE",
-   "area": "eu",
-   "gravita": "MEDIA",
-   "tipo": "TERRITORIO",
-   "titolo": "Verviers : je vous présente mon quartier| Entre nature, industrie et inondations, Jeannine Marx vous emmène découvrir Ensival",
-   "link": "https://news.google.com/rss/articles/CBMiswJBVV95cUxNZnJITGRvTGdiREF4Z3J1ODFJTTY4S3hqN3VCek91cDE4VWsxMENnOGtiek9kVXBwTnQzWUQtUmNpc29pVW1Tb2l1UUNKcm1XZW11T0JjZ3VpbndSeWxyLXM5RW5QcGRqT1FUQTNCZzU3T2tlZjJITEdmOHdUcXdKYWZka09HaGF4SzlLV0tCeG5UWlRuLTZUcnhNMkItX1JUX0xWZ3JzSWlPMFdSY1VXSEMxbmtjTmlpTFg0Q3NPRTBTa1F1WlphZ0JoY0otbzQtRG9rd0ppSHduaktmRmZjYmNGcGQxQmp2U1dNaUlkeWxkTEd0VlpGNEh5VGhyYWNFQ2cyTWlLTWhWUlJiX0k3WjJpYzB4V3RRVEtETVhvTERTYVhvNHVOZVRZNFdpT3d5NWN3?oc=5",
-   "data": "2026-12-04T06:00:00.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "L'Avenir",
-     "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxNZnJITGRvTGdiREF4Z3J1ODFJTTY4S3hqN3VCek91cDE4VWsxMENnOGtiek9kVXBwTnQzWUQtUmNpc29pVW1Tb2l1UUNKcm1XZW11T0JjZ3VpbndSeWxyLXM5RW5QcGRqT1FUQTNCZzU3T2tlZjJITEdmOHdUcXdKYWZka09HaGF4SzlLV0tCeG5UWlRuLTZUcnhNMkItX1JUX0xWZ3JzSWlPMFdSY1VXSEMxbmtjTmlpTFg0Q3NPRTBTa1F1WlphZ0JoY0otbzQtRG9rd0ppSHduaktmRmZjYmNGcGQxQmp2U1dNaUlkeWxkTEd0VlpGNEh5VGhyYWNFQ2cyTWlLTWhWUlJiX0k3WjJpYzB4V3RRVEtETVhvTERTYVhvNHVOZVRZNFdpT3d5NWN3?oc=5"
     }
    ]
   },
