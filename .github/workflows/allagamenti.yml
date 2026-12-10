@@ -6,6 +6,10 @@ on:
     - cron: "17 5 * * *"
     - cron: "17 13 * * *"
   workflow_dispatch:
+    inputs:
+      storico:
+        description: "Riempi l'archivio dei mesi passati (numero di mesi, 0 = no)"
+        default: "0"
 permissions:
   contents: write
 concurrency:
@@ -14,19 +18,24 @@ concurrency:
 jobs:
   aggiorna:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Archivio dei mesi passati
+        if: ${{ github.event.inputs.storico && github.event.inputs.storico != '0' }}
+        env:
+          MESI: ${{ github.event.inputs.storico }}
+        run: node strumenti/allagamenti.mjs --storico "$MESI"
       - name: Cerca le notizie
         run: node strumenti/allagamenti.mjs
       - name: Salva il riepilogo
         run: |
           git config user.name "Rapid Team (notizie)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add notizie/allagamenti.json
+          git add notizie/
           git diff --cached --quiet && { echo "Niente di nuovo"; exit 0; }
           git commit -m "Notizie: riepilogo allagamenti aggiornato"
           # l'app salva di continuo in dati/: se nel frattempo è arrivato un altro commit, si riallinea e si riprova

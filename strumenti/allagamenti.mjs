@@ -95,18 +95,19 @@ async function scarica(url) {
   }
   return null;
 }
-async function cerca(p, q) {
+async function cerca(p, q, periodo = " when:" + GIORNI + "d") {
   const lang = p.hl.split("-")[0], ceid = p.ceid || `${p.c}:${lang}`;
-  const g = `https://news.google.com/rss/search?q=${encodeURIComponent(q + " when:" + GIORNI + "d")}&hl=${p.hl}&gl=${p.c}&ceid=${ceid}`;
+  const g = `https://news.google.com/rss/search?q=${encodeURIComponent(q + periodo)}&hl=${p.hl}&gl=${p.c}&ceid=${ceid}`;
   let xml = await scarica(g);
   if (xml && /<item\b/i.test(xml)) return leggiRSS(xml);
+  if (periodo.includes("after:")) return []; // Bing non sa cercare nei mesi passati
   const b = `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&setlang=${lang}&cc=${p.c}`;
   xml = await scarica(b);
   return xml ? leggiRSS(xml) : [];
 }
 
 // ---------- classificazione e raggruppamento ----------
-function classifica(a, p) {
+export function classifica(a, p) {
   const t = a.titolo + " " + a.desc;
   if (!ACQUA.test(a.titolo) || !EVENTO.test(a.titolo) || NOEVENTO.test(a.titolo) || NO.test(a.titolo) || FUORI.test(a.titolo)) return null;
   const luogo = luogoDi(a.titolo, p.c) || luogoDi(a.desc, p.c); if (!luogo) return null; // il riepilogo è per località: senza un luogo riconoscibile non serve
@@ -133,6 +134,49 @@ export function raggruppa(articoli) {
     .sort((a, b) => (a.luogo === a.paese) - (b.luogo === b.paese) || ORD[a.gravita] - ORD[b.gravita] || b.data.localeCompare(a.data));
 }
 
+// ---------- archivio e statistiche (dove e quando si allaga) ----------
+const STORICO = "notizie/storico-allagamenti.json", STAT = "notizie/statistiche-allagamenti.json", MESI_ARCH = 13;
+const REGIONI_IT = {
+  "Abruzzo": "Abruzzo,Chieti,L'Aquila,Pescara,Teramo", "Basilicata": "Basilicata,Matera,Potenza", "Calabria": "Calabria,Catanzaro,Cosenza,Crotone,Reggio Calabria,Vibo Valentia,Lamezia",
+  "Campania": "Campania,Avellino,Benevento,Caserta,Napoli,Salerno,Ischia,Sorrento,Amalfi,Giugliano,Torre del Greco,Castellammare",
+  "Emilia-Romagna": "Emilia-Romagna,Emilia,Romagna,Bologna,Ferrara,Forlì,Cesena,Modena,Parma,Piacenza,Ravenna,Reggio Emilia,Rimini,Faenza,Lugo,Imola,Cesenatico,Riccione",
+  "Friuli-Venezia Giulia": "Friuli,Gorizia,Pordenone,Trieste,Udine", "Lazio": "Lazio,Frosinone,Latina,Rieti,Roma,Viterbo,Fiumicino,Ostia,Civitavecchia",
+  "Liguria": "Liguria,Genova,Imperia,La Spezia,Savona,Sanremo,Chiavari,Rapallo", "Lombardia": "Lombardia,Bergamo,Brescia,Como,Cremona,Lecco,Lodi,Mantova,Milano,Monza,Pavia,Sondrio,Varese,Legnano,Busto Arsizio,Sesto San Giovanni,Seveso,Cinisello,Bollate",
+  "Marche": "Marche,Ancona,Ascoli Piceno,Fermo,Macerata,Pesaro,Urbino,Senigallia", "Molise": "Molise,Campobasso,Isernia",
+  "Piemonte": "Piemonte,Alessandria,Asti,Biella,Cuneo,Novara,Torino,Verbania,Vercelli", "Puglia": "Puglia,Bari,Barletta,Brindisi,Foggia,Lecce,Taranto",
+  "Sardegna": "Sardegna,Cagliari,Nuoro,Oristano,Sassari,Olbia", "Sicilia": "Sicilia,Agrigento,Caltanissetta,Catania,Enna,Messina,Palermo,Ragusa,Siracusa,Trapani,Gela,Marsala",
+  "Toscana": "Toscana,Arezzo,Firenze,Grosseto,Livorno,Lucca,Massa,Carrara,Pisa,Pistoia,Prato,Siena,Viareggio,Empoli", "Trentino-Alto Adige": "Trentino,Alto Adige,Bolzano,Trento",
+  "Umbria": "Umbria,Perugia,Terni", "Valle d'Aosta": "Valle d'Aosta,Aosta", "Veneto": "Veneto,Belluno,Padova,Rovigo,Treviso,Venezia,Mestre,Verona,Vicenza,Bassano", "San Marino": "San Marino",
+};
+const REG_DI = {}; for (const [r, l] of Object.entries(REGIONI_IT)) for (const x of l.split(",")) REG_DI[x] = r;
+const leggiJSON = (f, d) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch (e) { return d; } };
+export function archivia(articoli) {
+  const S = leggiJSON(STORICO, { voci: [] }), visti = new Set(S.voci.map(v => v.k));
+  const lim = new Date(); lim.setUTCMonth(lim.getUTCMonth() - MESI_ARCH, 1); const limS = lim.toISOString().slice(0, 10);
+  for (const a of articoli) { const k = a.c + "|" + chiaveTitolo(a.titolo); if (visti.has(k)) continue; visti.add(k);
+    S.voci.push({ k, d: a.data.toISOString().slice(0, 10), c: a.c, l: a.luogo, g: a.gravita }); }
+  S.voci = S.voci.filter(v => v.d >= limS).sort((x, y) => x.d.localeCompare(y.d));
+  writeFileSync(STORICO, JSON.stringify(S) + "\n");
+  // un «allagamento» = una località in un giorno (tanti articoli sullo stesso fatto contano una volta)
+  const ev = new Map(); for (const v of S.voci) { if (v.g === "ALLERTA") continue; const k = v.c + "|" + v.l + "|" + v.d; if (!ev.has(k)) ev.set(k, v); }
+  const oggi = new Date(), mesi = []; for (let i = 11; i >= 0; i--) { const d = new Date(Date.UTC(oggi.getUTCFullYear(), oggi.getUTCMonth() - i, 1)); mesi.push(d.toISOString().slice(0, 7)); }
+  const nomeP = Object.fromEntries(PAESI.map(p => [p.c, p.nome]));
+  const conta = (L, chiave) => { const m = new Map(); for (const v of L) { const k = chiave(v); if (k) m.set(k, (m.get(k) || 0) + 1); } return m; };
+  const blocco = (L, tutti, chiave) => {
+    const per = conta(L, chiave); for (const t of tutti) if (!per.has(t)) per.set(t, 0);
+    return { mesi: mesi.map(m => L.filter(v => v.d.startsWith(m)).length), totale: L.length,
+      zone: [...per].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
+      luoghi: [...conta(L, v => v.l)].sort((a, b) => b[1] - a[1]).slice(0, 10) };
+  };
+  const E = [...ev.values()].filter(v => v.d >= mesi[0]);
+  const IT = E.filter(v => v.c === "IT"), EU = E.filter(v => v.c !== "IT");
+  const it = blocco(IT, Object.keys(REGIONI_IT).filter(r => r !== "San Marino"), v => REG_DI[v.l] || "");
+  const eu = blocco(EU, [...new Set(PAESI.filter(p => p.c !== "IT").map(p => p.nome))], v => nomeP[v.c]);
+  eu.luoghi = eu.luoghi.map(([l, n]) => [l + " · " + (nomeP[(EU.find(v => v.l === l) || {}).c] || ""), n]);
+  writeFileSync(STAT, JSON.stringify({ aggiornato: new Date().toISOString(), dal: S.voci.length ? S.voci[0].d : null, mesi, italia: it, europa: eu }) + "\n");
+  console.log(`Archivio: ${S.voci.length} articoli; statistiche: ${IT.length} allagamenti in Italia, ${EU.length} in Europa`);
+}
+
 // ---------- avvio ----------
 async function principale() {
   const arg = process.argv.slice(2);
@@ -140,6 +184,17 @@ async function principale() {
     const p = PAESI.find(x => x.c === (arg[2] || "IT"));
     const L = leggiRSS(readFileSync(arg[1], "utf8")).map(a => classifica(a, p)).filter(Boolean);
     console.log(JSON.stringify(raggruppa(L), null, 1)); return;
+  }
+  if (arg[0] === "--storico") {
+    // riempie l'archivio dei mesi passati, un mese alla volta (le ricerche principali di ogni Paese)
+    const n = Math.min(+arg[1] || 12, 12), tutti = [];
+    for (let i = n; i >= 0; i--) { const o = new Date(), da = new Date(Date.UTC(o.getUTCFullYear(), o.getUTCMonth() - i, 1)), a = new Date(Date.UTC(da.getUTCFullYear(), da.getUTCMonth() + 1, 1));
+      const per = ` after:${da.toISOString().slice(0, 10)} before:${a.toISOString().slice(0, 10)}`;
+      for (const p of PAESI) for (const q of p.q.slice(0, p.c === "IT" ? 4 : 2)) {
+        const L = await cerca(p, q, per), C = L.map(x => classifica(x, p)).filter(Boolean);
+        console.log(`${per.trim()} ${p.c} «${q}»: ${L.length} articoli, ${C.length} tenuti`); tutti.push(...C); await attesa(1000); } }
+    if (!existsSync("notizie")) mkdirSync("notizie");
+    archivia(tutti); return;
   }
   const tutti = []; let risposte = 0;
   for (const p of PAESI) for (const q of p.q) {
@@ -152,6 +207,7 @@ async function principale() {
   const voci = raggruppa(tutti);
   const it = voci.filter(v => v.area === "it").slice(0, 40), eu = voci.filter(v => v.area !== "it").slice(0, 50);
   if (!existsSync("notizie")) mkdirSync("notizie");
+  archivia(tutti);
   writeFileSync(USCITA, JSON.stringify({ aggiornato: new Date().toISOString(), giorni: GIORNI, italia: it, europa: eu }, null, 1) + "\n");
   console.log(`Scritto ${USCITA}: ${it.length} Italia, ${eu.length} Europa`);
 }
