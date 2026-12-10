@@ -1,6 +1,1772 @@
 {
- "aggiornato": null,
+ "aggiornato": "2026-12-10T12:29:02.688Z",
  "giorni": 7,
- "italia": [],
- "europa": []
+ "italia": [
+  {
+   "luogo": "Firenze",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Firenze, 60 anni dall’Alluvione: a Palazzo Vecchio workshop su rischio idraulico e Protezione civile",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQWWdBdmtQa3VXM0FiVVR0NzBYMk9MUUhoTlk5QW5xdEhzZXlld0hvN3JkUzhTUllxR01Mbm9zb1BFMTdTRDBSbWdFLWRXN3d6MFVPd1NKNkdFMW5DY1hPVmFCeDlVTExFeWhYTXVlZzNKQkFjeTV4bUR3aUZfVzRJMzJLZkVLdi1uel9URFNaN2pKTVN4YjlCSXFKU2htb19CSUZZX2F2a1BzUWVmY2g1MHZTT0tmTDBBZHJfQ1NOWXRUSjY3VjR3Rjh3?oc=5",
+   "data": "2026-12-09T20:13:06.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "055 Firenze",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQWWdBdmtQa3VXM0FiVVR0NzBYMk9MUUhoTlk5QW5xdEhzZXlld0hvN3JkUzhTUllxR01Mbm9zb1BFMTdTRDBSbWdFLWRXN3d6MFVPd1NKNkdFMW5DY1hPVmFCeDlVTExFeWhYTXVlZzNKQkFjeTV4bUR3aUZfVzRJMzJLZkVLdi1uel9URFNaN2pKTVN4YjlCSXFKU2htb19CSUZZX2F2a1BzUWVmY2g1MHZTT0tmTDBBZHJfQ1NOWXRUSjY3VjR3Rjh3?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Latina",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Latina, scuole ancora in difficoltà dopo il nubifragio: Campagna (PD) chiede interventi strutturali",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQblFJWklMbko5ZWdpcWI4MC1XSW9lUHhGazJDaGliTWtEZFB1dVl2U2gwM2NiU2JfQzVRTVZwNEhvWDNvUnBaRURaM0p1LTFOUGpYYUNGV0YtandIYlZCT2JLWE5EVDByc3dfRmIwYUZ5STlOcUtQcDVNcXZOZTZ6MlIxdFpCLWx1MFpkWl9ZZTJ4c0lGMHpicHh0RlI?oc=5",
+   "data": "2026-12-09T18:52:59.000Z",
+   "n": 9,
+   "fonti": [
+    {
+     "nome": "Latina Quotidiano",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQblFJWklMbko5ZWdpcWI4MC1XSW9lUHhGazJDaGliTWtEZFB1dVl2U2gwM2NiU2JfQzVRTVZwNEhvWDNvUnBaRURaM0p1LTFOUGpYYUNGV0YtandIYlZCT2JLWE5EVDByc3dfRmIwYUZ5STlOcUtQcDVNcXZOZTZ6MlIxdFpCLWx1MFpkWl9ZZTJ4c0lGMHpicHh0RlI?oc=5"
+    },
+    {
+     "nome": "Paesenews",
+     "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBoTmNXV3ItQ3MteVhleWxHcE8zUGVwUTB1eUdFeXhrNExCUVFKZVVfak9GY2VGc0pBMFNncTFMdFdySm9HUGx4dDd3?oc=5"
+    },
+    {
+     "nome": "Il Caffe",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOLURKQ1EwLVIxUGh2Wm9Qbjd4X1VpZHdVVG9YbWVpaHBhc3d3dG41NlFkZmRGTXNrQVplNFVpa2xmUXVObDY4YUszQ1RwdnFHUGlhYS1nbE1sMUo3TjFmTlN6d0k3elFnUHJVaG8wWEFXWDB0T1F0MG85RW9yNVcyM1p2aWVrZi14MlNtQlRHNEh6djVtN3RqUFRjOUxmZDNTcy1oUVliOFJfRlk1N0FSRG9R?oc=5"
+    },
+    {
+     "nome": "News Istruzione",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNVjNqTnM2UFVMOEtqNlE1bnc0RnZwd2NtOWprZ29KT1djMkxfUjVuQ0RlSnRyTzVHdjg4VWhneE0wRVRIQjF1aHhYd19nNC1FY2JSNWtEcXk2MVFWQTZPclVtTGR0VTJQMTJqdzVUWk9nNExpZXpWNGJfODBUNk4wRldpVGTSAYoBQVVfeXFMTUpCZVlFb25GZFd6Nll3bHBCWVFzTjljeVFqNGlZVG5CWHJfVUNSbDEwUThGaFBRdFl5Vy1WSTJiajlOazRUTFRYZTZIZFZNSW82dDhlNHAzRlozNnBkb2dzWWRBcmNKUUZORktJejluV1BibnFfaUczdlFlQzU0cHJKa05BdktMOHJn?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Faenza",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Case popolari, a Faenza oltre 750 alloggi occupati: nuove regole per le graduatorie e cantieri post-alluvione conclusi",
+   "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOeDlIclA0UDk5WlI5MGJsRzhoUzRJUWxiYnhVT0EzTmwybDczcFEwc2s5Y0lCQVdOc2tSNE9SbENQZWh1bFQ2cWdFREx6blF4ZnlCMUd4VmhRTnltb092QUVNLUk2SUlWTklidVNnbktUUlFqNjJPNFR3dGFqXy1XMzQ0dDhTUER0eFdILTdRSmpJR1pPY0F2LWYwSGphNmNkR1Z0Yl9GdEZQQmEzYTdTdEFmWlFGWjYxVzJUMS1CeUhKeXRMVzhOWUg4QlhvYXA3VUNMMTIxVGhMNnZ5cC10QWdFRnJkQ0NqdnhRNlpn?oc=5",
+   "data": "2026-12-07T09:03:27.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Il Piccolo Faenza",
+     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOeDlIclA0UDk5WlI5MGJsRzhoUzRJUWxiYnhVT0EzTmwybDczcFEwc2s5Y0lCQVdOc2tSNE9SbENQZWh1bFQ2cWdFREx6blF4ZnlCMUd4VmhRTnltb092QUVNLUk2SUlWTklidVNnbktUUlFqNjJPNFR3dGFqXy1XMzQ0dDhTUER0eFdILTdRSmpJR1pPY0F2LWYwSGphNmNkR1Z0Yl9GdEZQQmEzYTdTdEFmWlFGWjYxVzJUMS1CeUhKeXRMVzhOWUg4QlhvYXA3VUNMMTIxVGhMNnZ5cC10QWdFRnJkQ0NqdnhRNlpn?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Novara",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Alluvione dell'aprile 2025, aziende agricole ancora senza indennizzi: l'allarme di Coldiretti Novara-Vco",
+   "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNTUxRRWdvZndhT2J4YmJtSDFKbHRmYmdIN1VkaUVHNGszSG4yNUFMajRJOFY0WVFuWFpTbS1MRnJ4Tk5MY3pkR1VWX1N4cW9YRWpETnIyUG5ydkNyRnhEa0hSQmh3bERWZmxJRjYtM1Q5OVhuUEdEbzRjX0cwWndBSFFkNXdiVkN4YUVpRVpMaWFuaE5xdmxYU3BCbUZGdE9aYUpHLWR0VVdDS2FoZm5ucm0wSm0yVkZoWTM5MUhVQWNleGY5RFhBZFg0aGZxaW9VREFfVkQ2S3dCVEpPaThoTnVVQm9JTE91N21obGtwWVpMNFh6aktVMm9oZUVzdnVIUjN6d2hacVR4Z05tTXlSUmdMNNIBhgJBVV95cUxQV0FKVW40bVE0bkl6cG1DdHFGQjRjaUoxZlRWeEkwb0szTnJOTXI5UGlFQ0wzSUpMb3RyWlRjQjI3S1c0UXF4VW1RUU5qVnE4UEtIbFBNSk1ILXZzQmtJQ0F1Y0N0dFZwYzkyYUJSc01FbERjMnFuNDNPTXU3S2h2cTVmemg4THRUWS1XeFdZNlJ4TlJUV2NWaW5tNzJTTUF5bWZDYkhFVlhIQVBEdDd3ZjJYSEZaYzczRHJ5ZEx4cVV0djhnbEg3YUlpSFBad3phTjhwYUNKYmhrZ2h5SWEzSjVqTmV0UmpxcnhubmxIZTQ0V3NMTUFidVJzalJxTENPZkhGdU13?oc=5",
+   "data": "2026-12-06T07:00:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Ossola - News",
+     "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNTUxRRWdvZndhT2J4YmJtSDFKbHRmYmdIN1VkaUVHNGszSG4yNUFMajRJOFY0WVFuWFpTbS1MRnJ4Tk5MY3pkR1VWX1N4cW9YRWpETnIyUG5ydkNyRnhEa0hSQmh3bERWZmxJRjYtM1Q5OVhuUEdEbzRjX0cwWndBSFFkNXdiVkN4YUVpRVpMaWFuaE5xdmxYU3BCbUZGdE9aYUpHLWR0VVdDS2FoZm5ucm0wSm0yVkZoWTM5MUhVQWNleGY5RFhBZFg0aGZxaW9VREFfVkQ2S3dCVEpPaThoTnVVQm9JTE91N21obGtwWVpMNFh6aktVMm9oZUVzdnVIUjN6d2hacVR4Z05tTXlSUmdMNNIBhgJBVV95cUxQV0FKVW40bVE0bkl6cG1DdHFGQjRjaUoxZlRWeEkwb0szTnJOTXI5UGlFQ0wzSUpMb3RyWlRjQjI3S1c0UXF4VW1RUU5qVnE4UEtIbFBNSk1ILXZzQmtJQ0F1Y0N0dFZwYzkyYUJSc01FbERjMnFuNDNPTXU3S2h2cTVmemg4THRUWS1XeFdZNlJ4TlJUV2NWaW5tNzJTTUF5bWZDYkhFVlhIQVBEdDd3ZjJYSEZaYzczRHJ5ZEx4cVV0djhnbEg3YUlpSFBad3phTjhwYUNKYmhrZ2h5SWEzSjVqTmV0UmpxcnhubmxIZTQ0V3NMTUFidVJzalJxTENPZkhGdU13?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Bologna",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Val Di Zena, presto nuovi invasi: un piano da 20 milioni di euro per mitigare le piene del torrente e prevenire le alluvioni",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNV0FvVEZlTlExYjhuNTI3QnNlb084TnJFOUY1R2h3NVhVblNWS2d6NE0zb3NXcnpReXM2Y2hydFJ6S2l0U3JCYmpVUk9uM1JtSENLQWFrYm9QNU9Ic0xpSVdOTlJ5MlctMkZGVHVnRjFsR1ZjLVAwSThycV94dnExMnRBZUtydXd0RXFJRU54eEdjcmRBVC1HSW5faUtWWFZYaDl1bUdWQ0YtaUl3clBSbk11VDAyb3diRlZwSEhsdEtuNGRDdnBobU9PRG1KUWVfb2JtRDVwMW16a2c10gHcAUFVX3lxTE1XQW9URmVOUTFiOG41MjdCc2VvTzhOckU5RjVHaHc1WFVuU1ZLZ3o0TTNvc1dyelF5czZjaHJ0UnpLaXRTckJialVST24zUm1IQ0tBYWtib1A1T0hzTGlJV05OUnkyVy0yRkZUdWdGMWxHVmMtUDBJOHJxX3h2cTEydEFlS3J1d3RFcUlFTnh4R2NyZEFULUdJbl9pS1ZYVlhoOXVtR1ZDRi1pSXdyUFJuTXVUMDJvd2JGVnBISGx0S240ZEN2cGhtT09EbUpRZV9vYm1ENXAxbXprZzU?oc=5",
+   "data": "2026-12-10T10:06:27.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Corriere di Bologna",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNV0FvVEZlTlExYjhuNTI3QnNlb084TnJFOUY1R2h3NVhVblNWS2d6NE0zb3NXcnpReXM2Y2hydFJ6S2l0U3JCYmpVUk9uM1JtSENLQWFrYm9QNU9Ic0xpSVdOTlJ5MlctMkZGVHVnRjFsR1ZjLVAwSThycV94dnExMnRBZUtydXd0RXFJRU54eEdjcmRBVC1HSW5faUtWWFZYaDl1bUdWQ0YtaUl3clBSbk11VDAyb3diRlZwSEhsdEtuNGRDdnBobU9PRG1KUWVfb2JtRDVwMW16a2c10gHcAUFVX3lxTE1XQW9URmVOUTFiOG41MjdCc2VvTzhOckU5RjVHaHc1WFVuU1ZLZ3o0TTNvc1dyelF5czZjaHJ0UnpLaXRTckJialVST24zUm1IQ0tBYWtib1A1T0hzTGlJV05OUnkyVy0yRkZUdWdGMWxHVmMtUDBJOHJxX3h2cTEydEFlS3J1d3RFcUlFTnh4R2NyZEFULUdJbl9pS1ZYVlhoOXVtR1ZDRi1pSXdyUFJuTXVUMDJvd2JGVnBISGx0S240ZEN2cGhtT09EbUpRZV9vYm1ENXAxbXprZzU?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Liguria",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Maltempo in Liguria e Toscana: nubifragi e allagamenti",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSHRrWHhTb1hfUkk0MEtXQzhyRVA1OVNWY0RFNW1aWlpHVkVoVVJtdVZDMzV5U0gyQ2V4c0NINm5WRmNKaUlwdTlkajRDOE1fSm13SGR1VUlYUTBQLUgwZm1xMElqVlVSeC14ZVlCQm1ZaFZNcmVIZ0h5eHVRTk5NcEJuQTBTMUpOODVyNWFxdXJrLWVOVkQ2QlpmT0VEZWV1N1BFdlYyX09hc3M?oc=5",
+   "data": "2026-12-10T05:21:40.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Radio Bruno",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSHRrWHhTb1hfUkk0MEtXQzhyRVA1OVNWY0RFNW1aWlpHVkVoVVJtdVZDMzV5U0gyQ2V4c0NINm5WRmNKaUlwdTlkajRDOE1fSm13SGR1VUlYUTBQLUgwZm1xMElqVlVSeC14ZVlCQm1ZaFZNcmVIZ0h5eHVRTk5NcEJuQTBTMUpOODVyNWFxdXJrLWVOVkQ2QlpmT0VEZWV1N1BFdlYyX09hc3M?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Firenze",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "STRADE",
+   "titolo": "Allerta meteo, primi disagi per pioggia e vento: interventi nel fiorentino, chiusure stradali per allagamenti",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNTmwtWTVlLVJQdTVHR3ZqcW8zY3NBaWltOXdTNFRyRlp1TnlmbFhxaVFjWU5xSFhHSGNCTmtId1JFMmJyU2FfczlnWnlXcTdSdGJ1eHRBYnVJWTFzTFJoSUxIR0M3WmZVbHgxSWwzUDZEbkRHZGhOS2VOSkJCZVAyd3J3RWs3bFpFUzB0NGVaSTcxWEgxZGhpQlRzbnpaSmtJMW1uc0VOOHpkeUxURDh4UEM5bllqaGpPQml1eGY3VmdTZlRIYkJpQ3gydUlkcEJqQjd6ZURmSWM?oc=5",
+   "data": "2026-12-10T01:51:01.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "055 Firenze",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNTmwtWTVlLVJQdTVHR3ZqcW8zY3NBaWltOXdTNFRyRlp1TnlmbFhxaVFjWU5xSFhHSGNCTmtId1JFMmJyU2FfczlnWnlXcTdSdGJ1eHRBYnVJWTFzTFJoSUxIR0M3WmZVbHgxSWwzUDZEbkRHZGhOS2VOSkJCZVAyd3J3RWs3bFpFUzB0NGVaSTcxWEgxZGhpQlRzbnpaSmtJMW1uc0VOOHpkeUxURDh4UEM5bllqaGpPQml1eGY3VmdTZlRIYkJpQ3gydUlkcEJqQjd6ZURmSWM?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Roma",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Paraguay: il bilancio del maltempo sale a 11 morti, il presidente Alliana annulla il viaggio a Roma",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZk5PWWtLRTFJbXZhWXRNTXRhTXBXT1NWaVpsU3dVRVZ2V1lKcmVLRmdGaGNLNko1VnVDek80ZG5xbl9VU3dNdmRsUV80WGlKT3JfTUhTZkdiTHp3aUNkajNQamdna0ZCTnUtaUZnYXFuY2dsdW1wMmxHa1BHajBZVEhoZWdOcGhqOTFVWTFUTVVRZGN2enRHdUVFNHlqWk1hX0JNSkFKWUNVTDNZNlk5cWotLTh0b1ZKYVludjNXX2VjQkVrc2hIY1NwWQ?oc=5",
+   "data": "2026-12-09T19:24:43.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Agenzia Nova",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZk5PWWtLRTFJbXZhWXRNTXRhTXBXT1NWaVpsU3dVRVZ2V1lKcmVLRmdGaGNLNko1VnVDek80ZG5xbl9VU3dNdmRsUV80WGlKT3JfTUhTZkdiTHp3aUNkajNQamdna0ZCTnUtaUZnYXFuY2dsdW1wMmxHa1BHajBZVEhoZWdOcGhqOTFVWTFUTVVRZGN2enRHdUVFNHlqWk1hX0JNSkFKWUNVTDNZNlk5cWotLTh0b1ZKYVludjNXX2VjQkVrc2hIY1NwWQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Latina",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Latina, allagamenti al museo di Satricum: Ranaldi chiede un sopralluogo urgente e la tutela dei reperti",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUGZQYU5JQVQwMkJoOGtiaThQVjE3SHR3NUFUeXNLaTQzVGNzMXFtWi14NkhpLWxuZ3R3WEZSUlRvTnZJTmc2N185dXlQNmZuMjNUWVdPdzlWa0lUU0hDWmYtOE1RQnBpMjNaQno4eFlHYVdRU1U2Q0c0T254cVZyM3RCWDRDZDRHZWM5d0p5dExzZ0FrcTk4YjBB?oc=5",
+   "data": "2026-12-09T18:50:47.000Z",
+   "n": 5,
+   "fonti": [
+    {
+     "nome": "Latina Quotidiano",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUGZQYU5JQVQwMkJoOGtiaThQVjE3SHR3NUFUeXNLaTQzVGNzMXFtWi14NkhpLWxuZ3R3WEZSUlRvTnZJTmc2N185dXlQNmZuMjNUWVdPdzlWa0lUU0hDWmYtOE1RQnBpMjNaQno4eFlHYVdRU1U2Q0c0T254cVZyM3RCWDRDZDRHZWM5d0p5dExzZ0FrcTk4YjBB?oc=5"
+    },
+    {
+     "nome": "Latina Oggi",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxONWdKNlppcG5CbWVvSGM4ZjRfdjhfbDBxZjhWQkNaUVJXNWhUelNFOENFY2RoVHhOQUo2Z2xsWDZ3MUFDTF9MNDhaR19vYzNoZzI1VnlwMVRWLUxlV2gwVmJUa05TM0lnN3p1dkl0R09hX01nSXFDMFZkak9RS29PWjMxcXJkVGFHdDlGd0V6MGxKem1OblZQOUpKRGUtUjhxeHFBNFhRcGtjQkFjT1FMYTB0dGhoX2hnNXg1ckRVbjRZaTg?oc=5"
+    },
+    {
+     "nome": "Mondoreale",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOYWhUYkQ0MXhVbFpQay1DeHdhZXFUbTVoOTRoYjZpTnNYQ1JvV0RSSm81ZF9vUjdxdVVMTmZaLTB1SXhaZW56WlZyMjU3Yi01Y0JfTzhLUXZIeUhxbFBPRlZmMVdPLTVvWHJ6M010ZzZJdFZPVzN6QllPZGxETURGTkhBRVhJOGh5aXBzRzl3VFo1VXl5TW1FSHFaVGQxR3poLVlJZGJwUnhDUjhTcExPT1VtajVzRWxfRzRDd3p4b29OeUM5dTFjS2d0MXdRdw?oc=5"
+    },
+    {
+     "nome": "Latina Tu",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNUUtkS2gwNFVmTVpKRzZ5TUxaNDFpNlBaV2tJOWlZaUxjajZxdFVXT3NGUUt5NU96OTMxN2dCdVFvNXJWaTN3NkJWbUtXZEFCSXBhMVl1X01kdGZneWRFc3M3bmRUbWV3RnBWcjVCUVBWTElwYnhtdW1rU0VYc1NyWDlKME5EcW5uWDN4YmE0dUd5aGtvTlE?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Firenze",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Firenze, a 60 anni dall’Alluvione in mostra il lavoro di Maria Iorio e Raphaël Cuomo",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRV9CZDB0M0htUVk5YmxhdHpaenRpLTFpUUtuUXZ4QjdyUzRzNWtUcXI4MzdPcWo1V25IdG5QaGxMQTRkTVEzekdIXzd4UDFzX0FWY19TQk9wdlZrWWxlS3lzQXFueDhNbklwX2RMWVo0cEE0OEZuZnVFVEVNWWpsQS1mVmdSMy1INlEzenJySWo0cTlqSm9OM2Z6SERVQnNNaVEySXBULTEzSzJkdG1ZcmMxa0VhWnlYUFE?oc=5",
+   "data": "2026-12-09T14:27:01.000Z",
+   "n": 10,
+   "fonti": [
+    {
+     "nome": "AgenziaCult",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRV9CZDB0M0htUVk5YmxhdHpaenRpLTFpUUtuUXZ4QjdyUzRzNWtUcXI4MzdPcWo1V25IdG5QaGxMQTRkTVEzekdIXzd4UDFzX0FWY19TQk9wdlZrWWxlS3lzQXFueDhNbklwX2RMWVo0cEE0OEZuZnVFVEVNWWpsQS1mVmdSMy1INlEzenJySWo0cTlqSm9OM2Z6SERVQnNNaVEySXBULTEzSzJkdG1ZcmMxa0VhWnlYUFE?oc=5"
+    },
+    {
+     "nome": "055 Firenze",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPUHp1c2hfb1RVR3hoU1k2NVZYQTFiLWNxUzV5WjVEZ1o1UzlFbDdUQWdjdUZCajFCd2ZFeG1GelFsbzVUdjEzTVJkcTc3WlZXZk1lY05MdnQwZ2NwZ2FDU2l5TlBubTVZZGZjUnk3Tzd5eENrRkxEYXRIMUFNV05pV3JoWi1yQzQwSUlYdnZ5bWpXa0hFYUZlMlBFaGxZWC10UnBGMThZSHhyaWY5MVlyMGxqSDJEZE43YVNUUUpRbjdFZUdBTEJfLTVDWQ?oc=5"
+    },
+    {
+     "nome": "Firenze e dintorni",
+     "url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxOc05ZcDA5dk9lOXpsb3c4ZGFHRnBpaXhtT2dmZVVUdlBBMVdfM25GVjRwMHprb1AzZXc5Z1N1S3d2V1FyZlozYWxjWWEwQmRaY3BxSTdLRVVQQWV1VVV6UzUxY2xOTHVxUkZMcFJlYWgxbGdCM2FTaEpLblpfYVFXMmlnLVZnVGQ5ZkFGb19jcWNNSnluVXhxS1oyNWFnRUIyYVkwTzMtNmQ4ZHFoalBseFh2ZUtuWW0weVpYbU91ZHZucHR4NU9iVzVFNVhUeWpyN3UwNWlDRFRTeHdDMlNlUzJkRFdmMmV1X0ZLMHh5clNDanhuZENYSm9vUVE2VzZwUzd1RGNpNHJsRjRFTFNiWVQwMEN3SWpieHNsVUQ3cTlfTWh1aDAyM21vMDlvMklqN1Q4ekVWSjRPVFFFalNvMzd2cDhyZ3YwbzlHUjhPX0c0SHZZQ0RuZlNqUUNfaXVPMm5SemdtRzE1VnJmdzJrcGp5Sk9JMkpJ?oc=5"
+    },
+    {
+     "nome": "intoscana",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOMmpJbTd5bGxfZWI3dFpKT2VnSndLQXNpQmRIc2lKbnBaSzRUY3BlTlpSd2tVLTlkOU1nZVlEQ2twUUlFamVwZWtEcjNGSE9CNTdYUTJENS1VQk1tbnB3OGdJZjBTUHFOTmR3Q0xvMU5TTjN3RDJmekIxRDdHdl9UZ0NRcE9KRTlfMEwyckJfajVjRDMtamt1SXNCd2M3bHZMcExXRElSZE9yUFJ3ZDFJakxHMDhVSTYzUU5paXN0NmJhc1lFdkV3?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Napoli",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Napoli gli studenti del liceo Alberti in protesta dopo gli allagamenti | Così ci rovinate il futuro",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQdjBKbmlWV083NWNCMmMtZUl5Z3JvbTZEOVB1UTFrbTVTSkp4V0NOODdMVTBDRzB5elI3a1pkN3cyNEExVFNnVDlTaURkY0R0bllYTXBfTl9VVHpQWGN5RGR4ZDBiY2tsQkJOd1JTZEhpakpibE95Qjl6cDkxWTdickRVT2lOa2JsdWE1SUtfM2FST1lHLV81Vl91MmhyVkRvLTNQSnRRZUk1bWtOQ1BZRmVMZndRZlNBaGlaYUtiNERNVEtwbmVWQ0x3UUpSVGtjNks1SHJhZw?oc=5",
+   "data": "2026-12-09T11:48:10.000Z",
+   "n": 4,
+   "fonti": [
+    {
+     "nome": "Zazoom Social News",
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQdjBKbmlWV083NWNCMmMtZUl5Z3JvbTZEOVB1UTFrbTVTSkp4V0NOODdMVTBDRzB5elI3a1pkN3cyNEExVFNnVDlTaURkY0R0bllYTXBfTl9VVHpQWGN5RGR4ZDBiY2tsQkJOd1JTZEhpakpibE95Qjl6cDkxWTdickRVT2lOa2JsdWE1SUtfM2FST1lHLV81Vl91MmhyVkRvLTNQSnRRZUk1bWtOQ1BZRmVMZndRZlNBaGlaYUtiNERNVEtwbmVWQ0x3UUpSVGtjNks1SHJhZw?oc=5"
+    },
+    {
+     "nome": "Corriere Del Mezzogiorno",
+     "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPTEpnNndoaWliZ2Iyb19pSnVXcERwSXdzMjJFYk9OTjdKUkI2RC12OTFKZW5IbXZGQ2hBY0JRM0FwRE1Oa19QVjAySUNYS3F4VXV1OUN5OG1KdkotS2UxZGxGaDNiYlZvcnlnZHJRU0F2VUY4UVc0b0FkcVU2V2lTTVp6SS1qWGJUaDRPM0tlUXk3d0xxYm5wMjNFcmlaTzBTeEFnZUZRSGpBUGZZY0VZMnZhS2VDY2Q3eko0RHRrWkRBTTluQkR1b2lEandBRjBZRFZNX0VZT0NWVXFWSFdaOW1LZUd2RDdWRk15ZEpNRzdSMEdPaG04b1g0Ukh5Ul9lRnpjT0xaMWdXZ0NhYThnbG1UVkdXa3l4UjF2VWpHZVpZMjBfSko2NHJB0gGqAkFVX3lxTE9MSmc2d2hpaWJnYjJvX2lKdVdwRHBJd3MyMkViT05ON0pSQjZELXY5MUplbkhtdkZDaEFjQlEzQXBETU5rX1BWMDJJQ1hLcXhVdXU5Q3k4bUp2Si1LZTFkbEZoM2JiVm9yeWdkclFTQXZVRjhRVzRvQWRxVTZXaVNNWnpJLWpYYlRoNE8zS2VReTd3THFibnAyM0VyaVpPMFN4QWdlRlFIakFQZlljRVkydmFLZUNjZDd6SjREdGtaREFNOW5CRHVvaURqd0FGMFlEVk1fRVlPQ1ZVcVZIV1o5bUtlR3ZEN1ZGTXlkSk1HN1IwR09obThvWDRSSHlSX2VGemNPTFoxZ1dnQ2FhOGdsbVRWR1dreXhSMXZVakdlWlkyMF9KSjY0ckE?oc=5"
+    },
+    {
+     "nome": "RaiNews",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOb00yYno0Z29pVGMyMU5JSjhjNXE0LXlkX3ZGYUJ6R1VBanhWbzctQjNNVFBPM0M5ejRQd2lHWFlJV1BTaFJNWHkxN2ZkZ0JuV05Ha0R6T2ZfYi1ySVdJc0dkNTBkVTVZcTR2RGwtYVRmY29kYWtlSXE1UGdMM1JJUEx6QXluUGdPR3h6OTk3QWN0cGxGQmRvWTVKbWVyeGNYUWR1R3h5am44UnJlZVJhV29kVWk4MlFoTWFtNWtKUmRSSXlNakRCc2dBal9oTENzQWgxVXRB0gHbAUFVX3lxTFBDeHdaeGJwNEpqUlk1a18xRVJyN0c5OXE4d0gyZDBZZTV4cmJBYVc4UGRtSDBwdmdGWl92Tk5iU19ZV3c4TmNZZ3VlblFVbGRYN2p4YWlZdk1OaFZiWVg4bG1qY1h6X2x4MWczTWdkZllKR1pRaDRuRmZUcjdxbTZCNjdmY1UzY19ndzB5WWRJTGNQWmU1WWc3d0s3NFV3TkY5cXBfMDZ4by02UUZqcXR5dWdRMkVHdUJXNXF1eU5xUEVtMUNiQUJMMW1QdG9fOWRsOUkzRzNDVXo5dw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Ferrara",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Lentigione, nove anni fa l’alluvione: «Siamo arrabbiati e ancora a rischio»",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOOHlkTnprcEFZcGN4OWJXNWRvWkR4YlJDSldTckw5X200aXJkTlNxN0tXeF9PVFJpZTZZLWlfeWh3OXJ2elJORF9WV1BKV3d5c01ySHJVOUowZTF3ajV3UE15T1B1RldJcVhYSmpacTloVFc1QTV1SV9uSVpDRGRISG5VQWNLaXJoYmh3OEh3SVcwTHZZUFh4NnZ5YnJCM0o0N21UalhpTUpHcE1Bd25QUkZBajJJTDFKd29LeFc0N1k5ODJSSUVfUHJQZ0s0cHUtOWtyMQ?oc=5",
+   "data": "2026-12-09T10:40:00.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "La Nuova Ferrara",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOOHlkTnprcEFZcGN4OWJXNWRvWkR4YlJDSldTckw5X200aXJkTlNxN0tXeF9PVFJpZTZZLWlfeWh3OXJ2elJORF9WV1BKV3d5c01ySHJVOUowZTF3ajV3UE15T1B1RldJcVhYSmpacTloVFc1QTV1SV9uSVpDRGRISG5VQWNLaXJoYmh3OEh3SVcwTHZZUFh4NnZ5YnJCM0o0N21UalhpTUpHcE1Bd25QUkZBajJJTDFKd29LeFc0N1k5ODJSSUVfUHJQZ0s0cHUtOWtyMQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Sicilia",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Torregrotta (ME), interventi contro il rischio allagamenti: dalla Regione Siciliana 1,8 milioni di euro per la messa in sicurezza del centro abitato",
+   "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPYkVFTm1yWFpxN3JDc2tJY3k3RzZadjhvMDc3bW14REU1REl2RlFvVVh6ZlFodDkwVjgwbGoxM2NhNm9RdHBrTFByMmkyam9OeG1vbGJfUldrdlY5OGN6SW1QUkRKM2VwSkJiQ0wxUFpxZ0NpUFYtSTN4MGRqYXhqcWN3dnVSYUNNYnh6bmw3c2hldFJERzQ1a25hUzJkc0FwMDgtNVpkX2FpaXpDSm9LOXpKb2prOG1JWjJ5SF8wbUVUcWdFTTBJZERFYTlJVVlLZXBnZUtjTmd5NnExaUlOMVc0ZE0wT29aWnFjbGw2aF9OeTBnODhrdUNCejh4U2ZQU2lQSngxV3dHVGVDemZHU1Btbw?oc=5",
+   "data": "2026-12-09T09:41:09.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Hashtag Sicilia",
+     "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPYkVFTm1yWFpxN3JDc2tJY3k3RzZadjhvMDc3bW14REU1REl2RlFvVVh6ZlFodDkwVjgwbGoxM2NhNm9RdHBrTFByMmkyam9OeG1vbGJfUldrdlY5OGN6SW1QUkRKM2VwSkJiQ0wxUFpxZ0NpUFYtSTN4MGRqYXhqcWN3dnVSYUNNYnh6bmw3c2hldFJERzQ1a25hUzJkc0FwMDgtNVpkX2FpaXpDSm9LOXpKb2prOG1JWjJ5SF8wbUVUcWdFTTBJZERFYTlJVVlLZXBnZUtjTmd5NnExaUlOMVc0ZE0wT29aWnFjbGw2aF9OeTBnODhrdUNCejh4U2ZQU2lQSngxV3dHVGVDemZHU1Btbw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Emilia-Romagna",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Emilia-Romagna, paratie anti alluvione: 158 rigetti. FdI: “Solo un cavillo catastale”",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRmZHdXQ0ZExUb1JGNXVmcjJaLWk2UllzbkNOeU05eG9UaUtKeUMzT2J3SThfOFQyVU82alQ0eEZ2d3FiWDk3RFRUT0VBWGZ4UVNudzZieUtUREtrd2k1RXJWSVEtREpBUG9jdENhdV9tOTFBc1I4Y3Fzb051dEt3bVN4VGJ4ZlpPUFBOTFlJZ0FBN05OWi1LTFZiTnZ2UE1ZUnZLMGdPVm1CUDlKN3Q4RVlFZG1tcTFVYUhHWlByZjI4R2M?oc=5",
+   "data": "2026-12-09T09:20:00.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Corriere Romagna",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRmZHdXQ0ZExUb1JGNXVmcjJaLWk2UllzbkNOeU05eG9UaUtKeUMzT2J3SThfOFQyVU82alQ0eEZ2d3FiWDk3RFRUT0VBWGZ4UVNudzZieUtUREtrd2k1RXJWSVEtREpBUG9jdENhdV9tOTFBc1I4Y3Fzb051dEt3bVN4VGJ4ZlpPUFBOTFlJZ0FBN05OWi1LTFZiTnZ2UE1ZUnZLMGdPVm1CUDlKN3Q4RVlFZG1tcTFVYUhHWlByZjI4R2M?oc=5"
+    },
+    {
+     "nome": "BolognaToday",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSy1hMzJrYTE3R1doRk91RjdGNHktdkg3NzMtQzRSQnZLay1ZcDlGckQxQ1pHSUVxRTJycUxHLVI1LTQ2bkRGdmhDUzlEamNDeEgxVVRGY1d2Y1htc1BkVVVSX3otZzhubHJ3TVJJbzJLVXhXTUVqQkRWWmxMclR2ajBWZnBKZjBSV0ZCU0JpZkprZ0M5YUhzZWZWejdBZw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Olbia",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Olbia riparte dopo i danni del maltempo, barche pronte per il beach sprint a Golfo Aranci",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYW01M0NyTDJjcVJRZlpxRVhzbHlHajZvaXRVMjI4cjUteHFMS1Z1cEF6cW9rcEFOSzUwVTZRbzhQMWdPU0dESFhlZ2NQSUx2eGZwckJkUHBBcS1WbWRPOWx2QjJ3a2VYb1Z3TklCSXlOdW1QazNTanpjbThRVm1jZDc0bEhTODg2U24xUFJWRS1rSWNCUGxwT1BqLW51SlZCQktreEdkQWwwQVVGd0VHcnlHZw?oc=5",
+   "data": "2026-12-08T15:03:17.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Gallura Oggi",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYW01M0NyTDJjcVJRZlpxRVhzbHlHajZvaXRVMjI4cjUteHFMS1Z1cEF6cW9rcEFOSzUwVTZRbzhQMWdPU0dESFhlZ2NQSUx2eGZwckJkUHBBcS1WbWRPOWx2QjJ3a2VYb1Z3TklCSXlOdW1QazNTanpjbThRVm1jZDc0bEhTODg2U24xUFJWRS1rSWNCUGxwT1BqLW51SlZCQktreEdkQWwwQVVGd0VHcnlHZw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Messina",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Messina, al via mercoledì 9 dicembre i lavori contro gli allagamenti in contrada Guarnacci a Casabianca",
+   "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPbEtZeUFsWjIyZHkyVklEYmdFRExGaW1ldEdMaVFuc3dvcUV3UkhETFVPejZ0SUszWWYxYndSMzd2dFhPZS1UM2hKSFVOUVRCNDdOa3B3SVlPTTVwZnp6T0ZzNDZ2OUF5MXAyQTJmaElIa0xaOEpXbnBmME5zQXluODFVNHd3OUtxbU1SUVFiWjNBTXdiOWVia2FUMnd1UldKaEh4R0IwajJPcDVGMWYwRGpBMUtwc1hDN3cxcFhkYTFVWHZNTEx2N0gzNU5NZXIwU2hDellETEdSdDViMHVYT3A5OWZ5d0dlMmI5X1RHek54LXp5WGVKazd6UU1DNy1VXy16N0RBcGZiSHBnank0UV83SG5fa013WXlWYjROX3hWY1RyMWNWcmFR?oc=5",
+   "data": "2026-12-08T08:45:07.000Z",
+   "n": 3,
+   "fonti": [
+    {
+     "nome": "Gazzetta del Sud",
+     "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPbEtZeUFsWjIyZHkyVklEYmdFRExGaW1ldEdMaVFuc3dvcUV3UkhETFVPejZ0SUszWWYxYndSMzd2dFhPZS1UM2hKSFVOUVRCNDdOa3B3SVlPTTVwZnp6T0ZzNDZ2OUF5MXAyQTJmaElIa0xaOEpXbnBmME5zQXluODFVNHd3OUtxbU1SUVFiWjNBTXdiOWVia2FUMnd1UldKaEh4R0IwajJPcDVGMWYwRGpBMUtwc1hDN3cxcFhkYTFVWHZNTEx2N0gzNU5NZXIwU2hDellETEdSdDViMHVYT3A5OWZ5d0dlMmI5X1RHek54LXp5WGVKazd6UU1DNy1VXy16N0RBcGZiSHBnank0UV83SG5fa013WXlWYjROX3hWY1RyMWNWcmFR?oc=5"
+    },
+    {
+     "nome": "Tempostretto",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSUp4eE5ULVotckx1M3QycGhpdEFuREwyMldhUXhKWTZ1M3BTR2VveU90dTNDSGNwME5TN0EzdlJJOGVRQVMzTTJKMi03RWN4ZHpaTVpqZGt6ZUFLZ2FiZlZOZzJlRVZITnNzdjlvOHdfUERiT09pQjdNODRwZUNGZlBqZkVURS16VFJPbEpVakIxUHJqdU1DVXJSRDR3V0RicmxLenZ0YnV5UnZpNnc?oc=5"
+    },
+    {
+     "nome": "StrettoWeb",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOSEpxU3NKZGYzbkstT2t1OGRsUkw4R1IwaTI5Q3FIU244N0x0dE14WVJfanJCTnpSN2YzUlNTam11QWtXRlZSRVBCZmE2cGdTZlZ4Wjg5bFB4YXlmdHdsZk5vc0paRTFjNV9iZ0ljejhMRVBnVlpocEszUGhnUmNSTGZrbTRmTFVUekI2WC1XTkNUVHlxTEs5aVRORC1aQlU1b0h5YktkZ3gwUmtLdWlRWG5kVnVoV29mZkhQbtIBwgFBVV95cUxPVXVOWXpLelB4MmczX1kyMVlwRnpkcHR5T2ZadjVMOUN2RE9hVXVadUdNNmx5SkFKRzJVT2M4cTd5WFlmczhHTWNHanFXdThRNDM0aWdmLXNESmU2RGRvdnNHc09vQWg2WEJXSUZ3RW5ZRWxOWVpDMTl1WHJXRkRzWjBRclZ1cFZmR0htRFJidzM0SGhxR0Y1Uld4bVNzMng0SjlXNE9DM0RCWDBCWTFqSXZKMlVyNmNLdUk0aEp5NGFUQQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Toscana",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Maltempo in Toscana, frane e allagamenti: Giani verifica i danni a Bagni di Lucca",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZVpzTXd1aHFnRWNVRjlpMlRYU1VGbXZadkEyb0JNc3FFTXk0cUlnMWpzaGNyUDRSMDBkVmJvbE5aMVJ5MzJVLU5pV3lvb1N0YVpyd0hzbGdRVTlFRUtVcFNlS2FIX0V1bGtuZFpvaUVWSUtzZ3RFTHZLT1A5UFJIVldBeXlRQ3BSVm9GSUNYN1NTTE9IcTVTUTVHZkRPSXFGRmQ0R2Q4NWFVYUdYWmt0cmdGeHlwQmxnNHpHUQ?oc=5",
+   "data": "2026-12-07T18:25:36.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "IschitellaGargano.com",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZVpzTXd1aHFnRWNVRjlpMlRYU1VGbXZadkEyb0JNc3FFTXk0cUlnMWpzaGNyUDRSMDBkVmJvbE5aMVJ5MzJVLU5pV3lvb1N0YVpyd0hzbGdRVTlFRUtVcFNlS2FIX0V1bGtuZFpvaUVWSUtzZ3RFTHZLT1A5UFJIVldBeXlRQ3BSVm9GSUNYN1NTTE9IcTVTUTVHZkRPSXFGRmQ0R2Q4NWFVYUdYWmt0cmdGeHlwQmxnNHpHUQ?oc=5"
+    },
+    {
+     "nome": "Regione Toscana",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5pRkRSS2pOVWc3Z3JxeU8wSm0wNFRTakdjQ1JWWHFRNkZQUXU2MnBHS3FLZVlTTlk5VlhSalE3U3daOEpUUzVRcU03dWdzZ3FMZnJBaWtEbDV3a2tWeUpVNg?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Cagliari",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Addio cemento rovente e allagamenti, a Quartu piazza intelligente che sfida il clima \"pazzo\"",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWUZaYWZ1a1R6ZVloanFIb2JWSm8ydXNZLXQ0ZDd2a2E3YWd5czMyZzFlS3Y5eVc3SGpMaDZWWm9ZUkNuMEpqU0JxZl9rTDdYck9sZW4xTE1LVFFxcVA5T1VZeEI1eVNaaTdreEtNQ1RqLW41TUY1bU56clNPRVlpQ2ZKRmFqZ3NlSTYwaEdmaEF2OC15b1JxaExiYTlNLWlWaHlLN1RxbnhSMGswZ3M0?oc=5",
+   "data": "2026-12-07T17:53:25.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Cagliari News",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWUZaYWZ1a1R6ZVloanFIb2JWSm8ydXNZLXQ0ZDd2a2E3YWd5czMyZzFlS3Y5eVc3SGpMaDZWWm9ZUkNuMEpqU0JxZl9rTDdYck9sZW4xTE1LVFFxcVA5T1VZeEI1eVNaaTdreEtNQ1RqLW41TUY1bU56clNPRVlpQ2ZKRmFqZ3NlSTYwaEdmaEF2OC15b1JxaExiYTlNLWlWaHlLN1RxbnhSMGswZ3M0?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Como",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Il sindaco di Blevio torna in Regione a chiedere fondi: «Dieci milioni per la sicurezza sulle alluvioni»",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMzJ3a01yTHJUNlU2ZDA3QThaSmFsTWVjOFVtZW9oZi1WY2JnMnpuUVVUY1NEdGRhUXJISUoxZWZXaU5NTzVhaEVPRl8zTGVsRXFCVU1jY2F4TDhmS3M4Y3ppckhqc2Yza0xFUm9NY2dfeXpVaFdPc3N4c1B3ZURKT0pjR2hHcGZuRkwxa1ZlSEZXbll2UldFR3dmdGFfeHAzbHk0ZDFlZ1BqZw?oc=5",
+   "data": "2026-12-07T15:59:43.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "La Provincia di Como",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMzJ3a01yTHJUNlU2ZDA3QThaSmFsTWVjOFVtZW9oZi1WY2JnMnpuUVVUY1NEdGRhUXJISUoxZWZXaU5NTzVhaEVPRl8zTGVsRXFCVU1jY2F4TDhmS3M4Y3ppckhqc2Yza0xFUm9NY2dfeXpVaFdPc3N4c1B3ZURKT0pjR2hHcGZuRkwxa1ZlSEZXbll2UldFR3dmdGFfeHAzbHk0ZDFlZ1BqZw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Abruzzo",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Alluvione del 28 marzo, riconosciuti a Ortona 219mila euro per gli interventi di somma urgenza",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQdE9oMUtua3lvUHFHQllFLTd6SGlmbVJSWkk2SkE5blktMlliY2dxLVJLRE9xUGdsX0NUNUpKSV9hOC1BUE02N3B1OUwwZDFHd1pPaHhRSG9QYURFTEVXbEpEMm5vVi1BWTBvWWxYeG5hQVNZZ2ZUdjIyN3VDcVVGZEZhQXk0QWlLcDdCSlBOYUhyVEFhdWJkUmFzb0h2YlBuWmI2YnNKcVJBR0QwNXhTNkQyd3M0U0Z6ZU5XWU9mWnViRkFEeGloeEtSZkY1WmVaWnJQMA?oc=5",
+   "data": "2026-12-07T11:56:30.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "NUOVO Cityrumors Abruzzo",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQdE9oMUtua3lvUHFHQllFLTd6SGlmbVJSWkk2SkE5blktMlliY2dxLVJLRE9xUGdsX0NUNUpKSV9hOC1BUE02N3B1OUwwZDFHd1pPaHhRSG9QYURFTEVXbEpEMm5vVi1BWTBvWWxYeG5hQVNZZ2ZUdjIyN3VDcVVGZEZhQXk0QWlLcDdCSlBOYUhyVEFhdWJkUmFzb0h2YlBuWmI2YnNKcVJBR0QwNXhTNkQyd3M0U0Z6ZU5XWU9mWnViRkFEeGloeEtSZkY1WmVaWnJQMA?oc=5"
+    },
+    {
+     "nome": "Abruzzo Speciale",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPQlBDOENxQmRZR2otd2lkcmJiMUlNRThVMG1HbkhBZTBGdVowbjYwMmpfWGFYSUZMQVhrVUR6NG53ZUNDRGlEYzNRSVFtTGdIeVhMTTJuLWZZUlpZSVB5Nmszc1RGUmdYUWswZmhsTjExakhJcWdGLXJEOHFZNk5kV3RuVWltYlNmb01HeUplZ2xTYVo3ak1LM0VVa0xfb3FaRl82MkNnRzJtNHFJeFNfWnd1YWgxQTRxeHB5SnNB?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "La Spezia",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "STRADE",
+   "titolo": "Riccione, lavori contro gli allagamenti del sottopasso di viale La Spezia: scatta la seconda fase",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNVkJyeUN3bzBRLWllUWQySmpfZUJQT3ZFSEV0RnRZeklkdEsyZzJvV2pjUC16Z19XazE2cGFkQkJGUkx1MEJsWmtHWlhualZXWDdCbnRQX3pZUk9xMGJrRlpxMTRfODMxTm9LVjIteFo3WlVPZ1Z6OEd5Rm1FMEdSYnJpLWoyWUxUUkNFVTdpUTd3Wlpwck41TGYxRFh6ajBQSzNkX0lDeU1OZWFIeDhwaEZXWk50ZUJ4bDQxQlFYVTVtZkE?oc=5",
+   "data": "2026-12-07T10:36:01.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Chiamami Città",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNVkJyeUN3bzBRLWllUWQySmpfZUJQT3ZFSEV0RnRZeklkdEsyZzJvV2pjUC16Z19XazE2cGFkQkJGUkx1MEJsWmtHWlhualZXWDdCbnRQX3pZUk9xMGJrRlpxMTRfODMxTm9LVjIteFo3WlVPZ1Z6OEd5Rm1FMEdSYnJpLWoyWUxUUkNFVTdpUTd3Wlpwck41TGYxRFh6ajBQSzNkX0lDeU1OZWFIeDhwaEZXWk50ZUJ4bDQxQlFYVTVtZkE?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Lucca",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Lions Club Garfagnana vicino alla comunità di Bagni di Lucca: donate risorse per il maltempo",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQUXg1VFZjeTUxMHVnRXFJa182YUJUSkM1Q0JhSUptSktyclVQcWtQRHFCemJSR1RZRUVPOW9mdzhpbjVaSms2WWdPcGtQa2pjdjNiWEFuWmh3WVRWQ3dZck41VDY4U2xwZmNmV2JiMHdXOG1VbXBXVTZwc0ZTejY2dGlOYlJNRjFZOF9sWXBqTE02RmtfMktKanNLYkRabmFTczJLN2ZNXzFMc1JCSi1TMTRRTTNZOHZIQTRnNmxJN3NQeC1rRW4wRlV4YU8?oc=5",
+   "data": "2026-12-04T22:59:59.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "In Lucca Veritas",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQUXg1VFZjeTUxMHVnRXFJa182YUJUSkM1Q0JhSUptSktyclVQcWtQRHFCemJSR1RZRUVPOW9mdzhpbjVaSms2WWdPcGtQa2pjdjNiWEFuWmh3WVRWQ3dZck41VDY4U2xwZmNmV2JiMHdXOG1VbXBXVTZwc0ZTejY2dGlOYlJNRjFZOF9sWXBqTE02RmtfMktKanNLYkRabmFTczJLN2ZNXzFMc1JCSi1TMTRRTTNZOHZIQTRnNmxJN3NQeC1rRW4wRlV4YU8?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Caserta",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Caserta, allagamenti e stipendi in ritardo alla postazione 118. Esposto del NurSind",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQbFlTb2tjRGVkaWtmME1ubkV3MFR4Q3lsRERUX0M0MVpYYTVNQUJMT3hqd3VWbm8yNWxDdjhXZ0VjNWF4NHZJR0dXZE9SNW5OekpWQlU0ZU9HNmJPNHFLbHE3MmYtaXZVX2V4bnVicFdSaEJub3V5RG45TU5hNWEwXzF1aUlWTi1qY1huT1NxT0tzSE9tQmtsMTREMXN0MkdjMHpqZk9OemFYLWYyelhsbHlXQlY5TjZSSXhNUTNvU2xQclhyV2pjdU5kbUk3dw?oc=5",
+   "data": "2026-12-04T09:08:42.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Infermieristicamente",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQbFlTb2tjRGVkaWtmME1ubkV3MFR4Q3lsRERUX0M0MVpYYTVNQUJMT3hqd3VWbm8yNWxDdjhXZ0VjNWF4NHZJR0dXZE9SNW5OekpWQlU0ZU9HNmJPNHFLbHE3MmYtaXZVX2V4bnVicFdSaEJub3V5RG45TU5hNWEwXzF1aUlWTi1qY1huT1NxT0tzSE9tQmtsMTREMXN0MkdjMHpqZk9OemFYLWYyelhsbHlXQlY5TjZSSXhNUTNvU2xQclhyV2pjdU5kbUk3dw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Palermo",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Allagamenti e sicurezza idraulica a Palermo, in arrivo quasi 20 milioni per interventi a Ciaculli e Partanna-Mondello",
+   "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPUmZqRTN2ZExZVGlmeDlKNjZQM3ZZVEg3bUVvVktXblRZQ05SR2JWekhuZFJrVnotS0pVMFBXc3ZEVFJuamdaS2pQNGt0SlU4QklZM1V1dENSWjMtYzJOdU5Ld1ZuREQtbXV3UlRtRkNMVjRsUWNFM0pKYncyM3U3d21EaEZHbktFc3VWaWNqSlhJTEg0TEpwbUllbG1TaDdaN0FPZWtZcHVtc3pMUzhlWjZSeHlyOGtGeXBpTUFjT3VPaGthVkVUTnBBRG43SE1GOWtmaXR4WHhkWTJpZ0Y4UV9MdHJUSTEyVzhwek1KdE96Z2h0cU9RYXZvdw?oc=5",
+   "data": "2026-12-03T16:25:58.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "La Sicilia",
+     "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPUmZqRTN2ZExZVGlmeDlKNjZQM3ZZVEg3bUVvVktXblRZQ05SR2JWekhuZFJrVnotS0pVMFBXc3ZEVFJuamdaS2pQNGt0SlU4QklZM1V1dENSWjMtYzJOdU5Ld1ZuREQtbXV3UlRtRkNMVjRsUWNFM0pKYncyM3U3d21EaEZHbktFc3VWaWNqSlhJTEg0TEpwbUllbG1TaDdaN0FPZWtZcHVtc3pMUzhlWjZSeHlyOGtGeXBpTUFjT3VPaGthVkVUTnBBRG43SE1GOWtmaXR4WHhkWTJpZ0Y4UV9MdHJUSTEyVzhwek1KdE96Z2h0cU9RYXZvdw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Latina",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "STRADE",
+   "titolo": "Strada Lungomare, ok dalla Giunta al progetto di ripristino dopo l’alluvione",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPODRNOWxHTHVuVXE5Ty12ZTZTMGtMeHpUYWd0VEF2QWZlQUs2RE1GM0s1MEE3X0FGbERQeWQ2d0xCaHh2WnRSQW44T3gwWmJIblRXUHZMTE1MRzJVWWZkdE1XLW5CVnJvUktjVEJ6TXNiNk9YeWZMaFJKSFZtbVBvbkVFRU9MYTRiZVZJU3FkT0VxbERaaGtJU2lYTERpOU1RdTExblNPNGJLaTRLQ0lRNllZRWNLUjZtUEE?oc=5",
+   "data": "2026-12-03T13:28:05.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Comune di Latina",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPODRNOWxHTHVuVXE5Ty12ZTZTMGtMeHpUYWd0VEF2QWZlQUs2RE1GM0s1MEE3X0FGbERQeWQ2d0xCaHh2WnRSQW44T3gwWmJIblRXUHZMTE1MRzJVWWZkdE1XLW5CVnJvUktjVEJ6TXNiNk9YeWZMaFJKSFZtbVBvbkVFRU9MYTRiZVZJU3FkT0VxbERaaGtJU2lYTERpOU1RdTExblNPNGJLaTRLQ0lRNllZRWNLUjZtUEE?oc=5"
+    },
+    {
+     "nome": "LatinaCorriere.it",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZ1dIWGMzSVpOcy1pRUJqcmZXQ2t5TE9kMl9ZTVBINDlEeHJVQWJ4LUVkZFR0X1RoODRBcDlyRHpuMER2VThkTFFoLUh5WjhVNlBuMHd1MkJiRmw0cmcybktabm1NUUlZVVFBQ05IYWdtc0E3OVo0YUFtMXczc090bmFlUEw0U0l3T2RQU3dDdmFoWGVtOFNaWkNCdjlaaFlQNUE?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Mestre",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Mestre, nuova vasca di accumulo a Carpenedo per ridurre il rischio allagamenti",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNODNzSVN5V2hhTER1anNfcHY1SVVaN1ZaaWltb1RzZ2VLSkxGWXJIMlMxS25nakpBRE1WMDVrUHRucVpibjdXMUJ5VXV6SWJPLVFWM0hvY3FxbTZVOEduUm56OHh5cEJIX29xTlBCNnBVQTAxSnNPMmRDQzhoeWdlcURRNkhSd01TcTFFaG1DaXUtdy1CR18yaDBZNEZhQjRYaGIwMnc4SW5KNGZLLW5uX1B3?oc=5",
+   "data": "2026-12-03T13:26:13.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Gente Veneta",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNODNzSVN5V2hhTER1anNfcHY1SVVaN1ZaaWltb1RzZ2VLSkxGWXJIMlMxS25nakpBRE1WMDVrUHRucVpibjdXMUJ5VXV6SWJPLVFWM0hvY3FxbTZVOEduUm56OHh5cEJIX29xTlBCNnBVQTAxSnNPMmRDQzhoeWdlcURRNkhSd01TcTFFaG1DaXUtdy1CR18yaDBZNEZhQjRYaGIwMnc4SW5KNGZLLW5uX1B3?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Campania",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALLERTA",
+   "tipo": "PREVISIONI",
+   "titolo": "Torna il maltempo in Campania: scatta l’allerta meteo gialla, rischio temporali e allagamenti",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPTjdQRkljOFdtS3ctcWt6VHphQm5ISjhDTUdLRU1vZ0d2dlV0blBaaGFuT2plMVQ3RFB0LTlaZ241ZkpPMGw5VUE1Q0p2azBFdi1qT0c5REhQdm5aenFLZ2Nvei1SYm1CQmZXeVZIZG9COGc2b19JdVZneEhwMEhfME5vVDJ3dVRreGZlR2RlR0xQUE9xdk9JVzF3dVZ0RWhIeDdfbVdYZUQtZGpoMldzcjdxTERra0t6eFdjT0F3SHFNSGZadXZiZHd2M0xqd1lEbU9BTGtaY2d6QQ?oc=5",
+   "data": "2026-12-10T12:23:12.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Lo Strillone",
+     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPTjdQRkljOFdtS3ctcWt6VHphQm5ISjhDTUdLRU1vZ0d2dlV0blBaaGFuT2plMVQ3RFB0LTlaZ241ZkpPMGw5VUE1Q0p2azBFdi1qT0c5REhQdm5aenFLZ2Nvei1SYm1CQmZXeVZIZG9COGc2b19JdVZneEhwMEhfME5vVDJ3dVRreGZlR2RlR0xQUE9xdk9JVzF3dVZ0RWhIeDdfbVdYZUQtZGpoMldzcjdxTERra0t6eFdjT0F3SHFNSGZadXZiZHd2M0xqd1lEbU9BTGtaY2d6QQ?oc=5"
+    },
+    {
+     "nome": "Vesuvio Live",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNdmtMU1lRa0NsOFhKMG9VWHRRUXlELXRWbUU4Y29fNWh0OEVlUTBheUFOd3VaUXlEWXNhRC1XLXB0OXVkeXgzZThjRGlFLVptNUxIQnd5OVVtWm9UTHB5T3Q5QWF4SHcwNlRSZF9GWUNFMEpXRFJRelFvMF9wZ3dOUVljbjVXRjU0b1E1WFo2X0NCSVN4dnJ3S1FGYUxjZw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Rieti",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALLERTA",
+   "tipo": "PREVISIONI",
+   "titolo": "Rieti, rischio idrogeologico verso il 2050. Lo studio Eoliann: allerta frane e alluvioni in sei aree del Reatino",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5rM1hrY19UbVlYYURyV1NySmtreWo5cGNYNlNVZUdTTDJFQ3JQd1BIMlE1ZXVOdVRFRjZlZVJwbzY1VDdEa3VjWUUwOE9rY0ltTWJYQVI5eE1LOGMyem1JcmtrbjczUWlaZWV5WmkxREgtcDV3ZnAxR0tKYmZUa3PSAYQBQVVfeXFMUDRWUG1yeFJuUDhGYmt1YzlQcHFxbTlXbGU0MVIxWTNZcEYwQmVXV3hYQWFhdXNMWHVMOWlJd3I3dzVSSGVOaTN0T2lDaHZMaFNVNjZwMmhtRThMQ3JUZDBIR0lnMThzdmFYWjlNdlYyUHpiVFNZa2c3NDEtOHlUVVhPN0VJ?oc=5",
+   "data": "2026-12-09T23:15:04.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Il Messaggero",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5rM1hrY19UbVlYYURyV1NySmtreWo5cGNYNlNVZUdTTDJFQ3JQd1BIMlE1ZXVOdVRFRjZlZVJwbzY1VDdEa3VjWUUwOE9rY0ltTWJYQVI5eE1LOGMyem1JcmtrbjczUWlaZWV5WmkxREgtcDV3ZnAxR0tKYmZUa3PSAYQBQVVfeXFMUDRWUG1yeFJuUDhGYmt1YzlQcHFxbTlXbGU0MVIxWTNZcEYwQmVXV3hYQWFhdXNMWHVMOWlJd3I3dzVSSGVOaTN0T2lDaHZMaFNVNjZwMmhtRThMQ3JUZDBIR0lnMThzdmFYWjlNdlYyUHpiVFNZa2c3NDEtOHlUVVhPN0VJ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Genova",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALLERTA",
+   "tipo": "PREVISIONI",
+   "titolo": "Allerta arancione: nubifragio a Genova, crolla muraglione in corso Europa. Allagamenti in città",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQTdaOXdhZTNZSzBIUjFmNTZRLUFBS3VFbnd5Nkk5ZDZZX2RKNDRQcVhFd2ZDMXJoSnFCMnNnQld2dXdpUnJoMDJSS2VkRVRqSGdRel9OdUJmZExjaWJhVHEyanA0X2t1d3VfMElFVktrTXFFaGlPSVhaeTVtazVBVy1MZ05QUzJydW5iaU1PdFdndGV4WUh3dDBIeVZvNUNFR2xNOWxiMTAxd2MtTG5FQXJKdUNRQdIBuwFBVV95cUxQeDg3ZC15c3pNQkhLRm91SWVuRkdvLXRMRnNrQndYb1VPVFJrYW5nbTV5SmNMbW00UVBydzFrRlBidVJ4TExKTGlYbFEtRnduVlhWZTVRU21rekVWZ2VWQW5FRHVlWUdGaXpsYkRQeFFncUVPWWpHLVVWbWJ5cHduQ1NoR3FrMjBIMnc4N3k3bzRmMGRya2dVQjhGRHpFZU5FM1BNN0VvT0Rwck1MZWZRdmpMemVPdWhTdUVF?oc=5",
+   "data": "2026-12-09T05:57:17.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Primocanale",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQTdaOXdhZTNZSzBIUjFmNTZRLUFBS3VFbnd5Nkk5ZDZZX2RKNDRQcVhFd2ZDMXJoSnFCMnNnQld2dXdpUnJoMDJSS2VkRVRqSGdRel9OdUJmZExjaWJhVHEyanA0X2t1d3VfMElFVktrTXFFaGlPSVhaeTVtazVBVy1MZ05QUzJydW5iaU1PdFdndGV4WUh3dDBIeVZvNUNFR2xNOWxiMTAxd2MtTG5FQXJKdUNRQdIBuwFBVV95cUxQeDg3ZC15c3pNQkhLRm91SWVuRkdvLXRMRnNrQndYb1VPVFJrYW5nbTV5SmNMbW00UVBydzFrRlBidVJ4TExKTGlYbFEtRnduVlhWZTVRU21rekVWZ2VWQW5FRHVlWUdGaXpsYkRQeFFncUVPWWpHLVVWbWJ5cHduQ1NoR3FrMjBIMnc4N3k3bzRmMGRya2dVQjhGRHpFZU5FM1BNN0VvT0Rwck1MZWZRdmpMemVPdWhTdUVF?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Sicilia",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALLERTA",
+   "tipo": "PREVISIONI",
+   "titolo": "Maltempo Sicilia: allerta gialla per vento mercoledì 9 dicembre",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN3E4NjBQWS1TenozeXM1Uk1MU0JFTTQ5M2VPQVJzZVdBeDlhUGROMjlVV0hnSU54a2FtMkxuakFlczQzSjB5NW9VZHVPbTlHMWFvY1NrQ3k4WWZqNkFvcm9VMmtpMWVlVVRyVjdpdDJNaUM4a3pjZ0xOb3VRcFBzODhoMk9qMHpwR3QxT2I3V0h4NHVuZFFsTGlR?oc=5",
+   "data": "2026-12-08T19:25:32.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Quotidiano di Ragusa",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN3E4NjBQWS1TenozeXM1Uk1MU0JFTTQ5M2VPQVJzZVdBeDlhUGROMjlVV0hnSU54a2FtMkxuakFlczQzSjB5NW9VZHVPbTlHMWFvY1NrQ3k4WWZqNkFvcm9VMmtpMWVlVVRyVjdpdDJNaUM4a3pjZ0xOb3VRcFBzODhoMk9qMHpwR3QxT2I3V0h4NHVuZFFsTGlR?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Firenze",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALLERTA",
+   "tipo": "PREVISIONI",
+   "titolo": "Allerta arancione, pioggia intensa nel fiorentino: allagamenti e cadute di rami",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeGdNeldHVU1HUV94LS1rRHF3RldHb2oyYk1rRGM3aHd3YVYzU3J2MlZQbEl3THlmQlVOMmJTY1ZwOXZvaXp6OFN2SnlwdWwzNWpFcDM5OHM4WmJJRFVIZ3ctbC1HVmtTT2pCLWpSMkFjS29TZllPS2JNN0tGcjNlV0RGc3BVaGFBaW1vRnVkbWxIMURMUl9NcFVYNnZPTlBRRHBfVk5JQWZzVkZTeW9RRG1R?oc=5",
+   "data": "2026-12-08T11:57:09.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "055 Firenze",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeGdNeldHVU1HUV94LS1rRHF3RldHb2oyYk1rRGM3aHd3YVYzU3J2MlZQbEl3THlmQlVOMmJTY1ZwOXZvaXp6OFN2SnlwdWwzNWpFcDM5OHM4WmJJRFVIZ3ctbC1HVmtTT2pCLWpSMkFjS29TZllPS2JNN0tGcjNlV0RGc3BVaGFBaW1vRnVkbWxIMURMUl9NcFVYNnZPTlBRRHBfVk5JQWZzVkZTeW9RRG1R?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Calabria",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALLERTA",
+   "tipo": "PREVISIONI",
+   "titolo": "Allerta Meteo Calabria e Sicilia per il weekend: tre giorni di maltempo, Grecale in tempesta sullo Ionio, neve in collina e Immacolata gelida sotto zero",
+   "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxOTDUyZjFXdnN5bHZSVUNUU21zZUdrMHh3QXVHcHNvcmV3Y3diOVFCQkhUSWZBbjdXNl9wamsxeDViM2hUSWwwUGIxWDF5T2hBQWtVcXNGeXAyMHZHUUNFeTFMYkxWbGJFbU81dVNQWWNUMHE4Z2pkOUNGNlpKWjFtTHNhcXN5Tl9UckdkMWVxdTZqZEQyMHI4QkQxdzlmS3lsdUdycmNSR1BGYl9DWktsREJad0FjZ0NaSS1XYzgzblVKQnlPZnc2UGpsclduQ2JXellickRyczd4cVRpX0FRT21oRnVjUnA4cUdFbFhPR1Yza3lfTW4wMzBTTFhoVzVpWlJKVTFZZmtpcEtZeWpPQWIyakdabXVZQy1zRWxB0gGjAkFVX3lxTE40dkRQRjdEdGhDOFRHY3lCY0xEWGNFTW8takVqc0x1ZU1TQ0ZJakhTcS14YXhGY25TN2YtM1M4NTRFakpmVFZXZ2E1S1lrSEpqYlJoRkVTajhBZHBMVGhNWHNrc3ViOWswS0xzd0xaa1djT21WLVBtRm9NeHhnV1BNamQxVkU0aTBWTmo2X2ZjblBIMjJCSVVIR3FtMmpOR3BOc25yOE5vaGl1Mkd3aXVBenktMlJfVnBqSUNNdjVRNFkzZVIwVWszYVZDMXZlNEstQzVCZVVoRzI5N3BzNG5udmdxNzlEbmpvWmZ4c0RKX3p6Y0pHeFN1MUlPc1lnZl9EZWZ5ZUxYd0J2cFpybHd4RzBwNml1Ry1PeHV5cUZwRzB0aw?oc=5",
+   "data": "2026-12-04T15:06:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "StrettoWeb",
+     "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxOTDUyZjFXdnN5bHZSVUNUU21zZUdrMHh3QXVHcHNvcmV3Y3diOVFCQkhUSWZBbjdXNl9wamsxeDViM2hUSWwwUGIxWDF5T2hBQWtVcXNGeXAyMHZHUUNFeTFMYkxWbGJFbU81dVNQWWNUMHE4Z2pkOUNGNlpKWjFtTHNhcXN5Tl9UckdkMWVxdTZqZEQyMHI4QkQxdzlmS3lsdUdycmNSR1BGYl9DWktsREJad0FjZ0NaSS1XYzgzblVKQnlPZnc2UGpsclduQ2JXellickRyczd4cVRpX0FRT21oRnVjUnA4cUdFbFhPR1Yza3lfTW4wMzBTTFhoVzVpWlJKVTFZZmtpcEtZeWpPQWIyakdabXVZQy1zRWxB0gGjAkFVX3lxTE40dkRQRjdEdGhDOFRHY3lCY0xEWGNFTW8takVqc0x1ZU1TQ0ZJakhTcS14YXhGY25TN2YtM1M4NTRFakpmVFZXZ2E1S1lrSEpqYlJoRkVTajhBZHBMVGhNWHNrc3ViOWswS0xzd0xaa1djT21WLVBtRm9NeHhnV1BNamQxVkU0aTBWTmo2X2ZjblBIMjJCSVVIR3FtMmpOR3BOc25yOE5vaGl1Mkd3aXVBenktMlJfVnBqSUNNdjVRNFkzZVIwVWszYVZDMXZlNEstQzVCZVVoRzI5N3BzNG5udmdxNzlEbmpvWmZ4c0RKX3p6Y0pHeFN1MUlPc1lnZl9EZWZ5ZUxYd0J2cFpybHd4RzBwNml1Ry1PeHV5cUZwRzB0aw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Italia",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Aule al freddo e criticità dopo il nubifragio: ancora problemi nelle scuole, il piano del Comune",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPTzJsWDNuYmc4T0w5aTJFSzc5aUszM3Q3bkFKczZrNzVGSklNTHluQXJsdTBoSmdoVHlHME04My1FZ3dBSXU4QWFwUjZvX2VMWl9WWUZIMTVfRUhpbW5jZlZudmlPNnVscmVGbjlseS1icHJXVDQ1c2VuV3VGenAxVXRsUnlsY1hCazJfeTdqNkEzV2M?oc=5",
+   "data": "2026-12-07T14:02:00.000Z",
+   "n": 5,
+   "fonti": [
+    {
+     "nome": "LatinaToday",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPTzJsWDNuYmc4T0w5aTJFSzc5aUszM3Q3bkFKczZrNzVGSklNTHluQXJsdTBoSmdoVHlHME04My1FZ3dBSXU4QWFwUjZvX2VMWl9WWUZIMTVfRUhpbW5jZlZudmlPNnVscmVGbjlseS1icHJXVDQ1c2VuV3VGenAxVXRsUnlsY1hCazJfeTdqNkEzV2M?oc=5"
+    },
+    {
+     "nome": "Meteo Giornale",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQWTdESDFaQ1NiRTJWaWYzM3dIYXBJRUVucm9qQ2hBbkt5NXptQ1h6WlFscHhMRVJDdWp2dXprWVgwanBNWlVPWGRYYWlaemd5dzJqVEwtUkQ2YmZEMUV4MDVITHN1SVZCdFBpb0Fxczc1TFk2ZEJsMG1BeE9MU1pYbkZZMXFuOUZyTnJKRGhUdldHTEFfbmJxMl9TcFBxQVFxcUVadFlHNHBVay12Rk9ITkp1blh2bDFyUmcxdHR3?oc=5"
+    },
+    {
+     "nome": "Corriere Adriatico",
+     "url": "https://news.google.com/rss/articles/CBMi8gNBVV95cUxOeGI1R2tnVHNTMEcySWw5MnQyTWswV2pXbWZNTlRBRXJDZVVBTDlLVjFUREZNMjV6R3RJaGRhTTdnLWViWUg0V1I4THNjZDZmSERyV1hoOTVONmdzaERZZVN6ZE1Qd243M1hOd0hpVVdNcW5URWRycWY0a19QSDdPREJNelJVWUQwU2VPMk1Pa2kwckNXM1g2N0IwQVlCaDVvMWNVNVV6REtGS0owTGVFdHdXQ012NTRZSXRHZUg1LVpQeEJhQ0J5UkMtZnpJS3NiV1BzQmpFZmJzYkhqYllXWXRlS29WNW9OUzM2YzkzVUtSZU43OEVCSXdwRzZWNmNMdWdUd3hQTVZHWVZRdWJIVU1tSnlBQjhDVWRHUHR5ZnJzQmFpWE0ya01FblBsYVdaaEU4LUtzRU5qMW54VzkybEJHdlhfZ29jVUlfNmp1YmFpZko4RE9STmU5T3ZOUGVnVFBZV2JBY1VzY2xDdlFDR21XajhIX1ZWVWp3UWlFWDZHWTVYX2FkRmVSNzNMMU5QQkd1YzcwUV8yMDVaWnU2V3Q0WmxZY2FYRHBtTVZPQV9PQlktb2FVaFhiX0tGZlYybC1BV2hCTHFNTVNCLUdyZlRseEpqNGZZNkhxRTdDeU51ekNzbFJyT21Mdk43U3BmNWfSAfcDQVVfeXFMT213aUxxQjc4N011Y2U1b3pNQi1iaW1EQ1czZlFQVHZnZDZkUEgweUpkUkJSN2FqUHA1SHFlUWV4RGVpQmh4cGhpZWRDTVk5RlRPbUtRZ3FqMTc4cWxNd0ZXMERaUVVGLWY1dHlxbHZwVmNFcjlfRmRnd2htdUk5a01ZLW5nemhwTkxsNjRSeGpQVDdtb2E0Vm0wY1dFZm01Y3ZjeWFMTm9NX2lMSTlFRUJzbjdkNVNJNW04aVhRM19SaW4yNjJnMEpSdTJuTGdFUmZ2TDNDeTFGN0o1UlFBLWhmNVRRbERtcmNXQnpORUNtLW44elhtZEM2QnIwRUFxMmlGUlExeUdFVnFpaFNMNTlhNGRkanFSMHhrTFduOVRkNVNqZTU3ZElRemRTMVV3ZXpGcXZhMV9sRFlDM1ZuWXo1U3M1M1BONmtHVUpHWFhQb3BkcERHUS1Kd0ctOHV6X0k4TFh2R0dkTEZKeVlTdnM2RDBJU0piTzA5TUIwbXI0R25XVTRmQnMyckhiclJTM1REcGpjZUM4VlpyZ0NxdEVmSldQV2F5RWVoS1lkN0JKWEtwaTRURWR1aXlhLXpNYmxxYlV4ejljZFJ0cHI5T2hrUVVORDJRN3ZwQ0tZb1p1cVRUc3dmZDJqbmxSU1dUY3k3Y19MSDQ?oc=5"
+    },
+    {
+     "nome": "Giornale La Voce",
+     "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPaktxUVVWUUdqUkJGWFZMQm5DQS1NUF9iRnIxQk1QMzJxQ0VOVzh4MzVtUkc5UWJsR3N0VWd2RzhqRjdkeG9zWGZoSGdNSkU5M01wTnowb1oxa09yaWxUQm5faVhtUUtudWd2bFA4aW9MVVNDREg3dnZpUmZxdmFxLVQ3WEw3VXAwWFRpNUh6MWNwNlM4ZURBbnI4NU9OaGwxTzBUTkNOMi1zc1lOSnl3WFE2bThSckxpU2p4c0dKTVZEek5CMkVDRkV0TzlWb0hnMWtBTGZORVhmdDAzQ3ZBelQ3dDJ0aHdlVlQ0S2tzcDZZT3dlVWJubUNldw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Italia",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Il fosso del Marangone: come leggere le carte del rischio di alluvione",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNWxuZVZDMkpQeUNJSV93U3VXVjlGOUFrX2t4LUw1WHNnODBTOXpCeGNLN1phcllWbG42SUdERkF0WEsyU2diUXhuaUx1Z09kaHp6RjI3d01NczhERFN0UFBXV3BOeXVqcTJmLUt4R05qeTdMVWVVZkwtQXQ2a3MxTHdpSTNCVTVyVVNOemZidmotUEE5ZGxpMGxPUVVTN3ItQ2FnTWFZMVNlN3pXRElPek1mOHBVelhRd2ozcw?oc=5",
+   "data": "2026-12-10T12:07:00.000Z",
+   "n": 80,
+   "fonti": [
+    {
+     "nome": "Civonline",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNWxuZVZDMkpQeUNJSV93U3VXVjlGOUFrX2t4LUw1WHNnODBTOXpCeGNLN1phcllWbG42SUdERkF0WEsyU2diUXhuaUx1Z09kaHp6RjI3d01NczhERFN0UFBXV3BOeXVqcTJmLUt4R05qeTdMVWVVZkwtQXQ2a3MxTHdpSTNCVTVyVVNOemZidmotUEE5ZGxpMGxPUVVTN3ItQ2FnTWFZMVNlN3pXRElPek1mOHBVelhRd2ozcw?oc=5"
+    },
+    {
+     "nome": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOOUZuenlza2VxRnprbU04N0s5TE15MnppUjZVNEU5QVA0eUpUcDdoZ1ZLUVBIaDZ1TjFDYWdScWlVQ0Q4N0o3T3l1TC1WZGY2N2I0LWgyR2tabXFRZ2F5WS0tN3M0bGlYcXgtTlJzTHNFOERtNG03R0ZEMzIyeV9GRGpSb245UHo2ajNwenpUZEVRQVRfeS1qRA?oc=5"
+    },
+    {
+     "nome": "Il Resto del Carlino",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPQ3hDRlEzaG55MjI5dEliX0hTRHRkaFZlb2lhTU55dnRqcFhULVdDVENOZ0tMR2dMVXdBZWdEMGc3QVhaWUdUTi12NmJ5RHI2MmtyYkdTcFMwdWNkYkNjWmUwTFFqNVZ1MzRVbURYWlJ4SjlDTnp6N2ZkNUo4OTc0NHZyc0h4NXBqZk9QOUxvSlNRMlNCNG1WT3ctOWhhUHgz?oc=5"
+    },
+    {
+     "nome": "La Nazione",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQY2RlV2xFZGRNbVBiNGVQWGktVFZqS3c3QUx0clJoZjNfZEg0LWE0NFdydEI5enNMUEJxanh4VGtrb19OMEEtOUZGbjgtTHJyVEJuSlZOUXQ0aVU1ZlNmcGJ5ZkxQcGNhajZnYU5OMXlnZjNER0lMb1QwWlBvanpJXzdoaktLQzRVZ3kzVHV3?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Italia",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "STRADE",
+   "titolo": "Riaperto al transito pedonale il “Ponte Romano” sopravvissuto alle alluvioni",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZXVJVXFkeDVnYV9Oc0FvRzJkdi1YZHNQX1JhYl8xTXdYRUM3aTRaMlhkRGpESFJVRm13blc0VWRmckZUeW1VaVB3RjN6azlhc2kyMWwzSjh5T25jc2g3X25SQTFaSnBnR0tfWHQ2S1MtSjRvMTgwOUMwUkRqMENSNTRrcGtKdW83Q3U4Y2h2aHlhTnRuNFlaRlJCWGVMUXFSc1JvdzY0ckhsMWgtRzZsN0EyVVdfUE1UcnZXckg4Y0lMY19SUkkyRw?oc=5",
+   "data": "2026-12-09T20:23:14.000Z",
+   "n": 14,
+   "fonti": [
+    {
+     "nome": "Unione Monregalese",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZXVJVXFkeDVnYV9Oc0FvRzJkdi1YZHNQX1JhYl8xTXdYRUM3aTRaMlhkRGpESFJVRm13blc0VWRmckZUeW1VaVB3RjN6azlhc2kyMWwzSjh5T25jc2g3X25SQTFaSnBnR0tfWHQ2S1MtSjRvMTgwOUMwUkRqMENSNTRrcGtKdW83Q3U4Y2h2aHlhTnRuNFlaRlJCWGVMUXFSc1JvdzY0ckhsMWgtRzZsN0EyVVdfUE1UcnZXckg4Y0lMY19SUkkyRw?oc=5"
+    },
+    {
+     "nome": "La Nazione",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMWc5RWNsMWZxczlQVUpDcUZQNWFadW9Pam1oVWVvTjZnNkUtalpldFFta1lCLUttU1o2ZGpRc0E3WmhjdXpnWGhTeVNxRmstdkpPaXhyUGMyTlI5blc5akNlUVZrTHQ2ZWZ5MUVqUmZiV1VPZjlXNndPUG1Qa25VZWoxalpXWE9DU2FNOA?oc=5"
+    },
+    {
+     "nome": "Il Resto del Carlino",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUjFwVW1iTlV3dE5uSkxkMEw1a1JMdm4xQkJYUGxwVm9QeVYxMVVfUkFCSHlfTUVlOGRMcmpVRFdrcHhfNUpVdHkzSGc2Q0RJUW5WT0p4dF9kNGVWM2lraVByU2I3UEhQUEtNOVh5Wk5DaFBuQkxYeWNyV2FfTncxSmFfNmM4Q0tObUJjUg?oc=5"
+    },
+    {
+     "nome": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSDVjTS16b0YwZ29jcjYzVDdSUjY4cl9qSHFRNjRCOVZtNC1FV1ExWmxvMFZZQjZ6Q3E5VExZcHl4LXdWVWs0MDF5VkJNYlVNbmNNUll3QjJqbVRRWjNjN3JOQVFpcm5YY3Y1dEk4czRZUWNmbmdxYlNqeGZXamJRdzBqcDFqS1ktaHdoX1BQaE9TUlRDTGl1d0JnY3JXOHg5?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Italia",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "ALLERTA",
+   "tipo": "PREVISIONI",
+   "titolo": "Consegna del sistema intelligente di torri di allerta alluvioni e della stazione automatica di monitoraggio del livello dell'acqua nel comune di Kim Ngan.",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbk1OV0FXSklsU19zR0lmNTluUHplN1ZyN3JfeHJXRVlRY0pRNUNMa3VHemJGcTM4dHphcUZGMi10VUJLbFVOUWV1RzNENXMxa1RuT3ZqTXdBV2ZoRWNJWWJoZkRRNGs1Q2JuU0NhN2hWdGFSa3A3aHhEdHZqQzItUmNKLUhGWVh1NU8tMTY2aVpfVVBVb1RKSFgyOHhzYkhxc0xFRVBiakd1MGNRakZiNUEzaWFTUQ?oc=5",
+   "data": "2026-12-10T07:47:07.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbk1OV0FXSklsU19zR0lmNTluUHplN1ZyN3JfeHJXRVlRY0pRNUNMa3VHemJGcTM4dHphcUZGMi10VUJLbFVOUWV1RzNENXMxa1RuT3ZqTXdBV2ZoRWNJWWJoZkRRNGs1Q2JuU0NhN2hWdGFSa3A3aHhEdHZqQzItUmNKLUhGWVh1NU8tMTY2aVpfVVBVb1RKSFgyOHhzYkhxc0xFRVBiakd1MGNRakZiNUEzaWFTUQ?oc=5"
+    }
+   ]
+  }
+ ],
+ "europa": [
+  {
+   "luogo": "Durham",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Durham board splits on plans for 1,400 homes amid flood, traffic and EMS warnings",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9UUGh5TDZFYWxWRnFDY0xNdThQRkgwZXF1ekJlbDJTOENQYm04OFFWaDBiLXBLV0E1a01acnFUWFNqZDhWVWdidWJaM1RLN1c2eUtSejk3SENsRmpEUVVVNk5vMEhmQ0tmOWNlV2pn0gFuQVVfeXFMUExWTFhWZFBxM0VxT0Q1MjhzemY4cXlBUlJxLUpMNGkwa3kxTERXZXhUWHpOcEtTWnhDVy15T3RIWTBLME5UQWl6NUpUWm5iNTZhX3ZFUTRid29GSzMtSEp1aHA2cXMzektkWnkyNWc?oc=5",
+   "data": "2026-12-10T10:30:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Raleigh News & Observer",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9UUGh5TDZFYWxWRnFDY0xNdThQRkgwZXF1ekJlbDJTOENQYm04OFFWaDBiLXBLV0E1a01acnFUWFNqZDhWVWdidWJaM1RLN1c2eUtSejk3SENsRmpEUVVVNk5vMEhmQ0tmOWNlV2pn0gFuQVVfeXFMUExWTFhWZFBxM0VxT0Q1MjhzemY4cXlBUlJxLUpMNGkwa3kxTERXZXhUWHpOcEtTWnhDVy15T3RIWTBLME5UQWl6NUpUWm5iNTZhX3ZFUTRid29GSzMtSEp1aHA2cXMzektkWnkyNWc?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Pas-de-Calais",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Inondations – Le Pas-de-Calais débloque une aide exceptionnelle pour les sinistrés",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSFJwMTdpREpxalI5U1VXRHpqUjRVa0dWY0ZRdFUxazBQc29lNGJkNTFubXM1SV9fU3JQRGQzZXpyWjRIUTBlTjBqejJxeXZ6UDhnNlozTmlZZ2VQWjk4SS1jWXFhbTlpQkNteTR1QndQNTY1bjF6bXhSY2dObjNKUXpVdnEwR3gxcU5xNE1TZ0pCWDdOYWxLUWFzT1BuXzZ1WGtmSlE1OENoRmFIS1JiQzhXMA?oc=5",
+   "data": "2026-12-10T09:00:11.000Z",
+   "n": 3,
+   "fonti": [
+    {
+     "nome": "L'Abeille de la Ternoise",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSFJwMTdpREpxalI5U1VXRHpqUjRVa0dWY0ZRdFUxazBQc29lNGJkNTFubXM1SV9fU3JQRGQzZXpyWjRIUTBlTjBqejJxeXZ6UDhnNlozTmlZZ2VQWjk4SS1jWXFhbTlpQkNteTR1QndQNTY1bjF6bXhSY2dObjNKUXpVdnEwR3gxcU5xNE1TZ0pCWDdOYWxLUWFzT1BuXzZ1WGtmSlE1OENoRmFIS1JiQzhXMA?oc=5"
+    },
+    {
+     "nome": "La Gazette France",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOM2x5Sk5hcUppRmRmQlhfbHgyMkNkU2E3cFZwQ2hjYTBHOVZLa1pGeEc3dS01dFRITWEzUlRWSHA2aUZlTmVxd3BJT0tmX2w3QlJMVjM2UVA0U1VtT2N0Vm9tVVF6Yk5Sb083MTVreDRCQW16TUJSTHhXMXNyOHROZ1lUUmZKTlZlTE9YRENHMU03ZnZLNW9MOWltUTItal9tOGNpc2VncE16ZXJ2MFRlSmZwSkFnMGIzaXlsNW1SR1RkcUliU2JKcWkzMEw?oc=5"
+    },
+    {
+     "nome": "Nord Littoral",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQZlZKbGppZkZseDBDNHJNeGI4Z016N3BQSkhoWDcwcHFvWXNjbmU1NVVBUnBrRmZ5ZFY4MWlfb2lNVy1QMFU4N2dHX1ZVTW9yLU5hWGFZZll4QWM0M24xLVpCZ3hMcTBBaDlyaktlWFZfWjB6eVBtRHo0NFBPOGlRZXl0ZzRST3Jwdzh6UUo5MGx6U0xVa1psZVZPSzctOWV6aFVWTUxUY2FtM2VKU1QzWkJBRU9MVkQ1bUpwTThVYkxJSDJ4cjdWWmdGaU95dw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Provence",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Inondations à Martigues : 3 500 sinistrés déclarés, 3,5 millions d’euros de travaux, six foyers toujours relogés",
+   "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOTWQ1anZnMVozUnF4enc4a1MxbmFtNWxuQmVwNkVOeUpOY1c5T0J1TFBWMWdIQlo2Tm85TWQ4S09vdjRtNkJkVzhURVpSRHNUelhqNkV0dGoyM2NzSFJTM1ZuTXNncWpFSXZ4Zi14Z01ZZFVpYzlubGZmQnpTOHhONGQ4MHNyNk5VTzhoTXZVREhkV0M1V2NKMjd3Uk5NU0hNNnlWYkxVZHc1RXBvTWIwRXF4aTJwYWJoMWdGVmdPVzFDUXdBWUFIelk1by1PbDVGTTRqU05uOEU2al9DYTJUdUJXem4wSXhVTUlqT1VfOWw3RnVhcE45ZVRqVWY?oc=5",
+   "data": "2026-12-10T05:35:01.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "La Provence",
+     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOTWQ1anZnMVozUnF4enc4a1MxbmFtNWxuQmVwNkVOeUpOY1c5T0J1TFBWMWdIQlo2Tm85TWQ4S09vdjRtNkJkVzhURVpSRHNUelhqNkV0dGoyM2NzSFJTM1ZuTXNncWpFSXZ4Zi14Z01ZZFVpYzlubGZmQnpTOHhONGQ4MHNyNk5VTzhoTXZVREhkV0M1V2NKMjd3Uk5NU0hNNnlWYkxVZHc1RXBvTWIwRXF4aTJwYWJoMWdGVmdPVzFDUXdBWUFIelk1by1PbDVGTTRqU05uOEU2al9DYTJUdUJXem4wSXhVTUlqT1VfOWw3RnVhcE45ZVRqVWY?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "England",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Mapped: The millions of homes and businesses in England at risk of flooding as winter sets in",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVkZkTTR4NzJmWUlCZXlGOWYwM0cwdElJR0tSZDU5M1JJMDY2d1RJWFNucWtIV0VxUG85ekpaRWVIQUZRN2NOUVB2Y0VpU2xaemNWMGJpR1RFZG1yV0d4cktPdkJMVmtHZmVPNlMyaHBJYnhRLWl5N1NFWjVmRkF4QlRfOWRaa01ybUdj?oc=5",
+   "data": "2026-12-09T06:35:00.000Z",
+   "n": 11,
+   "fonti": [
+    {
+     "nome": "The Independent",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVkZkTTR4NzJmWUlCZXlGOWYwM0cwdElJR0tSZDU5M1JJMDY2d1RJWFNucWtIV0VxUG85ekpaRWVIQUZRN2NOUVB2Y0VpU2xaemNWMGJpR1RFZG1yV0d4cktPdkJMVmtHZmVPNlMyaHBJYnhRLWl5N1NFWjVmRkF4QlRfOWRaa01ybUdj?oc=5"
+    },
+    {
+     "nome": "AOL.co.uk",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQNjF5ajB6eXAtX2E0enNlUkxjNGxaM1ZWZUk5cU9hclpSb3RFMG1Sa1ozaDlGSmREcldoY1o5TEFVdGphOE9ZZzhxQ1lnLUVxSlJvX0JNWlpOWXJTVWkyR1FLWWtEcUh0M1JtLVU2WTdMcGdZVTZQbzR2N0pXblJZYzNISTEtWWJhb1duU0s3NA?oc=5"
+    },
+    {
+     "nome": "The Guardian",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPelhaSWRULTNBcjBYQUlJa0ZoazdmYUJDRnJxT0lqbkVQSnVGUnhtNGdlbXBsa0N2RGlxNGtjX1ludGltX1lqdUZaRmVlb1o2RlNkXzBoNkZrOVZQOUlZWmZrZnBqQ3pvZkRfMmFubjZhaERFZ09oSTA5WnhzZzBaX0JHYmp2Z3dpQkp2ZHpFUHJycGprQTJ6UlNkejdyRU9OQjFyMlFTbERDWkhWSUQzM1ZMZTdPTVRGcVBlUzU3aw?oc=5"
+    },
+    {
+     "nome": "Demokratis.co.id",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5aSDFnNlN6Ylc5WFdsOWtvY3BQQTRsbmlKU3lrX3VQeE85blE3eVVOWHZfTUN1bmMwa0o4WDZzTWNoVG5hTXUzX25hclF0ZFNxLU5nclFQMC1XYlZac05lLTdGNFlPMHN3djhqS3hJNWJlcHUyWWc?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Antibes",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Forêt urbaine d’Antibes : des maisons inondables rachetées pour laisser passer les crues",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9QeE5TTzg3NHpPRUR3SUdmazJ2S2VONDhfZmN0VFZYYXRUVExrNFlfZkNJOFhya2F2ektDNlpQQzJ2SDJnNkhOV29mb1RGYjB3Rzg3MmVSZ3VFMk1rWlJXODV4N3RPLVkyYmIzQQ?oc=5",
+   "data": "2026-12-09T05:47:53.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Bulletin des Communes",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9QeE5TTzg3NHpPRUR3SUdmazJ2S2VONDhfZmN0VFZYYXRUVExrNFlfZkNJOFhya2F2ektDNlpQQzJ2SDJnNkhOV29mb1RGYjB3Rzg3MmVSZ3VFMk1rWlJXODV4N3RPLVkyYmIzQQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Worcester",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Why thousands of homes built since 2008 now face a flood insurance problem",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSVpNMnlFdXZNNlRjWlotUXp2RDVldUpjdXNIb1F5RVpkaUtkTXBERTNGRXlqSktYNEktR1pxaHVCN241WFIyWEhjOHZHQ0RuLUhwbEgwN3Y5TEJzdGZURFUtdGdTZzZydExnbDFkdFp4aUJzUnlNazlySDI2bVNYYmR3THRjQzR1VzB4WnAwT2lUSVRtelpHUFVEdUpkdw?oc=5",
+   "data": "2026-12-09T05:00:00.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "The Worcester News",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSVpNMnlFdXZNNlRjWlotUXp2RDVldUpjdXNIb1F5RVpkaUtkTXBERTNGRXlqSktYNEktR1pxaHVCN241WFIyWEhjOHZHQ0RuLUhwbEgwN3Y5TEJzdGZURFUtdGdTZzZydExnbDFkdFp4aUJzUnlNazlySDI2bVNYYmR3THRjQzR1VzB4WnAwT2lUSVRtelpHUFVEdUpkdw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Wexford",
+   "paese": "Irlanda",
+   "c": "IE",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "‘People can’t get home insurance because of this’ — Wexford properties marked at risk of flooding due to increase in storms",
+   "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQdktvSUdMUkRKV1gyaG82bnRDQkNId3I4U2ZRTl9BeXBuZURRcF9xbUdaalROY2pkcjRMZ0RiTXY4b0xadlBERndESnhHbjJFaW4tU0NuN0ZUSXVPT2tpMk9fYmxqRHFYTWQ2RjdnenV3cWF5Q0h1ODgtUmtOc0hNN3JHemFmR0hkRWg2YW94N1Jvanc3ZjRWZV9mUEJVX095Qjg1YUJfWmhrT3psSF9RcEhhM0lxT3prT0lIRmVJaHo2VEFKcGp1TXk2Y3d4azducTBDVFhQYjdKQ3pIU05JZjE5V0Rsbms2cWtVdGM2aTR1bkJ6N0RZNXYxQzZvczN3NzluMzI5UF8?oc=5",
+   "data": "2026-12-09T04:40:00.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Irish Independent",
+     "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQdktvSUdMUkRKV1gyaG82bnRDQkNId3I4U2ZRTl9BeXBuZURRcF9xbUdaalROY2pkcjRMZ0RiTXY4b0xadlBERndESnhHbjJFaW4tU0NuN0ZUSXVPT2tpMk9fYmxqRHFYTWQ2RjdnenV3cWF5Q0h1ODgtUmtOc0hNN3JHemFmR0hkRWg2YW94N1Jvanc3ZjRWZV9mUEJVX095Qjg1YUJfWmhrT3psSF9RcEhhM0lxT3prT0lIRmVJaHo2VEFKcGp1TXk2Y3d4azducTBDVFhQYjdKQ3pIU05JZjE5V0Rsbms2cWtVdGM2aTR1bkJ6N0RZNXYxQzZvczN3NzluMzI5UF8?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Surrey",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "BBC Surrey. . Around 5% of all new homes built in the South East between January and October 2026 are in areas with enhanced flood risk, according to Ordnance Survey data. More here: https://bbc.in/4CJ4Sjz",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObjV0Sm10dGNZN1lJUUhER0lmanZ0U2RibkFBOFpkb0pvZWtfTW5fbnh3QkhNVUpNY1gwTTN3c1NkUno1eF9nQ0o2dkE5U29SbW0xUGZzaTVVRk5zd1lmcDRTWTU0TFNVWUN0WmxuNzE5ZmItTXl3UHlWSk9Gb1JsenZ5WGFkaDJQeVFsX0c3cl80VGRjY2lraHBGUGZ4WmxhbTZPbDRGaUV6b1FW?oc=5",
+   "data": "2026-12-08T19:15:06.000Z",
+   "n": 3,
+   "fonti": [
+    {
+     "nome": "Facebook",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObjV0Sm10dGNZN1lJUUhER0lmanZ0U2RibkFBOFpkb0pvZWtfTW5fbnh3QkhNVUpNY1gwTTN3c1NkUno1eF9nQ0o2dkE5U29SbW0xUGZzaTVVRk5zd1lmcDRTWTU0TFNVWUN0WmxuNzE5ZmItTXl3UHlWSk9Gb1JsenZ5WGFkaDJQeVFsX0c3cl80VGRjY2lraHBGUGZ4WmxhbTZPbDRGaUV6b1FW?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Lincolnshire",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Can flood-prone Hull and Lincolnshire keep building new homes?",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5CTXItTVJNNU1JZXZ5ekRtR1Y0TjNQc1ZtWUlmckRuWF9rRzlPSVI4ZWZCUDUtSXpqTmlJOUJmSHZ2YkN4eWVNWVBFMDE3R1NuczdFa09Gd0R3dGM?oc=5",
+   "data": "2026-12-08T05:59:21.000Z",
+   "n": 5,
+   "fonti": [
+    {
+     "nome": "BBC",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5CTXItTVJNNU1JZXZ5ekRtR1Y0TjNQc1ZtWUlmckRuWF9rRzlPSVI4ZWZCUDUtSXpqTmlJOUJmSHZ2YkN4eWVNWVBFMDE3R1NuczdFa09Gd0R3dGM?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Wales",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "'Constant dread' as 10,000 homes at risk of flooding in one part of Wales",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQQ3puN1p4bHRlV3V6TkwtUW04dFIwVHBXa1VNNVRvU2hiQjRlVXdCaU4wTlVMVkQ2c1FpM1FoeHNLNGx4TXhIVnItRFN1ZVZNeFdzLUx6SDJ0Q2NYZEdDbHJwcTJWVHRtYzFoSnltTXVCRVlfVTlpbnRZOXBNZGUzYlJ2YXdNb1JQMDNZRWZCc9IBlAFBVV95cUxOMFBrS0NCV0lzUnd3dnJ0bjNCQTlNV2pmT0RyTkkzaEl6eERMdi1QTGZ5bElsNjBWQVd6TXpoQk1nc1pVSkI3RDMxS1gyUUpmamJtcl9lc09Tb3pJRVlaQS0tdm5uWUpmeHBVZ0t5TEZNek9XM3M2R3ByQjZWTWZvZ05GbWtvd1R5ZVQ4bWVEV25xa0VE?oc=5",
+   "data": "2026-12-07T18:37:11.000Z",
+   "n": 3,
+   "fonti": [
+    {
+     "nome": "Wales Online",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQQ3puN1p4bHRlV3V6TkwtUW04dFIwVHBXa1VNNVRvU2hiQjRlVXdCaU4wTlVMVkQ2c1FpM1FoeHNLNGx4TXhIVnItRFN1ZVZNeFdzLUx6SDJ0Q2NYZEdDbHJwcTJWVHRtYzFoSnltTXVCRVlfVTlpbnRZOXBNZGUzYlJ2YXdNb1JQMDNZRWZCc9IBlAFBVV95cUxOMFBrS0NCV0lzUnd3dnJ0bjNCQTlNV2pmT0RyTkkzaEl6eERMdi1QTGZ5bElsNjBWQVd6TXpoQk1nc1pVSkI3RDMxS1gyUUpmamJtcl9lc09Tb3pJRVlaQS0tdm5uWUpmeHBVZ0t5TEZNek9XM3M2R3ByQjZWTWZvZ05GbWtvd1R5ZVQ4bWVEV25xa0VE?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Suffolk",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "More than 1,100 Suffolk homes built in flood-risk areas face insurance fears",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUi1sUG9yRXNJT1RLZFY0SDA1VjV0MEVPYUlSVXJRd1pkQThHVzQxTVgzQlJObTNaRW5aTTRvdEhvRVBwQlYySzRqZDJDSjdPUUh4RDhRWGZCYWFlS1g2NXRwUU5lVy1VaEhqOUdhaTJsM2syLWdKdnFoZzlPTU9VZU5mcGM5UkhNSFlpVnhwanA2ajFaTlR1VENyaks?oc=5",
+   "data": "2026-12-07T00:01:00.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "East Anglian Daily Times",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUi1sUG9yRXNJT1RLZFY0SDA1VjV0MEVPYUlSVXJRd1pkQThHVzQxTVgzQlJObTNaRW5aTTRvdEhvRVBwQlYySzRqZDJDSjdPUUh4RDhRWGZCYWFlS1g2NXRwUU5lVy1VaEhqOUdhaTJsM2syLWdKdnFoZzlPTU9VZU5mcGM5UkhNSFlpVnhwanA2ajFaTlR1VENyaks?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Açores",
+   "paese": "Portogallo",
+   "c": "PT",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Cheias nos Açores arrastam dezenas de carros, inundam casas e deixam quase 100 pessoas desalojadas",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQd1U5aVJSSUNYbjZlbXRmVHZDdHMwTGl6QkJsTzhuUHlNb25meHEwdVRBOG91Z2Q0czRjVkMwWnNKM0x1enVTVC1EWmdic3pPdjZ0MThERGtoUXhrNjc2S1U3THlwdzhLTjFvSDFvLTBxdnRzSFpCLU9wb1QtNFlETmxpSnhmbHhJOS1LMEo0R2NrYjFVa1hKaTBDbUJYeDIzMVpyamUxenFqd2NuckE2UFhmbHRkYVZXRTNqMDhfQ1JCQWp2SnR2cFFPZDFTNWpTVTZQV0lVUEtzVFRWZ3c?oc=5",
+   "data": "2026-12-06T15:00:00.000Z",
+   "n": 10,
+   "fonti": [
+    {
+     "nome": "SAPO",
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQd1U5aVJSSUNYbjZlbXRmVHZDdHMwTGl6QkJsTzhuUHlNb25meHEwdVRBOG91Z2Q0czRjVkMwWnNKM0x1enVTVC1EWmdic3pPdjZ0MThERGtoUXhrNjc2S1U3THlwdzhLTjFvSDFvLTBxdnRzSFpCLU9wb1QtNFlETmxpSnhmbHhJOS1LMEo0R2NrYjFVa1hKaTBDbUJYeDIzMVpyamUxenFqd2NuckE2UFhmbHRkYVZXRTNqMDhfQ1JCQWp2SnR2cFFPZDFTNWpTVTZQV0lVUEtzVFRWZ3c?oc=5"
+    },
+    {
+     "nome": "Notícias ao Minuto",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWmsxQzVnSXJsXzJpVkZrN3JDWXhPTG9qQ2FnVzJ6bGNaSWRLQkZISFZaQ3FjNVIwc3RPWFhTWFpyblhSR0xRVDV4V001LTJ0b2oxMHJyNkh4U3JlaEQxaExPc2ZVZkUwbE55OEllTHdmMFVIaEUxdG5uRUhHQlFSRkt4LXFJT2NjTnJ1RXNuVkllNWpVbGdCWFR4a0UwT0dmXzlJbDBkVGxyTWRIWWtHMzQyUjVhNEE?oc=5"
+    },
+    {
+     "nome": "RTP",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNS3lJZXZPLUtDWmZRV1lQdXV5eWxqcUJEajIzT3ljbWVieWY5OXpkbTVScnB5MXdiUHRXN1hHeTZEUldmcmFXLWpYbHJXd3I1Z2lGWnVvZWl0bEdWRVNVR2JEdTl2dVJYRjhuVVN5R3ZvREI3N3dHLWlDTFZKMWR6UVZCTGxkZURVN0FkUDN5eXJqNHpYRldqb1JKcF9lWC1wZUJfQTZCaFJFUnNGWldvUw?oc=5"
+    },
+    {
+     "nome": "Observador",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOU0VkRzFiQ04zWHdzWG8zVzQtZDQ5Zm0wNzI3elN6VHJndHFSWm1WWkFRbWVEQ1JaZVFUMDlFdGozQjEtN2hkSzJfcXRIQTdrZlZaRXp1cWNab2FZNzJ5bjBzYVlIa1JBMmJFUjVPXzEyRHhVWDJkSlN6SnBUV2owU04xeWJXUlRpMGE5bUdTblpMLXFGWEpWTDUycFkwUGRPd240RUtR?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Angers",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Achat appartement Angers : crue de la Maine, parkings en sous-sol, secteur sauvegardé et travaux votés, les pièces à exiger avant la promesse",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOdFFBdC1VSGlUVEVyZC1Bdjk5a3dIQy1MM1JfNDItZXBwSjU2RFZnOVJLWE9tUXRMQVREMFNFaXdRdHpPYTdyMXh6WURFS1cxU3JULWZvX0gtdlZMQk94dnI3OW9XeElDYmRNdDdyNnpPY0l0c3g0akdEMEJQUmxURFVBNXRpZm9faGxyRnJCOG8ySUU2dGUxYlNILWVBSVB3ZEpSazZzcjdvRm9fVUVXdGQzWGFUTk45NGxYM1ZVeWJla0FVcFRvUDRxaw?oc=5",
+   "data": "2026-12-06T14:50:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Reda KOHEN",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOdFFBdC1VSGlUVEVyZC1Bdjk5a3dIQy1MM1JfNDItZXBwSjU2RFZnOVJLWE9tUXRMQVREMFNFaXdRdHpPYTdyMXh6WURFS1cxU3JULWZvX0gtdlZMQk94dnI3OW9XeElDYmRNdDdyNnpPY0l0c3g0akdEMEJQUmxURFVBNXRpZm9faGxyRnJCOG8ySUU2dGUxYlNILWVBSVB3ZEpSazZzcjdvRm9fVUVXdGQzWGFUTk45NGxYM1ZVeWJla0FVcFRvUDRxaw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Somerset",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "Inside Somerset's 'flood zone homes' battle with a ripple effect felt nationally",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNGQ1X29jV0Q3MTVweENzRzZzTER4dDRFUzVaZHlNSHlDTm1HQ1B6alhYaE5iOXhtSEFwTFh5THc2QkFsbmR4elhidFotN042aUR0MEJKeGJVU2c4c1Q4T2IxSmg0T1l6UlBGWUl2VjlQSWhKZ3RXcEJxTjBBTnV0andmcnJVejJwaDgtMW0tMnJnem9lOXFj0gGcAUFVX3lxTE1kdXhvX0p2S2JibDhkYmpPNnJHbkpJcHVhXzdkRDM3cTBaS1FRdDVDOVBBV3hlYjhsN2xwSlQ3cVdKZ1hESE5sOGFXWEk1ZlNFR1p0S3J0ZG5jcXBZcFI1dzZpX2NmWWhjMWtnRS1EMzkzTXBKanFTR0luSFR2Z2tZMWJKMDdsVnlOM3RvQjR5SFhKcnp2TnIxUmQ3YQ?oc=5",
+   "data": "2026-12-06T05:48:00.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Somerset Live",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNGQ1X29jV0Q3MTVweENzRzZzTER4dDRFUzVaZHlNSHlDTm1HQ1B6alhYaE5iOXhtSEFwTFh5THc2QkFsbmR4elhidFotN042aUR0MEJKeGJVU2c4c1Q4T2IxSmg0T1l6UlBGWUl2VjlQSWhKZ3RXcEJxTjBBTnV0andmcnJVejJwaDgtMW0tMnJnem9lOXFj0gGcAUFVX3lxTE1kdXhvX0p2S2JibDhkYmpPNnJHbkpJcHVhXzdkRDM3cTBaS1FRdDVDOVBBV3hlYjhsN2xwSlQ3cVdKZ1hESE5sOGFXWEk1ZlNFR1p0S3J0ZG5jcXBZcFI1dzZpX2NmWWhjMWtnRS1EMzkzTXBKanFTR0luSFR2Z2tZMWJKMDdsVnlOM3RvQjR5SFhKcnp2TnIxUmQ3YQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "São Miguel",
+   "paese": "Portogallo",
+   "c": "PT",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "EDIFICI",
+   "titolo": "São Miguel: Casas inundadas e carros destruídos como consequência do mau tempo",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNU053N1c1YmtPMWJiX3ZCTlhvNWZ0TTVTek94eHYxbzg0RUY5X0planNPQkNYSzlnN01pT1cxdFhsN3ZpV0k4ZUo2OXZEaTUwbmZSNF90ZzNzNkNIRURrLXRENjZEeVdFYUNqZkUzLW1zb29tTS1WTlJZb3pPeUlFa0dBb3I4TkxuejZlWWMyVzRzWjFzRWsxUENiS0lFX09VSHFraE44R2V6T0lqNDJKSUVqLXBjX2NvREE?oc=5",
+   "data": "2026-12-05T15:06:00.000Z",
+   "n": 7,
+   "fonti": [
+    {
+     "nome": "Now Canal",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNU053N1c1YmtPMWJiX3ZCTlhvNWZ0TTVTek94eHYxbzg0RUY5X0planNPQkNYSzlnN01pT1cxdFhsN3ZpV0k4ZUo2OXZEaTUwbmZSNF90ZzNzNkNIRURrLXRENjZEeVdFYUNqZkUzLW1zb29tTS1WTlJZb3pPeUlFa0dBb3I4TkxuejZlWWMyVzRzWjFzRWsxUENiS0lFX09VSHFraE44R2V6T0lqNDJKSUVqLXBjX2NvREE?oc=5"
+    },
+    {
+     "nome": "Público",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNYTJia28xbUFRRlRDMHdBV1BDZno1YmlaQmZha2ktWHBUZDJ1Z3VSVVhlM3QwT0dPNFQxb0Fsb2xxV2lwNUU1VFRieFk2eW9BUUhnZDJtWTVHRWxzZG9nbk50TzdiUjBNdFR3WldNNmhYMGpWU1J3MDFCZkxwWkVwaTNlcWlTbnd1WUthdkdUOVYwcVZJbE1kY09vWnpyckpSbUkzUkJuQTgtQXY4VkE?oc=5"
+    },
+    {
+     "nome": "Expresso",
+     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQTGFUTW1Idk51RFlCZDUyVWo3TmlhMmhqdHFMVnlwZ2RGQS1uRE82bHBaNl9CM19Kbk96Uk1nUGZsUjRndU5BWmFXdE1VSWExcmNMcHJWd0JRVTdZc2VjaUlBX2l3cS11Z1ZnU0VXTFV6TFJCdHE1OEg1Ujhld2VoNW54MC1kd0hDQjd5S19aVWFCLTk2LUYtcEJDX1ZLUDhoMEpSR3FUaEJCOWROVXlzU1paRi1pQ2FUWlYtZE5GS045X0loZWNUMHV6OElaTnF3RUFtb2NMTE8yWGphY3h0Zw?oc=5"
+    },
+    {
+     "nome": "O Jogo",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOcm1aWDdEWmQzaDJuTFl0d2dXdEFFc2NQenRUV0pWREhtX2NDYmY4aG9faGg1X01DLU9LVjlPSEUzZVpZNkdiWG5jX01rRTYxbnIxYXpRbTVSWlFnZDlKMGVKTFRJTmpBc2VadWFveFdQRzEwRWZRY1oyaUd6UzMwQUtmYUo3VERwTDJRMGNCTkZ4aVlSMlNwNTBNQVpfLWJjSzc1bkNOTmRjaTIxWW9BeEJFOWphcl9pTFVtS0ZNbE5oSHM?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Cornwall",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Motorists warned to stay out of floodwater in Devon and Cornwall",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBLd2RQWTQzQ3l3STQwNm9xWGd5Sl9WbVUxVmVESzdZVUZJaXViTWUtMXRqVExJX1d0bmV6TVlsLWpnWUJVVFRQSzNZN21GMFVtU01mdl9Jdjg?oc=5",
+   "data": "2026-12-10T10:11:11.000Z",
+   "n": 5,
+   "fonti": [
+    {
+     "nome": "BBC",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBLd2RQWTQzQ3l3STQwNm9xWGd5Sl9WbVUxVmVESzdZVUZJaXViTWUtMXRqVExJX1d0bmV6TVlsLWpnWUJVVFRQSzNZN21GMFVtU01mdl9Jdjg?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Loire",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Prévention des inondations : un exercice grandeur nature organisé dans la Loire",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOVBweDZrLUFjeXpOTXRieDNQT0o2VzdfVWNkc0c0WEhmeUZYZGs4cjZaVE54SWM2T0trWHZrb01tQVIxZ1ktRFZpRkVKa0x4Mm44Y0RmbHJPdUhCWFIydDZEQmdvckEzX0ZZWnNWTm8yYnREZXVwLWRLeWNWUE9DcWxmVVRBdVFYRTFKZ3hIZHFZcmFaX1YzVVZqSUtIajhQS2tZZlMyb2Y5Z195M0N4SW5qbndvc2ZN?oc=5",
+   "data": "2026-12-10T08:14:00.000Z",
+   "n": 8,
+   "fonti": [
+    {
+     "nome": "Radio SCOOP",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOVBweDZrLUFjeXpOTXRieDNQT0o2VzdfVWNkc0c0WEhmeUZYZGs4cjZaVE54SWM2T0trWHZrb01tQVIxZ1ktRFZpRkVKa0x4Mm44Y0RmbHJPdUhCWFIydDZEQmdvckEzX0ZZWnNWTm8yYnREZXVwLWRLeWNWUE9DcWxmVVRBdVFYRTFKZ3hIZHFZcmFaX1YzVVZqSUtIajhQS2tZZlMyb2Y5Z195M0N4SW5qbndvc2ZN?oc=5"
+    },
+    {
+     "nome": "L’Éveil de la Haute-Loire",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOVzh4cGtmNnFVazRmWVp2WGlOMnM1elpfRG8wNEFRS1A3dS12VEZQRFVFVGRXSHVzSDZRQ2drVHFpZ21NTllDN2M5ZWpqbzlBcm0yeVNlT09pUjc0Q01MNHE0eDdoamt1UWxjaXY5ZEJpQXRZNkY3NElKWEs2anpzTm10d0t1Nm5yLUF1QnRobEVWbU5vNVp1QzlENDhxTnRmREx4WmJvM0M5cnBaZUxWbkdSWHBVWjE5Q3lXZ3Q0XzdGRlNNb2c?oc=5"
+    },
+    {
+     "nome": "TL7, Télévision loire 7",
+     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPT2FUcDdZZW1uQmlIdlJrdjVaOHRQVHhUdXZZdGJQM01Ga3V6Q0p3QlhIZ1dvNm56cFFfZXFZamdsNVFvMDU4NU1RT3M5SW44a19ySDVvaGRkdlMzUFFfdVBaWGM1Ri1pNzBzeXZnbnpTT0pzXzFUdFN6REJjU2FHX201OVRkYlZhUUFXbEtRTjRMOGFPOW5hTFE2VVc3M192UjVZOWs1cmxiclNJTUQyeVQ3NjlqajhIbld1Vk1EXzZHR0Vrck90eUdmOTFSbTcwM2kxTHVmODBCMjFNY0xuNjhXQm1uRUE?oc=5"
+    },
+    {
+     "nome": "Reda KOHEN",
+     "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOcDlUdzE0ZzVuREtHQzBGNWpDZ3VEUjIxT0VmRm5iZW5zUl9kYnk2Xzd5ZkZjVTVielctZ3RLTERSVmZPbmpPSWlaNFJlSy12cEZoVG5ONEJFd3ZNNkNvOURNbW8yQjVpWEtGcnlUYXRmRm1Oelc1TUhyejJ4cTAySXhKM2RMUWlrZUZjQ0NVWlNTekxWSEtSR0pVLXlMdVk2QVdwaHJ4a3JqcldpakQzb2dTcGVCOTl0dElhYUxMNm9SWG8wS3VPVDdRSmpXMXROUGZOaVVjN01URDdCUExQTUtuemFYQXFpQ2c?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Athlone",
+   "paese": "Irlanda",
+   "c": "IE",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Benefits of near-completed Athlone Flood Relied Scheme highlighted in Dáil",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWC0tZkVYaGVSRG54aHdZN2VGbmFSbndnM25xSHM2VzRxUkU4eTlrNE5oT3huc05malhuNkoyM3RWRjg4eERpaVhVQzNadzIzTUtrRlZ2cTR3Ym04RWhVMHpqRjJlSTQyMmZVQ1hvRXlaV29FVE9RS0pFR3ZXSWdIUHJmZHhTSXlsTUpCWHNKeXJNOGw4T1hUNWpHbFVlTUdhNEYzdXc4dl9MVHEtc3pZTlZoOA?oc=5",
+   "data": "2026-12-10T08:03:45.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Shannonside",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWC0tZkVYaGVSRG54aHdZN2VGbmFSbndnM25xSHM2VzRxUkU4eTlrNE5oT3huc05malhuNkoyM3RWRjg4eERpaVhVQzNadzIzTUtrRlZ2cTR3Ym04RWhVMHpqRjJlSTQyMmZVQ1hvRXlaV29FVE9RS0pFR3ZXSWdIUHJmZHhTSXlsTUpCWHNKeXJNOGw4T1hUNWpHbFVlTUdhNEYzdXc4dl9MVHEtc3pZTlZoOA?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Clare",
+   "paese": "Irlanda",
+   "c": "IE",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "From 24 to 108 cows on a flood-prone Clare dairy farm",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSVc2aTI2VDJWdUVqY1pEV2V4cWg2NmtDbWpIM0VMQzFqSnBPdC1KUl8yS2E4YVR2R0J0LWdtOHRhTjkxLXZJRWxqMkJmSFFPc2dGVVVoVVdjZWtiU0JYR0FBa3V2cTN2RldrSk9hY2pJYm0wcnhrSGFIZHNZS0ZUYTJYOFlLZ3F5WHZqT1F2VnBabWN3cEI5TVlRbFRLMjM4dzRJeURxNUwwVEgtYWRndDB2TU8?oc=5",
+   "data": "2026-12-10T05:41:24.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Irish Farmers Journal",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSVc2aTI2VDJWdUVqY1pEV2V4cWg2NmtDbWpIM0VMQzFqSnBPdC1KUl8yS2E4YVR2R0J0LWdtOHRhTjkxLXZJRWxqMkJmSFFPc2dGVVVoVVdjZWtiU0JYR0FBa3V2cTN2RldrSk9hY2pJYm0wcnhrSGFIZHNZS0ZUYTJYOFlLZ3F5WHZqT1F2VnBabWN3cEI5TVlRbFRLMjM4dzRJeURxNUwwVEgtYWRndDB2TU8?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Wexford",
+   "paese": "Irlanda",
+   "c": "IE",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "New flood defences tested in Wexford as long-awaited Enniscorthy relief scheme remains years away",
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPVWJCYk1xSkdCWFQyTGVITHZBMktaMXB2OVRWQl9oRDB2d2ZxV2FfTkpBOWFiZjF0TWZvZDQzWFBuZ1F5T1p2Y2w3bUM1YlI4TXlvX25ZOGxFZW5yUWJwaXdfNTUxUjg5R3Z0VkNibU41TzhZYVNRYXM1WjBqSTZpVkNBUnB6ZXBsN1NXakZLRWUxY3ZwSmFDSmxYSmFMS3dVZ3lGY2Z0UVZldzNXdUduYUc2RWF6aC1hWW0wU2c4dTdBUWdVU0RZd0JPOHViZUdjeXVCd0hpVElNTDhsY2ZQb3Q3a2NWaE5lZW84cQ?oc=5",
+   "data": "2026-12-10T05:30:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Irish Independent",
+     "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPVWJCYk1xSkdCWFQyTGVITHZBMktaMXB2OVRWQl9oRDB2d2ZxV2FfTkpBOWFiZjF0TWZvZDQzWFBuZ1F5T1p2Y2w3bUM1YlI4TXlvX25ZOGxFZW5yUWJwaXdfNTUxUjg5R3Z0VkNibU41TzhZYVNRYXM1WjBqSTZpVkNBUnB6ZXBsN1NXakZLRWUxY3ZwSmFDSmxYSmFMS3dVZ3lGY2Z0UVZldzNXdUduYUc2RWF6aC1hWW0wU2c4dTdBUWdVU0RZd0JPOHViZUdjeXVCd0hpVElNTDhsY2ZQb3Q3a2NWaE5lZW84cQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Hannover",
+   "paese": "Germania",
+   "c": "DE",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Hochwasser in Hannover: Die aktuellen Pegel der Leine am 10.12.2026",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNelNJdkk3UVlzMmpyWnB4eXFmU0Q4T1FmMHVOWEFGLTVrX2tlM2NLcWVlc1ZEUEI2VlVPck1jVkQ5Y1cxNjB1T2wxZGUwa0Vwa3laXzdXcVdHVHJJNUUyMHdIVUpJdkMwWl9CSE9fakRWU2J5RktPTklrZUFyNDJTdVNHX2lrdWxBbzZIUkI4dHRtMkJjZHdhMG9ncC1LZ1NJdjBIUFVlQXdveU84WmtGRnNqQm9PTU5hVjhieGtsdmE3TGPSAd8BQVVfeXFMTmQzbk45Rk9TLUFIUy04ekdpQUcwd1N1RG1nRTJ0R0EzT1FCTVAxRjZCNEZCb2JYMFNrbjlaX1p3TTVqQXhtZGd1UGYzUTJQZXRtT2ZkWUZSTU0xUzd0WGF6Rks1SUE2OGNTTGtCOTYxbXlWWkNCWGx2aFJSVGtvXzZFY1lZb1Rpc0dZTEh4YWR3em9QRUdiQUVQbVVlTDdzY2dXMDhDMTUyUjdYUjdpU3NBSUJfN2JRaTRUUVU3ak9MZUFVeHlsOGR5SURKS1RRWnRJTndNNGNNOE9SMXdjNA?oc=5",
+   "data": "2026-12-10T03:28:05.000Z",
+   "n": 6,
+   "fonti": [
+    {
+     "nome": "HAZ",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNelNJdkk3UVlzMmpyWnB4eXFmU0Q4T1FmMHVOWEFGLTVrX2tlM2NLcWVlc1ZEUEI2VlVPck1jVkQ5Y1cxNjB1T2wxZGUwa0Vwa3laXzdXcVdHVHJJNUUyMHdIVUpJdkMwWl9CSE9fakRWU2J5RktPTklrZUFyNDJTdVNHX2lrdWxBbzZIUkI4dHRtMkJjZHdhMG9ncC1LZ1NJdjBIUFVlQXdveU84WmtGRnNqQm9PTU5hVjhieGtsdmE3TGPSAd8BQVVfeXFMTmQzbk45Rk9TLUFIUy04ekdpQUcwd1N1RG1nRTJ0R0EzT1FCTVAxRjZCNEZCb2JYMFNrbjlaX1p3TTVqQXhtZGd1UGYzUTJQZXRtT2ZkWUZSTU0xUzd0WGF6Rks1SUE2OGNTTGtCOTYxbXlWWkNCWGx2aFJSVGtvXzZFY1lZb1Rpc0dZTEh4YWR3em9QRUdiQUVQbVVlTDdzY2dXMDhDMTUyUjdYUjdpU3NBSUJfN2JRaTRUUVU3ak9MZUFVeHlsOGR5SURKS1RRWnRJTndNNGNNOE9SMXdjNA?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Charente",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Maison à vendre à Cognac ou Jarnac : plan d'inondation de la Charente approuvé le 24 décembre 2025, crue de février 2026, ce que le vendeur doit déclarer et les recours de l'acheteur",
+   "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPN0FWWnhRazhmOGppa0N1QWhHSXh1SE1DN1hWaTlEdklWYU54OVZGR25MaFpPTVBjaWxtaGhpSmw2eGlPNlF6MkFVODI3TloxX1JLaEhXNXZMbXFrajhETWtTQ2RzVXBPNWVfYU0wWmw3Nng4Wk9fR1JRaDF4dEpDWUdTdGtkTHpKTUpMbGFIams5eEsyRXdqeUd3S1RGeVljVzR1WWVsaVZmYndNTDh3eUVZTDR5Snh5Rng3LUNPQmd5UVAtVUhPbVRDSjY2MVN4Wko0bVN6blVKeTBmNjQtbllVVmMtVnhlMEN3QnpHdnQ?oc=5",
+   "data": "2026-12-10T03:27:00.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Reda KOHEN",
+     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPN0FWWnhRazhmOGppa0N1QWhHSXh1SE1DN1hWaTlEdklWYU54OVZGR25MaFpPTVBjaWxtaGhpSmw2eGlPNlF6MkFVODI3TloxX1JLaEhXNXZMbXFrajhETWtTQ2RzVXBPNWVfYU0wWmw3Nng4Wk9fR1JRaDF4dEpDWUdTdGtkTHpKTUpMbGFIams5eEsyRXdqeUd3S1RGeVljVzR1WWVsaVZmYndNTDh3eUVZTDR5Snh5Rng3LUNPQmd5UVAtVUhPbVRDSjY2MVN4Wko0bVN6blVKeTBmNjQtbllVVmMtVnhlMEN3QnpHdnQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Elbe",
+   "paese": "Germania",
+   "c": "DE",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Droht ein Hochwasser? Der Wasserstand der Elbe bei Wittenberge am 10.12.2026",
+   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOOF9GMnZjVnFwd0VZclJwTFN0YTNwWXhMY2FJbk1VbkxEOUo1UkFWOV9SZXRSSm5jWUcxYURXakpCM3BrQUE4ZFVYV193ZGRqd2NLYTBqdGpOSVlOMWxOd1ZDYWlaU1kxNjd5VWtuMGtlSU5pU09UdHVWQWV5N0xjaFpaWnJhZlZjSTBEcThBWnJrdXdmNDJLSm1ua0xqOHVJaVdjeTYwU2FxNXdoSmZYV3JkYmxSSGNCa3I0NmNHYVdMcWczaG1LU2U4N3ZUUG15WVlPcmZnRmpGV3JzZlVudTJ3eHg0VzlweVBObXRWWkRIN09Y0gGQAkFVX3lxTE11VVNCNHNwX3pvRW42Q1JoYklkdGR0aGtjQnFrd2hHVjVCcWVwb2MxWmNPM3VRSFBuUEI5WGlYR000c2R2Nk5qMnBaMG1PMWJIRGlvVTFZdFM5TW1QdlpZNWd3bHNteHBNSmMzSTFLd0FOU0hTenNaaFo4NkRZSXk2U1NaMnQ2MWNudTVjeXY5cVZNaTB6QXZfM2ZYMDlXcFZOUXZJZDNNU0I3Um5FblhHYm05WE5VZXVEZDR0Y2NCVHZiaVhqbjdqSUZxV2VZOGtqZzMwUHBmWEV2dGMtX3FhS1RxZk1aZEVyZ2tvUlgyaFk5bUd2eUJzbXM2eVRwZHlVVXlMMGxpbHhOR3FFcEkx?oc=5",
+   "data": "2026-12-10T03:17:21.000Z",
+   "n": 6,
+   "fonti": [
+    {
+     "nome": "Märkische Allgemeine Zeitung",
+     "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOOF9GMnZjVnFwd0VZclJwTFN0YTNwWXhMY2FJbk1VbkxEOUo1UkFWOV9SZXRSSm5jWUcxYURXakpCM3BrQUE4ZFVYV193ZGRqd2NLYTBqdGpOSVlOMWxOd1ZDYWlaU1kxNjd5VWtuMGtlSU5pU09UdHVWQWV5N0xjaFpaWnJhZlZjSTBEcThBWnJrdXdmNDJLSm1ua0xqOHVJaVdjeTYwU2FxNXdoSmZYV3JkYmxSSGNCa3I0NmNHYVdMcWczaG1LU2U4N3ZUUG15WVlPcmZnRmpGV3JzZlVudTJ3eHg0VzlweVBObXRWWkRIN09Y0gGQAkFVX3lxTE11VVNCNHNwX3pvRW42Q1JoYklkdGR0aGtjQnFrd2hHVjVCcWVwb2MxWmNPM3VRSFBuUEI5WGlYR000c2R2Nk5qMnBaMG1PMWJIRGlvVTFZdFM5TW1QdlpZNWd3bHNteHBNSmMzSTFLd0FOU0hTenNaaFo4NkRZSXk2U1NaMnQ2MWNudTVjeXY5cVZNaTB6QXZfM2ZYMDlXcFZOUXZJZDNNU0I3Um5FblhHYm05WE5VZXVEZDR0Y2NCVHZiaVhqbjdqSUZxV2VZOGtqZzMwUHBmWEV2dGMtX3FhS1RxZk1aZEVyZ2tvUlgyaFk5bUd2eUJzbXM2eVRwZHlVVXlMMGxpbHhOR3FFcEkx?oc=5"
+    },
+    {
+     "nome": "Mitteldeutsche Zeitung",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRjdtazBmajJ1VVdCTUZERDNybXBsSnBuUnVPdENFLTBMb01JRmsxblB0TE5kRGVmVVQwWDFWcm9RVVNqWlR6eVN5bkNVQVdMWDQxZklGZlZBN3BRcmR3N3EyVGVtZURndlExR0xCNngxZHJQckVrVjkzbjVlYkxMeF9mZHExM21DOVJwcDhZUktpaTZsNGt1LThWTGl5dUtSNFdCZjBrQ29rUFk?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Rostock",
+   "paese": "Germania",
+   "c": "DE",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Ostsee-Hochwasser? Aktuelle Pegelstände in Rostock, Wismar, Rügen, Greifswald am 10.12.2026",
+   "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQM2duMTlCSzFma1Q2M25qZjlybUxsclBVRUJPOEJGb1M4eUpHV2JkTGtYOEhsalNMc25KdjFUNG84bGRmbmpLb2pUQXVSRHQtN3ZTNlMtaDB3YndXRE9jZ09FU0pZUkVNWVZ1RVZ0T21jMlF3Vk5jbDFGRm11V0Nyd1lXVzJ3bzZ1TlhjUU5aTm5JYnpseVRJSHExZnlmWEE5NXAwX2hETEhBenh6RGNBY0JabnQwd3hTQ0p3SGtKWmdkSmhzeEo3dkhZdXc4dS1DSDFuRVBDSXhKS3U4YXVKdkdncWhYT1FldmdORm9VQVHSAYwCQVVfeXFMTmJZQ0RyZmVKeWRyVDV0dmFNcXcwT1RyV291UU5VV1ZUUXhRcER3Zlk1UElUVUNEYTVZUl9JR1pyQzNnTDlvNXFIOW16STlvcDQ3OExPLVBqbElQbWQ3TVM0cTJYeFJOcTA3OWZjcVEtT0hENy02SmZRMzhHODhhZ1NaWmIwc2sya0hZVEpGT0tlWDlsSm5hczktNXBGRDljWU9Tak45a3phakMzUFdZZzZaWVBER0d3cFdqOG91S1VCSzBMem9BSnhfNHREVTVUX1QzOHd0NHEzbGdXOUs3YXVONVE5ckppMkFHZERNS1pnX29XUWhYQkdjU2ItR1ZoMHZwLVhub2FVaUhIUw?oc=5",
+   "data": "2026-12-10T03:17:07.000Z",
+   "n": 3,
+   "fonti": [
+    {
+     "nome": "Ostsee Zeitung",
+     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQM2duMTlCSzFma1Q2M25qZjlybUxsclBVRUJPOEJGb1M4eUpHV2JkTGtYOEhsalNMc25KdjFUNG84bGRmbmpLb2pUQXVSRHQtN3ZTNlMtaDB3YndXRE9jZ09FU0pZUkVNWVZ1RVZ0T21jMlF3Vk5jbDFGRm11V0Nyd1lXVzJ3bzZ1TlhjUU5aTm5JYnpseVRJSHExZnlmWEE5NXAwX2hETEhBenh6RGNBY0JabnQwd3hTQ0p3SGtKWmdkSmhzeEo3dkhZdXc4dS1DSDFuRVBDSXhKS3U4YXVKdkdncWhYT1FldmdORm9VQVHSAYwCQVVfeXFMTmJZQ0RyZmVKeWRyVDV0dmFNcXcwT1RyV291UU5VV1ZUUXhRcER3Zlk1UElUVUNEYTVZUl9JR1pyQzNnTDlvNXFIOW16STlvcDQ3OExPLVBqbElQbWQ3TVM0cTJYeFJOcTA3OWZjcVEtT0hENy02SmZRMzhHODhhZ1NaWmIwc2sya0hZVEpGT0tlWDlsSm5hczktNXBGRDljWU9Tak45a3phakMzUFdZZzZaWVBER0d3cFdqOG91S1VCSzBMem9BSnhfNHREVTVUX1QzOHd0NHEzbGdXOUs3YXVONVE5ckppMkFHZERNS1pnX29XUWhYQkdjU2ItR1ZoMHZwLVhub2FVaUhIUw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Dresden",
+   "paese": "Germania",
+   "c": "DE",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Dresden: Hochwasser oder Niedrigwasser? Der Elbe-Pegel am 09.12.2026",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNX3l4UWp5WHBwanVudEJteHFSNWpEdDBKaWt6MkhveDhJUWZfcGkzRUZBY3RHV01wNVJRa0NndHBMMURzRC1ISkZBZS1oQ2lndWg4T1hzNnEybXFHLV9xWllPYWw5cHV3ZEhmS0dFdjQ4Q1N2QzZtY3d0Wng4OFh0UnE3ZDRoY201b2hwVGd5MHRRaTBhUjFvQm5TZmJyWnJJaDh4V1VBQUdXN2JPYjN2SVBGbW5mZ3dPN1RnbUt3TUR6d0nSAd8BQVVfeXFMT2syMEJ4TzJTTHVtZTZ4WW5OQk1jT0djcEJxMElEa09QNTBnQUl0aFF0d1B6TGZ0SDdVajZneFc4dWgzTnJfMTdRc2hNemtQdVNDOWdBWWF3NEE2OFZGQ2tuR1ZIejRWbkNiOEliYTY1Y29yOEpNTldvdVhmSmJVUzdoMDlsUW9UZ3V6VVRHLXFoZ3hVbzhmM1ZGbG5La2lDUTJoUWRwMDNnMzk2dkVxVXNIVm5MbXFyM0pteGVGUTZlNWVqNTFlRndET3ZCTkZUREQwOWNzUHZnOHRZemlPRQ?oc=5",
+   "data": "2026-12-10T00:52:29.000Z",
+   "n": 5,
+   "fonti": [
+    {
+     "nome": "DNN - Dresdner Neueste Nachrichten",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNX3l4UWp5WHBwanVudEJteHFSNWpEdDBKaWt6MkhveDhJUWZfcGkzRUZBY3RHV01wNVJRa0NndHBMMURzRC1ISkZBZS1oQ2lndWg4T1hzNnEybXFHLV9xWllPYWw5cHV3ZEhmS0dFdjQ4Q1N2QzZtY3d0Wng4OFh0UnE3ZDRoY201b2hwVGd5MHRRaTBhUjFvQm5TZmJyWnJJaDh4V1VBQUdXN2JPYjN2SVBGbW5mZ3dPN1RnbUt3TUR6d0nSAd8BQVVfeXFMT2syMEJ4TzJTTHVtZTZ4WW5OQk1jT0djcEJxMElEa09QNTBnQUl0aFF0d1B6TGZ0SDdVajZneFc4dWgzTnJfMTdRc2hNemtQdVNDOWdBWWF3NEE2OFZGQ2tuR1ZIejRWbkNiOEliYTY1Y29yOEpNTldvdVhmSmJVUzdoMDlsUW9UZ3V6VVRHLXFoZ3hVbzhmM1ZGbG5La2lDUTJoUWRwMDNnMzk2dkVxVXNIVm5MbXFyM0pteGVGUTZlNWVqNTFlRndET3ZCTkZUREQwOWNzUHZnOHRZemlPRQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Andalucía",
+   "paese": "Spagna",
+   "c": "ES",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "La CEP denuncia graves daños por las últimas inundaciones en la Comisaría de Policía de Fuengirola",
+   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOczVoaG5nUUtvNlVyVVJlcjc3NXdtOTdDX05Cd0xjT09LUng2ZHl6a29qMHhDNlJwT2VxUjg5bmVzZ1RMVnhNZTJySUxqRjJuSHNvV1V6ZC1MaDJYUVJuUl9CUWJJOENwS2gxY0Z2RFhTVzdqaGZIOGpQdl9Bc0NQM1NkYmVnVnFQNXh6NXlmazhYRHFvcXE3WjRoTzBQd0JXMjBFV2otVnM2ZlVpbzFxRzQzaTF2UldJeHQyZE43TzNsdTJQZC1jVU1lc0JCMEFmdkdQcWFOTms1S25oVUItSTRkcHZZb0VaekhtTE91UDdad9IB9wFBVV95cUxPaFhvQ1p6WmEyemFjSTRNWnRvSllxS0FOMXU3NUZJRjNia0Q5SUhfeW5uVHBEWmItOW9jeWl4d3dUUWlKcGpiUFdaSEhYMXQ0LUxRdnViSkduenZIcjEzZjNOY2UyT19HME9UUlFkbDAtZGhHZ3BrRzE1Mmd3VWpCYm4temZELVZVWm5pNGtEc1JlQXdtTnQ3X0QxdU1iQ05YUTVBd1VkT2p2MGFKUkRqSGRYLVNjM0VZakJHNGNEbVFYRHpzbmZ3Ykk4UmU4OXBmNWZKYWNWYlA5c1JKTndxRFM1YnVWdFpBNUdyX2YxWnB6NmNjMlVv?oc=5",
+   "data": "2026-12-09T18:25:25.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Andalucía Información",
+     "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOczVoaG5nUUtvNlVyVVJlcjc3NXdtOTdDX05Cd0xjT09LUng2ZHl6a29qMHhDNlJwT2VxUjg5bmVzZ1RMVnhNZTJySUxqRjJuSHNvV1V6ZC1MaDJYUVJuUl9CUWJJOENwS2gxY0Z2RFhTVzdqaGZIOGpQdl9Bc0NQM1NkYmVnVnFQNXh6NXlmazhYRHFvcXE3WjRoTzBQd0JXMjBFV2otVnM2ZlVpbzFxRzQzaTF2UldJeHQyZE43TzNsdTJQZC1jVU1lc0JCMEFmdkdQcWFOTms1S25oVUItSTRkcHZZb0VaekhtTE91UDdad9IB9wFBVV95cUxPaFhvQ1p6WmEyemFjSTRNWnRvSllxS0FOMXU3NUZJRjNia0Q5SUhfeW5uVHBEWmItOW9jeWl4d3dUUWlKcGpiUFdaSEhYMXQ0LUxRdnViSkduenZIcjEzZjNOY2UyT19HME9UUlFkbDAtZGhHZ3BrRzE1Mmd3VWpCYm4temZELVZVWm5pNGtEc1JlQXdtTnQ3X0QxdU1iQ05YUTVBd1VkT2p2MGFKUkRqSGRYLVNjM0VZakJHNGNEbVFYRHpzbmZ3Ykk4UmU4OXBmNWZKYWNWYlA5c1JKTndxRFM1YnVWdFpBNUdyX2YxWnB6NmNjMlVv?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Lugo",
+   "paese": "Spagna",
+   "c": "ES",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Se homologan en Lugo los planes de actuación contra inundaciones y contra mercancías peligrosas",
+   "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNdTZkRkN3RGlqMmRhQWtzeXVuakMxRFcxdm5fY3pfbW9CTHdHbjQ4eTVoUlo3b3V0QUtCVnNKMFRIWnhRU3RJblhYUmZVYU1naFlqSzBQYVR5SFh5UUx4VERsUGl1R3psNkMzRFk2dFctcmNvdkV2YnlsNFVXT2ZWT24xVXc3Sld2Mk9xMTd1RFNvTWhpdUhKUnFtcFBLXzhYemgtSDhYb243S2pxMFo0QVBaazExSG1SeG01T0xncGxKSmRrQ1VXdVBSWGlRZHp3V3NIRDhaZkhobng1WE5kc3dMV0hzSWxwb0hZVllyODZPNXhpdFhfWVlSN3pkUkpKUk96T0pLUm9aYWpWdW1IatIBkAJBVV95cUxNdTZkRkN3RGlqMmRhQWtzeXVuakMxRFcxdm5fY3pfbW9CTHdHbjQ4eTVoUlo3b3V0QUtCVnNKMFRIWnhRU3RJblhYUmZVYU1naFlqSzBQYVR5SFh5UUx4VERsUGl1R3psNkMzRFk2dFctcmNvdkV2YnlsNFVXT2ZWT24xVXc3Sld2Mk9xMTd1RFNvTWhpdUhKUnFtcFBLXzhYemgtSDhYb243S2pxMFo0QVBaazExSG1SeG01T0xncGxKSmRrQ1VXdVBSWGlRZHp3V3NIRDhaZkhobng1WE5kc3dMV0hzSWxwb0hZVllyODZPNXhpdFhfWVlSN3pkUkpKUk96T0pLUm9aYWpWdW1Iag?oc=5",
+   "data": "2026-12-09T16:34:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "La Voz de Galicia",
+     "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNdTZkRkN3RGlqMmRhQWtzeXVuakMxRFcxdm5fY3pfbW9CTHdHbjQ4eTVoUlo3b3V0QUtCVnNKMFRIWnhRU3RJblhYUmZVYU1naFlqSzBQYVR5SFh5UUx4VERsUGl1R3psNkMzRFk2dFctcmNvdkV2YnlsNFVXT2ZWT24xVXc3Sld2Mk9xMTd1RFNvTWhpdUhKUnFtcFBLXzhYemgtSDhYb243S2pxMFo0QVBaazExSG1SeG01T0xncGxKSmRrQ1VXdVBSWGlRZHp3V3NIRDhaZkhobng1WE5kc3dMV0hzSWxwb0hZVllyODZPNXhpdFhfWVlSN3pkUkpKUk96T0pLUm9aYWpWdW1IatIBkAJBVV95cUxNdTZkRkN3RGlqMmRhQWtzeXVuakMxRFcxdm5fY3pfbW9CTHdHbjQ4eTVoUlo3b3V0QUtCVnNKMFRIWnhRU3RJblhYUmZVYU1naFlqSzBQYVR5SFh5UUx4VERsUGl1R3psNkMzRFk2dFctcmNvdkV2YnlsNFVXT2ZWT24xVXc3Sld2Mk9xMTd1RFNvTWhpdUhKUnFtcFBLXzhYemgtSDhYb243S2pxMFo0QVBaazExSG1SeG01T0xncGxKSmRrQ1VXdVBSWGlRZHp3V3NIRDhaZkhobng1WE5kc3dMV0hzSWxwb0hZVllyODZPNXhpdFhfWVlSN3pkUkpKUk96T0pLUm9aYWpWdW1Iag?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Santarém",
+   "paese": "Portogallo",
+   "c": "PT",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "U. Santarém quer casa cheia contra o Belenenses: “precisamos sentir Santarém nas bancadas!”",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOTzczOGZGaWRyYWgwczM1RjVNNzRUWDFWVTdFVmZXRG43M0dFcXpWQmZldXNza21pVFJjQ1pnQk9aV1NyczZvOXZuVm5BQVkyYjgyYXpIUlczUWJEbHF4bUF6VzFaeXNoV0ZObVhIUi1qTEJIa19XV2dObnFrWFFWYk1pMWR3WXRvSUIyMy1NRVVSakx1bk5PNko3Z0FDek1Uc1V5S1ZmNEpmQWdGbEp1dFE2SUstem03ZmhlazV1djc1R0VLRnNXT3ktSmVpN0E?oc=5",
+   "data": "2026-12-09T16:04:24.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Rede Regional",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOTzczOGZGaWRyYWgwczM1RjVNNzRUWDFWVTdFVmZXRG43M0dFcXpWQmZldXNza21pVFJjQ1pnQk9aV1NyczZvOXZuVm5BQVkyYjgyYXpIUlczUWJEbHF4bUF6VzFaeXNoV0ZObVhIUi1qTEJIa19XV2dObnFrWFFWYk1pMWR3WXRvSUIyMy1NRVVSakx1bk5PNko3Z0FDek1Uc1V5S1ZmNEpmQWdGbEp1dFE2SUstem03ZmhlazV1djc1R0VLRnNXT3ktSmVpN0E?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Coimbra",
+   "paese": "Portogallo",
+   "c": "PT",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Coimbra: Livro sobre as recentes cheias do Mondego é apresentado na quinta-feira",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQjlmWXlkYi1Ib0pseEZTZFhoU3hEc1JNWEJLVzhXVDFrY1hXREx6b2RTQjY4UkpDeDhlalo0dThGOExja0MydUdtR1QzMnEtYUpfRnp0YUtSZGRCTkVXeEtsNHRPbjVGcWJjS2x2ZTFRQTF2enZydWpZZldBeXRZNUV0NERrQlRtMVdmcHdYNWVQV2lheTYyY1FNT1hKRkEzMGhGZ3BaUQ?oc=5",
+   "data": "2026-12-09T16:00:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Diário As Beiras",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQjlmWXlkYi1Ib0pseEZTZFhoU3hEc1JNWEJLVzhXVDFrY1hXREx6b2RTQjY4UkpDeDhlalo0dThGOExja0MydUdtR1QzMnEtYUpfRnp0YUtSZGRCTkVXeEtsNHRPbjVGcWJjS2x2ZTFRQTF2enZydWpZZldBeXRZNUV0NERrQlRtMVdmcHdYNWVQV2lheTYyY1FNT1hKRkEzMGhGZ3BaUQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Córdoba",
+   "paese": "Spagna",
+   "c": "ES",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "El Gobierno concede a Córdoba los 94,85 millones que pidió para reparar los daños de las borrascas y prevenir inundaciones",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVC1tT1V2Qi0xSXZVOW9lWl9kUE9IdVVFT0FZdi1WcWd5UHJ0cklZZUV6aXZXMFd6RFJJbnQtVXhkM0tmNThiSVRtVUp0T2czaGlZbFQ4SWZwSUZCNmYtTV9yTDd1NXB4bTZORFhwWjZGVmRUUWFFaG0zb0VaVUw5ZVNYR1l6UlRDNXJwZ0VoWjFDVTV5Z28tanQxejV3aFR6Z0lv0gGoAUFVX3lxTE1SUm5oLUxOUmxFaDhnRm03UTVpTGljbmZTWmcwTWlabkU2bXk3Y0lWclBxUWZiamdHWWZWY3BUdGVNWEJZWE5vWkNxWWVmSHE3M2U5d0lvWEdSeGRUNlpLY19vSzNXNVJUR2RsMGllUVJKRHF3SnF0cWs3Z2FEVFlCUWN2bk1nUVpoOWx5Rkk4cERtQ3c4MG9WdHY2dkNBdzY4Zlh5YjRIWQ?oc=5",
+   "data": "2026-12-09T15:14:45.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Diario Córdoba",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVC1tT1V2Qi0xSXZVOW9lWl9kUE9IdVVFT0FZdi1WcWd5UHJ0cklZZUV6aXZXMFd6RFJJbnQtVXhkM0tmNThiSVRtVUp0T2czaGlZbFQ4SWZwSUZCNmYtTV9yTDd1NXB4bTZORFhwWjZGVmRUUWFFaG0zb0VaVUw5ZVNYR1l6UlRDNXJwZ0VoWjFDVTV5Z28tanQxejV3aFR6Z0lv0gGoAUFVX3lxTE1SUm5oLUxOUmxFaDhnRm03UTVpTGljbmZTWmcwTWlabkU2bXk3Y0lWclBxUWZiamdHWWZWY3BUdGVNWEJZWE5vWkNxWWVmSHE3M2U5d0lvWEdSeGRUNlpLY19vSzNXNVJUR2RsMGllUVJKRHF3SnF0cWs3Z2FEVFlCUWN2bk1nUVpoOWx5Rkk4cERtQ3c4MG9WdHY2dkNBdzY4Zlh5YjRIWQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Nord",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Nord : Les communes d’Eth, Iwuy et Villers-Sire-Nicole reconnues en état de catastrophe naturelle après les inondations",
+   "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOUHE0TGl6NUJwMnNJVnJMd1pRWUQweWFoc1A4YWFvUHFOZlR5THVsazFpMDRVZjhWVHRqYlBlVmdpTU8xNk52bmlzVHhLdGJfOW1ReS1LY1F4emJVUTZKZTFNVHFkbC1DVEhrejBzSUNVMU5Jbk5kRDJ4Z0s5Z2ZPbjFZZ3BnZTVrbjByTjNaQmhjWnFNQ0ROTEJ6SmNLbFFOTUNRaVhZcm9PUEJaRl8tREdyYWdRYU5Hckw2Z1dXNmEydW9ERXVPUldDdnNrV1drcUZ6a0duMUxHOExWaWhqMFpJTTVLOHZ3eEZITFh0U0ZhcEgwUVR6N1pCUnh3eVpM?oc=5",
+   "data": "2026-12-09T14:59:40.000Z",
+   "n": 5,
+   "fonti": [
+    {
+     "nome": "ici.fr",
+     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOUHE0TGl6NUJwMnNJVnJMd1pRWUQweWFoc1A4YWFvUHFOZlR5THVsazFpMDRVZjhWVHRqYlBlVmdpTU8xNk52bmlzVHhLdGJfOW1ReS1LY1F4emJVUTZKZTFNVHFkbC1DVEhrejBzSUNVMU5Jbk5kRDJ4Z0s5Z2ZPbjFZZ3BnZTVrbjByTjNaQmhjWnFNQ0ROTEJ6SmNLbFFOTUNRaVhZcm9PUEJaRl8tREdyYWdRYU5Hckw2Z1dXNmEydW9ERXVPUldDdnNrV1drcUZ6a0duMUxHOExWaWhqMFpJTTVLOHZ3eEZITFh0U0ZhcEgwUVR6N1pCUnh3eVpM?oc=5"
+    },
+    {
+     "nome": "La Voix du Nord",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNMzJoNVZ0emN5b0dxZ2swOE1xX0pERkVHUmtMVkpNazlLVTNZWDFVaFJnZ09tQ0s2bVdWVEJTdmZUWmpVTFRyZUdyNGR3UkdKYnZzcnRtWXJGaDhNazNMMGZWWmozUFFVUUEyNTUxV0Vldl9SU3drckdacnZieXRaUE5KLXh4NXdzS2xRWjBxSWs4dERSMDNKWUc4aTlvNS1PTmNKdXF0bGpFUU1RdmNKV3k3Q0NNSU84a1EwNXRKZzU?oc=5"
+    },
+    {
+     "nome": "Terres et Territoires",
+     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOVEF1MF9vMm01QUFOSVROa0VqZ2hPSGg1MXQ4QlJHR1hNWm9CR0UwaHRWODVMSFB6dUI4WVM4eFJWN0tVb25Fc3R3eW5DVUY0YzlzWXVkYmNxY1hVdXFMQlFkdlNjZWZCMEpMZEZlQmtMWFFFeGV1MWZ1SXdlS3pLUHlIeHFsdDJfUDhxQXpWM2hKUzVQQjJhMTdzVFcwcGxJVEJMT0pReDBIZXg1TlJXMmJlbWtkWC00SU9Jdm5WeGRlT29SWmpNdFBDai1oR3Z6djlHSzhQd2trS3FPRXdCbFRrSQ?oc=5"
+    },
+    {
+     "nome": "Nord Littoral",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOYkhCYUhYemlxbC1FRGlPeUU4X2lXOWZZa0VGbXIxMERZbUlZc01kSkxVOFhVWUZpSU00ZkJSRXBCbGRXV0haR3dobzRUT3BvME1vZ0lEV2FYWkVhZjNPTjNvbmtFQUViN2cwQ2JhZ1hiUHRNbTZWN2J0UWFDUVJGaHNVdHpfSnZFZ1ZTM1ZCdlduWFg2SkRWU0pPV0ZxRE1FdHJvaEQzX2M3NDlJN1hCd05ZLWg2dnU4WEdoVzJDaVpZdTQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Leeds",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Could these £200m defences stop Leeds flooding?",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE53emo1SzlsT25XbklvckVRRzlYWGRmc1YwZ3RqdXduVWJIWnlqcmZkRUlGQ1hkYUlGQVhMQXBwdnhGVExhaXlwTmN6Z2JuUmNRUTZzQV9DcVphem8?oc=5",
+   "data": "2026-12-09T14:37:24.000Z",
+   "n": 5,
+   "fonti": [
+    {
+     "nome": "BBC",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE53emo1SzlsT25XbklvckVRRzlYWGRmc1YwZ3RqdXduVWJIWnlqcmZkRUlGQ1hkYUlGQVhMQXBwdnhGVExhaXlwTmN6Z2JuUmNRUTZzQV9DcVphem8?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Pas-de-Calais",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "« Il faut continuer de dire à nos habitants qu’on n’est pas à l’abri » : les limites des aménagements contre les inondations dans le Pas-de-Calais",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZTNMbmg3Tk8zNU5kTURZdjNMVURjb2o0ck44a3NjUWl3bDNBMWRrSmVGOFJXcFlpZjlPa3hvZVFRVm13cnBNLVhjSkMySzkwUXgtYnFpREdfZGhlNjBlWlhVN2xhYnRhT3BCdy1MbXl1NFBDZFZrXzA3NVJsV3VCSUNneWdQMm5jdTIzYTJJUjFxZWp4dU96dmZSN3p4OFZ6NWRYUjJlek80RU1GcnlndmJhOHhVeldPeS1UTTRzYnVfS0RfdmVwbQ?oc=5",
+   "data": "2026-12-09T13:46:08.000Z",
+   "n": 4,
+   "fonti": [
+    {
+     "nome": "Nord Littoral",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZTNMbmg3Tk8zNU5kTURZdjNMVURjb2o0ck44a3NjUWl3bDNBMWRrSmVGOFJXcFlpZjlPa3hvZVFRVm13cnBNLVhjSkMySzkwUXgtYnFpREdfZGhlNjBlWlhVN2xhYnRhT3BCdy1MbXl1NFBDZFZrXzA3NVJsV3VCSUNneWdQMm5jdTIzYTJJUjFxZWp4dU96dmZSN3p4OFZ6NWRYUjJlek80RU1GcnlndmJhOHhVeldPeS1UTTRzYnVfS0RfdmVwbQ?oc=5"
+    },
+    {
+     "nome": "France 3 Régions",
+     "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNa0F5M3BwT0FzeW9IaTZYUUlsNjE3SDRVZ0p4T1lnMUNkQVRGQzhZNjhkXzRuRFpJSHBpTTlyeWQ3ZFBEcl9tOFFyZnRmMFlzbFFOd2pZQ0JVOFRVNTczVWw2dExhVF9BUFp6bE9fQ09DTVNaSVpDLXQ1d3Y2YjlsVTczNUE0VFdsU3JZZHpDdFFWOUJfeUR6ZXE5Q3pSdUwteF9rUy1ENE90eG40VEdVRW1jT0ozWkVKZXpPbU1SaGxRZ3dkLWUxT3AyLXBPRGE2aFpBajl2dmQySWN0MU13RUpyZzl1OG9aMUljQ2JaSVFMeFM0WEJvTHdGQXBFUVZnZXdsZ3FZQQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Var",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Après les récentes inondations, La Crau lance une opération coup de poing pour mieux protéger ses habitants",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTlpfNGl4ZG5uekFPamZ6VmxvN0hPQzZkTjlZanY5ZlZwUVF0WTJ0dEZ4RmYtSWEwc0RJRWpSNWlhMkxybG1JQ3pHdUVkR1JOdXl4akg2bkRhVWlTS3Jnb0JBNEJuejBna3NBY243YnJHWHd4cHU0Vjl1QnpsWXBGeXpBODNHSXo3aXZBV2dZZjVQV2ZfTDQyR3Y1eG9pdkk4MkdzUVNTUDI5Y29iWUpJWWg0d2o5SFNQTThMVjJDUTZ4N002cF9mWjhn?oc=5",
+   "data": "2026-12-09T13:38:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Var Actu",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTlpfNGl4ZG5uekFPamZ6VmxvN0hPQzZkTjlZanY5ZlZwUVF0WTJ0dEZ4RmYtSWEwc0RJRWpSNWlhMkxybG1JQ3pHdUVkR1JOdXl4akg2bkRhVWlTS3Jnb0JBNEJuejBna3NBY243YnJHWHd4cHU0Vjl1QnpsWXBGeXpBODNHSXo3aXZBV2dZZjVQV2ZfTDQyR3Y1eG9pdkk4MkdzUVNTUDI5Y29iWUpJWWg0d2o5SFNQTThMVjJDUTZ4N002cF9mWjhn?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Doncaster",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Works Continue To Boost Flood Resilience Across Doncaster",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYkl1WG1lWVA4a1p5bGNtank3ajRhS0JsMVpGVURzc05UQU9fMVZtSTZUeGxza3plWVdJUWJ1NWdHYkFCZHpYTkZtRFFrTklzVFhFNmM2OGNFT1dyNVJBTHhxaFM3WkN1SWdWU2dENUYyT0ZoejVnd2FGMzFzMFd1ODg0T2hfT1VyLUVCUHAzWTNaZm1MSUE?oc=5",
+   "data": "2026-12-09T12:44:11.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Doncaster Council",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYkl1WG1lWVA4a1p5bGNtank3ajRhS0JsMVpGVURzc05UQU9fMVZtSTZUeGxza3plWVdJUWJ1NWdHYkFCZHpYTkZtRFFrTklzVFhFNmM2OGNFT1dyNVJBTHhxaFM3WkN1SWdWU2dENUYyT0ZoejVnd2FGMzFzMFd1ODg0T2hfT1VyLUVCUHAzWTNaZm1MSUE?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Surrey",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "BBC Surrey. . The Christmas when flooding cancelled Guilford's pantomime. Peter Gordon, the Yvonne Arnaud Theatre's pantomime dame, takes us back to 2013 when water was coming up through the floorboards, forcing the cancellation of the second showing of Snow White on Christmas Eve.",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWXk0X2RhZjk0dzRqTUlhZE9WdTg3Y2JyRGlFRmViSUxFNFh6blp1TkpXUTd2cFpnMFBHaUFvWjMzVkVjUEJiTnRyVGpBOG5oRTRzNHFXTkREZHc0SEk3NVFkX09fWFltaDJackZzUmkyMmtmbi0zbW5JaUFwM3RFdnA4RTNmNGRkVENIQVZmeTZ4d0ZCOXJaRW9OUjUwWF9wMndMeEVVMVpWNk9ycGVtLXZFUExOVk42?oc=5",
+   "data": "2026-12-09T12:40:03.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Facebook",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWXk0X2RhZjk0dzRqTUlhZE9WdTg3Y2JyRGlFRmViSUxFNFh6blp1TkpXUTd2cFpnMFBHaUFvWjMzVkVjUEJiTnRyVGpBOG5oRTRzNHFXTkREZHc0SEk3NVFkX09fWFltaDJackZzUmkyMmtmbi0zbW5JaUFwM3RFdnA4RTNmNGRkVENIQVZmeTZ4d0ZCOXJaRW9OUjUwWF9wMndMeEVVMVpWNk9ycGVtLXZFUExOVk42?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Valencia",
+   "paese": "Spagna",
+   "c": "ES",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "STRADE",
+   "titolo": "Las obras contra la DANA en Valencia contemplan cortes de Cercanías y desvíos en cinco carreteras",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQSFd3dGRRNDNHQjV3amZhZlJpSEdBaHF3ajNPVkhsaXl2MEZ2bHlFMEdZcUhLY2tJa1NJeTNlOWt4ZzVveDcyaFpyS3Bod0NlZGpaWDNmWklITC1yTHhUZ1RBb2dvX2hkNVFNWHlIQTl5T3Rnb0I3OGw0MFJnNVpBZjVIWUs4UXNOZUdqVnpnaGk5ZVQ4VWk4eUQzQzBvS1ZYUFlpVDVYMlJBM2lwTW9LcWtVcWJOLW5kVGdrVU1ONmNYZk93NzJBY1pnSFFJNFRGWkpQczdMckZ4bEE?oc=5",
+   "data": "2026-12-09T11:58:39.000Z",
+   "n": 3,
+   "fonti": [
+    {
+     "nome": "València Extra",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQSFd3dGRRNDNHQjV3amZhZlJpSEdBaHF3ajNPVkhsaXl2MEZ2bHlFMEdZcUhLY2tJa1NJeTNlOWt4ZzVveDcyaFpyS3Bod0NlZGpaWDNmWklITC1yTHhUZ1RBb2dvX2hkNVFNWHlIQTl5T3Rnb0I3OGw0MFJnNVpBZjVIWUs4UXNOZUdqVnpnaGk5ZVQ4VWk4eUQzQzBvS1ZYUFlpVDVYMlJBM2lwTW9LcWtVcWJOLW5kVGdrVU1ONmNYZk93NzJBY1pnSFFJNFRGWkpQczdMckZ4bEE?oc=5"
+    },
+    {
+     "nome": "Valencia News",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcFU0Qm1VUkhpTmtDLUlscXdZTUMtVGtXY1BOS09uVUJlQUg3ODlWOXc2MDh0QmpldWxUM0YzZ09reVFZV2EyVExNRU1iMGdJbjA3NU1US3BGdnhUbmpQbjdMTGsyLVJZUEx4R3dPeE9kNm9HMmVSR2hzVUtRWnJVbkJ4YUJ0YmpDSW9RU25BdUg1VW1J?oc=5"
+    },
+    {
+     "nome": "Las Provincias",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxObEJiWnczSXkxcURjXzNoT2JWSDBTZVRYam5BWFY4UmRRN1Nub1RUaFVYX0hzVXVySUkxS3R4by1ERTZyeDAyc1Ixcm5zQ282S0NqU0FhVlV2QWdpSkZjdW5DdjdTbDItVlRTNU9PWnJzaV9tWndlZTlqenE1TFlsQTgxVHpsVEo5dTJ6bjFVcUY2MzdKZFYxUEpacDFwaE9uTVJCeGM2dW1GTFNnUE9HYjFlY2J5MmRLYlpFdExUS0FuWkhwQTQ00gHMAUFVX3lxTE5GNVI5ZXRFSlFUN2lUdzJ6NF9ZR3RNdTBZaUNMM2VPa0ZKeFBvdmF5SF9FTW1fU3Bydkk1eUxFdnptNjhGYkF2NmFjUFNOclE4N0V6SklLUGtqY1l2c1RLT1dUYWh3UWlTUlN1eTAybExFZE5zaU5DdFlKaGNRdzJpVlBBblVNeGF3Q3RmOV9lUnhyZENnLUhQMHBMSk40cEtRa2V0bHdkUFVlM2NTWG4zUE45OWh4aXVieU5LSUhDRlloQWpWYzJqaTlIWQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Madrid",
+   "paese": "Spagna",
+   "c": "ES",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Madrid colapsa en el puente de diciembre: del peaje atascado en la AP-6 a la riada humana para ver la Puerta de Alcalá",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNSzZfRVAxR2gwRlM3ZFk3RzFzbDJsRmp4M1Q3Q0NrWi16U0J6S245czd0dWU3ekFHR3Y5VUw2M0NfNWwtdE9oOVhEYnIzclgtYlZrRHctM0puQVNpRnlMbW1ZU2dxMU5BRUdhanN3X2c4eHlzdWVCOEItcldoM2pCMkFyVmplMllHVWdxbEd4LV9CR0NoTnNUOG1rWWVNVEppVmhHUVA5ZVJzR29hM0hCTTRXdFJXX2wyN0VqQ0hEbjBlRUhR0gHEAUFVX3lxTE1LNl9FUDFHaDBGUzdkWTdHMXNsMmxGangzVDdDQ2taLXpTQnpLbjlzN3R1ZTd6QUdHdjlVTDYzQ181bC10T2g5WERicjNyWC1iVmtEdy0zSm5BU2lGeUxtbVlTZ3ExTkFFR2Fqc3dfZzh4eXN1ZUI4Qi1yV2gzakIyQXJWamUyWUdVZ3FsR3gtX0JHQ2hOc1Q4bWtZZU1USmlWaEdRUDllUnNHb2EzSEJNNFd0UldfbDI3RWpDSERuMGVFSFE?oc=5",
+   "data": "2026-12-09T11:58:02.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Xataka",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNSzZfRVAxR2gwRlM3ZFk3RzFzbDJsRmp4M1Q3Q0NrWi16U0J6S245czd0dWU3ekFHR3Y5VUw2M0NfNWwtdE9oOVhEYnIzclgtYlZrRHctM0puQVNpRnlMbW1ZU2dxMU5BRUdhanN3X2c4eHlzdWVCOEItcldoM2pCMkFyVmplMllHVWdxbEd4LV9CR0NoTnNUOG1rWWVNVEppVmhHUVA5ZVJzR29hM0hCTTRXdFJXX2wyN0VqQ0hEbjBlRUhR0gHEAUFVX3lxTE1LNl9FUDFHaDBGUzdkWTdHMXNsMmxGangzVDdDQ2taLXpTQnpLbjlzN3R1ZTd6QUdHdjlVTDYzQ181bC10T2g5WERicjNyWC1iVmtEdy0zSm5BU2lGeUxtbVlTZ3ExTkFFR2Fqc3dfZzh4eXN1ZUI4Qi1yV2gzakIyQXJWamUyWUdVZ3FsR3gtX0JHQ2hOc1Q4bWtZZU1USmlWaEdRUDllUnNHb2EzSEJNNFd0UldfbDI3RWpDSERuMGVFSFE?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Nice",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "À Cogolin, l’association Place Publique avait alerté sur le risque inondation autour de plusieurs projets immobiliers",
+   "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQaGJITjVJWTBkc2NtempoZDdoSnRRZXhmNGpLUEFXeU9CR0M1c29fOE1qV1k5NkxUMkVXWnJIV0tjc0NJZzcxYmZlQkt4MUJ4ZlUzMDZzb09mZkppRFd6ak5rRmwwaVV4bWRxUU44RjR2dUxYbXB2SkpsUmZWb3hGSDlYTHJQSFJ1YldPdGxJNzFwRzlYbjBJNUhDYTlmRG5HeUlMeU9SNWZKMkNfQlZhVDMyV0dkZ1BIdERueDdSX0FPbHZHWGRXMVJMc3pSTVN2Q0VSSmJ4ZnR6R1ByY3Z6TVdXQ2trMVNyeEcxQ3JHQzQ2bFE0U3RFdHRjMGpOdw?oc=5",
+   "data": "2026-12-09T10:45:04.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Nice-Matin",
+     "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQaGJITjVJWTBkc2NtempoZDdoSnRRZXhmNGpLUEFXeU9CR0M1c29fOE1qV1k5NkxUMkVXWnJIV0tjc0NJZzcxYmZlQkt4MUJ4ZlUzMDZzb09mZkppRFd6ak5rRmwwaVV4bWRxUU44RjR2dUxYbXB2SkpsUmZWb3hGSDlYTHJQSFJ1YldPdGxJNzFwRzlYbjBJNUhDYTlmRG5HeUlMeU9SNWZKMkNfQlZhVDMyV0dkZ1BIdERueDdSX0FPbHZHWGRXMVJMc3pSTVN2Q0VSSmJ4ZnR6R1ByY3Z6TVdXQ2trMVNyeEcxQ3JHQzQ2bFE0U3RFdHRjMGpOdw?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Porto",
+   "paese": "Portogallo",
+   "c": "PT",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Prefeitura detalha ações de proteção contra cheias para comunidade do 4º Distrito",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNOUlmMVpqejJTcEpjdmUyMnpJb3ppQWNTN3d6V0xDdkhKeENDQUFPX1NPN1dVNG5MZU40cWgydXBVcnU4MThGY2htenJpY2lUOU9GRXN2Vkc3bnVVS0oxenVaaGZpYkFKdnFBVEZJWWtwN1JxRGZZZ0tjSkp0X0p3ejZoaWc0ZkY3bnJNeEgwTm92QUg3cVgxbGRkU1UyMnU5ak1yUy1kaVZHNk1FUFYwWUR0VU5nMFNvVUFUTTBpbFA?oc=5",
+   "data": "2026-12-09T09:59:18.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Prefeitura de Porto Alegre",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNOUlmMVpqejJTcEpjdmUyMnpJb3ppQWNTN3d6V0xDdkhKeENDQUFPX1NPN1dVNG5MZU40cWgydXBVcnU4MThGY2htenJpY2lUOU9GRXN2Vkc3bnVVS0oxenVaaGZpYkFKdnFBVEZJWWtwN1JxRGZZZ0tjSkp0X0p3ejZoaWc0ZkY3bnJNeEgwTm92QUg3cVgxbGRkU1UyMnU5ak1yUy1kaVZHNk1FUFYwWUR0VU5nMFNvVUFUTTBpbFA?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Normandie",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "En Normandie, gérer la ressource en eau et prévenir les risques d’inondations",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOS1ZLcDBJd2ZkUGUtMkhabF9GRVdWN0tKQkF5a0kyOHRVcG9GOFpJSEVGQUdqT0FBX0dEN3Z3Vm8zNC1IRzlxYkd5cjZiMVZ4S3hEODBReE96SnNpWEhEN2xLdTdlaXFyS2dOTDR5UzdKNXpqSEVia0hGMWpMd1RnZm9TRXR4T1BsRTNtN0R6VzdreE1WS0ZYZ0x2Rzk1RWpTcm5Tem1tUHVoaXBjakpNcTFRdw?oc=5",
+   "data": "2026-12-09T08:42:10.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Université de Rouen Normandie",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOS1ZLcDBJd2ZkUGUtMkhabF9GRVdWN0tKQkF5a0kyOHRVcG9GOFpJSEVGQUdqT0FBX0dEN3Z3Vm8zNC1IRzlxYkd5cjZiMVZ4S3hEODBReE96SnNpWEhEN2xLdTdlaXFyS2dOTDR5UzdKNXpqSEVia0hGMWpMd1RnZm9TRXR4T1BsRTNtN0R6VzdreE1WS0ZYZ0x2Rzk1RWpTcm5Tem1tUHVoaXBjakpNcTFRdw?oc=5"
+    },
+    {
+     "nome": "Mon Jardin ma maison",
+     "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQcUJfaG80aHhxMldHTWVZQnFYNTYxUnJNelViTmRudUs3SlRuYUtIejQzV2FoSEVlSkw4SFQ4Q19ZbkZBUGVHYjB5a2VzSEFjbjNINU10MTdJeVRiODFRM1RwY0luVDBhLXM4ZkpxQ2RBT1RqWGFEVE1SblVqT1BjemRQZWRXWFZYSnZ1RDg4TElXMENsR2RlQ2k0SmNmc1F5OVBLT2xOZTZIWEkzSHhCN0t0TmF3d25aeGlrUjByalJCUW9HSUl3eVNJUHU3ODhid3JsRFRaV05CbXlhTjBtVWZ6XzkzVzIwTVo3SVhQOFBqbGtwRFBEeFNWQQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Scotland",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "England unveils new flood strategy as CCC warns Scotland is ‘not prepared’",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQa2FkeUJnVXg3d1E3cU9CY2k2bklnay1vNlhGdk9OT2J0Q19Nb1h0STlGX0hJcnBLOXI0U04tNGx2Z2RRNlRNSmN1ZVYzQ0l6MVJTanZ6Q01fellXNXp4RG1MYmJDbFltLXFRWnJCOC1vRkdjYXp3N1NnUGJkVVhXdXdvNHNWMTU3WTVHNDE5NVA3Q3hiRmNfMnBR0gGmAUFVX3lxTE5wSDRyQ01peEU2OThNUEliVWVFSXktTmtzb2xwclJaVFNWWnlPSnJMTnJHNHFPbmJZQ2E2TGZ5SmJ5SUtKSk5ldWN4eTRKaXYtNlV3TmlOTlZLdHBQempoSl96a3JrbEVhZkJ3SnE1NUhySGM3SzExZEM0UVVjMDZNbWd6cFR6QmdhWWYycUxxRW1uUzM2WEU4akJ0a3ota2J2T3RobUE?oc=5",
+   "data": "2026-12-09T07:50:38.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "edie",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQa2FkeUJnVXg3d1E3cU9CY2k2bklnay1vNlhGdk9OT2J0Q19Nb1h0STlGX0hJcnBLOXI0U04tNGx2Z2RRNlRNSmN1ZVYzQ0l6MVJTanZ6Q01fellXNXp4RG1MYmJDbFltLXFRWnJCOC1vRkdjYXp3N1NnUGJkVVhXdXdvNHNWMTU3WTVHNDE5NVA3Q3hiRmNfMnBR0gGmAUFVX3lxTE5wSDRyQ01peEU2OThNUEliVWVFSXktTmtzb2xwclJaVFNWWnlPSnJMTnJHNHFPbmJZQ2E2TGZ5SmJ5SUtKSk5ldWN4eTRKaXYtNlV3TmlOTlZLdHBQempoSl96a3JrbEVhZkJ3SnE1NUhySGM3SzExZEM0UVVjMDZNbWd6cFR6QmdhWWYycUxxRW1uUzM2WEU4akJ0a3ota2J2T3RobUE?oc=5"
+    },
+    {
+     "nome": "Water Magazine",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNVhlQVRLYlZvUGJZbnplTHN6NWowMnA3QTc5UnJxMkczV3huRW13UmlrZ0JwUnVOU0NuSUJxWlJXT0VZNmZfaDZFaFZZYXJ4Wk5uWUNseWt2SzFocjhGMi1NeXZRano4SGdON01KNmFHUHc4OFk5UWxhNjQwZVdKcU9jVjRmQmYzQ2VmLUVFZHFwNEpFWUZrYzMyOGduY0FtVDZORzd4c3VmbHM4UHBabDZwbW5PUHBhQUln?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Seine",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Maison à vendre à Nogent-sur-Seine et Romilly : crues de la Seine, remontées de nappe, centrale et EPR2, ce que le vendeur doit déclarer et les recours de l'acheteur",
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxObEExNzVKWjZ1VnNjaFRKcktTdDhoWS1PemNZRmZ0dUNwWTk2WXpYNHJYSWppY1lBUnhxYWJLbDNCakVZNjlrdG5vekpTV0N1MFlnS2tBTjZ5bUdZclh3QTFKRXdhQVpuaHJNb1AzeVRFcWpCSnFnV1YxWWlTeHg1U1hLMm9ac1lXbzVxV2Y2R2tQWmpfdmpqbDVyelQ0Wlh6T0FFXzVCVXlhYm52MFhoM2dUNHRxRW1hT1ZEUlJiekRIcnhrbGpsalk5THphM0FnT2JlbDFQekVPT2FVR3duTg?oc=5",
+   "data": "2026-12-09T07:25:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Reda KOHEN",
+     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxObEExNzVKWjZ1VnNjaFRKcktTdDhoWS1PemNZRmZ0dUNwWTk2WXpYNHJYSWppY1lBUnhxYWJLbDNCakVZNjlrdG5vekpTV0N1MFlnS2tBTjZ5bUdZclh3QTFKRXdhQVpuaHJNb1AzeVRFcWpCSnFnV1YxWWlTeHg1U1hLMm9ac1lXbzVxV2Y2R2tQWmpfdmpqbDVyelQ0Wlh6T0FFXzVCVXlhYm52MFhoM2dUNHRxRW1hT1ZEUlJiekRIcnhrbGpsalk5THphM0FnT2JlbDFQekVPT2FVR3duTg?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Sevilla",
+   "paese": "Spagna",
+   "c": "ES",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Dos Hermanas reforzará sus defensas contra las inundaciones",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQa0ZOOFQ2ZEdnd2c2bFlaajlsbW1SVlQ1M3NMYzdoSjZCcHJTY2FjZnlRYzhnNUpWYnNSR29HTzdvWVM1cmgwLTZyWjFMaHJuTmljeHdLdU9yZ1RMVWUzbXgyVlpMUkZQWUZmZm0yZkR3WXhudndfZHNnY1A1R1poQXdEYmVHX0VaQlpsTk9Md3dfTHprSnlXZ0Z3WEVFOFFSWmZr0gGoAUFVX3lxTE5DR21XLWNjTlNhbjZER0xtQTF5TjVJY2wyTkd2ZDVjbmwxX0s0aWdXY1JsNDZSR1hycHYwN3BZdy1ZZEVVWXpiaVZTWTlaRVFGR2lyT3NQdk9HVTNWM1lDUFpqMVI0ZElDSDNGWUdrQXc5QXgwUGxsb2xoNFItSDVPaHhMaExwRWRaMkxSN3hlSXRabWpYYkRDSmExNmlBT2VtbE1XS3pQYg?oc=5",
+   "data": "2026-12-09T06:00:39.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Diario de Sevilla",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQa0ZOOFQ2ZEdnd2c2bFlaajlsbW1SVlQ1M3NMYzdoSjZCcHJTY2FjZnlRYzhnNUpWYnNSR29HTzdvWVM1cmgwLTZyWjFMaHJuTmljeHdLdU9yZ1RMVWUzbXgyVlpMUkZQWUZmZm0yZkR3WXhudndfZHNnY1A1R1poQXdEYmVHX0VaQlpsTk9Md3dfTHprSnlXZ0Z3WEVFOFFSWmZr0gGoAUFVX3lxTE5DR21XLWNjTlNhbjZER0xtQTF5TjVJY2wyTkd2ZDVjbmwxX0s0aWdXY1JsNDZSR1hycHYwN3BZdy1ZZEVVWXpiaVZTWTlaRVFGR2lyT3NQdk9HVTNWM1lDUFpqMVI0ZElDSDNGWUdrQXc5QXgwUGxsb2xoNFItSDVPaHhMaExwRWRaMkxSN3hlSXRabWpYYkRDSmExNmlBT2VtbE1XS3pQYg?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Valencia",
+   "paese": "Spagna",
+   "c": "ES",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "¿En qué punto está la reconstrucción? La Generalitat completa el 23% de sus actuaciones tras la Dana",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQMURfb2lkQ18tSVFTQkRMcHVYU0JfdWowNUE5SDN0bWJ5aUFxNDNfWXFZMjM1cXM1UkZrUDVmUWJON1ZzWFVCaERweEV6UkdEN3lxbldGR0NHMHhjRGg1Q2FSZkUwbWthNDh0MEZ1a1dMU2ZGTFFBM3lCSHZhbDZPLXMwVWFsWlVQSWd0WDhVVXA2aE9oUkpUYkxWMklTbVBrUnE4d1c5Q0VQaEk0X3c0RmktY0J1Q3lRc2pQM3JkclFjem1JVEhENXFfd3RZclo3b1hNUlJzSmRfR212OTdLOGxjc0RDZmo5SkRz?oc=5",
+   "data": "2026-12-09T05:00:00.000Z",
+   "n": 9,
+   "fonti": [
+    {
+     "nome": "Valencia Plaza",
+     "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQMURfb2lkQ18tSVFTQkRMcHVYU0JfdWowNUE5SDN0bWJ5aUFxNDNfWXFZMjM1cXM1UkZrUDVmUWJON1ZzWFVCaERweEV6UkdEN3lxbldGR0NHMHhjRGg1Q2FSZkUwbWthNDh0MEZ1a1dMU2ZGTFFBM3lCSHZhbDZPLXMwVWFsWlVQSWd0WDhVVXA2aE9oUkpUYkxWMklTbVBrUnE4d1c5Q0VQaEk0X3c0RmktY0J1Q3lRc2pQM3JkclFjem1JVEhENXFfd3RZclo3b1hNUlJzSmRfR212OTdLOGxjc0RDZmo5SkRz?oc=5"
+    },
+    {
+     "nome": "Agronews Comunitat Valenciana",
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOeHJLelVwc3VETS1SY0VSRkVTY3VMeWlaZVRpWEJLejU0MHBUQ3pic2VaYV9FbUNtWUhVY1Z4U2dvd18zOW9ZT2hwM2dTMk8xMmJsbkJFamNjX3lYYjJuckl2WEVNNllpd2l2dC1RSnRxcGNRWTgza1VIU2Y1YnBWQkdheGVsbkFOWjgwZGJ5UFFGel84eFp6eVU3YzRKSWdWT24tQ0hDQkd2TU5yTXV3WVpWM1o3aGx0bENvMEZyZnpncWg5SlNaSGtXdU1qcVo0WXZhSURCYw?oc=5"
+    },
+    {
+     "nome": "València Extra",
+     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPWkJWTE9FRThmdEFSMVFoY1V4V2Y2c2JFS01sb09POVVKSm9QTzE4QkpCVldkQkVtaDhZWC1yS3N5Nm0yQzYtUDlaSGIzc2gxdVBSalZ2aFVOUWY0R2RMeDhGM2lfeVV0Z2daWmRqNmxSMWRXLWlKM1NkYlFXeFZWN19QdmdBWEdDU2phYVMzUXVWb1pHaWxLdDBNNVhlOHdnanFpeUxnM3BXMHN5ZjNDYko1N3NhN3lpdlNtVWx5VF85YVc1S2J6VUxZbG1hNzhYSG9fbFRIUHhVa2Yyajg0MmhB?oc=5"
+    },
+    {
+     "nome": "MONCLOA.COM",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNcXR4bXEwZUdLMk85LThHNkRlbUtTNTNUSHlEN290Wm9BWWY1OXh6bThQX3Z4T0pya012YXlObVJVVjdKdDRIODZ0VDVicVVpWmZfOHlwZHl4dFJrNjB6dzB2ZDZZS3hWNFp6YVRpQWpWM2tYOTJWVk8yeEFmYUFiaFdMTmJFejJYcV9rbUJB?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Sussex",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Hundreds of Sussex homeowners risk financial ruin through floods",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVGdTTmozWWZSRkZVUFh1Zkhrb3g4MnVIaDBCYzVFLThKcHpVb0JwQWlUWldQZnMxVGxOYkUzek51cEJIUVhVeUdNSUxIVEpOWXdQZDJtVlRlMjRld1VhSFR2cmljMXcwQU00T3hxWXZiblJUTGtTckM3U3UtSm02STg3anp1NWM?oc=5",
+   "data": "2026-12-09T05:00:00.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "The Argus",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVGdTTmozWWZSRkZVUFh1Zkhrb3g4MnVIaDBCYzVFLThKcHpVb0JwQWlUWldQZnMxVGxOYkUzek51cEJIUVhVeUdNSUxIVEpOWXdQZDJtVlRlMjRld1VhSFR2cmljMXcwQU00T3hxWXZiblJUTGtTckM3U3UtSm02STg3anp1NWM?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Rhein",
+   "paese": "Germania",
+   "c": "DE",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "SPD-Fraktion vor Ort zu Schwimmbad Winningen und Hochwasserschutz in der VG Rhein-Mosel",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOc0N3alVPZUZ4bWpZMjkta3puMDhlLURzTFVqZXhLUXVQa0NOVGRpRGZMZ1NuRlJFeFRnWFAyR2JJQjkyelRmbUdFV3E1QWhlR0hmQXlQUjNIZHc2aE1laWtSdWNuaGFwbGVSR18wbUh5Z0F1N19iN0podVVkeFNHRFFtWnk3YzBJUW1JdTZPQkJkdjl6REozdEhsUVhRSHVaaGloZkpybFAtWWNxUjZ3MXZ1MlBIRnc4dlMtUTIzMWczM2EtSWNpSFhWZGZCa0dwWXc?oc=5",
+   "data": "2026-12-08T21:20:00.000Z",
+   "n": 3,
+   "fonti": [
+    {
+     "nome": "Blick aktuell",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOc0N3alVPZUZ4bWpZMjkta3puMDhlLURzTFVqZXhLUXVQa0NOVGRpRGZMZ1NuRlJFeFRnWFAyR2JJQjkyelRmbUdFV3E1QWhlR0hmQXlQUjNIZHc2aE1laWtSdWNuaGFwbGVSR18wbUh5Z0F1N19iN0podVVkeFNHRFFtWnk3YzBJUW1JdTZPQkJkdjl6REozdEhsUVhRSHVaaGloZkpybFAtWWNxUjZ3MXZ1MlBIRnc4dlMtUTIzMWczM2EtSWNpSFhWZGZCa0dwWXc?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Angers",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "prévention inondations Alençon",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBhcTVtU1ZvZWh2Um1felh5NTd6QVZIVkpHa1RJTkxxNGtIZVZQTlRHa1dTUVcySHlmYzJMNEwwR0FudGN0WEt3Y2tpQ1RqREdlRXRTZnEzVlcxUkZ1QkV5dXpON0F1c0Uy?oc=5",
+   "data": "2026-12-08T17:04:12.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Angers Info",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBhcTVtU1ZvZWh2Um1felh5NTd6QVZIVkpHa1RJTkxxNGtIZVZQTlRHa1dTUVcySHlmYzJMNEwwR0FudGN0WEt3Y2tpQ1RqREdlRXRTZnEzVlcxUkZ1QkV5dXpON0F1c0Uy?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "England",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "England Flood Resilience Plan Criticised by Green Groups",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbUVOeDJjbGw1SGc2TkZFdHRSaER0SEY0eHQzN183Mkk3YVd3ZEt0VG9OVTFUX1lqbW5kcGhlNHFHNUFPNE9WbmdDOUN0VWEtdkcxV2JHbWZfd2FDaWtIdTc4MkJlLUJkX0hOU3ByZUZyaHdnNWdNYnB4VHJmM0NvcllQY3U?oc=5",
+   "data": "2026-12-08T17:03:48.000Z",
+   "n": 4,
+   "fonti": [
+    {
+     "nome": "Impakter",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbUVOeDJjbGw1SGc2TkZFdHRSaER0SEY0eHQzN183Mkk3YVd3ZEt0VG9OVTFUX1lqbW5kcGhlNHFHNUFPNE9WbmdDOUN0VWEtdkcxV2JHbWZfd2FDaWtIdTc4MkJlLUJkX0hOU3ByZUZyaHdnNWdNYnB4VHJmM0NvcllQY3U?oc=5"
+    },
+    {
+     "nome": "The Guardian",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMXROU0d1U0cxRVBBaElfekxCOFd5N3BuQVFvcTl4OGtMTWlfS1lIaWlDbndsc1BaN2hLV1RVR1dpcnZlam53bEJLMDlGcDNNdzM2Y2xuc3dtdUZGd3hzVld2cnVaOEVMZHZNNzlQdU9uU3NITkpwN3ZKNlJPS1YwUjE1THc3Q1VENUFucG9IT2w?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Alicante",
+   "paese": "Spagna",
+   "c": "ES",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Alicante adelanta la limpieza de barrancos clave en la gran riada de 1982 por riesgo de lluvias torrenciales",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMWRqMmY1TjdTeTZZbW16Z3hiemNwVTdDWDJoeXRJclNtTmxqazlMcnozQlN2bkFnUWdUamhmd3lvdk5yeWtwZldjenNMM3ZxY2IzQWpwdjRJdlFrU3RrMV9DSkszYkgxTS13S3BremQ5dTRWMjNpTWVuaEhqWVI0TE1PX00waUpkdUU5N2ZUOWpBeWtzaFlEMlRhUnFSOFdCSWNLRUhOTV9wSzRFU0ZrQ0s2djNxVWotUUMyVUZDVm9OWm5TT05aM2dwMnB6d2QzaHpB0gHYAUFVX3lxTFB0Vi1HWllXQnlrXzVhcFB1LUhuanpHMlA5ZkJuZkk4ZmIwUnlaQlF4Q09kSzJsbjc2UkVsUkRKRlN3d1IwMWRmZUx1MGM0MWpPdE9MWGJ1VlRKS2FjSm9OTUZxZWxoVVU1d0FncGJ3QlpNSGhpXzRhR0UzeDJZSGx3Mk5FZVFPb3hRcndtYmkyX3hNWmVPU29lNmVUSmxBSWU1ZkIzd0VLek9Lcm5EQmR3cVp3RFVUM0M4dVB3NjZKbUM3NTdkMHRNUkFSVHRKNThsWm16XzJZeg?oc=5",
+   "data": "2026-12-08T16:25:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "OkDiario",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMWRqMmY1TjdTeTZZbW16Z3hiemNwVTdDWDJoeXRJclNtTmxqazlMcnozQlN2bkFnUWdUamhmd3lvdk5yeWtwZldjenNMM3ZxY2IzQWpwdjRJdlFrU3RrMV9DSkszYkgxTS13S3BremQ5dTRWMjNpTWVuaEhqWVI0TE1PX00waUpkdUU5N2ZUOWpBeWtzaFlEMlRhUnFSOFdCSWNLRUhOTV9wSzRFU0ZrQ0s2djNxVWotUUMyVUZDVm9OWm5TT05aM2dwMnB6d2QzaHpB0gHYAUFVX3lxTFB0Vi1HWllXQnlrXzVhcFB1LUhuanpHMlA5ZkJuZkk4ZmIwUnlaQlF4Q09kSzJsbjc2UkVsUkRKRlN3d1IwMWRmZUx1MGM0MWpPdE9MWGJ1VlRKS2FjSm9OTUZxZWxoVVU1d0FncGJ3QlpNSGhpXzRhR0UzeDJZSGx3Mk5FZVFPb3hRcndtYmkyX3hNWmVPU29lNmVUSmxBSWU1ZkIzd0VLek9Lcm5EQmR3cVp3RFVUM0M4dVB3NjZKbUM3NTdkMHRNUkFSVHRKNThsWm16XzJZeg?oc=5"
+    }
+   ]
+  }
+ ]
 }
