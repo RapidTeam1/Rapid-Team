@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-10T12:38:59.156Z",
+ "aggiornato": "2026-12-10T12:51:29.087Z",
  "giorni": 7,
  "italia": [
   {
@@ -248,7 +248,7 @@
    "titolo": "São Miguel: Casas inundadas e carros destruídos como consequência do mau tempo",
    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNU053N1c1YmtPMWJiX3ZCTlhvNWZ0TTVTek94eHYxbzg0RUY5X0planNPQkNYSzlnN01pT1cxdFhsN3ZpV0k4ZUo2OXZEaTUwbmZSNF90ZzNzNkNIRURrLXRENjZEeVdFYUNqZkUzLW1zb29tTS1WTlJZb3pPeUlFa0dBb3I4TkxuejZlWWMyVzRzWjFzRWsxUENiS0lFX09VSHFraE44R2V6T0lqNDJKSUVqLXBjX2NvREE?oc=5",
    "data": "2026-12-05T15:06:00.000Z",
-   "n": 8,
+   "n": 7,
    "fonti": [
     {
      "nome": "Now Canal",
@@ -515,24 +515,6 @@
     {
      "nome": "SIC Notícias",
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWNDZkpGM2pGVk0wT2tld3ZhTDVMMFVuRFVkcGZPcHF5bTBoRFJxN1QwZDR6bFhwZ0RGR2RZTFhsby01YTg0LUNNR3dUMFV3OFRvOV94WTkxbnY1QWlFLWt0SnZTWFEwUFVvN0dtN29UNldnakdUWjhSWDBKUUIwRUVZMWxQUWdwMjV0cVNxRE0zVzg5ZW9oaHVyN3p0QlRpdzVZZ1dJaFg4U3VTcDdSNE9GWlF1ZzZMWXhKcA?oc=5"
-    }
-   ]
-  },
-  {
-   "luogo": "Cumbria",
-   "paese": "Regno Unito",
-   "c": "GB",
-   "area": "eu",
-   "gravita": "MEDIA",
-   "tipo": "TERRITORIO",
-   "titolo": "Updated flood alerts for Cumbria",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFByNjI4WVNRMFIweXlWeWZ4YlBaWC16MTBNWTNZSFBBZFI3R1BWT2N1Z3Z0RlF3MDg4OUo0QWFOSkNDc3htcE5RQmRiN28tdmp1T2F6dXdNejZKZDdsZFVsOXVQUXRmNFZidldGdnZndkV0OWl2YjE2UA?oc=5",
-   "data": "2026-12-04T07:15:54.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "Cumbria Crack",
-     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFByNjI4WVNRMFIweXlWeWZ4YlBaWC16MTBNWTNZSFBBZFI3R1BWT2N1Z3Z0RlF3MDg4OUo0QWFOSkNDc3htcE5RQmRiN28tdmp1T2F6dXdNejZKZDdsZFVsOXVQUXRmNFZidldGdnZndkV0OWl2YjE2UA?oc=5"
     }
    ]
   },
