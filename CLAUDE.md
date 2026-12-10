@@ -19,6 +19,7 @@ Le note interne (persone, decisioni, cose da fare) stanno in `CLAUDE.local.md`, 
 | `report.js` | report del giorno in Excel e PDF |
 | `sw.js`, `manifest.webmanifest`, icone | app installabile e aggiornamenti |
 | `PRODUCT.md` | descrizione del prodotto per il lavoro grafico |
+| `strumenti/allagamenti.mjs`, `.github/workflows/allagamenti.yml` | riepilogo degli allagamenti (Italia ed Europa, ultimi 7 giorni) dalle ricerche di Google News: GitHub lo prepara alle 6:17 e alle 14:17 e scrive `notizie/allagamenti.json` (solo notizie pubbliche), che il riquadro «Allagamenti» della home legge. Prova senza rete: `node strumenti/allagamenti.mjs --prova file.xml IT` |
 | `dati/` | **dati veri dell'app**: li scrive l'app stessa. Non modificarli a mano. |
 
 ## Come funziona dietro
