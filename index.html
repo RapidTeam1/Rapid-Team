@@ -1000,7 +1000,7 @@ main.dash2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)
 .colA,.colB{display:grid;gap:16px;align-content:start;min-width:0}
 .colA>div:empty,.colB>div:empty{display:none}
 @media(max-width:900px){.hero-g{grid-template-columns:1fr}main.dash2{grid-template-columns:minmax(0,1fr);display:flex;flex-direction:column;align-items:stretch;gap:14px}.colA,.colB{display:contents}
-  .o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}.o9{order:9}.colA>div:empty,.colB>div:empty{display:none}}
+  .o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}.o9{order:9}.o10{order:10}.colA>div:empty,.colB>div:empty{display:none}}
 .sr{display:block;padding:12px 0 8px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .sr:first-of-type{border-top:0}
 .sr-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.sr-h b{font-size:15.5px;font-weight:650}
@@ -1064,6 +1064,28 @@ html.oceano{background:var(--pag)}
 html.oceano body,html.oceano .top,html.oceano #lock{background:transparent}
 html.oceano .mare{display:none}
 /* v86: allagamenti */
+.al-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:16px 20px;align-items:start}
+.al-row:empty{display:none}
+@media(max-width:900px){.al-row{grid-template-columns:minmax(0,1fr)}.al-row .al{order:-1}}
+.al-st h3{margin:16px 0 8px;font-size:13px;font-weight:700;color:var(--mut)}
+.ast-top{display:flex;align-items:baseline;gap:12px;margin:12px 0 4px;flex-wrap:wrap}.ast-top p{margin:0;font-size:14px;color:var(--mut);flex:1;min-width:180px}.ast-top p b{color:var(--ink)}
+.ast-n .odo-n{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.ast-mesi{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:150px;align-items:end;margin:14px 0 0}
+.ast-m{display:flex;flex-direction:column;height:100%;text-align:center;min-width:0;gap:4px}.ast-b{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:3px}
+.ast-m i{display:block;height:calc(var(--h) * .82);min-height:3px;border-radius:6px 6px 3px 3px;background:color-mix(in srgb,var(--blu) 45%,transparent);transform-origin:bottom;animation:ast-su .9s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--d,0) * 1ms)}
+.ast-m.top i{background:var(--blu)}.ast-m.ora small{color:var(--ink);font-weight:700}
+.ast-v{font-size:11.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}.ast-m small{font-size:11.5px;color:var(--mut)}
+@keyframes ast-su{from{transform:scaleY(0)}to{transform:none}}
+.ast-2{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}@media(max-width:560px){.ast-2{grid-template-columns:1fr}}
+.ast-z{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ast-z li{display:grid;grid-template-columns:minmax(0,9.5em) 1fr auto;align-items:center;gap:10px;font-size:14px}
+.ast-z li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ast-z i{display:block;height:8px;width:var(--w);min-width:4px;border-radius:4px;background:var(--blu);transform-origin:left;animation:ast-dx .9s cubic-bezier(.23,1,.32,1) both}
+.ast-z b{font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+@keyframes ast-dx{from{transform:scaleX(0)}to{transform:none}}
+.ast-meno{margin:0;font-size:14px;line-height:1.5}
+.ast-l{display:flex;flex-wrap:wrap;gap:6px;margin:0}.ast-l span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--tint,var(--card))}.ast-l b{margin-left:2px}
+@media(prefers-reduced-motion:reduce){.ast-m i,.ast-z i{animation:none}}
 .al-tab{display:flex;gap:6px;margin:10px 0 4px}
 .al-tab button{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 inherit;cursor:pointer}
 .al-tab button span{color:var(--mut);font-weight:500;margin-left:4px;font-variant-numeric:tabular-nums}
@@ -1169,7 +1191,6 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
       <div class="acts"><button type="button" id="raccogli">Raccogli clienti sulla mappa</button><button type="button" class="sec" id="importa">Importa clienti da Excel</button><button type="button" class="sec" id="nuovo">Ho già il giro: pianifica</button></div>
     </section>
     <div id="h-sp" class="o7"></div>
-    <div id="h-al" class="o7"></div>
     <nav class="scorc o8" aria-label="Altre sezioni">
       <a href="#statistiche"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><b>Statistiche</b><small id="stat-k">viaggi e clienti visitati</small></a>
       <a href="#spese"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Spese</b><small>per giro, persona e mese</small></a>
@@ -1181,6 +1202,7 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
       <button id="inst-btn" type="button">Installa Rapid Team</button>
     </details>
   </div>
+  <div id="h-al" class="al-row o10"></div>
 </main>
 </div>
 
@@ -1590,12 +1612,33 @@ function confermaTr(x){ const p = TRP.get(x.nid); if (!p) return; p.stato = "inv
    Le spese: chi vede tutto (admin / «vede tutti») vede il totale del team e la sua parte; gli altri solo le proprie. */
 const HX = { tutti: false, spese: null, tr: null, visto: false };
 // ---- allagamenti degli ultimi 7 giorni (v86): li prepara GitHub due volte al giorno in notizie/allagamenti.json (strumenti/allagamenti.mjs)
-const AL = { dati: null, quando: 0, carica: null, area: "it", tutte: false };
+const AL = { dati: null, stat: null, quando: 0, carica: null, area: "it", tutte: false };
 function allagamenti(){
   const box = $("#h-al"); if (!box) return;
-  if (!AL.carica && Date.now() - AL.quando > 30 * 60e3) AL.carica = fetch("notizie/allagamenti.json?t=" + Math.floor(Date.now() / 6e5), { cache: "no-cache" })
-    .then(r => r.ok ? r.json() : null).then(j => { if (j) AL.dati = j; AL.quando = Date.now(); }).catch(() => {}).finally(() => { AL.carica = null; if (!$("#v-home").hidden) disegnaAll(); });
+  if (!AL.carica && Date.now() - AL.quando > 30 * 60e3) { const t = Math.floor(Date.now() / 6e5), json = f => fetch("notizie/" + f + "?t=" + t, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    AL.carica = Promise.all([json("allagamenti.json"), json("statistiche-allagamenti.json")]).then(([j, st]) => { if (j) AL.dati = j; if (st) AL.stat = st; AL.quando = Date.now(); }) }
+  if (AL.carica) AL.carica.catch(() => {}).finally(() => { AL.carica = null; if (!$("#v-home").hidden) disegnaAll(); });
   disegnaAll();
+}
+// statistiche: dove e quando si allaga (ultimi 12 mesi), da notizie/statistiche-allagamenti.json
+function statAll(){
+  const S = AL.stat; if (!S || !S.mesi) return "";
+  const B = AL.area === "it" ? S.italia : S.europa; if (!B) return "";
+  const max = Math.max(1, ...B.mesi), mc = new Date().toISOString().slice(0, 7);
+  const ML = m => MESI_L[+m.slice(5, 7) - 1];
+  const zone = B.zone || [], piu = zone.filter(z => z[1] > 0).slice(0, 6), zmax = Math.max(1, ...(piu.map(z => z[1])));
+  const zero = zone.filter(z => !z[1]).map(z => z[0]), meno = zero.length ? zero : zone.slice(-3).map(z => z[0] + " (" + z[1] + ")");
+  const top = B.mesi.indexOf(Math.max(...B.mesi));
+  const dal = S.dal ? new Date(S.dal) : null;
+  const tab = [["it", "Italia"], ["eu", "Europa"]].map(([k, t]) => `<button type="button" role="tab" data-al="${k}" aria-selected="${AL.area === k}">${t}</button>`).join("");
+  return `<section class="panel al-st"><div class="ph"><h2>Dove si allaga</h2><span class="cnt">ultimi 12 mesi</span></div>
+  <div class="al-tab" role="tablist">${tab}</div>
+  <div class="ast-top"><div class="ast-n">${odometro(B.totale || 0, "al-" + AL.area)}</div><p>allagamenti ${AL.area === "it" ? "in Italia" : "in Europa"} finiti nelle notizie${B.totale ? ` · il mese peggiore è stato <b>${ML(S.mesi[top])}</b>` : ""}</p></div>
+  <div class="ast-mesi" role="img" aria-label="Allagamenti per mese">${S.mesi.map((m, i) => `<div class="ast-m${m === mc ? " ora" : ""}${i === top && B.mesi[i] ? " top" : ""}" title="${ML(m)} ${m.slice(0, 4)}: ${B.mesi[i]}"><span class="ast-b"><span class="ast-v">${B.mesi[i] || ""}</span><i style="--h:${(B.mesi[i] / max * 100).toFixed(1)}%;--d:${i * 45}"></i></span><small>${ML(m).slice(0, 3)}</small></div>`).join("")}</div>
+  <div class="ast-2"><div><h3>Dove di più</h3>${piu.length ? `<ol class="ast-z">${piu.map(([z, n]) => `<li><span>${esc(z)}</span><i style="--w:${(n / zmax * 100).toFixed(1)}%"></i><b>${n}</b></li>`).join("")}</ol>` : '<p class="hvuoto">Ancora nessun dato.</p>'}</div>
+  <div><h3>Dove di meno</h3><p class="ast-meno">${zero.length ? "Nessun allagamento: " : ""}${esc(meno.join(", "))}</p>
+  ${(B.luoghi || []).length ? `<h3>Le località più colpite</h3><p class="ast-l">${B.luoghi.slice(0, 6).map(([l, n]) => `<span>${esc(l)} <b>${n}</b></span>`).join("")}</p>` : ""}</div></div>
+  <p class="al-agg">Conta i giorni in cui una località è finita nelle notizie per un allagamento (le allerte non contano, più articoli sullo stesso fatto contano una volta). Dipende anche da quanto ne parlano i giornali: è un'indicazione, non un dato ufficiale.${dal ? " Dati dal " + dal.getDate() + " " + MESI_L[dal.getMonth()] + " " + dal.getFullYear() + "." : ""}</p></section>`;
 }
 function disegnaAll(){
   const box = $("#h-al"); if (!box) return;
@@ -1610,12 +1653,13 @@ function disegnaAll(){
     <a class="al-t" href="${url(v.link)}" target="_blank" rel="noopener">${esc(v.titolo)}</a>
     <div class="al-m">${quando(v.data)} · ${(v.fonti || []).slice(0, 2).map(f => `<a href="${url(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>`).join(", ")}${v.n > 1 ? ` · ${v.n} articoli` : ""}</div></li>`;
   const agg = new Date(D.aggiornato);
-  box.innerHTML = `<section class="panel al"><div class="ph"><h2>Allagamenti</h2><span class="cnt">ultimi ${D.giorni || 7} giorni</span></div>
+  box.innerHTML = statAll() + `<section class="panel al"><div class="ph"><h2>Allagamenti</h2><span class="cnt">ultimi ${D.giorni || 7} giorni</span></div>
     <div class="al-tab" role="tablist">${[["it", "Italia", D.italia], ["eu", "Europa", D.europa]].map(([k, t, A]) => `<button type="button" role="tab" data-al="${k}" aria-selected="${AL.area === k}">${t} <span>${(A || []).length}</span></button>`).join("")}</div>
     ${L.length ? `<ol class="al-l">${L.slice(0, max).map(voce).join("")}</ol>` : `<p class="hvuoto">Nessun allagamento nelle notizie ${AL.area === "it" ? "italiane" : "europee"} degli ultimi ${D.giorni || 7} giorni.</p>`}
-    ${L.length > 5 ? `<button type="button" class="al-piu">${AL.tutte ? "Mostra meno" : "Mostra tutte (" + L.length + ")"}</button>` : ""}
+    ${L.length > 5 ? `<button type="button" class="al-piu">${AL.tutte ? "Mostra solo le prime 5" : "Vedi le altre " + (L.length - 5)}</button>` : ""}
     <p class="al-agg">Aggiornato ${quando(D.aggiornato)} · dalle notizie di Google News. La gravità è stimata dalle parole del titolo: aprite l'articolo prima di usarla.</p></section>`;
   box.querySelectorAll("[data-al]").forEach(b => b.onclick = () => { AL.area = b.dataset.al; AL.tutte = false; disegnaAll(); });
+  avviaOdometri(box, false);
   const piu = box.querySelector(".al-piu"); if (piu) piu.onclick = () => { AL.tutte = !AL.tutte; disegnaAll(); };
 }
 // molla (fisica alla Apple, come nella pagina del giro): parte dal valore attuale, z = 1 senza rimbalzo
