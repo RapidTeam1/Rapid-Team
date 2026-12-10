@@ -25,7 +25,7 @@ const PAESI = [
 ];
 
 // ---------- riconoscimento ----------
-const ACQUA = /allag|idrogeolog|rischio idraulico|piena del|piene|alluvion|esond|inond|nubifrag|bomba d.acqua|acqua alta|maltempo|crue|submerg|hochwasser|überschwemm|überflut|unterspült|starkregen|unwetter|inunda|riada|anega|\bdana\b|cheias|alagad|overstroom|overstrom|wateroverlast|ondergelopen|flood/i;
+const ACQUA = /allag|idrogeolog|rischio idraulico|piena del|piene|alluvion|esond|inond|nubifrag|bomba d.acqua|acqua alta|crue|submerg|hochwasser|überschwemm|überflut|unterspült|starkregen|inunda|riada|anega|\bdana\b|cheias|alagad|overstroom|overstrom|wateroverlast|ondergelopen|flood/i;
 // cose che non sono allagamenti veri (sport, modi di dire, film…)
 const NO = new RegExp("(?<![\\p{L}])(?:" + String.raw`riada humana|casa cheia|partit|stadio|calcio|serie a|campionato|match|spiel|bundesliga|fußball|fútbol|futebol|liga|fc|premier league|rugby|inondat[oi] di (?:richiest|messagg|chiamat|telefonat)|inundad[oa]s? de (?:llamad|mensaj)|flooded with (?:calls|requests|messages|orders)|flood of (?:calls|requests|messages|orders)|film|serie tv|borsa|mercati finanziari|criptovalut` + ")", "iu");
 // fuori dall'Europa: si scarta
@@ -108,7 +108,7 @@ async function cerca(p, q) {
 // ---------- classificazione e raggruppamento ----------
 function classifica(a, p) {
   const t = a.titolo + " " + a.desc;
-  if (!ACQUA.test(t) || !EVENTO.test(a.titolo) || NOEVENTO.test(a.titolo) || NO.test(a.titolo) || FUORI.test(a.titolo)) return null;
+  if (!ACQUA.test(a.titolo) || !EVENTO.test(a.titolo) || NOEVENTO.test(a.titolo) || NO.test(a.titolo) || FUORI.test(a.titolo)) return null;
   const luogo = luogoDi(a.titolo, p.c) || luogoDi(a.desc, p.c); if (!luogo) return null; // il riepilogo è per località: senza un luogo riconoscibile non serve
   let gravita = "MEDIA", tipo = "TERRITORIO";
   for (const [g, ti, rx] of TIPI) if (rx.test(a.titolo) || (g !== "ALLERTA" && rx.test(a.desc))) { gravita = g; tipo = ti; break; }
