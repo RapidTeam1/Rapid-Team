@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-10T12:51:29.087Z",
+ "aggiornato": "2026-12-10T13:02:30.860Z",
  "giorni": 7,
  "italia": [
   {
@@ -358,7 +358,7 @@
    "titolo": "Wateroverlast op Transvaalstraat in Rotterdam",
    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVlJtbElwaDZ1NmZFY1hXZEpUOVRNTVllUlFhTzFQOWwwRGh5bHIxazVfSWpYdndhMXF4WmdraUx6NTdQQTRvU200N3dMOEVfTnlTSTg1dUZjYnZjc2dJRVVLRzFvMzR3Z3VJR0hMUFNsd05SVFhEU0NnUXIwR2VKR0t5SGp4c2JQbW1BekUwTnI?oc=5",
    "data": "2026-12-08T12:56:48.000Z",
-   "n": 7,
+   "n": 8,
    "fonti": [
     {
      "nome": "112Meldkamer.nl",
@@ -515,6 +515,24 @@
     {
      "nome": "SIC Notícias",
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWNDZkpGM2pGVk0wT2tld3ZhTDVMMFVuRFVkcGZPcHF5bTBoRFJxN1QwZDR6bFhwZ0RGR2RZTFhsby01YTg0LUNNR3dUMFV3OFRvOV94WTkxbnY1QWlFLWt0SnZTWFEwUFVvN0dtN29UNldnakdUWjhSWDBKUUIwRUVZMWxQUWdwMjV0cVNxRE0zVzg5ZW9oaHVyN3p0QlRpdzVZZ1dJaFg4U3VTcDdSNE9GWlF1ZzZMWXhKcA?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Cumbria",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Updated flood alerts for Cumbria",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFByNjI4WVNRMFIweXlWeWZ4YlBaWC16MTBNWTNZSFBBZFI3R1BWT2N1Z3Z0RlF3MDg4OUo0QWFOSkNDc3htcE5RQmRiN28tdmp1T2F6dXdNejZKZDdsZFVsOXVQUXRmNFZidldGdnZndkV0OWl2YjE2UA?oc=5",
+   "data": "2026-12-04T07:15:54.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Cumbria Crack",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFByNjI4WVNRMFIweXlWeWZ4YlBaWC16MTBNWTNZSFBBZFI3R1BWT2N1Z3Z0RlF3MDg4OUo0QWFOSkNDc3htcE5RQmRiN28tdmp1T2F6dXdNejZKZDdsZFVsOXVQUXRmNFZidldGdnZndkV0OWl2YjE2UA?oc=5"
     }
    ]
   },
