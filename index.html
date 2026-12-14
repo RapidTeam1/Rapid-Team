@@ -3236,7 +3236,10 @@ async function dettaglio(placeId, place){
   const pc = $("#pc"); pc.hidden = false; pc.innerHTML = '<p class="mut">Carico i dati da Google…</p>';
   try {
     const p = place || new LIB.pl.Place({ id: placeId });
-    if (!place || !p.location || p.googleMapsURI === undefined) await p.fetchFields({ fields: CAMPI_BASE });
+    if (!place || !p.location || p.googleMapsURI === undefined) {
+      try { await p.fetchFields({ fields: CAMPI_BASE }); }
+      catch(e) { e.daGoogle = true; throw e; }
+    }
     TOKEN = null;
     SEL = { azienda: p.displayName || "", indirizzo: indirizzoBreve(p.formattedAddress), telefono: "", orari: "",
       pos: p.location ? { lat: p.location.lat(), lng: p.location.lng() } : null, place_id: p.id, maps: p.googleMapsURI || "", note: "", portare: "", referente: "", etichette: [] };
@@ -3249,13 +3252,13 @@ async function dettaglio(placeId, place){
     const info = () => !caricati ? '<button class="btn sm" type="button" id="pcinfo">Mostra telefono e orari</button>'
       : `<p>${SEL.telefono ? "Tel. " + esc(SEL.telefono) : '<span class="mut">Telefono non indicato su Google</span>'}</p>
          <div class="orr">${SEL.orari ? esc(SEL.orari.split(" · ").join("\n")) : "Orari non indicati su Google (da verificare)"}</div>`;
-    MAP.panTo(SEL.pos); if (MAP.getZoom() < 13) MAP.setZoom(14);
+    if (SEL.pos) { MAP.panTo(SEL.pos); if (MAP.getZoom() < 13) MAP.setZoom(14); }
     // segnaposto viola anche per l'azienda scelta dai suggerimenti (uno alla volta: quello di prima sparisce)
     RIS = RIS.filter(r => { if (!r.scelto) return true; r.m.map = null; return false; });
-    if (SEL.pos && !giaPresente(SEL.place_id) && !RIS.some(r => r.id === SEL.place_id)) {
+    if (SEL.pos && !giaPresente(SEL.place_id) && !RIS.some(r => r.id === SEL.place_id)) try {
       const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: SEL.pos, title: SEL.azienda, content: pin("•", "#7c3aed", "#4c1d95"), zIndex: 40 });
       m.addListener("click", () => dettaglio(null, p)); RIS.push({ m, id: SEL.place_id, scelto: true });
-    }
+    } catch(e) { console.warn("segnaposto della ricerca", e); }
     bottoneRis();
     let azioni = "", gia = false;
     if (MODE === "lista") {
@@ -3285,7 +3288,14 @@ async function dettaglio(placeId, place){
       const sd = $("#pcday"); if (sd) CUR = +sd.value; const giorno = P.giorni[CUR] ? etDay(P.giorni[CUR]) : "il giro";
       const t = Object.assign({}, SEL, { orari: SEL.orari || "(da verificare)" });
       aggiungi(t); pc.hidden = true; if (ok) toast("Aggiunta a " + giorno + ": completa note e stato della visita nel pannello."); };
-  } catch(e) { pc.innerHTML = '<button class="x" type="button" onclick="this.parentNode.hidden=true">×</button><p>Non riesco a leggere i dati di questo luogo da Google.</p>'; }
+  } catch(e) {
+    console.error("scheda del luogo", e);
+    const perche = !e.daGoogle ? "Errore dell'app: mandalo a chi segue il programma."
+      : /quota|OVER_QUERY|RESOURCE_EXHAUSTED|429/i.test(String(e.message)) ? "Google ha raggiunto il limite di richieste: riprova più tardi."
+      : /network|fetch|Failed/i.test(String(e.message)) ? "Sembra mancare la connessione: riprova tra poco."
+      : "Google non ha dato i dati: riprova, o cerca premendo Invio.";
+    pc.innerHTML = '<button class="x" type="button" onclick="this.parentNode.hidden=true">×</button><p>Non riesco a leggere i dati di questo luogo da Google.</p><p class="mut">' + esc(perche) + '</p><p class="mut" style="font-size:12px">' + esc(String(e && e.message || e).slice(0, 160)) + '</p>';
+  }
 }
 
 /* ---------------- amministrazione ---------------- */
