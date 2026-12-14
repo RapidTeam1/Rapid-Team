@@ -22,5 +22,10 @@
   "consumo": 6.5,
   "tariffa": 0.08,
   "partenza": "Via Fossombrone 2, Ravenna RA"
+ },
+ "robot": {
+  "pub": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8QukEtrV2ozKIq9IK0YY/IzC7+2MxLUWeLnxLL1s6rIBVUm7+twuq6JoOpHaniu16PslonGvyjNDj8OdAXK0xvqKDPUr0745YjVr10k9L71354HmxKU7f6HxPfKWCgD/8w1YDFRcVVrIjJLpUHLAxmHN9ZWmVuUb0x9wCbI+f7XXNl1wWRqrLa4dwGgewEYIIxyhPcY+UtxqhqUICLHUfwBEsP3jl7cpGTNnh6c46WIGNtiXh7h/xosERbyYJ4rJavh7ehqn0Mxrxn5aGwAGLqbOOQRIPuTJ7tOfv6Xhs5WIJXaZKs9p07vV6o7h09De0yYkQXy6sEtTqcnXNwlMpQIDAQAB",
+  "creato": "2026-12-14T08:34:29.072Z",
+  "da": "Pietro"
  }
 }
