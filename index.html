@@ -1013,14 +1013,13 @@ a.sr:hover .sr-h b{color:var(--red)}
 .htr-go{font-size:14px;font-weight:650;color:#fff;background:#c2410c;border-radius:999px;padding:9px 16px}
 .htot{display:flex;align-items:baseline;gap:2px}.htot .odo-n{font-size:30px}.htot em{font-style:normal;font-size:14px;color:var(--mut);margin-left:2px}
 .scorc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-/* v91: scorciatoie in un unico elenco, una per riga */
-.scorc{grid-template-columns:1fr;gap:0;border-radius:var(--r3);background:var(--bg);box-shadow:var(--sh1);overflow:hidden}
-.scorc a{grid-template-columns:auto 1fr auto!important;grid-template-rows:auto auto;column-gap:14px!important;row-gap:0!important;align-items:center;padding:13px 16px!important;border-radius:0!important;box-shadow:none!important}
-.scorc a+a{border-top:1px solid var(--line)}
-.scorc a:hover{background:var(--card)}
-.scorc .ic{grid-row:1/3;margin:0!important}
-.scorc b{grid-column:2}.scorc small{grid-column:2}
-.scorc a::after{content:"";grid-column:3;grid-row:1/3;width:8px;height:8px;border-right:2px solid var(--mut);border-top:2px solid var(--mut);transform:rotate(45deg);margin-right:4px;opacity:.7}
+/* v92: scorciatoie in fila, a tutta larghezza sotto i riquadri, una accanto all'altra */
+.dash2>.scorc{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}
+.dash2>.scorc a{grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:14px;row-gap:0;align-items:center;padding:16px 18px}
+.dash2>.scorc .ic{grid-row:1/3;margin:0}
+.dash2>.scorc b,.dash2>.scorc small{grid-column:2}
+.dash2>.scorc a::after{content:"";grid-column:3;grid-row:1/3;width:8px;height:8px;border-right:2px solid var(--mut);border-top:2px solid var(--mut);transform:rotate(45deg);margin-right:4px;opacity:.6}
+@media(max-width:700px){.dash2>.scorc{grid-template-columns:1fr;gap:10px}}
 .scorc a{display:grid;gap:2px;padding:14px 16px;border-radius:var(--r3);background:var(--bg);box-shadow:var(--sh1);color:var(--ink);text-decoration:none;transition:box-shadow .2s,transform .16s cubic-bezier(.23,1,.32,1)}
 .scorc a:hover{box-shadow:var(--sh2)}.scorc a:active{transform:scale(.97)}
 .scorc .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--tint);color:var(--red);margin-bottom:6px}
@@ -1199,11 +1198,6 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
       <div class="acts"><button type="button" id="raccogli">Raccogli clienti sulla mappa</button><button type="button" class="sec" id="importa">Importa clienti da Excel</button><button type="button" class="sec" id="nuovo">Ho già il giro: pianifica</button></div>
     </section>
     <div id="h-sp" class="o7"></div>
-    <nav class="scorc o8" aria-label="Altre sezioni">
-      <a href="#statistiche"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><b>Statistiche</b><small id="stat-k">viaggi e clienti visitati</small></a>
-      <a href="#spese"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Spese</b><small>per giro, persona e mese</small></a>
-      <a href="campagne.html" id="toCamp" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b>Campagne email</b><small>email ai clienti da info@ ed export@</small></a>
-    </nav>
     <details class="inst o9" id="inst">
       <summary>Installa l'app sul telefono</summary>
       <p><b>iPhone:</b> apri con Safari, tocca Condividi (il quadrato con la freccia) e poi «Aggiungi alla schermata Home».</p>
@@ -1211,6 +1205,11 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
       <button id="inst-btn" type="button">Installa Rapid Team</button>
     </details>
   </div>
+  <nav class="scorc o8" aria-label="Altre sezioni">
+    <a href="#statistiche"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><b>Statistiche</b><small id="stat-k">viaggi e clienti visitati</small></a>
+    <a href="#spese"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Spese</b><small>per giro, persona e mese</small></a>
+    <a href="campagne.html" id="toCamp" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b>Campagne email</b><small>email ai clienti da info@ ed export@</small></a>
+  </nav>
   <div id="h-al" class="al-row o10"></div>
 </main>
 </div>
