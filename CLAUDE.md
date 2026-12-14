@@ -31,6 +31,7 @@ Le note interne (persone, decisioni, cose da fare) stanno in `CLAUDE.local.md`, 
 - Chi vede cosa: giri e liste → autore, «Il giro è per», condivisi, cartelle aperte, amministratori, «vede tutti» (`RT.destinatariGiro`); esiti → chi l'ha scritto + amministratori + «vede tutti» (`RT.destEsito`).
 - Velocità: `daAPI` usa l'ETag (304 = file non riscaricato); `apre` ricorda le buste già aperte nella pagina. Ogni salvataggio è un commit: evitare salvataggi inutili.
 - Google: Maps JavaScript, Places API (New), Routes API, con una chiave limitata al dominio del sito. Restare nelle quote gratuite: telefono e orari dei luoghi (campi più cari) solo a richiesta.
+- **Mappe nazioni** (`#nazioni`, v103): liste con il campo `nazione`, visibili e modificabili da tutto il team (`RT.destinatariGiro`), eliminabili solo dagli amministratori, escluse dalle cartelle. Ogni lead ha l'area `mcd` (provincia, da `addressComponents` di Google; altrimenti ricavata dall'indirizzo). «Pianifica giro»: città + raggio in linea d'aria → nuova lista (campo `da_mappa`) nella cartella di chi la prepara → «Genera giro». Salvataggio della mappa in conflitto: si tengono i lead aggiunti dai colleghi.
 - Il CRM interno è stato tolto (v73-v74): in azienda si usa il CRM aziendale. Gli esiti delle visite si trascrivono lì dalla pagina «Da trascrivere» (`#trascrivi`).
 
 ## Regole di lavoro

@@ -206,6 +206,10 @@ main.dash{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);
 .stat-link b{font-size:20px}.stat-link span{color:#c4c5cb;font-size:14px}.stat-link em{font-style:normal;color:#fff;font-weight:700;font-size:14px}
 .cwrap,.swrap{max-width:1100px;padding-top:18px;padding-bottom:60px;display:grid;gap:18px}
 .ct-chi{margin:0;color:var(--mut);font-size:14px}
+.mcd-sum{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}.mcd-sum span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--ink)}.mcd-sum b{margin-left:2px}
+.mcd-h{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);display:flex;justify-content:space-between}.mcd-h span{text-transform:none;letter-spacing:0;font-weight:500}
+.rg-l{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 10px;margin:0 0 12px}
+.rg-r{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);margin:0}.rg-r:last-child{border-bottom:0}.rg-r span{display:grid;gap:1px}.rg-r small{color:var(--mut);font-size:12.5px}
 .acc{border:1px dashed var(--line);border-radius:16px;padding:14px 16px}
 .acc h3{margin:0 0 4px;font-size:15px}.acc p{margin:0 0 8px;font-size:13px;color:var(--mut)}
 /* ---------- CRM (stile terminale: denso, a campi, da tastiera) ---------- */
@@ -1208,6 +1212,7 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
     </details>
   </div>
   <nav class="scorc o8" aria-label="Altre sezioni">
+    <a href="#nazioni"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b>Mappe nazioni</b><small id="naz-k">i lead di tutto il team, per nazione</small></a>
     <a href="#statistiche"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><b>Statistiche</b><small id="stat-k">viaggi e clienti visitati</small></a>
     <a href="#spese"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Spese</b><small>per giro, persona e mese</small></a>
     <a href="campagne.html" id="toCamp" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b>Campagne email</b><small>email ai clienti da info@ ed export@</small></a>
@@ -1229,6 +1234,15 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
       <div class="pc" id="pc" hidden></div>
       <button class="risx" id="risx" type="button" hidden>Togli i risultati viola</button>
     </div>
+  </div>
+</div>
+
+<!-- MAPPE DELLE NAZIONI: una mappa per nazione con i lead, per tutto il team -->
+<div id="v-naz" hidden>
+  <div class="wb"><a class="ghost" href="#">← Home</a><h1>Mappe nazioni</h1><span class="msg"></span><button class="btn red" type="button" id="nz-nuova">+ Nuova mappa</button></div>
+  <div class="wrap cwrap">
+    <p class="ct-chi">Una mappa per nazione con i lead raccolti a mano, raggruppati per area (provincia). Le vede e le modifica tutto il team; le elimina solo un amministratore. Dentro una mappa, «Pianifica giro» prende i lead nel raggio di una città e prepara il giro.</p>
+    <section class="panel"><ul id="nz-lista"></ul></section>
   </div>
 </div>
 
@@ -1439,7 +1453,8 @@ addEventListener("hashchange", () => { if (CTX) conTransizione(instrada); });
 (() => { const L = document.querySelector(".top .lgk img"); if (!L) return; document.querySelectorAll(".wb").forEach(w => { const a = document.createElement("a"); a.className = "lgk"; a.href = "#"; a.setAttribute("aria-label", "Home di Rapid Team"); const im = document.createElement("img"); im.src = L.src; im.alt = "RAPID"; a.appendChild(im); w.insertBefore(a, w.firstChild); }); })();
 function instrada(){
   const h = decodeURIComponent(location.hash.slice(1));
-  ["#v-home","#v-plan","#v-adm","#v-cart","#v-stat","#v-spese","#v-tr"].forEach(v => $(v).hidden = true);
+  ["#v-home","#v-plan","#v-adm","#v-cart","#v-stat","#v-spese","#v-tr","#v-naz"].forEach(v => $(v).hidden = true);
+  $("#pl-back").setAttribute("href", "#"); $("#pl-back").textContent = "← Giri"; RAG = null;
   $("#pc").hidden = true; $("#sug").hidden = true;
   if (IMPP) { IMPP.stop = true; IMPP = null; } $("#imp").hidden = true;
   if (h.startsWith("pianifica")) { MODE = "giro"; $("#pp").hidden = false; $("#lp").hidden = true; const id = h.split("/")[1] || ""; apriPiano(id); $("#v-plan").hidden = false; }
@@ -1450,6 +1465,7 @@ function instrada(){
   else if (h === "crm" || h.startsWith("crm/")) { history.replaceState(null, "", location.pathname); CART = ""; $("#v-home").hidden = false; cruscotto(); }
   else if (h === "statistiche") { $("#v-stat").hidden = false; statistiche(); }
   else if (h === "spese") { $("#v-spese").hidden = false; speseVista(true); }
+  else if (h === "nazioni") { $("#v-naz").hidden = false; nazioni(); }
   else if (h === "trascrivi") { $("#v-tr").hidden = false; trascrivi(true); }
   else { CART = ""; $("#v-home").hidden = false; cruscotto(); }
   scrollTo(0, 0);
@@ -1492,7 +1508,8 @@ const SH = "condivisi";
 const conCartella = n => { const u = CTX.utenti.find(x => x.nome === n); return !!u && !u.nocart; };
 const cartelleAperte = () => (CTX.tutti ? CTX.utenti.map(u => u.nome) : [CTX.nome, ...((CTX.io && CTX.io.cartelle) || [])].filter((n, i, a) => a.indexOf(n) === i && CTX.utenti.some(u => u.nome === n))).filter(conCartella);
 const nellaCartella = (x, c) => c === SH ? !RT.cartelleDi(x).some(n => cartelleAperte().includes(n)) : RT.cartelleDi(x).includes(c);
-const puoGestire = x => CTX.admin || x.autore === CTX.nome;
+// mappe delle nazioni: le elimina solo un amministratore
+const puoGestire = x => CTX.admin || (!x.nazione && x.autore === CTX.nome);
 const puoModificare = g => puoGestire(g) || coinvolto(g);
 // giro «mio»: assegnato a me con «Il giro è per», oppure creato da me se non è assegnato a nessuno
 const mio = g => (g.per || []).length ? g.per.includes(CTX.nome) : g.autore === CTX.nome;
@@ -1511,11 +1528,12 @@ async function eliminaDaRiga(b){
   const giro = b.dataset.del === "g", id = b.dataset.id, x = (giro ? GIRI : LISTE).find(y => y.id === id); if (!x || !puoGestire(x)) return;
   const n = giro ? tappe(x).length : (x.clienti || []).length;
   if (!confirm(giro ? "Eliminare definitivamente il giro «" + x.titolo + "» (" + n + (n === 1 ? " visita" : " visite") + ")?\n\nSi cancella per tutti, insieme alle visite segnate come fatte. Le spese e gli esiti delle visite già salvati restano."
+    : x.nazione ? "Eliminare definitivamente la mappa «" + x.titolo + "» (" + n + " lead)?\n\nSi cancella per tutto il team. I giri già creati dalla mappa restano."
     : "Eliminare definitivamente la lista «" + x.titolo + "» (" + n + (n === 1 ? " cliente" : " clienti") + ")?\n\nSi cancella per tutti. I giri già creati da questa lista restano.")) return;
   b.disabled = true; b.textContent = "Elimino…";
   try { if (giro) { await RT.eliminaGiro(CTX, x.id, x.titolo); GIRI = GIRI.filter(y => y.id !== id); }
     else { await RT.eliminaLista(CTX, x.id, x.titolo); LISTE = LISTE.filter(y => y.id !== id); }
-    toast((giro ? "Giro «" : "Lista «") + x.titolo + "» eliminat" + (giro ? "o." : "a.")); cruscotto(); }
+    toast((giro ? "Giro «" : x.nazione ? "Mappa «" : "Lista «") + x.titolo + "» eliminat" + (giro ? "o." : "a.")); if (!$("#v-naz").hidden) nazioni(); else cruscotto(); }
   catch(e) { b.disabled = false; b.textContent = "Elimina"; toast(e.message || "Eliminazione non riuscita.", true); }
 }
 document.addEventListener("click", e => { const b = e.target.closest("button[data-del]"); if (b && !b.disabled) eliminaDaRiga(b); });
@@ -1545,7 +1563,7 @@ function cruscotto(){
   } else $("#prossimo").innerHTML = '<h2>Prossimo giro</h2><p class="empty">Nessun giro in programma.</p>';
   // liste clienti (raccolta)
   const GC = CART ? G.filter(g => nellaCartella(g, CART)) : G;
-  const LV = LISTE.filter(l => !l.archiviato && (!CART || nellaCartella(l, CART))).sort((a, b) => String(b.modificato).localeCompare(String(a.modificato)));
+  const LV = LISTE.filter(l => !l.archiviato && !l.nazione && (!CART || nellaCartella(l, CART))).sort((a, b) => String(b.modificato).localeCompare(String(a.modificato)));
   // liste «da usare» (giro da generare o giro non ancora fatto) e «già usate» (il loro giro è fatto): come i giri
   const usata = l => { const g = giroDaLista(l, G); return !!g && stato(g) === "f"; };
   const nUs = LV.filter(usata).length;
@@ -1585,6 +1603,7 @@ function cruscotto(){
     + " L'avanzamento delle visite («N di M fatte») è condiviso: lo vedono tutti quelli che vedono il giro.";
   disegnaCartelle(G); if (CART) testaCartella();
   riquadriHome(G);
+  const nk = $("#naz-k"); if (nk) { const n = LISTE.filter(l => l.nazione && !l.archiviato).length; nk.textContent = n ? n + (n === 1 ? " nazione" : " nazioni") + " · lead di tutto il team" : "i lead di tutto il team, per nazione"; }
   const sk = $("#stat-k"); if (sk) { const fatti = baseStat().filter(g => stato(g) === "f").length; sk.textContent = fatti + (fatti === 1 ? " giro concluso" : " giri conclusi") + " · clienti visitati"; }
   if (location.protocol === "https:" && navigator.onLine !== false) { try { fetch("giro.html", {cache:"no-cache"}).catch(() => {}); } catch(e) {} }
 }
@@ -1742,7 +1761,7 @@ function riquadriHome(G){
   const mioG = g => mio(g) || g.autore === CTX.nome || (g.condiviso || []).includes(CTX.nome);
   const mioL = l => l.autore === CTX.nome || (l.condiviso || []).includes(CTX.nome);
   const att = G.filter(g => g._s !== "f" && mioG(g)).sort((a, b) => String(a.dal).localeCompare(String(b.dal)));
-  const LM = LISTE.filter(l => !l.archiviato && mioL(l));
+  const LM = LISTE.filter(l => !l.archiviato && !l.nazione && mioL(l));
   const oggi = iso(d0), fra7 = iso(new Date(d0.getTime() + 7 * 864e5)), anno = oggi.slice(0, 4);
   const qG = s => { const d = dt(s), n = gg(d0, d); return n === 0 ? "Oggi" : n === 1 ? "Domani" : cap(GIORNI[d.getDay()]).slice(0, 3) + " " + d.getDate(); };
   const oraT = (a, b) => a ? a + (b ? "–" + b : "") : "";
@@ -2243,7 +2262,7 @@ function puntiStat(forza){
 }
 const dataIt2 = s => s ? String(s).slice(0, 10).split("-").reverse().join("/") : "";
 function disegnaCartelle(G){
-  const tutteL = LISTE.filter(l => !l.archiviato), ap = cartelleAperte();
+  const tutteL = LISTE.filter(l => !l.archiviato && !l.nazione), ap = cartelleAperte();
   const card = (c, nome, sh) => {
     const g = G.filter(x => nellaCartella(x, c)), att = g.filter(x => x._s !== "f").sort((a, b) => String(a.dal).localeCompare(String(b.dal))), l = tutteL.filter(x => nellaCartella(x, c));
     const nct = g.filter(x => x._s !== "f").reduce((k, x) => k + conta(x, "contattare"), 0) + l.reduce((k, x) => k + (x.clienti || []).filter(y => statoC(y) === "contattare").length, 0);
@@ -2499,8 +2518,9 @@ $("#pp").addEventListener("click", e => {
   else if (act === "del") { if (T[i]._del) { T.splice(i, 1); OPEN = -1; salvaBozza(); pannello(); } else { T[i]._del = 1; b.textContent = "Tocca di nuovo per togliere"; setTimeout(() => { delete T[i]?._del; }, 4000); } }
 });
 $("#pl-back").addEventListener("click", e => {
-  if (MODE === "lista" && PREV && !PREV.creato) { e.preventDefault(); if (!confirm("Hai generato un giro ma non l'hai ancora creato: la proposta si perde. Per tenerla premi «Crea il giro». Uscire lo stesso?")) return; PREV.creato = true; if (!dirty) { location.hash = ""; return; } }
-  if (dirty) { e.preventDefault(); if (confirm("Ci sono modifiche non salvate (restano come bozza su questo dispositivo). Uscire?")) { dirty = false; location.hash = ""; } } });
+  if (MODE === "lista" && PREV && !PREV.creato) { e.preventDefault(); if (!confirm("Hai generato un giro ma non l'hai ancora creato: la proposta si perde. Per tenerla premi «Crea il giro». Uscire lo stesso?")) return; PREV.creato = true; if (!dirty) { location.hash = dietro(); return; } }
+  if (dirty) { e.preventDefault(); if (confirm("Ci sono modifiche non salvate (restano come bozza su questo dispositivo). Uscire?")) { dirty = false; location.hash = dietro(); } } });
+const dietro = () => ($("#pl-back").getAttribute("href") || "#").slice(1);
 
 $("#pl-save").addEventListener("click", () => MODE === "lista" ? (PVIEW && PREV ? aGiro() : salvaL()) : salvaP());
 async function salvaP(){
@@ -2539,10 +2559,10 @@ async function salvaP(){
 }
 
 /* ---------------- raccolta clienti (liste) ---------------- */
-let L = null, LOPEN = -1, LEDIT = false, LGEST = true, GS = null, PREV = null;
+let L = null, LOPEN = -1, LEDIT = false, LGEST = true, GS = null, PREV = null, RAG = null;
 const LBOZZA = "rt-lbozza-", GSK = "rt-gen-";
 const COLG = ["#e41519","#2563eb","#16a34a","#9333ea","#ea580c","#0891b2","#db2777","#65a30d","#7c3aed","#ca8a04"];
-const puoModificareL = l => puoGestire(l) || coinvolto(l);
+const puoModificareL = l => !!l.nazione || puoGestire(l) || coinvolto(l);
 const dataBreve = s => { if (!s) return ""; const d = dt(s); return cap(GIORNI[d.getDay()]).slice(0,3) + " " + d.getDate() + " " + MESI[d.getMonth()]; };
 const citta = ind => { const p = String(ind || "").split(",").map(s => s.trim()).filter(Boolean); let c = p.length ? p[p.length - 1] : "";
   c = c.replace(/^\d{5}\s*/, "").replace(/\s+[A-Z]{2}$/, "").trim(); return c; };
@@ -2567,6 +2587,8 @@ function apriLista(id){
     const b = LEDIT && leggiBozzaL(id); if (b && JSON.stringify(b) !== JSON.stringify(L)) bozza = b;
   } else { L = nuovaL(); LEDIT = true; bozza = leggiBozzaL(""); }
   $("#pl-save").hidden = !LEDIT; dirty = false; LOPEN = -1; PREV = null; GS = leggiGS(id);
+  if (L.nazione) { $("#pl-tit").textContent = "Mappa " + L.titolo; $("#pl-back").setAttribute("href", "#nazioni"); $("#pl-back").textContent = "← Mappe"; }
+  else if (L.da_mappa) { $("#pl-back").setAttribute("href", "#raccogli/" + encodeURIComponent(L.da_mappa)); $("#pl-back").textContent = "← Mappa"; }
   pannelloL(bozza); mappa();
   if (IMPF && !id) { const A = IMPF; IMPF = null; apriImport(A); }
 }
@@ -2575,7 +2597,8 @@ function pannelloL(bozza){
   // stato di ogni cliente sempre allineato (vale anche per le liste vecchie, le bozze e i clienti importati)
   L.clienti.forEach(c => { c.stato = statoC(c); syncL(c); });
   if (PVIEW && PREV) { proposta(); return; }
-  PVIEW = false; $("#pl-save").textContent = "Salva lista"; $("#pl-save").hidden = !LEDIT;
+  PVIEW = false; $("#pl-save").textContent = L.nazione ? "Salva mappa" : "Salva lista"; $("#pl-save").hidden = !LEDIT;
+  if (L.nazione) { pannelloNaz(bozza); return; }
   const ro = LEDIT ? "" : "disabled";
   const altri = CTX.utenti.filter(u => u.nome !== L.autore && !u.admin && !u.tutti);
   const sempre = CTX.utenti.filter(u => u.nome !== L.autore && (u.admin || u.tutti)).map(u => u.nome);
@@ -2611,6 +2634,122 @@ function pannelloL(bozza){
   if (PREV) { const t = PREV.seq.reduce((a, ks) => a + ks.length, 0); $("#genout").innerHTML = `<div class="pz-mini"><span>Proposta pronta: <b>${t} ${t === 1 ? "visita" : "visite"} in ${PREV.seq.length} ${PREV.seq.length === 1 ? "giorno" : "giorni"}</b></span><button class="btn sm" type="button" id="pz-vedi">Vedi la proposta</button></div>`; }
   segnaposti();
 }
+/* ---------------- mappe delle nazioni ----------------
+   Una «lista» con il campo nazione: la vede e la modifica tutto il team (RT.destinatariGiro), la elimina solo un amministratore.
+   Ogni lead ha la sua area (MCD = provincia): da Google quando lo si aggiunge dalla mappa, altrimenti ricavata dall'indirizzo.
+   «Pianifica giro»: città + raggio in linea d'aria (nessuna spesa Google oltre alla ricerca della città) → lista nella cartella di chi la prepara → «Genera giro». */
+const PREF_MCD = /^(provincia (autonoma )?di |citt[aà] metropolitana di |libero consorzio comunale di |regierungsbezirk |province of |provincia de |provincia )/i;
+function areaGoogle(p){
+  let ac = null; try { ac = p.addressComponents; } catch(e) {} if (!ac || !ac.length) return {};
+  const t = k => ac.find(x => (x.types || []).includes(k)), a2 = t("administrative_area_level_2");
+  const a = a2 || t("administrative_area_level_1") || t("locality"), paese = t("country");
+  const it = !!paese && ["IT", "SM"].includes(paese.shortText);
+  return { mcd: a ? String(a.longText || "").replace(PREF_MCD, "").trim() : "", prov: it && a2 ? String(a2.shortText || "") : "" };
+}
+function areaC(c, C){
+  if (c.mcd) return c.mcd;
+  const ind = String(c.indirizzo || "");
+  const m = ind.match(/\d{5}\s+[^,]*?\s([A-Z]{2})\s*$/); // Italia: «48121 Ravenna RA»
+  if (m) { const d = (C || []).find(x => x.prov === m[1] && x.mcd); return d ? d.mcd : m[1]; }
+  const p = ind.split(",").map(x => x.trim()).filter(Boolean); // estero: «…, 29640 Fuengirola, Málaga, Spagna»
+  if (p.length >= 3) { const x = p[p.length - 2].replace(/^[A-Z]{0,2}-?\d{4,6}\s*/, "").trim(); if (x && !/\d/.test(x)) return x; }
+  return cittaN(ind) || "Senza area";
+}
+// città di un indirizzo, anche estero: la parte con il CAP («29640 Fuengirola»), altrimenti come in Italia
+const cittaN = ind => { const p = String(ind || "").split(",").map(x => x.trim()); const k = p.find(x => /^[A-Z]{0,2}-?\d{4,6}\s+\D/.test(x));
+  return k ? k.replace(/^[A-Z]{0,2}-?\d{4,6}\s+/, "").replace(/\s+[A-Z]{2}$/, "").trim() : citta(ind); };
+function gruppiMCD(C){
+  const M = new Map(); (C || []).forEach((c, i) => { const k = areaC(c, C); if (!M.has(k)) M.set(k, []); M.get(k).push(i); });
+  return [...M].map(([nome, idx]) => ({ nome, idx })).sort((a, b) => b.idx.length - a.idx.length || a.nome.localeCompare(b.nome, "it"));
+}
+const kmAria = (a, b) => { const r = x => x * Math.PI / 180, h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(h)); };
+const rag = () => RAG || (RAG = { citta: "", km: 40, centro: null, nome: "", trovati: [], sel: new Set(), no: new Set() });
+function calcolaRag(){
+  const r = rag(); if (!r.centro || !L) return;
+  r.trovati = L.clienti.map((c, i) => c.pos ? { i, km: kmAria(r.centro, c.pos) } : null).filter(x => x && x.km <= r.km).sort((a, b) => a.km - b.km);
+  r.sel = new Set(r.trovati.filter(x => !r.no.has(chiaveC(L.clienti[x.i]))).map(x => x.i)); // le spunte tolte restano tolte
+}
+function outRag(){
+  const r = RAG; if (!r || !r.centro) return "";
+  const T = r.trovati, n = T.filter(x => r.sel.has(x.i)).length, senza = L.clienti.filter(c => !c.pos).length;
+  if (!T.length) return `<p class="hint">Nessun lead entro ${r.km} km da ${esc(r.nome)}. Prova un raggio più ampio.</p>`;
+  return `<p class="hint" style="margin:8px 0">${T.length} lead entro ${r.km} km da <b>${esc(r.nome)}</b>, dal più vicino${senza ? ` · ${senza} senza posizione non considerati` : ""}. Togli la spunta a quelli da non visitare.</p>
+    <div class="rg-l">${T.map(x => { const c = L.clienti[x.i], b = badgeL(c);
+      return `<label class="chk rg-r"><input type="checkbox" data-rg="${x.i}" ${r.sel.has(x.i) ? "checked" : ""}><span><b>${esc(c.azienda || "Senza nome")}</b><small>${esc(cittaN(c.indirizzo) || "")} · ${esc(areaC(c, L.clienti))} · ${Math.round(x.km)} km${b ? " · " + esc(b) : ""}</small></span></label>`; }).join("")}</div>
+    ${n > 24 ? '<p class="hint" style="color:var(--or)">«Genera giro» lavora con al massimo 24 clienti per volta: togli qualche lead o riduci il raggio.</p>' : ""}
+    <button class="btn red" type="button" id="rg-crea" ${n ? "" : "disabled"}>Prepara il giro con ${n} lead</button>
+    <p class="hint">Si crea una lista nella tua cartella con questi lead e la partenza da ${esc(r.nome)}: lì scegli data e giorni e premi «Genera giro». La mappa resta com'è.</p>`;
+}
+function pannelloNaz(bozza){
+  const ro = LEDIT ? "" : "disabled", C = L.clienti, G = gruppiMCD(C), r = rag(); if (r.centro) calcolaRag();
+  $("#lp").innerHTML = `
+  ${bozza ? `<div class="bozza" id="lbz">Hai modifiche non salvate su questo dispositivo. <button class="btn sm" type="button" id="lbz-si">Riprendi</button><button class="btn sm" type="button" id="lbz-no">Scarta</button></div>` : ""}
+  <div class="collab">Mappa di tutto il team: chiunque può aggiungere lead, segnare stati e note.${LGEST ? "" : " Solo gli amministratori possono rinominarla o eliminarla."}</div>
+  <fieldset class="fs"><legend>La mappa</legend>
+    <label class="fl"><span>Nazione</span><input class="in" data-l="titolo" value="${esc(L.titolo)}" placeholder="Es. Spagna" ${LGEST ? "" : "disabled"}></label>
+  </fieldset>
+  <fieldset class="fs gen"><legend><b>Pianifica giro</b></legend>
+    <label class="fl"><span>Città da cui parte il giro</span><input class="in" id="rg-citta" value="${esc(r.citta)}" placeholder="Es. Málaga"></label>
+    <label class="fl"><span>Raggio: <b id="rg-kmv">${r.km}</b> km in linea d'aria</span><input type="range" id="rg-km" min="5" max="200" step="5" value="${r.km}"></label>
+    <button class="btn red" type="button" id="rg-trova">Trova i lead nel raggio</button>
+    <div id="rg-out">${outRag()}</div>
+  </fieldset>
+  <fieldset class="fs"><legend>Lead (${C.length})${G.length ? " · " + G.length + (G.length === 1 ? " area" : " aree") : ""}</legend>
+    ${G.length > 1 ? `<div class="mcd-sum">${G.map(g => `<span>${esc(g.nome)} <b>${g.idx.length}</b></span>`).join("")}</div>` : ""}
+    ${C.length ? G.map(g => `<h4 class="mcd-h">${esc(g.nome)} <span>${g.idx.length} lead</span></h4>` + g.idx.map(i => schedaL(C[i], i)).join("")).join("")
+      : `<p class="hint" style="margin:4px 0 10px">${CTX.config.gmaps_key ? "Cerca un'azienda sulla mappa (o premi Invio per vedere tutte quelle della zona) e premi «Aggiungi alla lista». L'area (provincia) si assegna da sola." : "La mappa non è attiva: aggiungi i lead a mano."}</p>`}
+    ${LEDIT ? '<button class="btn addm" type="button" id="laddm">+ Aggiungi lead a mano</button><button class="btn addm" type="button" id="limp">Importa lead da Excel o CSV</button>' : ""}
+  </fieldset>
+  ${LGEST && L.id ? '<div class="pfoot"><button class="btn sm dang" type="button" id="ldel">Elimina mappa</button></div>' : ""}`;
+  segnaposti();
+}
+async function trovaRaggio(){
+  const r = rag(), t = String(r.citta || "").trim();
+  if (!t) { toast("Scrivi la città da cui parte il giro.", true); const i = $("#rg-citta"); if (i) i.focus(); return; }
+  if (!LIB) { await mappa(); if (!LIB) { toast("Per trovare la città serve la mappa Google attiva (chiave Google e rete).", true); return; } }
+  const b = $("#rg-trova"); if (b) { b.disabled = true; b.textContent = "Cerco…"; }
+  try { const luogo = await trovaLuogo(t + ", " + L.titolo);
+    if (!luogo) { toast("Città non trovata: controlla il nome.", true); }
+    else { r.centro = luogo.pos; r.nome = t; r.no = new Set(); calcolaRag(); $("#rg-out").innerHTML = outRag(); segnaposti();
+      try { MAP.fitBounds(new google.maps.Circle({ center: r.centro, radius: r.km * 1000 }).getBounds(), 30); } catch(e) {} } }
+  catch(e) { toast(quotaFinita(e) ? "Limite giornaliero delle ricerche Google raggiunto: riprova domani." : "Ricerca della città non riuscita: riprova tra poco.", true); }
+  if (b) { b.disabled = false; b.textContent = "Trova i lead nel raggio"; }
+}
+async function giroDaRaggio(){
+  const r = RAG; if (!r || !r.centro) return;
+  const S = r.trovati.filter(x => r.sel.has(x.i)); if (!S.length) return;
+  if (!CTX.tok) { toast("Il salvataggio non è ancora attivo: l'amministratore deve inserire la chiave GitHub nelle impostazioni.", true); return; }
+  if (dirty) { await salvaL(); if (dirty) return; }
+  const ora = new Date().toISOString();
+  const X = { id: "l-" + iso(d0).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 8), titolo: "Giro " + r.nome + " (" + L.titolo + ")", zona: r.nome + ", " + r.km + " km",
+    autore: CTX.nome, condiviso: [], archiviato: false, creato: ora, modificato: ora, modificato_da: CTX.nome, da_mappa: L.id, clienti: S.map(x => pulisciC(L.clienti[x.i])) };
+  const b = $("#rg-crea"); if (b) { b.disabled = true; b.textContent = "Preparo…"; }
+  try {
+    await RT.salvaLista(CTX, X, null); LISTE.push(X);
+    try { localStorage.setItem(GSK + X.id, JSON.stringify(Object.assign(leggiGS(""), { partenza: r.nome, giorni: 1 }))); } catch(e) {}
+    toast("Lista creata nella tua cartella con " + S.length + " lead: scegli data e giorni e premi «Genera giro».");
+    location.hash = "raccogli/" + encodeURIComponent(X.id);
+  } catch(x) { toast(x.message || "Non riuscito: riprova.", true); if (b) { b.disabled = false; b.textContent = "Prepara il giro con " + S.length + " lead"; } }
+}
+function nazioni(){
+  const N = LISTE.filter(l => l.nazione && !l.archiviato).sort((a, b) => String(a.titolo).localeCompare(String(b.titolo), "it"));
+  $("#nz-lista").innerHTML = N.length ? N.map(l => { const C = l.clienti || [], G = gruppiMCD(C), q = ilGiorno({ creato: l.modificato });
+    return `<li class="gw"><a class="g" href="#raccogli/${esc(encodeURIComponent(l.id))}"><div class="dt ls"><b>${C.length}</b><span>lead</span></div>
+      <div><h4>${esc(l.titolo)}</h4><p>${G.length} ${G.length === 1 ? "area" : "aree"}${G.length ? ": " + G.slice(0, 4).map(g => esc(g.nome) + " " + g.idx.length).join(" · ") + (G.length > 4 ? " …" : "") : ""}${q ? " · aggiornata il " + q + (l.modificato_da ? " da " + esc(l.modificato_da) : "") : ""}</p></div><span class="st ok">Apri</span></a>${puoGestire(l) ? `<button class="ed del" type="button" data-del="l" data-id="${esc(l.id)}" aria-label="Elimina la mappa ${esc(l.titolo)}">Elimina</button>` : ""}</li>`; }).join("")
+    : '<li class="vuoto">Nessuna mappa ancora. Crea la prima con «+ Nuova mappa» (es. Spagna) e aggiungi i lead cercandoli sulla mappa.</li>';
+}
+$("#nz-nuova").addEventListener("click", async () => {
+  const nome = String(prompt("Nome della nazione (es. Spagna, Germania, Francia):") || "").trim(); if (!nome) return;
+  const gia = LISTE.find(l => l.nazione && String(l.titolo).trim().toLowerCase() === nome.toLowerCase());
+  if (gia) { toast("La mappa «" + gia.titolo + "» c'è già: la apro."); location.hash = "raccogli/" + encodeURIComponent(gia.id); return; }
+  if (!CTX.tok) { toast("Il salvataggio non è ancora attivo: l'amministratore deve inserire la chiave GitHub nelle impostazioni.", true); return; }
+  const ora = new Date().toISOString(), t = nome.charAt(0).toUpperCase() + nome.slice(1);
+  const X = { id: "l-naz-" + Math.random().toString(36).slice(2, 10), titolo: t, zona: "", nazione: t, autore: CTX.nome, condiviso: [], archiviato: false, creato: ora, modificato: ora, modificato_da: CTX.nome, clienti: [] };
+  const b = $("#nz-nuova"); b.disabled = true;
+  try { await RT.salvaLista(CTX, X, null); LISTE.push(X); toast("Mappa «" + t + "» creata: la vede tutto il team."); location.hash = "raccogli/" + encodeURIComponent(X.id); }
+  catch(x) { toast(x.message || "Non riuscito: riprova.", true); }
+  b.disabled = false;
+});
 const badgeL = c => c.stato === "appuntamento" ? "Appuntamento" + (c.app_data ? " " + dataBreve(c.app_data) : "") + (c.app_ora ? " " + c.app_ora + (c.app_ora_a ? "–" + c.app_ora_a : "") : "") : c.stato === "contattare" ? "Prendere appuntamento" : "";
 function schedaL(c, i){
   const ap = i === LOPEN, ro = LEDIT ? "" : "disabled";
@@ -2640,8 +2779,12 @@ function aggiungiL(c){
   LOPEN = L.clienti.length - 1; PREV = null; salvaBozzaL(); pannelloL();
   const el = $(`#lp .stp[data-i="${LOPEN}"]`); if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
+let RAGT = 0;
 $("#lp").addEventListener("input", e => {
   const x = e.target; if (!L) return;
+  if (x.id === "rg-citta") { rag().citta = x.value; return; }
+  if (x.id === "rg-km") { const r = rag(); r.km = +x.value; $("#rg-kmv").textContent = r.km;
+    if (r.centro) { calcolaRag(); $("#rg-out").innerHTML = outRag(); clearTimeout(RAGT); RAGT = setTimeout(() => segnaposti(), 200); } return; }
   if (x.dataset.gs) { const k = x.dataset.gs; GS[k] = (k === "sabato" || k === "orari") ? x.checked : (k === "ora" || k === "fine") ? oraBella(x.value) : (k === "durata" || k === "giorni") ? +x.value : x.value; salvaGS(); return; }
   if (!LEDIT) return;
   if (x.dataset.l) { L[x.dataset.l] = x.value; salvaBozzaL(); return; }
@@ -2662,6 +2805,7 @@ $("#lp").addEventListener("input", e => {
 });
 $("#lp").addEventListener("change", e => {
   const x = e.target;
+  if (x.dataset.rg !== undefined && RAG) { const i = +x.dataset.rg, k = chiaveC(L.clienti[i]); if (x.checked) { RAG.sel.add(i); RAG.no.delete(k); } else { RAG.sel.delete(i); RAG.no.add(k); } const y = scrollY; $("#rg-out").innerHTML = outRag(); scrollTo(0, y); return; }
   if (x.closest("#lshare")) { L.condiviso = $$("#lshare input:checked").map(c => c.value); $$("#lshare label").forEach(l => l.classList.toggle("on", l.querySelector("input").checked)); salvaBozzaL(); }
 });
 $("#lp").addEventListener("click", e => {
@@ -2671,6 +2815,8 @@ $("#lp").addEventListener("click", e => {
   if (b.id === "laddm") { aggiungiL({}); return; }
   if (b.id === "limp") { scegliFile(); return; }
   if (b.id === "gen") { genera(); return; }
+  if (b.id === "rg-trova") { trovaRaggio(); return; }
+  if (b.id === "rg-crea") { giroDaRaggio(); return; }
   if (b.id === "lord") { ordinaL(); return; }
   if (b.id === "gen-apri") { aGiro(); return; }
   if (b.id === "pz-vedi") { PVIEW = true; pannelloL(); return; }
@@ -2682,35 +2828,53 @@ $("#lp").addEventListener("click", e => {
   if (b.dataset.act === "nofascia" && LEDIT) { delete C[i].app_ora_a; delete C[i]._fa; PREV = null; salvaBozzaL(); pannelloL(); return; }
   if (b.dataset.act === "del") { if (C[i]._del) { C.splice(i, 1); LOPEN = -1; PREV = null; salvaBozzaL(); pannelloL(); } else { C[i]._del = 1; b.textContent = "Tocca di nuovo per togliere"; setTimeout(() => { delete C[i]?._del; }, 4000); } }
 });
+// un cliente come si salva (solo i campi pieni)
+function pulisciC(c){ const o = {}; ["azienda","indirizzo","telefono","referente","orari","note","app_data","app_ora","app_ora_a","place_id","maps","aggiunto","colore","mcd","prov"].forEach(k => { const v = String(c[k] ?? "").trim(); if (v) o[k] = v; });
+  o.stato = statoC(c); o.appuntamento = o.stato === "appuntamento"; if (!o.appuntamento || !o.app_ora) { delete o.app_ora_a; } if (!o.appuntamento) { delete o.app_data; delete o.app_ora; } if (c.attenzione) o.attenzione = true; if (c.pos) o.pos = c.pos; if (c.periodi) o.periodi = c.periodi; return o; }
+// stesso cliente in due versioni della mappa: per scheda Google, altrimenti per nome + indirizzo
+const chiaveC = c => c.place_id ? "p:" + c.place_id : "n:" + String(c.azienda || "").trim().toLowerCase() + "|" + String(c.indirizzo || "").trim().toLowerCase();
 async function salvaL(){
-  const b = $("#pl-save");
-  if (!L.titolo.trim()) { toast("Scrivi il nome della lista.", true); const t = $('[data-l="titolo"]'); if (t) t.focus(); return; }
-  if (!L.clienti.length) { toast("Aggiungi almeno un cliente.", true); return; }
+  const b = $("#pl-save"), naz = !!L.nazione, testo = naz ? "Salva mappa" : "Salva lista";
+  if (!L.titolo.trim()) { toast(naz ? "Scrivi il nome della nazione." : "Scrivi il nome della lista.", true); const t = $('[data-l="titolo"]'); if (t) t.focus(); return; }
+  if (!naz && !L.clienti.length) { toast("Aggiungi almeno un cliente.", true); return; }
   const senza = L.clienti.findIndex(c => !String(c.azienda || "").trim());
   if (senza >= 0) { LOPEN = senza; pannelloL(); toast("C'è un cliente senza nome dell'azienda.", true); return; }
   if (!CTX.tok) { toast("Il salvataggio non è ancora attivo: l'amministratore deve inserire la chiave GitHub nelle impostazioni. La lista resta come bozza su questo dispositivo.", true); return; }
   const ora = new Date().toISOString(), vecchio = L.id;
   const X = { id: L.id || ("l-" + iso(d0).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 8)), titolo: L.titolo.trim(), zona: String(L.zona || "").trim(),
-    autore: L.autore || CTX.nome, condiviso: L.condiviso || [], archiviato: !!L.archiviato, creato: L.creato || ora, modificato: ora, modificato_da: CTX.nome,
-    clienti: L.clienti.map(c => { const o = {}; ["azienda","indirizzo","telefono","referente","orari","note","app_data","app_ora","app_ora_a","place_id","maps","aggiunto","colore"].forEach(k => { const v = String(c[k] ?? "").trim(); if (v) o[k] = v; });
-      o.stato = statoC(c); o.appuntamento = o.stato === "appuntamento"; if (!o.appuntamento || !o.app_ora) { delete o.app_ora_a; } if (!o.appuntamento) { delete o.app_data; delete o.app_ora; } if (c.attenzione) o.attenzione = true; if (c.pos) o.pos = c.pos; if (c.periodi) o.periodi = c.periodi; return o; }) };
+    autore: L.autore || CTX.nome, condiviso: naz ? [] : (L.condiviso || []), archiviato: !!L.archiviato, creato: L.creato || ora, modificato: ora, modificato_da: CTX.nome,
+    clienti: L.clienti.map(pulisciC) };
+  if (naz) X.nazione = X.titolo;
+  if (L.da_mappa) X.da_mappa = L.da_mappa;
   if (!L.id) X.creato = X.modificato;
   b.disabled = true; b.textContent = "Salvataggio…";
   try {
-    await salvaSicuro(base => RT.salvaLista(CTX, X, base), vecchio ? (L.modificato || "") : null, "questa lista");
+    if (naz && vecchio) {
+      // mappa di tutto il team: se un collega l'ha salvata nel frattempo, i lead che ha aggiunto lui si tengono (niente perdite)
+      try { await RT.salvaLista(CTX, X, L.modificato || ""); }
+      catch(x) { if (!x.conflitto) throw x;
+        const fresca = (await RT.liste(CTX)).find(l => l.id === X.id), prima = LISTE.find(l => l.id === X.id);
+        const miei = new Set(X.clienti.map(chiaveC)), vecchi = new Set(((prima && prima.clienti) || []).map(chiaveC));
+        const nuoviAltri = ((fresca && fresca.clienti) || []).filter(c => !miei.has(chiaveC(c)) && !vecchi.has(chiaveC(c)));
+        X.clienti = X.clienti.concat(nuoviAltri); L.clienti = L.clienti.concat(copia(nuoviAltri));
+        await RT.salvaLista(CTX, X, null);
+        if (nuoviAltri.length) toast(nuoviAltri.length === 1 ? "Un lead aggiunto da un collega nel frattempo è stato tenuto." : nuoviAltri.length + " lead aggiunti dai colleghi nel frattempo sono stati tenuti.");
+      }
+    } else await salvaSicuro(base => RT.salvaLista(CTX, X, base), vecchio ? (L.modificato || "") : null, "questa lista");
     togliBozzaL(vecchio); togliBozzaL(X.id); dirty = false;
     const i = LISTE.findIndex(l => l.id === X.id); if (i >= 0) LISTE[i] = X; else LISTE.push(X);
     if (!vecchio) { try { localStorage.setItem(GSK + X.id, JSON.stringify(GS)); } catch(e) {} }
-    Object.assign(L, { id: X.id, autore: X.autore, creato: X.creato, modificato: X.modificato, modificato_da: X.modificato_da }); history.replaceState(null, "", location.pathname + location.search + "#raccogli/" + encodeURIComponent(X.id));
-    $("#pl-tit").textContent = "Lista clienti";
-    toast("Lista salvata" + ((X.condiviso || []).length ? ": la vedono anche " + X.condiviso.join(", ") + "." : "."));
+    Object.assign(L, { id: X.id, autore: X.autore, creato: X.creato, modificato: X.modificato, modificato_da: X.modificato_da }); if (naz) L.nazione = X.nazione;
+    history.replaceState(null, "", location.pathname + location.search + "#raccogli/" + encodeURIComponent(X.id));
+    $("#pl-tit").textContent = naz ? "Mappa " + X.titolo : "Lista clienti";
+    toast(naz ? "Mappa salvata: la vede tutto il team." : "Lista salvata" + ((X.condiviso || []).length ? ": la vedono anche " + X.condiviso.join(", ") + "." : "."));
     pannelloL();
   } catch(x) { toast(x.message || "Salvataggio non riuscito.", true); }
-  b.disabled = false; b.textContent = "Salva lista";
+  b.disabled = false; b.textContent = testo;
 }
 async function eliminaL(){
-  if (!confirm("Eliminare la lista «" + L.titolo + "»? I giri già creati da questa lista restano.")) return;
-  try { await RT.eliminaLista(CTX, L.id, L.titolo); LISTE = LISTE.filter(l => l.id !== L.id); togliBozzaL(L.id); dirty = false; toast("Lista eliminata."); location.hash = ""; }
+  if (!confirm(L.nazione ? "Eliminare la mappa «" + L.titolo + "» con tutti i suoi lead? Si cancella per tutto il team. I giri già creati restano." : "Eliminare la lista «" + L.titolo + "»? I giri già creati da questa lista restano.")) return;
+  try { const naz = !!L.nazione; await RT.eliminaLista(CTX, L.id, L.titolo); LISTE = LISTE.filter(l => l.id !== L.id); togliBozzaL(L.id); dirty = false; toast(naz ? "Mappa eliminata." : "Lista eliminata."); location.hash = naz ? "nazioni" : ""; }
   catch(x) { toast(x.message || "Eliminazione non riuscita.", true); }
 }
 
@@ -3163,10 +3327,12 @@ function segnapostiL(centra){
   const pts = [];
   L.clienti.forEach((c, i) => { if (!c.pos) return;
     const st = statoC(c), isApp = st === "appuntamento", isCt = st === "contattare";
-    const content = goccia(coloreL(c), c.attenzione);
+    const fuori = L.nazione && RAG && RAG.centro && !RAG.trovati.some(x => x.i === i);
+    const content = goccia(fuori ? "#9ca3af" : coloreL(c), c.attenzione);
     const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: c.azienda + (isApp ? " · APPUNTAMENTO" : isCt ? " · PRENDERE APPUNTAMENTO" : "") + (c.attenzione ? " · ATTENZIONE: LEGGERE LA NOTA" : ""), content, zIndex: 2 + (isApp || isCt ? 2 : 0) });
     m.addListener("click", () => { LOPEN = i; pannelloL(); const el = $(`#lp .stp[data-i="${i}"]`); if (el) el.scrollIntoView({ block: "nearest" }); });
     MK.push(m); pts.push(c.pos); });
+  if (L.nazione && RAG && RAG.centro) try { LINEE.push(new google.maps.Circle({ map: MAP, center: RAG.centro, radius: RAG.km * 1000, strokeColor: "#e41519", strokeOpacity: .8, strokeWeight: 2, fillColor: "#e41519", fillOpacity: .05, clickable: false })); } catch(e) {}
   if (centra) adatta(pts);
 }
 // mappa della proposta: il giorno aperto a colori con i numeri e la linea del percorso; gli altri giorni puntini grigi
@@ -3231,7 +3397,7 @@ async function suggerisci(q){
 async function cercaZona(q){
   if (!LIB) return; $("#sug").hidden = true;
   try {
-    const { places } = await LIB.pl.Place.searchByText({ textQuery: q, fields: ["id", "displayName", "formattedAddress", "location", "googleMapsURI", "businessStatus"], locationBias: MAP.getBounds() || MAP.getCenter(), maxResultCount: 20, language: "it", region: "it" });
+    const { places } = await LIB.pl.Place.searchByText({ textQuery: q, fields: ["id", "displayName", "formattedAddress", "location", "googleMapsURI", "businessStatus", "addressComponents"], locationBias: MAP.getBounds() || MAP.getCenter(), maxResultCount: 20, language: "it", region: "it" });
     togliRis();
     if (!places.length) { toast("Nessun risultato per «" + q + "» in questa zona."); return; }
     const b = new google.maps.LatLngBounds();
@@ -3248,7 +3414,7 @@ async function cercaZona(q){
 }
 /* scheda di un luogo Google. Per non pagare: subito solo nome, indirizzo e posizione (quota Google da 5.000 gratis al mese);
    telefono e orari (quota da 1.000 gratis al mese) si chiedono solo con «Mostra telefono e orari» o quando il cliente viene aggiunto. */
-const CAMPI_BASE = ["id", "displayName", "formattedAddress", "location", "googleMapsURI", "businessStatus"];
+const CAMPI_BASE = ["id", "displayName", "formattedAddress", "location", "googleMapsURI", "businessStatus", "addressComponents"];
 const CAMPI_CARI = ["nationalPhoneNumber", "internationalPhoneNumber", "regularOpeningHours"];
 /* Se finisce la quota giornaliera delle schede (GetPlace), per le aziende scelte dai suggerimenti si usa la ricerca testo,
    che ha una quota sua: stesso luogo, stessi campi. */
@@ -3273,6 +3439,7 @@ async function dettaglio(placeId, place, testo){
     TOKEN = null;
     SEL = { azienda: p.displayName || "", indirizzo: indirizzoBreve(p.formattedAddress), telefono: "", orari: "",
       pos: p.location ? { lat: p.location.lat(), lng: p.location.lng() } : null, place_id: p.id, maps: p.googleMapsURI || "", note: "", portare: "", referente: "", etichette: [] };
+    if (MODE === "lista") { const a = areaGoogle(p); if (a.mcd) SEL.mcd = a.mcd; if (a.prov) SEL.prov = a.prov; }
     let caricati = false, periodi = null;
     // telefono e orari: una sola richiesta per luogo, solo quando servono
     const carica = async () => { if (caricati) return true;

@@ -96,7 +96,8 @@ window.RT = (() => {
   // cartelle: un giro sta nella cartella di chi lo farà («Il giro è per»), altrimenti in quella di chi l'ha creato; una lista in quella di chi l'ha creata.
   // u.cartelle = cartelle di altri colleghi in cui u può entrare (accesso dato da un amministratore): vede e modifica quello che c'è dentro.
   const cartelleDi = G => (G.per || []).length ? G.per.slice() : [G.autore];
-  const destinatariGiro = (G, utenti) => utenti.filter(u => u.admin || u.tutti || u.nome === G.autore || (G.condiviso || []).includes(u.nome)
+  // mappe delle nazioni (liste con «nazione»): le vede e le modifica tutto il team
+  const destinatariGiro = (G, utenti) => utenti.filter(u => !!G.nazione || u.admin || u.tutti || u.nome === G.autore || (G.condiviso || []).includes(u.nome)
     || (G.per || []).includes(u.nome) || (u.cartelle || []).some(c => cartelleDi(G).includes(c)));
 
   /* ---------- lettura dati ---------- */
