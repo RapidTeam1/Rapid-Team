@@ -405,9 +405,11 @@ async function preparaBuilder() {
   $('piedeAttivo').checked = !!app.design.piede.attivo; $('piedeTesto').value = app.design.piede.testo || ''; $('piedeTesto').disabled = !app.design.piede.attivo;
   ed = creaEditor($('tela'), { design: app.design, onChange: cambiato, onSelect: latoBlocco });
   ed.scegliImmagine = scegliImmagine; ed.annulla = toastAnnulla;
+  ed.impostaSaluto(saluto(app.salutoId).etichetta);
+  disegnaCampi();
   latoBlocco(null); disegnaMieiModelli();
 }
-function aiutoSaluto() { const s = saluto(app.salutoId); $('salutoAiuto').textContent = `Al posto di [Saluto] scrive «${s.etichetta}»; se il referente manca, «${s.fallback}».`; }
+function aiutoSaluto() { const s = saluto(app.salutoId); $('salutoAiuto').textContent = `Nel testo scrive «${s.etichetta}» con il nome di ogni cliente; se il referente manca, «${s.fallback}». Se l'hai cancellato, rimettilo col bottone «Saluto» qui sopra, oppure cambiando formula qui: torna in cima al testo.`; }
 let bloccoImmagine = null;
 function scegliImmagine(b) { bloccoImmagine = b; $('fileImmagine').value = ''; $('fileImmagine').click(); }
 async function immagineScelta(file) {
@@ -458,7 +460,7 @@ function usaModello(design, oggetto, chiedi = true) {
   if (design.piede) app.design.piede = structuredClone(design.piede);
   if (oggetto != null) { app.oggetto = oggetto; $('oggetto').value = oggetto; }
   $('piedeAttivo').checked = !!app.design.piede.attivo; $('piedeTesto').value = app.design.piede.testo;
-  ed.sel = null; ed.disegna(); latoBlocco(null); cambiato();
+  ed.sel = null; ed.impostaSaluto(saluto(app.salutoId).etichetta); latoBlocco(null); cambiato();
 }
 function messaggio() { return { oggetto: app.oggetto, html: renderEmail(app.design, { oggetto: app.oggetto }), testo: toText(app.design), saluto: saluto(app.salutoId) }; }
 function componi(vars, t = messaggio()) {
@@ -671,14 +673,15 @@ function collega() {
   // 3
   document.addEventListener('focusin', (e) => { if (e.target === $('oggetto') || e.target.closest?.('#tela')) ultimoFuoco = e.target === $('oggetto') ? e.target : null; });
   $('oggetto').addEventListener('input', () => { app.oggetto = $('oggetto').value; cambiato(); });
-  $('saluto').addEventListener('change', () => { app.salutoId = $('saluto').value; aiutoSaluto(); cambiato(); });
+  $('saluto').addEventListener('change', () => { app.salutoId = $('saluto').value; aiutoSaluto(); ed.impostaSaluto(saluto(app.salutoId).etichetta, { rimetti: true }); cambiato(); });
   $('piedeAttivo').addEventListener('change', () => { app.design.piede.attivo = $('piedeAttivo').checked; $('piedeTesto').disabled = !app.design.piede.attivo; ed.disegna(); cambiato(); });
   $('piedeTesto').addEventListener('input', () => { app.design.piede.testo = $('piedeTesto').value; ed.disegna(); cambiato(); });
   $('campi').addEventListener('mousedown', (e) => { if (e.target.closest('[data-campo]')) e.preventDefault(); });
   $('campi').addEventListener('click', (e) => {
     const b = e.target.closest('[data-campo]'); if (!b) return;
     if (ultimoFuoco === $('oggetto')) { const o = $('oggetto'), t = `{{${b.dataset.campo}}}`, i = o.selectionStart ?? o.value.length; o.setRangeText(t, i, o.selectionEnd ?? i, 'end'); o.focus(); o.dispatchEvent(new Event('input')); return; }
-    if (!ed.inserisciCampo(b.dataset.campo, b.dataset.etichetta)) alert('Aggiungi prima un blocco di testo.');
+    const et = b.dataset.campo === 'Saluto' ? saluto(app.salutoId).etichetta : b.dataset.etichetta;
+    if (!ed.inserisciCampo(b.dataset.campo, et)) alert('Aggiungi prima un blocco di testo.');
   });
   $('latoBlocco').addEventListener('mousedown', (e) => { if (e.target.closest('[data-fmt]')) e.preventDefault(); });
   $('latoBlocco').addEventListener('click', (e) => {

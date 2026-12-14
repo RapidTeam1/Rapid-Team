@@ -211,6 +211,7 @@ details.pannello > :not(summary) { margin: 1rem 1.4rem 1.25rem; }
 .scrivi:empty::before { content: "Scrivi qui…"; color: #aaa; }
 .var { display: inline-block; padding: 0 .4em; margin: 0 1px; border-radius: 5px; background: #FFE9EA; color: var(--rosso-hover); font: 600 .875em/1.5 var(--testo); vertical-align: baseline; white-space: nowrap; user-select: all; }
 .var::before { content: "["; opacity: .55; } .var::after { content: "]"; opacity: .55; }
+.var[data-var="Saluto"]::before, .var[data-var="Saluto"]::after { content: none; }
 .btn-mail { display: inline-block; padding: 14px 28px; border-radius: 6px; background: var(--rosso); color: #fff; font: bold 16px/1 Arial, Helvetica, sans-serif; outline: none; cursor: text; min-width: 4rem; text-align: center; }
 .btn-mail.nero { background: #111; }
 .blk-separatore hr { border: 0; border-top: 1px solid #e3e3e6; margin: .75rem 0; }

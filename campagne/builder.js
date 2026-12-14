@@ -509,6 +509,23 @@ export function creaEditor(root, o) {
     area.dispatchEvent(new Event('input', { bubbles: true }));
     return true;
   };
+  // il saluto: nel testo si vede la formula scelta («Buongiorno [Referente],»); se manca lo rimette in cima al primo testo
+  ed.impostaSaluto = (etichetta, { rimetti = false } = {}) => {
+    let presente = false;
+    for (const b of ed.design.blocchi) {
+      if ((b.tipo !== 'testo' && b.tipo !== 'titolo') || !b.html.includes('data-var="Saluto"')) continue;
+      const d = document.createElement('div'); d.innerHTML = b.html;
+      d.querySelectorAll('span.var[data-var="Saluto"]').forEach((v) => { v.textContent = etichetta; });
+      b.html = d.innerHTML; presente = true;
+    }
+    if (!presente && rimetti) {
+      let b = ed.design.blocchi.find((x) => x.tipo === 'testo');
+      if (!b) { b = nuovoBlocco('testo'); b.html = ''; const i = ed.design.blocchi.findIndex((x) => x.tipo === 'logo'); ed.design.blocchi.splice(i + 1, 0, b); }
+      b.html = `<p>${V('Saluto', escapeHtml(etichetta))}</p>` + b.html;
+    }
+    ed.disegna();
+    return !presente && rimetti;
+  };
   ed.aggiorna = (id, props) => {
     Object.assign(ed.blocco(id), props);
     ed.disegna();
