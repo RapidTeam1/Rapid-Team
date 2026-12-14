@@ -2833,7 +2833,11 @@ function pulisciC(c){ const o = {}; ["azienda","indirizzo","telefono","referente
   o.stato = statoC(c); o.appuntamento = o.stato === "appuntamento"; if (!o.appuntamento || !o.app_ora) { delete o.app_ora_a; } if (!o.appuntamento) { delete o.app_data; delete o.app_ora; } if (c.attenzione) o.attenzione = true; if (c.pos) o.pos = c.pos; if (c.periodi) o.periodi = c.periodi; return o; }
 // stesso cliente in due versioni della mappa: per scheda Google, altrimenti per nome + indirizzo
 const chiaveC = c => c.place_id ? "p:" + c.place_id : "n:" + String(c.azienda || "").trim().toLowerCase() + "|" + String(c.indirizzo || "").trim().toLowerCase();
+// scheda cliente rimasta vuota (es. «Aggiungi a mano» senza scrivere nulla): non conta e si toglie da sola
+const vuotoC = c => !c.pos && !["azienda","indirizzo","telefono","referente","note"].some(k => String(c[k] ?? "").trim());
+function togliVuoti(){ const n = L.clienti.length; L.clienti = L.clienti.filter(c => !vuotoC(c)); if (L.clienti.length !== n) { LOPEN = -1; pannelloL(); } }
 async function salvaL(){
+  togliVuoti();
   const b = $("#pl-save"), naz = !!L.nazione, testo = naz ? "Salva mappa" : "Salva lista";
   if (!L.titolo.trim()) { toast(naz ? "Scrivi il nome della nazione." : "Scrivi il nome della lista.", true); const t = $('[data-l="titolo"]'); if (t) t.focus(); return; }
   if (!naz && !L.clienti.length) { toast("Aggiungi almeno un cliente.", true); return; }
@@ -3083,6 +3087,7 @@ async function aggiornaTempi(){
   if (n && PREV === X) { ricalcola(); if (PVIEW) proposta(); }
 }
 async function genera(){
+  togliVuoti();
   const out = $("#genout"), btn = $("#gen");
   if (!L.clienti.length) { toast("Aggiungi prima qualche cliente alla lista.", true); return; }
   if (!GS.partenza.trim()) { toast("Scrivi la città di partenza.", true); return; }
