@@ -2,7 +2,7 @@
 // (strumenti/campagne.mjs). Ogni campagna è un file cifrato in dati/campagne/<id>.json: la aprono chi l'ha creata,
 // gli amministratori e il robot. Le caselle (con le password) sono in dati/caselle.json, cifrate per amministratori e robot.
 import { render, normKey, escapeHtml } from './template.js';
-import { creaEditor, modello, renderEmail, toText, SALUTI, saluto, caricaImmagine, PIEDE_PREDEFINITO, linkSicuro, icona } from './builder.js';
+import { creaEditor, modello, OGGETTO_MODELLO, renderEmail, toText, SALUTI, saluto, caricaImmagine, PIEDE_PREDEFINITO, linkSicuro, icona } from './builder.js';
 
 const $ = (id) => document.getElementById(id);
 const RT = window.RT;
@@ -563,7 +563,7 @@ function aggiornaPassi() {
   const cs = app.caselle.find((c) => c.id === app.casella);
   $('r1').textContent = cs ? cs.email : '';
   $('r2').textContent = app.contacts.length ? `${app.contacts.length} clienti` : '';
-  $('r3').textContent = app.oggetto ? app.oggetto.slice(0, 28) + (app.oggetto.length > 28 ? '…' : '') : '';
+  { const o = leggibile(app.oggetto); $('r3').textContent = o ? o.slice(0, 28) + (o.length > 28 ? '…' : '') : ''; }
   document.querySelectorAll('[data-vai]').forEach((b) => {
     const n = +b.dataset.vai;
     b.disabled = !pronto(n);
@@ -663,7 +663,7 @@ function collega() {
   $('latoBlocco').addEventListener('input', (e) => { const k = e.target.dataset.campoBlocco; if (!k) return; const b = ed.blocco(ed.sel); b[k] = e.target.value; controllaLink(b); cambiato(); });
   $('latoBlocco').addEventListener('change', (e) => { if (e.target.dataset.campoBlocco) ed.disegna(); });
   $('fileImmagine').addEventListener('change', (e) => immagineScelta(e.target.files[0]));
-  document.querySelectorAll('[data-modello]').forEach((b) => b.addEventListener('click', () => usaModello({ blocchi: modello(b.dataset.modello) })));
+  document.querySelectorAll('[data-modello]').forEach((b) => b.addEventListener('click', () => usaModello({ blocchi: modello(b.dataset.modello) }, app.oggetto.trim() ? null : OGGETTO_MODELLO[b.dataset.modello])));
   $('salvaModello').addEventListener('click', () => {
     const nome = prompt('Che nome diamo a questo modello?', app.oggetto || 'Il mio modello'); if (!nome) return;
     const M = leggiLS(K.modelli, []).filter((m) => m.nome !== nome);

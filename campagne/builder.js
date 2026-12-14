@@ -47,10 +47,20 @@ export function modello(tipo) {
       { tipo: 'testo', html: `<p>${V('Saluto', 'Saluto')}</p><p>scrivi qui il messaggio.</p>` },
       firma,
     ],
+    duefoto: [
+      { tipo: 'logo', allinea: 'sinistra' },
+      { tipo: 'testo', html: `<p>${V('Saluto', 'Saluto')}</p><p>scrivi qui il messaggio.</p>` },
+      { tipo: 'immagine', src: '', alt: '', larghezza: 'piena', link: '' },
+      { tipo: 'immagine', src: '', alt: '', larghezza: 'piena', link: '' },
+      firma,
+    ],
     vuoto: [{ tipo: 'logo', allinea: 'sinistra' }],
   }[tipo] || [];
   return base.map((b) => ({ id: nuovoId(), ...structuredClone(b) }));
 }
+
+// oggetto proposto con il modello (si usa solo se l'oggetto è ancora vuoto)
+export const OGGETTO_MODELLO = { duefoto: 'Novità RAPID per {{Nome_Azienda}}' };
 
 export function nuovoBlocco(tipo) {
   const d = {

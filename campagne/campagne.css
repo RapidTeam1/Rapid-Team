@@ -260,7 +260,7 @@ details.pannello > :not(summary) { margin: 1rem 1.4rem 1.25rem; }
 
 .anteprima-vista { animation: entra .35s var(--molla); }
 .anteprima-barra { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-.anteprima-barra label { margin: 0; min-width: min(24rem, 100%); }
+.anteprima-barra > label { margin: 0; min-width: min(24rem, 100%); }
 .anteprima-testata { display: grid; gap: .15rem; max-width: 664px; margin: 0 auto; padding: .9rem 1.1rem; background: var(--superficie); border: 1px solid var(--linea); border-bottom: 0; border-radius: var(--r-grande) var(--r-grande) 0 0; }
 .anteprima-testata b { font-size: 1.0625rem; }
 .anteprima-testata span { font-size: .8125rem; color: var(--inchiostro-3); white-space: pre-wrap; }
