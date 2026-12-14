@@ -1013,6 +1013,14 @@ a.sr:hover .sr-h b{color:var(--red)}
 .htr-go{font-size:14px;font-weight:650;color:#fff;background:#c2410c;border-radius:999px;padding:9px 16px}
 .htot{display:flex;align-items:baseline;gap:2px}.htot .odo-n{font-size:30px}.htot em{font-style:normal;font-size:14px;color:var(--mut);margin-left:2px}
 .scorc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* v91: scorciatoie in un unico elenco, una per riga */
+.scorc{grid-template-columns:1fr;gap:0;border-radius:var(--r3);background:var(--bg);box-shadow:var(--sh1);overflow:hidden}
+.scorc a{grid-template-columns:auto 1fr auto!important;grid-template-rows:auto auto;column-gap:14px!important;row-gap:0!important;align-items:center;padding:13px 16px!important;border-radius:0!important;box-shadow:none!important}
+.scorc a+a{border-top:1px solid var(--line)}
+.scorc a:hover{background:var(--card)}
+.scorc .ic{grid-row:1/3;margin:0!important}
+.scorc b{grid-column:2}.scorc small{grid-column:2}
+.scorc a::after{content:"";grid-column:3;grid-row:1/3;width:8px;height:8px;border-right:2px solid var(--mut);border-top:2px solid var(--mut);transform:rotate(45deg);margin-right:4px;opacity:.7}
 .scorc a{display:grid;gap:2px;padding:14px 16px;border-radius:var(--r3);background:var(--bg);box-shadow:var(--sh1);color:var(--ink);text-decoration:none;transition:box-shadow .2s,transform .16s cubic-bezier(.23,1,.32,1)}
 .scorc a:hover{box-shadow:var(--sh2)}.scorc a:active{transform:scale(.97)}
 .scorc .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--tint);color:var(--red);margin-bottom:6px}
@@ -1677,6 +1685,8 @@ function odometro(n, chiave){ const t = Math.round(n).toLocaleString("it-IT");
   return `<span class="odo-n" aria-label="${t}"${chiave ? ` data-k="${chiave}"` : ""}>${[...t].map((ch, i) => /\d/.test(ch) ? `<span class="od" style="--i:${i}" data-d="${ch}"><span class="odc">${"0123456789".split("").map(x => `<i>${x}</i>`).join("")}</span></span>` : `<span class="ods">${ch}</span>`).join("")}</span>`; }
 // un contatore scorre la prima volta che compare (anche se arriva dopo, come i km che aspettano le spese)
 const ODO_VISTI = new Set();
+// v91: riscrive un riquadro solo se è cambiato davvero (così i numeri che stanno scorrendo non si bloccano a metà)
+function metti(sel, html){ const el = $(sel); if (!el) return; if (el._html === html) return; el._html = html; el.innerHTML = html; }
 function avviaOdometri(root, prima){ root.querySelectorAll(".odo-n").forEach(n => { const k = n.dataset.k, nuovo = prima || (k && !ODO_VISTI.has(k)); if (k) ODO_VISTI.add(k);
   n.querySelectorAll(".od").forEach(el => { const c = el.firstElementChild, d = +el.dataset.d, prima = nuovo;
   if (prima) { c.style.transition = "none"; c.style.transform = "translateY(0)"; void c.offsetWidth; c.style.transition = ""; requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transform = `translateY(${-d * 10}%)`; })); }
@@ -1742,31 +1752,31 @@ function riquadriHome(G){
   else if (prossimo) { const n = gg(d0, dt(prossimo.dal));
     oggiH = `<a class="ho" href="${esc(link(prossimo))}" data-vt="${esc(prossimo.id)}"><span class="ho-k">Prossimo giro · ${n === 1 ? "domani" : "tra " + n + " giorni"}</span><b class="ho-t" data-vtn>${esc(prossimo.titolo)}</b><span class="ho-s">${esc(periodo(prossimo))} · ${tappe(prossimo).length} visite</span><span class="ho-go">Apri il giro</span></a>`; }
   else oggiH = `<div class="ho vuoto"><span class="ho-k">Nessun giro in programma</span><b class="ho-t">Dove andiamo?</b><span class="ho-s">Raccogli i clienti sulla mappa e genera il prossimo giro.</span><a class="ho-go" href="#raccogli">Organizza un giro</a></div>`;
-  $("#h-oggi").innerHTML = oggiH;
+  metti("#h-oggi", oggiH);
   // ---- contachilometri dell'anno: visite fatte (tutti i giri che vedi) e km stimati dalle spese (se ci sono)
   let vAnno = 0; for (const g of GIRI) { const S = sp(g); (g.giorni || []).forEach(d => { if (String(d.iso || g.dal).startsWith(anno)) (d.tappe || []).forEach(t => { if (RT.visita(t) && S[RT.chiaveVisita(t)]) vAnno++; }); }); }
   const kmA = SPL ? SPL.filter(x => x.cat === "benzina" && x.km && String(x.giorno).startsWith(anno) && (CTX.admin || CTX.tutti || x.chi === CTX.nome)).reduce((n, x) => n + (+x.km || 0), 0) : 0;
-  $("#h-odo").innerHTML = `<div class="odo anno"><span class="odo-l">Il tuo ${anno}</span><div class="odo-2"><div><span class="odo-v">${odometro(vAnno, "visite")}</span><span class="odo-s">visite fatte</span></div><div><span class="odo-v">${SPL ? (kmA ? odometro(kmA, "km") : '<span class="odo-n odo-0">—</span>') : '<span class="odo-n odo-0">…</span>'}</span><span class="odo-s">km in giro</span></div></div></div>`;
+  metti("#h-odo", `<div class="odo anno"><span class="odo-l">Il tuo ${anno}</span><div class="odo-2"><div><span class="odo-v">${SPL || HX.speseKo || HX.speseLente ? odometro(vAnno, "visite") : '<span class="odo-n odo-0">…</span>'}</span><span class="odo-s">visite fatte</span></div><div><span class="odo-v">${SPL ? (kmA ? odometro(kmA, "km") : '<span class="odo-n odo-0">—</span>') : HX.speseKo ? '<span class="odo-n odo-0">—</span>' : '<span class="odo-n odo-0">…</span>'}</span><span class="odo-s">km in giro</span></div></div></div>`);
 
   // ---- le strade dei giri in corso e in programma
   const strade = att.slice(0, 5).map(g => { const tot = tappe(g).length, f = Math.min(fatte(g), tot), n = gg(d0, dt(g.dal)), chi = (g.per || []).length ? g.per.join(", ") : g.autore || "";
     const et = g._s === "c" ? "in corso" : n === 1 ? "domani" : "tra " + n + " giorni";
     return `<a class="sr" href="${esc(link(g))}" data-vt="${esc(g.id)}"><span class="sr-h"><b data-vtn>${esc(g.titolo)}</b><span class="hpl${g._s === "c" ? " c" : ""}">${esc(et)}</span></span>
       <span class="sr-m">${esc(periodo(g))}${chi ? " · " + esc(chi) : ""} · <b>${f}</b> di ${tot} ${tot === 1 ? "visita" : "visite"}</span>${tot ? striscia(tot, f, g._s === "c") : ""}</a>`; }).join("");
-  $("#h-strade").innerHTML = `<section class="panel"><div class="ph"><h2>Le strade</h2>${att.length ? `<span class="cnt">${att.length} ${att.length === 1 ? "giro" : "giri"}</span>` : ""}</div>
-    ${att.length ? strade + (att.length > 5 ? `<p class="hsm">… e altri ${att.length - 5} nelle cartelle</p>` : "") : '<p class="hvuoto">Nessun giro in corso o in programma.</p><a class="mini" href="#raccogli">Organizza un giro →</a>'}</section>`;
+  metti("#h-strade", `<section class="panel"><div class="ph"><h2>Le strade</h2>${att.length ? `<span class="cnt">${att.length} ${att.length === 1 ? "giro" : "giri"}</span>` : ""}</div>
+    ${att.length ? strade + (att.length > 5 ? `<p class="hsm">… e altri ${att.length - 5} nelle cartelle</p>` : "") : '<p class="hvuoto">Nessun giro in corso o in programma.</p><a class="mini" href="#raccogli">Organizza un giro →</a>'}</section>`);
   // ---- prossimi appuntamenti
-  $("#h-app").innerHTML = `<section class="panel"><div class="ph"><h2>Prossimi appuntamenti</h2><span class="cnt">7 giorni</span></div>
+  metti("#h-app", `<section class="panel"><div class="ph"><h2>Prossimi appuntamenti</h2><span class="cnt">7 giorni</span></div>
     ${AP.length ? AP.slice(0, 8).map(a => `<a class="hr" href="${esc(a.href)}"><span class="q"><b>${esc(a.q)}</b><span>${esc(a.o || "—")}</span></span><span class="x"><b>${esc(a.az)}</b><span>${esc(a.sub)}</span></span></a>`).join("")
-      + (AP.length > 8 ? `<p class="hsm">… e altri ${AP.length - 8}</p>` : "") : '<p class="hvuoto">Nessun appuntamento nei prossimi 7 giorni.</p>'}</section>`;
+      + (AP.length > 8 ? `<p class="hsm">… e altri ${AP.length - 8}</p>` : "") : '<p class="hvuoto">Nessun appuntamento nei prossimi 7 giorni.</p>'}</section>`);
   // ---- da contattare
   const NMAX = 5, cv = HX.tutti ? CT : CT.slice(0, NMAX);
-  $("#h-ct").innerHTML = CT.length ? `<section class="panel"><div class="ph"><h2>Clienti da contattare</h2><span class="cnt ct">${CT.length}</span></div>
+  metti("#h-ct", CT.length ? `<section class="panel"><div class="ph"><h2>Clienti da contattare</h2><span class="cnt ct">${CT.length}</span></div>
     ${cv.map(c => `<div class="hr"><a class="x" href="${esc(c.href)}" style="text-decoration:none;color:inherit"><b>${esc(c.az)}</b><span>${esc(c.sub)}</span></a>${c.tel ? `<a class="tl" href="tel:${esc(String(c.tel).replace(/[^\d+]/g, ""))}">Chiama</a>` : ""}</div>`).join("")}
-    ${CT.length > NMAX ? `<button class="hpiu" type="button" id="hx-piu">${HX.tutti ? "Mostra meno" : "Vedi tutti e " + CT.length + " →"}</button>` : ""}</section>` : "";
+    ${CT.length > NMAX ? `<button class="hpiu" type="button" id="hx-piu">${HX.tutti ? "Mostra meno" : "Vedi tutti e " + CT.length + " →"}</button>` : ""}</section>` : "");
   // ---- da trascrivere (amministratori)
   const nTr = TRL ? daTrascrivere(TRL).length : 0;
-  $("#h-tr").innerHTML = CTX.admin && nTr ? `<a class="panel htr" href="#trascrivi"><span class="htr-n">${odometro(nTr, "tr")}</span><span class="htr-t"><b>Da trascrivere</b><span>${nTr === 1 ? "esito di visita" : "esiti di visita"} da copiare nel CRM aziendale</span></span><span class="htr-go">Apri</span></a>` : "";
+  metti("#h-tr", CTX.admin && nTr ? `<a class="panel htr" href="#trascrivi"><span class="htr-n">${odometro(nTr, "tr")}</span><span class="htr-t"><b>Da trascrivere</b><span>${nTr === 1 ? "esito di visita" : "esiti di visita"} da copiare nel CRM aziendale</span></span><span class="htr-go">Apri</span></a>` : "");
   // ---- spese del mese
   const mese = oggi.slice(0, 7), E = RT.euro, NC = Object.fromEntries(RT.CAT_SPESA), team = CTX.admin || CTX.tutti;
   let pSp = `<section class="panel"><div class="ph"><h2>Spese di ${MESI_L[d0.getMonth()]}</h2><span class="cnt">senza IVA</span></div>`;
@@ -1776,7 +1786,7 @@ function riquadriHome(G){
       ${RT.CAT_SPESA.map(([k]) => [k, som(A.filter(x => x.cat === k))]).filter(r => r[1]).map(([k, v]) => `<div class="hsp"><span>${esc(NC[k])}</span><b>${E(v)}</b></div>`).join("")}`
       : `<p class="hvuoto">Nessuna spesa a ${MESI_L[d0.getMonth()]}.</p>`; }
   allagamenti();
-  $("#h-sp").innerHTML = pSp + '<a class="mini" href="#spese" style="display:inline-block;margin-top:8px">Apri le spese →</a></section>';
+  metti("#h-sp", pSp + '<a class="mini" href="#spese" style="display:inline-block;margin-top:8px">Apri le spese →</a></section>');
 
   // ---- movimento: la prima volta i riquadri entrano a cascata, le strade si riempiono e i numeri scorrono
   const home = $("#v-home");
@@ -1787,7 +1797,8 @@ function riquadriHome(G){
   const b = $("#hx-piu"); if (b) b.onclick = () => { HX.tutti = !HX.tutti; riquadriHome(G); };
   // dati secondari: partono dopo che la pagina è già disegnata
   if (CTX.admin && !TRL && !HX.tr) HX.tr = new Promise(r => setTimeout(r, 1800)).then(() => RT.esiti(CTX)).then(L => { TRL = L; if (!$("#v-home").hidden && daTrascrivere(L).length) riquadriHome(G); }).catch(() => {}).finally(() => { HX.tr = null; });
-  if (!SPL && !HX.spese) HX.spese = new Promise(r => setTimeout(r, 1200)).then(() => RT.spese(CTX)).then(L => { SPL = L; if (!$("#v-home").hidden) riquadriHome(G); }).catch(() => { const q = $("#h-sp .hvuoto"); if (q) q.textContent = "Spese non disponibili in questo momento."; }).finally(() => { HX.spese = null; });
+  if (!SPL && !HX.spese && !HX.speseKo) { setTimeout(() => { if (!SPL && !HX.speseLente) { HX.speseLente = true; if (!$("#v-home").hidden) riquadriHome(G); } }, 3500); }
+  if (!SPL && !HX.spese && !HX.speseKo) HX.spese = Promise.resolve().then(() => RT.spese(CTX)).then(L => { SPL = L; if (!$("#v-home").hidden) riquadriHome(G); }).catch(() => { HX.speseKo = true; if (!$("#v-home").hidden) riquadriHome(G); const q = $("#h-sp .hvuoto"); if (q) q.textContent = "Spese non disponibili in questo momento."; }).finally(() => { HX.spese = null; });
 }
 /* ---------------- statistiche dei viaggi ----------------
    Dai giri visibili: dove siamo andati e quante volte (viaggi = giri distinti, giorni = giornate di giro distinte), per regione, provincia e città.
