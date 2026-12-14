@@ -1243,7 +1243,7 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
       <input class="srch" id="q" type="search" placeholder="Cerca giro, zona, azienda o collega" aria-label="Cerca giro">
       <ul id="lista"></ul>
     </section>
-    <section id="liste-s" class="panel"><div class="ph"><h2>Liste clienti</h2><span><a class="mini" href="#" id="importa2">Importa file</a> · <a class="mini" href="#raccogli">+ Nuova</a></span></div><ul id="liste"></ul></section>
+    <section id="liste-s" class="panel"><div class="ph"><h2>Liste clienti</h2><span><a class="mini" href="#" id="importa2">Importa file</a> · <a class="mini" href="#raccogli">+ Nuova</a></span></div><div class="tabs" id="ltabs"></div><ul id="liste"></ul></section>
     <details class="ct-imp"><summary>Accesso e impostazioni della cartella</summary><div id="ct-acc"></div></details>
   </div>
 </div>
@@ -1445,7 +1445,7 @@ function instrada(){
   if (h.startsWith("pianifica")) { MODE = "giro"; $("#pp").hidden = false; $("#lp").hidden = true; const id = h.split("/")[1] || ""; apriPiano(id); $("#v-plan").hidden = false; }
   else if (h.startsWith("raccogli")) { MODE = "lista"; $("#pp").hidden = true; $("#lp").hidden = false; const id = h.split("/")[1] || ""; apriLista(id); $("#v-plan").hidden = false; }
   else if (h === "admin" && CTX.admin) { $("#v-adm").hidden = false; admin(); }
-  else if (h.startsWith("cartella/")) { CART = h.slice(9); filtro = "tutti"; $("#q").value = ""; $("#v-cart").hidden = false; cruscotto(); }
+  else if (h.startsWith("cartella/")) { CART = h.slice(9); filtro = "tutti"; filtroL = "attive"; $("#q").value = ""; $("#v-cart").hidden = false; cruscotto(); }
   // v73: CRM tolto dall'app (in azienda si usa il CRM aziendale): #crm porta alla home
   else if (h === "crm" || h.startsWith("crm/")) { history.replaceState(null, "", location.pathname); CART = ""; $("#v-home").hidden = false; cruscotto(); }
   else if (h === "statistiche") { $("#v-stat").hidden = false; statistiche(); }
@@ -1505,7 +1505,7 @@ const chiGiro = g => { const p = (g.per || []).length ? "per " + (g.per.includes
   return [p, c, g.autore !== CTX.nome && q ? "creato il " + q : "", g.autore === CTX.nome && altri.length ? "condiviso con " + altri.join(", ") : ""].filter(Boolean).join(" · "); };
 // dal giro, «indietro» riporta alla cartella da cui lo si è aperto (se aperto da una cartella)
 const link = g => "giro.html?id=" + encodeURIComponent(g.id) + (location.hash.startsWith("#cartella/") ? "&da=" + encodeURIComponent(location.hash.slice(1)) : "");
-let filtro = "tutti";
+let filtro = "tutti", filtroL = "attive";
 // «Elimina» nelle righe di giri e liste (solo per chi li ha creati e per gli amministratori)
 async function eliminaDaRiga(b){
   const giro = b.dataset.del === "g", id = b.dataset.id, x = (giro ? GIRI : LISTE).find(y => y.id === id); if (!x || !puoGestire(x)) return;
@@ -1546,13 +1546,20 @@ function cruscotto(){
   // liste clienti (raccolta)
   const GC = CART ? G.filter(g => nellaCartella(g, CART)) : G;
   const LV = LISTE.filter(l => !l.archiviato && (!CART || nellaCartella(l, CART))).sort((a, b) => String(b.modificato).localeCompare(String(a.modificato)));
-  $("#liste").innerHTML = LV.length ? LV.map(l => { const C = l.clienti || [], nc = C.length, na = C.filter(c => statoC(c) === "appuntamento").length, nct = C.filter(c => statoC(c) === "contattare").length;
+  // liste «da usare» (giro da generare o giro non ancora fatto) e «già usate» (il loro giro è fatto): come i giri
+  const usata = l => { const g = giroDaLista(l, G); return !!g && stato(g) === "f"; };
+  const nUs = LV.filter(usata).length;
+  $("#ltabs").innerHTML = [["attive", "Da usare", LV.length - nUs], ["usate", "Già usate", nUs]].map(([k, t, c]) => `<button type="button" data-k="${k}" aria-pressed="${filtroL === k}">${t}<em>${c}</em></button>`).join("");
+  $("#ltabs").onclick = e => { const b = e.target.closest("button[data-k]"); if (b) { filtroL = b.dataset.k; cruscotto(); } };
+  const LF = LV.filter(l => (filtroL === "usate") === usata(l));
+  $("#liste").innerHTML = LF.length ? LF.map(l => { const C = l.clienti || [], nc = C.length, na = C.filter(c => statoC(c) === "appuntamento").length, nct = C.filter(c => statoC(c) === "contattare").length;
     const ql = ilGiorno(l);
     const chi = l.autore === CTX.nome ? ((l.condiviso||[]).length ? (ql ? "creata il " + ql + " · " : "") + "condivisa con " + l.condiviso.join(", ") : "creata da te" + (ql ? " il " + ql : "")) : "di " + (l.autore || "—") + (ql ? " · creata il " + ql : "") + ((l.condiviso || []).includes(CTX.nome) ? " · condivisa con te" : "");
     const gd = giroDaLista(l, G);
-    const giroTxt = gd ? `<span class="gok">Giro creato: ${esc(periodo(gd))}${stato(gd) === "f" ? " (fatto)" : ""}</span> · ` : '<span class="ct">Giro ancora da generare</span> · ';
+    const giroTxt = gd ? `<span class="gok">Giro creato: ${esc(periodo(gd))}${stato(gd) === "f" ? " · fatto" : ""}</span> · ` : '<span class="ct">Giro ancora da generare</span> · ';
     return `<li class="gw"><a class="g" href="#raccogli/${esc(encodeURIComponent(l.id))}"><div class="dt ls"><b>${nc}</b><span>${nc === 1 ? "cliente" : "clienti"}</span></div>
-      <div><h4>${esc(l.titolo)}</h4><p>${giroTxt}${l.zona ? esc(l.zona) + " · " : ""}${na ? na + (na === 1 ? " appuntamento · " : " appuntamenti · ") : ""}${nct ? '<span class="ct">' + nct + (nct === 1 ? " appuntamento da prendere" : " appuntamenti da prendere") + "</span> · " : ""}${esc(chi)}</p></div><span class="st ${gd ? "ok" : "dg"}">${gd ? "Giro creato" : "Da generare"}</span></a>${gd ? `<a class="ed" href="${esc(link(gd))}">Apri il giro</a>` : `<a class="ed" href="#raccogli/${esc(encodeURIComponent(l.id))}">Genera giro</a>`}${puoGestire(l) ? `<button class="ed del" type="button" data-del="l" data-id="${esc(l.id)}" aria-label="Elimina la lista ${esc(l.titolo)}">Elimina</button>` : ""}</li>`; }).join("")
+      <div><h4>${esc(l.titolo)}</h4><p>${giroTxt}${l.zona ? esc(l.zona) + " · " : ""}${na ? na + (na === 1 ? " appuntamento · " : " appuntamenti · ") : ""}${nct ? '<span class="ct">' + nct + (nct === 1 ? " appuntamento da prendere" : " appuntamenti da prendere") + "</span> · " : ""}${esc(chi)}</p></div><span class="st ${gd ? (stato(gd) === "f" ? "f" : "ok") : "dg"}">${gd ? (stato(gd) === "f" ? "Giro fatto" : "Giro creato") : "Da generare"}</span></a>${gd ? `<a class="ed" href="${esc(link(gd))}">Apri il giro</a>` : `<a class="ed" href="#raccogli/${esc(encodeURIComponent(l.id))}">Genera giro</a>`}${puoGestire(l) ? `<button class="ed del" type="button" data-del="l" data-id="${esc(l.id)}" aria-label="Elimina la lista ${esc(l.titolo)}">Elimina</button>` : ""}</li>`; }).join("")
+    : LV.length ? `<li class="empty">${filtroL === "usate" ? "Nessuna lista già usata: compaiono qui quando il loro giro è fatto." : "Tutte le liste sono già state usate. Per un nuovo giro crea una nuova lista."}</li>`
     : '<li class="vuoto">Nessuna lista ancora. Raccogli sulla mappa i clienti da visitare (o importali da un file Excel), condividili con i colleghi e genera il giro.<a href="#raccogli">Crea la prima lista →</a></li>';
   const nC = k => GC.filter(g => g._s === k).length;
   // «Da fare» = in corso + in programma; i giri conclusi si vedono solo in «Conclusi»
