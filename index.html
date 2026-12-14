@@ -75,6 +75,8 @@ ul{list-style:none;margin:0;padding:0}
 .g p{margin:2px 0 0;font-size:13px;color:var(--mut)}
 .st{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
 .st.c{background:var(--red);color:#fff}.st.p{background:var(--card);color:var(--ink)}.st.f{background:var(--card);color:var(--mut)}
+.st.ok{background:rgba(29,138,75,.14);color:var(--ok)}.st.dg{background:rgba(234,88,12,.14);color:var(--or)}
+.g p .gok{color:var(--ok);font-weight:700}
 .ed{flex:none;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .empty{color:var(--mut);padding:18px 2px}
 details.inst{margin-top:24px;border:1px solid var(--line);border-radius:14px;padding:0 16px}
@@ -1459,7 +1461,13 @@ const gg = (a,b) => Math.round((b - a) / 864e5);
 const periodo = g => { const a = dt(g.dal), b = dt(g.al || g.dal);
   return +a === +b ? `${a.getDate()} ${MESI[a.getMonth()]}` : (a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MESI[a.getMonth()]}` : `${a.getDate()} ${MESI[a.getMonth()]} – ${b.getDate()} ${MESI[b.getMonth()]}`); };
 const stato = g => dt(g.al || g.dal) < d0 ? "f" : (dt(g.dal) <= d0 ? "c" : "p");
-const NOMI = {c:"In corso", p:"In programma", f:"Concluso"};
+const NOMI = {c:"In corso", p:"In programma", f:"Fatto"};
+// etichetta del giro nella cartella: «In corso», «Tra 5 giorni» / «Domani», «Fatto»
+const quando = g => { if (g._s !== "p") return NOMI[g._s]; const n = gg(d0, dt(g.dal)); return n === 1 ? "Domani" : "Tra " + n + " giorni"; };
+// giro nato da una lista: collegato dalla v101 (campo «lista»); per quelli di prima, stesso titolo
+const giroDaLista = (l, G) => { const t = String(l.titolo || "").trim().toLowerCase();
+  return (G || GIRI).filter(g => !g.archiviato && (g.lista ? g.lista === l.id : !!t && String(g.titolo || "").trim().toLowerCase() === t))
+    .sort((a, b) => String(b.dal).localeCompare(String(a.dal)))[0] || null; };
 // solo le visite vere: le righe «hotel» e «pausa» non contano
 const tappe = g => (g.giorni || []).flatMap(d => (d.tappe || []).filter(RT.visita));
 const conta = (g, e) => tappe(g).filter(t => (t.etichette || []).includes(e)).length;
@@ -1541,12 +1549,16 @@ function cruscotto(){
   $("#liste").innerHTML = LV.length ? LV.map(l => { const C = l.clienti || [], nc = C.length, na = C.filter(c => statoC(c) === "appuntamento").length, nct = C.filter(c => statoC(c) === "contattare").length;
     const ql = ilGiorno(l);
     const chi = l.autore === CTX.nome ? ((l.condiviso||[]).length ? (ql ? "creata il " + ql + " · " : "") + "condivisa con " + l.condiviso.join(", ") : "creata da te" + (ql ? " il " + ql : "")) : "di " + (l.autore || "—") + (ql ? " · creata il " + ql : "") + ((l.condiviso || []).includes(CTX.nome) ? " · condivisa con te" : "");
+    const gd = giroDaLista(l, G);
+    const giroTxt = gd ? `<span class="gok">Giro creato: ${esc(periodo(gd))}${stato(gd) === "f" ? " (fatto)" : ""}</span> · ` : '<span class="ct">Giro ancora da generare</span> · ';
     return `<li class="gw"><a class="g" href="#raccogli/${esc(encodeURIComponent(l.id))}"><div class="dt ls"><b>${nc}</b><span>${nc === 1 ? "cliente" : "clienti"}</span></div>
-      <div><h4>${esc(l.titolo)}</h4><p>${l.zona ? esc(l.zona) + " · " : ""}${na ? na + (na === 1 ? " appuntamento · " : " appuntamenti · ") : ""}${nct ? '<span class="ct">' + nct + (nct === 1 ? " appuntamento da prendere" : " appuntamenti da prendere") + "</span> · " : ""}${esc(chi)}</p></div><span class="st p">Lista</span></a>${puoGestire(l) ? `<button class="ed del" type="button" data-del="l" data-id="${esc(l.id)}" aria-label="Elimina la lista ${esc(l.titolo)}">Elimina</button>` : ""}</li>`; }).join("")
+      <div><h4>${esc(l.titolo)}</h4><p>${giroTxt}${l.zona ? esc(l.zona) + " · " : ""}${na ? na + (na === 1 ? " appuntamento · " : " appuntamenti · ") : ""}${nct ? '<span class="ct">' + nct + (nct === 1 ? " appuntamento da prendere" : " appuntamenti da prendere") + "</span> · " : ""}${esc(chi)}</p></div><span class="st ${gd ? "ok" : "dg"}">${gd ? "Giro creato" : "Da generare"}</span></a>${gd ? `<a class="ed" href="${esc(link(gd))}">Apri il giro</a>` : `<a class="ed" href="#raccogli/${esc(encodeURIComponent(l.id))}">Genera giro</a>`}${puoGestire(l) ? `<button class="ed del" type="button" data-del="l" data-id="${esc(l.id)}" aria-label="Elimina la lista ${esc(l.titolo)}">Elimina</button>` : ""}</li>`; }).join("")
     : '<li class="vuoto">Nessuna lista ancora. Raccogli sulla mappa i clienti da visitare (o importali da un file Excel), condividili con i colleghi e genera il giro.<a href="#raccogli">Crea la prima lista →</a></li>';
   const nC = k => GC.filter(g => g._s === k).length;
   // «Da fare» = in corso + in programma; i giri conclusi si vedono solo in «Conclusi»
-  const TABS = [["tutti","Da fare",nC("c") + nC("p")],["c","In corso",nC("c")],["p","In programma",nC("p")],["f","Conclusi",nC("f")]];
+  // due sole sezioni: da fare (in corso + in programma) e fatti; lo stato preciso è sull'etichetta di ogni giro
+  if (filtro !== "tutti" && filtro !== "f") filtro = "tutti";
+  const TABS = [["tutti","Da fare",nC("c") + nC("p")],["f","Fatti",nC("f")]];
   const disegna = () => {
     $("#tabs").innerHTML = TABS.map(([k,l,c]) => `<button type="button" data-k="${k}" aria-pressed="${filtro === k}">${l}<em>${c}</em></button>`).join("");
     const q = $("#q").value.trim().toLowerCase();
@@ -1555,8 +1567,8 @@ function cruscotto(){
     $("#lista").innerHTML = vis.length ? vis.map(g => { const a = dt(g.dal), tot = tappe(g).length, f = Math.min(fatte(g), tot), nct = conta(g, "contattare");
       const chi = chiGiro(g);
       return `<li class="gw"><a class="g" href="${esc(link(g))}"><div class="dt"><b>${a.getDate()}</b><span>${MESI[a.getMonth()]}</span></div>
-        <div><h4>${esc(g.titolo)}</h4><p>${esc(periodo(g))}${g.zona ? " · " + esc(g.zona) : ""} · ${tot} ${tot === 1 ? "visita" : "visite"}${g._s !== "f" && f ? " · " + f + " fatte" : ""}${nct ? ' · <span class="ct">' + nct + (nct === 1 ? " appuntamento da prendere" : " appuntamenti da prendere") + "</span>" : ""} · ${esc(chi)}</p></div>
-        <span class="st ${g._s}">${NOMI[g._s]}</span></a>${puoModificare(g) ? `<a class="ed" href="#pianifica/${esc(encodeURIComponent(g.id))}">Modifica</a>` : ""}${puoGestire(g) ? `<button class="ed del" type="button" data-del="g" data-id="${esc(g.id)}" aria-label="Elimina il giro ${esc(g.titolo)}">Elimina</button>` : ""}</li>`; }).join("")
+        <div><h4>${esc(g.titolo)}</h4><p>${esc(periodo(g))}${g.zona ? " · " + esc(g.zona) : ""} · ${tot} ${tot === 1 ? "visita" : "visite"}${f ? " · " + f + " di " + tot + " fatte" : ""}${nct ? ' · <span class="ct">' + nct + (nct === 1 ? " appuntamento da prendere" : " appuntamenti da prendere") + "</span>" : ""} · ${esc(chi)}</p></div>
+        <span class="st ${g._s === "f" ? "ok" : g._s}">${quando(g)}</span></a>${puoModificare(g) ? `<a class="ed" href="#pianifica/${esc(encodeURIComponent(g.id))}">Modifica</a>` : ""}${puoGestire(g) ? `<button class="ed del" type="button" data-del="g" data-id="${esc(g.id)}" aria-label="Elimina il giro ${esc(g.titolo)}">Elimina</button>` : ""}</li>`; }).join("")
       : `<li class="empty">${q ? "Nessun giro trovato." : "Nessun giro in questa sezione."}</li>`;
   };
   $("#tabs").onclick = e => { const b = e.target.closest("button[data-k]"); if (b) { filtro = b.dataset.k; disegna(); } };
@@ -2495,7 +2507,7 @@ async function salvaP(){
   if (!CTX.tok) { toast("Il salvataggio non è ancora attivo: l'amministratore deve inserire la chiave GitHub nelle impostazioni. Il giro resta come bozza su questo dispositivo.", true); return; }
   const ora = new Date().toISOString();
   const G = { id: P.id || ("g-" + P.dal.replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 8)), titolo: P.titolo.trim(), sottotitolo: P.sottotitolo.trim(),
-    dal: P.dal, al: P.al || P.dal, zona: P.zona.trim(), autore: P.autore || CTX.nome, archiviato: !!P.archiviato,
+    dal: P.dal, al: P.al || P.dal, zona: P.zona.trim(), autore: P.autore || CTX.nome, archiviato: !!P.archiviato, ...(P.lista ? { lista: P.lista } : {}),
     // chi farà il giro lo deve poter vedere: i nomi di «per» entrano anche tra i destinatari (condiviso)
     per: (P.per || []).filter(n => CTX.utenti.some(u => u.nome === n)),
     condiviso: [...new Set([...(P.condiviso || []), ...(P.per || [])])].filter(n => n !== (P.autore || CTX.nome) && CTX.utenti.some(u => u.nome === n)),
@@ -3063,7 +3075,7 @@ function aGiro(){
   const ok = new Set(CTX.utenti.filter(u => !u.admin && !u.tutti && u.nome !== CTX.nome).map(u => u.nome));
   const cond = [...new Set([...(L.condiviso || []), L.autore])].filter(n => ok.has(n));
   const ultimoPieno = S.giorni.indexOf(pieni[pieni.length - 1]);
-  const G = { id: "", titolo: L.titolo || "Nuovo giro", sottotitolo: "", dal, al, zona: L.zona || "", prima: "", condiviso: cond, autore: CTX.nome, creato: "", archiviato: false, _generato: true,
+  const G = { id: "", titolo: L.titolo || "Nuovo giro", sottotitolo: "", dal, al, zona: L.zona || "", prima: "", condiviso: cond, autore: CTX.nome, creato: "", archiviato: false, _generato: true, lista: L.id,
     giorni: giorniTra(dal, al).map(i => {
       const gi = S.giorni.findIndex(g => g.iso === i); if (gi < 0 || !S.giorni[gi].visite.length) return { iso: i, percorso: "", notte: "", tappe: [] };
       const g = S.giorni[gi], ult = gi === ultimoPieno;
