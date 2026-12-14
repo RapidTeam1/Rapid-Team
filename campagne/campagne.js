@@ -2,7 +2,7 @@
 // (strumenti/campagne.mjs). Ogni campagna è un file cifrato in dati/campagne/<id>.json: la aprono chi l'ha creata,
 // gli amministratori e il robot. Le caselle (con le password) sono in dati/caselle.json, cifrate per amministratori e robot.
 import { render, normKey, escapeHtml } from './template.js';
-import { creaEditor, modello, OGGETTO_MODELLO, renderEmail, toText, SALUTI, saluto, caricaImmagine, PIEDE_PREDEFINITO, linkSicuro, icona } from './builder.js';
+import { creaEditor, modello, OGGETTO_MODELLO, POSIZIONI, gruppi, renderEmail, toText, SALUTI, saluto, caricaImmagine, PIEDE_PREDEFINITO, linkSicuro, icona } from './builder.js';
 
 const $ = (id) => document.getElementById(id);
 const RT = window.RT;
@@ -126,10 +126,10 @@ function disegnaElenco() {
   if (ctx.admin && !pronta) $('impostazioni').open = true;
   let avviso = '';
   if (!app.robot) avviso = ctx.admin ? 'Prima di tutto va preparato il robot che spedisce: apri «Impostazioni dell\'invio» qui sotto (si fa una volta sola).' : 'L\'invio non è ancora pronto: chiedi a un amministratore di prepararlo.';
-  else if (!app.caselle.length) avviso = ctx.admin ? 'Collega almeno una casella (info@ o export@) in «Impostazioni dell\'invio» qui sotto.' : (app.caselleBloccate ? '' : 'Nessuna casella collegata: chiedi a un amministratore.');
+  else if (!app.caselle.length) avviso = ctx.admin ? 'Collega almeno una casella (info@ o export@) in «Impostazioni dell\'invio» qui sotto. Intanto con «Nuova campagna» puoi già preparare e guardare l\'email.' : (app.caselleBloccate ? '' : 'Nessuna casella collegata: chiedi a un amministratore.');
   else if (app.statoRobot?.errore) avviso = 'Il robot ha segnalato un problema: ' + app.statoRobot.msg;
   $('avvisoRobot').innerHTML = avviso ? `<p class="console-nota">${escapeHtml(avviso)}</p>` : '';
-  $('nuova').disabled = !app.robot || (!app.caselle.length && !app.caselleBloccate);
+  $('nuova').disabled = false; // il messaggio si può preparare sempre; per spedire servono robot e casella
   disegnaRobot(); disegnaCaselleImp();
 }
 
@@ -164,7 +164,6 @@ async function creaRobot(rifai) {
     <li>Fatto. La chiave non resta da nessun'altra parte: <b>non incollarla in email o chat</b>. Chiudi questa pagina quando hai finito.</li></ol>
     <textarea readonly rows="3" class="chiave" aria-label="Chiave del robot">${escapeHtml(segreto)}</textarea>`;
   $('copiaChiave').onclick = async () => { try { await navigator.clipboard.writeText(segreto); $('copiata').textContent = 'Copiata'; } catch { box.querySelector('.chiave').select(); document.execCommand('copy'); $('copiata').textContent = 'Copiata'; } };
-  $('nuova').disabled = !app.caselle.length;
   disegnaCaselleImp();
 }
 
@@ -268,7 +267,7 @@ function disegnaCaselle() {
   $('caselle').innerHTML = L.length ? L.map((c) => `<div class="casella${app.casella === c.id ? ' scelta' : ''}" role="radio" aria-checked="${app.casella === c.id}" tabindex="0" data-id="${c.id}">
       <span class="casella-pallino" aria-hidden="true"></span>
       <span class="casella-testo"><b>${escapeHtml(c.email)}</b><small>${escapeHtml(c.nome || '')}</small></span></div>`).join('')
-    : `<p class="console-nota">${app.caselleBloccate ? 'Le caselle le può usare solo un amministratore.' : 'Nessuna casella collegata: un amministratore deve collegarla in «Impostazioni dell\'invio».'}</p>`;
+    : `<p class="console-nota">${app.caselleBloccate ? 'Le caselle le può usare solo un amministratore.' : 'Nessuna casella collegata: un amministratore deve collegarla in «Impostazioni dell\'invio». Intanto puoi andare avanti e preparare il messaggio.'}</p>`;
   aggiornaPassi();
 }
 function scegliCasella(id) { app.casella = id; salvaImp(); disegnaCaselle(); const c = app.caselle.find((x) => x.id === id); if (!$('emailProva').value) $('emailProva').value = c?.email || ''; }
@@ -415,7 +414,14 @@ function latoBlocco(b) {
     if (b.tipo === 'titolo') h += `<p class="etic">Grandezza</p>${scelte('dimensione', [['grande', 'Grande'], ['medio', 'Medio']], b.dimensione)}`;
     h += `<p class="etic">Allineamento</p>${scelte('allinea', al, b.allinea || 'sinistra')}`;
   }
-  if (b.tipo === 'immagine') h += `<button type="button" class="bottone secondario" data-az="immagine">${b.src ? 'Cambia immagine' : 'Scegli immagine'}</button><p class="etic">Grandezza</p>${scelte('larghezza', [['piena', 'Piena'], ['media', 'Media'], ['piccola', 'Piccola']], b.larghezza)}<label>Link quando si clicca <small>(facoltativo)</small><input type="text" data-campo-blocco="link" value="${escapeHtml(b.link || '')}" placeholder="www.rapid.sm/prodotti"></label><label>Descrizione <small>(per chi non vede le immagini)</small><input type="text" data-campo-blocco="alt" value="${escapeHtml(b.alt || '')}"></label>`;
+  if (b.tipo === 'immagine') {
+    const pos = b.posizione || 'riga';
+    const attiva = pos === 'riga' || gruppi(app.design.blocchi).some((g) => g.coppia && g.b === b);
+    const perche = pos === 'accanto' ? 'Funziona se subito sopra c\'è un\'altra immagine.' : 'Funziona se subito sopra c\'è un blocco di testo o un titolo.';
+    h += `<button type="button" class="bottone secondario" data-az="immagine">${b.src ? 'Cambia immagine' : 'Scegli immagine'}</button><p class="etic">Dove va</p>${scelte('posizione', POSIZIONI, pos)}${attiva ? '' : `<p class="aiuto errore">${perche} Spostala con le frecce sopra l'immagine.</p>`}${pos !== 'riga' ? '<p class="aiuto">Sul telefono le due parti vanno una sotto l\'altra.</p>' : ''}`;
+    if (pos === 'riga' || !attiva) h += `<p class="etic">Grandezza</p>${scelte('larghezza', [['piena', 'Piena'], ['media', 'Media'], ['piccola', 'Piccola']], b.larghezza)}`;
+  }
+  if (b.tipo === 'immagine') h += `<label>Link quando si clicca <small>(facoltativo)</small><input type="text" data-campo-blocco="link" value="${escapeHtml(b.link || '')}" placeholder="www.rapid.sm/prodotti"></label><label>Descrizione <small>(per chi non vede le immagini)</small><input type="text" data-campo-blocco="alt" value="${escapeHtml(b.alt || '')}"></label>`;
   if (b.tipo === 'pulsante') h += `<p class="aiuto">Il testo del pulsante si scrive direttamente sul pulsante.</p><label>Dove porta il pulsante<input type="text" data-campo-blocco="link" value="${escapeHtml(b.link || '')}" placeholder="www.rapid.sm"></label><p class="aiuto" id="linkOk"></p><p class="etic">Colore</p>${scelte('colore', [['rosso', 'Rosso RAPID'], ['nero', 'Nero']], b.colore)}<p class="etic">Allineamento</p>${scelte('allinea', al, b.allinea || 'sinistra')}`;
   if (b.tipo === 'logo') h += `<p class="etic">Posizione</p>${scelte('allinea', al, b.allinea || 'sinistra')}`;
   if (b.tipo === 'spazio') h += `<p class="etic">Altezza</p>${scelte('altezza', [[12, 'Poco'], [24, 'Medio'], [48, 'Tanto']], b.altezza)}`;
@@ -453,10 +459,11 @@ function opzioniAnteprima() {
   if ([...sel.options].some((o) => o.value === prima)) sel.value = prima;
 }
 function disegnaAnteprima() {
+  if (!$('antCliente').options.length) opzioniAnteprima();
   const c = app.contacts[+$('antCliente').value] || ESEMPIO, m = componi(c.vars);
   $('antOggetto').textContent = m.oggetto || '(manca l\'oggetto)';
   const cs = app.caselle.find((x) => x.id === app.casella);
-  $('antDa').textContent = `Da: ${cs ? (cs.nome ? cs.nome + ' <' + cs.email + '>' : cs.email) : '—'}   A: ${c.email}`;
+  $('antDa').textContent = `Da: ${cs ? (cs.nome ? cs.nome + ' <' + cs.email + '>' : cs.email) : 'casella non ancora scelta'}   A: ${c.email}`;
   $('antFrame').srcdoc = m.html.replace('<head>', '<head><base target="_blank">');
   const av = [];
   if (m.sconosciuti.length) av.push(`Campi che non esistono nel file: ${m.sconosciuti.join(', ')} (restano vuoti).`);
@@ -554,9 +561,9 @@ function mostra(v) {
 }
 function pronto(n) {
   if (n === 1) return true;
-  if (n === 2) return !!app.caselle.find((c) => c.id === app.casella);
-  if (n === 3) return pronto(2) && app.contacts.length > 0;
-  if (n === 4) return pronto(3);
+  // il messaggio si può preparare anche senza casella e senza Excel: servono solo per spedire
+  if (n === 2 || n === 3) return true;
+  if (n === 4) return !!app.caselle.find((c) => c.id === app.casella) && app.contacts.length > 0;
   return false;
 }
 function aggiornaPassi() {
@@ -566,7 +573,7 @@ function aggiornaPassi() {
   { const o = leggibile(app.oggetto); $('r3').textContent = o ? o.slice(0, 28) + (o.length > 28 ? '…' : '') : ''; }
   document.querySelectorAll('[data-vai]').forEach((b) => {
     const n = +b.dataset.vai;
-    b.disabled = !pronto(n);
+    b.disabled = n === 4 ? false : !pronto(n);
     b.parentElement.classList.toggle('attivo', n === app.passo);
     b.parentElement.classList.toggle('fatto', n < app.passo);
     if (n === app.passo) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
@@ -574,7 +581,12 @@ function aggiornaPassi() {
   $('avanti1').disabled = !pronto(2); $('avanti2').disabled = !pronto(3);
 }
 function vai(n) {
+  if (n === 4 && !pronto(4)) {
+    const manca = [!app.caselle.find((c) => c.id === app.casella) && 'la casella da cui scrivere (passo 1)', !app.contacts.length && 'l\'Excel dei clienti (passo 2)'].filter(Boolean);
+    esito('nota3', `Il messaggio è salvato in bozza. Per andare all'invio manca ${manca.join(' e ')}.`, 'errore'); return;
+  }
   if (!pronto(n)) return;
+  esito('nota3', '');
   app.passo = n;
   if (n === 3 && document.querySelector('input[name="vista"]:checked').value === 'anteprima') disegnaAnteprima();
   if (n === 4) {

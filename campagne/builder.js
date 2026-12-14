@@ -66,7 +66,7 @@ export function nuovoBlocco(tipo) {
   const d = {
     titolo: { html: 'Titolo', dimensione: 'grande', allinea: 'sinistra' },
     testo: { html: '<p>Scrivi qui…</p>', allinea: 'sinistra' },
-    immagine: { src: '', alt: '', larghezza: 'piena', link: '' },
+    immagine: { src: '', alt: '', larghezza: 'piena', posizione: 'riga', link: '' },
     pulsante: { testo: 'Scopri di più', link: 'https://www.rapid.sm', colore: 'rosso', allinea: 'sinistra' },
     separatore: {},
     spazio: { altezza: 24 },
@@ -141,9 +141,44 @@ function testoEmail(html, { grande = false, dimensione } = {}) {
   return d.innerHTML;
 }
 
+// ---------------------------------------------------------------- blocchi affiancati
+// Un'immagine con posizione «destra» o «sinistra» sta accanto al testo subito sopra;
+// con posizione «accanto» sta vicino all'immagine subito sopra. Altrimenti va da sola, a tutta riga.
+export const POSIZIONI = [['riga', 'Da sola, a tutta riga'], ['destra', 'A destra del testo sopra'], ['sinistra', 'A sinistra del testo sopra'], ['accanto', 'Vicino alla foto sopra']];
+export function gruppi(blocchi) {
+  const out = [];
+  for (const b of blocchi) {
+    const prec = out.at(-1), pos = b.tipo === 'immagine' ? b.posizione || 'riga' : 'riga';
+    if ((pos === 'destra' || pos === 'sinistra') && prec && !prec.coppia && (prec.b.tipo === 'testo' || prec.b.tipo === 'titolo')) { out[out.length - 1] = { coppia: 'testo', a: prec.b, b, lato: pos }; continue; }
+    if (pos === 'accanto' && prec && !prec.coppia && prec.b.tipo === 'immagine') { out[out.length - 1] = { coppia: 'foto', a: prec.b, b, lato: 'destra' }; continue; }
+    out.push({ b });
+  }
+  return out;
+}
+
+function fotoEmail(b, w) {
+  const img = `<img class="foto" src="${b.src}" width="${w}" alt="${escapeHtml(b.alt || '')}" style="display:block;width:100%;max-width:${w}px;height:auto;border:0;border-radius:6px;">`;
+  const link = sicuro(b.link);
+  return link ? `<a href="${escapeHtml(link)}" target="_blank">${img}</a>` : img;
+}
+// due colonne che sul telefono vanno una sotto l'altra (anche Outlook, con la tabella per lui)
+function dueColonne(sx, wsx, dx, wdx, pad) {
+  const col = (h, w, ultimo) => `<!--[if mso]><td width="${w}" valign="top"${ultimo ? '' : ' style="padding-right:20px;"'}><![endif]--><div class="col" style="display:inline-block;width:100%;max-width:${w}px;vertical-align:top;${ultimo ? '' : 'margin-right:20px;'}">${h}</div><!--[if mso]></td><![endif]-->`;
+  return `<tr><td style="${pad}font-size:0;line-height:0;"><!--[if mso]><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="536"><tr><![endif]-->${col(sx, wsx, false)}${col(dx, wdx, true)}<!--[if mso]></tr></table><![endif]--></td></tr>`;
+}
+
 export function renderEmail(design, { oggetto = '' } = {}) {
-  const righe = design.blocchi.map((b, i) => {
+  const righe = gruppi(design.blocchi).map((g, i) => {
     const primo = i === 0, pad = (t, bt = 0) => `padding:${primo ? 32 : t}px 32px ${bt}px 32px;`;
+    if (g.coppia === 'testo' && !g.b.src) g = { b: g.a }; // immagine non ancora scelta: il testo resta da solo
+    if (g.coppia === 'testo') {
+      const t = g.a, testo = `<div style="font-family:${FONT};font-size:${t.tipo === 'titolo' ? (t.dimensione === 'medio' ? 21 : 27) : 16}px;line-height:${t.tipo === 'titolo' ? 1.25 : 1.6};${t.tipo === 'titolo' ? 'font-weight:bold;color:#111111;' : 'color:#333333;'}text-align:${ALIGN[t.allinea] || 'left'};padding-bottom:12px;">${testoEmail(t.html)}</div>`;
+      const foto = g.b.src ? `<div style="padding-bottom:12px;">${fotoEmail(g.b, 200)}</div>` : '';
+      if (foto) return g.lato === 'destra' ? dueColonne(testo, 316, foto, 200, pad(18)) : dueColonne(foto, 200, testo, 316, pad(18));
+    }
+    if (g.coppia === 'foto' && !(g.a.src && g.b.src)) g = { b: g.a.src ? g.a : g.b };
+    if (g.coppia === 'foto') return dueColonne(`<div style="padding-bottom:12px;">${fotoEmail(g.a, 258)}</div>`, 258, `<div style="padding-bottom:12px;">${fotoEmail(g.b, 258)}</div>`, 258, pad(20));
+    const b = g.b;
     switch (b.tipo) {
       case 'logo':
         return `<tr><td align="${ALIGN[b.allinea] || 'left'}" style="${pad(24, 4)}"><img src="${design.logo}" width="180" alt="RAPID" style="display:block;width:180px;max-width:180px;height:auto;border:0;outline:none;text-decoration:none;"></td></tr>`;
@@ -155,10 +190,7 @@ export function renderEmail(design, { oggetto = '' } = {}) {
         return `<tr><td align="${ALIGN[b.allinea] || 'left'}" style="${pad(18)}font-family:${FONT};font-size:16px;line-height:1.6;color:#333333;text-align:${ALIGN[b.allinea] || 'left'};">${testoEmail(b.html)}</td></tr>`;
       case 'immagine': {
         if (!b.src) return '';
-        const w = LARG[b.larghezza] || 536;
-        const img = `<img src="${b.src}" width="${w}" alt="${escapeHtml(b.alt || '')}" style="display:block;width:100%;max-width:${w}px;height:auto;border:0;border-radius:6px;">`;
-        const link = sicuro(b.link);
-        return `<tr><td align="center" style="${pad(20)}">${link ? `<a href="${escapeHtml(link)}" target="_blank">${img}</a>` : img}</td></tr>`;
+        return `<tr><td align="center" style="${pad(20)}">${fotoEmail(b, LARG[b.larghezza] || 536)}</td></tr>`;
       }
       case 'pulsante': {
         const col = b.colore === 'nero' ? '#111111' : ROSSO, link = sicuro(b.link) || '#';
@@ -174,7 +206,7 @@ export function renderEmail(design, { oggetto = '' } = {}) {
   const piede = design.piede?.attivo && design.piede.testo
     ? `<tr><td style="padding:18px 32px 0 32px;font-family:${FONT};font-size:12px;line-height:1.5;color:#8a8a90;text-align:center;">${escapeHtml(design.piede.testo)}</td></tr>` : '';
   return `<!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="x-apple-disable-message-reformatting"><title>${escapeHtml(oggetto)}</title></head>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="x-apple-disable-message-reformatting"><style>@media (max-width:620px){.col{max-width:100%!important;margin-right:0!important}.col .foto{max-width:100%!important}}</style><title>${escapeHtml(oggetto)}</title></head>
 <body style="margin:0;padding:0;background:#f2f2f4;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f2f2f4" style="background:#f2f2f4;"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:10px;border-top:4px solid ${ROSSO};">
@@ -314,7 +346,13 @@ export function creaEditor(root, o) {
     const mail = document.createElement('div');
     mail.className = 'mail';
     mail.append(aggiungiTra(null));
-    for (const b of ed.design.blocchi) { mail.append(vistaBlocco(b)); mail.append(aggiungiTra(b.id)); }
+    for (const g of gruppi(ed.design.blocchi)) {
+      if (!g.coppia) { mail.append(vistaBlocco(g.b)); mail.append(aggiungiTra(g.b.id)); continue; }
+      const riga = document.createElement('div');
+      riga.className = `coppia coppia-${g.coppia} lato-${g.lato}`;
+      riga.append(vistaBlocco(g.a), vistaBlocco(g.b));
+      mail.append(riga); mail.append(aggiungiTra(g.b.id));
+    }
     const fondo = document.createElement('button');
     fondo.type = 'button'; fondo.className = 'aggiungi-fondo'; fondo.dataset.dopo = ed.design.blocchi.at(-1)?.id || '';
     fondo.innerHTML = `${icona('piu')} Aggiungi un blocco`;
