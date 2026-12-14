@@ -2274,6 +2274,7 @@ const LUNA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const scuroOra = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); };
 function disegnaTema(){ const d = scuroOra(); $("#tema").innerHTML = (d ? SOLE : LUNA) + '<span class="tx">' + (d ? "Chiaro" : "Scuro") + "</span>"; $("#tema").setAttribute("aria-label", d ? "Passa al tema chiaro" : "Passa al tema scuro"); }
 try { const t = localStorage.getItem("rt-tema"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch(e) {}
+addEventListener("storage", e => { if (e.key !== "rt-tema") return; if (e.newValue === "dark" || e.newValue === "light") document.documentElement.dataset.theme = e.newValue; else delete document.documentElement.dataset.theme; try { disegnaTema(); } catch(x) {} }); // cambiato nelle Campagne email in un'altra scheda
 $("#tema").addEventListener("click", () => { const t = scuroOra() ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("rt-tema", t); } catch(e) {} disegnaTema(); });
 disegnaTema();
 const rete = () => { $("#off").hidden = navigator.onLine !== false; };

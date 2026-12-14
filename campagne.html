@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem("rt-tema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
   <title>Campagne email · Rapid Team</title>
   <link rel="icon" href="icona-192.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -17,7 +18,7 @@
 <body>
   <header class="testata">
     <a href="index.html" class="indietro" aria-label="Torna a Rapid Team"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Rapid Team</span></a>
-    <img src="campagne/logo-email.png" alt="RAPID" class="testata-logo">
+    <img src="campagne/logo-email.png" alt="RAPID" class="testata-logo logo-chiaro"><img src="campagne/logo-bianco.png" alt="" class="testata-logo logo-scuro">
     <button type="button" class="testata-titolo" id="vaiElenco">Campagne email</button>
     <nav class="passi" id="navPassi" aria-label="Passi" hidden>
       <ol>
@@ -27,6 +28,7 @@
         <li><button type="button" data-vai="4"><span class="n">4</span><span class="t">Invio</span><small id="r4"></small></button></li>
       </ol>
     </nav>
+    <button type="button" class="tema" id="tema" aria-label="Cambia tema chiaro o scuro"></button>
   </header>
 
   <main>
