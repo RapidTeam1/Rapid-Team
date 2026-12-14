@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-14T10:48:40.818Z",
+ "aggiornato": "2026-12-14T15:13:08.653Z",
  "giorni": 7,
  "italia": [
   {
@@ -84,7 +84,7 @@
    "titolo": "Satricum, museo allagato: Latina in dubbio se insistere in quel luogo o trasferire i reperti",
    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUGV6TjMyWjYyYlBjT0E4clRQY2QtdHVqWW9vMjBMQXpwZEgyUFItNEFvcVJYWnNhaFVKRHJwaE9fWjdfdWJyNUdyT1l3OTRUc2gyZkhTWHgwN1dEdkpLNkdmZFJyMWg4cGpvZVU0aUhZUVhhbU1zNFROZXprTU9pUGpMaUlNRlVsckJYTVNiX05CLUw4aTBSWGRHcHp4alRPSWhqenNsQnZaNUtoNWhuZmZYNkVneHhjeWNNeWppbUwxRm8?oc=5",
    "data": "2026-12-13T09:16:50.000Z",
-   "n": 3,
+   "n": 2,
    "fonti": [
     {
      "nome": "Il Caffe",
@@ -93,10 +93,6 @@
     {
      "nome": "Latina Quotidiano",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUGZQYU5JQVQwMkJoOGtiaThQVjE3SHR3NUFUeXNLaTQzVGNzMXFtWi14NkhpLWxuZ3R3WEZSUlRvTnZJTmc2N185dXlQNmZuMjNUWVdPdzlWa0lUU0hDWmYtOE1RQnBpMjNaQno4eFlHYVdRU1U2Q0c0T254cVZyM3RCWDRDZDRHZWM5d0p5dExzZ0FrcTk4YjBB?oc=5"
-    },
-    {
-     "nome": "Latina Oggi",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxONWdKNlppcG5CbWVvSGM4ZjRfdjhfbDBxZjhWQkNaUVJXNWhUelNFOENFY2RoVHhOQUo2Z2xsWDZ3MUFDTF9MNDhaR19vYzNoZzI1VnlwMVRWLUxlV2gwVmJUa05TM0lnN3p1dkl0R09hX01nSXFDMFZkak9RS29PWjMxcXJkVGFHdDlGd0V6MGxKem1OblZQOUpKRGUtUjhxeHFBNFhRcGtjQkFjT1FMYTB0dGhoX2hnNXg1ckRVbjRZaTg?oc=5"
     }
    ]
   },
@@ -119,24 +115,6 @@
     {
      "nome": "Per Sempre News",
      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPQ19Lc2VpMS1ZZEpvd3NkWW5TUnJfWlJMRFRSeXJBWS1IRkFGR0U5RnRqeVloNkJpZjJGamp0Q2JhX1pCbnIyLTl4eENoTmVVc0tCbUdZOFN6UGJwN3hpeUdpUEV5LUo5SFVnR0QtdThLRFJSa1FwZXNTOEhjX1JvS3hZTUd5RHJUUExFNDdJM3RhalN0TTdtWG1DbEZSOHFYaTh3Y3lKd1pacWtwaXN4YUZKQ3NUSWhjSDRfSlBnbjBpNFB1aFNaNlJhMzVGek4xT0R3OERPa3pTTl9PU2UtcEdQS0RFdFhKd0NB?oc=5"
-    }
-   ]
-  },
-  {
-   "luogo": "Foggia",
-   "paese": "Italia",
-   "c": "IT",
-   "area": "it",
-   "gravita": "MEDIA",
-   "tipo": "TERRITORIO",
-   "titolo": "Foggia, un tratto dell’Orbitale sarà intitolato ad Antonio Ciccorelli, il vigile del fuoco morto durante il nubifragio",
-   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPaFNvdUJXalMyREJnNjZ4SENsVThyTDdnVVg3X0hEQWhmYnE2MUJiVXplWFhjVGdfU1BqYXlBb1JWdllVeE1GZ3hyV29lUlI2bGwxUUk5YmJOeE9SNk9RaE5Vd2xLWUhnczY2eWFUbVh5alR6cW15aG90alJYTXF4SnFSOE9JZE11Mkg3VTJLV0J2Wm9EUDdRZU1DVGw3WWc1SWZjWThQbGVHNzlVTHlMVEt4aW82ODJQUVFZVnVuUFlWZHpaRmFYbkFOQUZZRzRXaFRLdU1DaVBmYWstTUVsSWZUeUtBV3Br?oc=5",
-   "data": "2026-12-12T10:54:49.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "l'Immediato",
-     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPaFNvdUJXalMyREJnNjZ4SENsVThyTDdnVVg3X0hEQWhmYnE2MUJiVXplWFhjVGdfU1BqYXlBb1JWdllVeE1GZ3hyV29lUlI2bGwxUUk5YmJOeE9SNk9RaE5Vd2xLWUhnczY2eWFUbVh5alR6cW15aG90alJYTXF4SnFSOE9JZE11Mkg3VTJLV0J2Wm9EUDdRZU1DVGw3WWc1SWZjWThQbGVHNzlVTHlMVEt4aW82ODJQUVFZVnVuUFlWZHpaRmFYbkFOQUZZRzRXaFRLdU1DaVBmYWstTUVsSWZUeUtBV3Br?oc=5"
     }
    ]
   },
@@ -323,6 +301,82 @@
    ]
   },
   {
+   "luogo": "Namur",
+   "paese": "Belgio",
+   "c": "BE",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Les inondations de mai 2026 reconnues comme calamité naturelle publique à Namur",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPbXdMb1lOY2Y3ZGlvQTVJYVUxMlZVekFxMnlUVVJsZ2JjM2M1LWwtcXhhQU8xOFN1S3drRnVqT29wVEs0WFpWNnQ1NTZLODJWTWhVSzU1RUtZUXYxc2RmTkZTQWJ2VU01X3lKTUx5cDVIYnBlbmh3b2I5dlBMX3Z2aEJSTTJEYXYzMHd1NUw2NW1tWWJ1SjkzZVo2YklRdkhtYkFvdmhfVFhIN083X0wyRkJxeXkzMDhPUE9aMnR5ZjJhWXFWNE82UWRBVVFOLWE3WTZLcFhlMzNNOVFPZVpqazZiLUFSNUhQLVdr?oc=5",
+   "data": "2026-12-14T15:02:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "La Libre.be",
+     "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPbXdMb1lOY2Y3ZGlvQTVJYVUxMlZVekFxMnlUVVJsZ2JjM2M1LWwtcXhhQU8xOFN1S3drRnVqT29wVEs0WFpWNnQ1NTZLODJWTWhVSzU1RUtZUXYxc2RmTkZTQWJ2VU01X3lKTUx5cDVIYnBlbmh3b2I5dlBMX3Z2aEJSTTJEYXYzMHd1NUw2NW1tWWJ1SjkzZVo2YklRdkhtYkFvdmhfVFhIN083X0wyRkJxeXkzMDhPUE9aMnR5ZjJhWXFWNE82UWRBVVFOLWE3WTZLcFhlMzNNOVFPZVpqazZiLUFSNUhQLVdr?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Nord",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Inondations : sept chiffres pour comprendre l’action de l’agglo Béthune-Bruay",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQY2lzei1yOVBOS3Bjbl9Wb0JKMjNza1Z6SFRGVFd6bUkyaHk5ZnRVMmp0dHhYOEdVY0R0aEdYVWFPTGU2NkpucEQ0anlhNlUwd2MwaklyU0U5VVJsM3RWd09GT1ViUmpQeTdYS3hHci1xWE82Yy0xdExSamFKaDVXWGdxWXJNRk5RaWtDR2k2aEl5MVhReDI1a1lpR1Y4NHF0S3V5bEZVeTRGb1FJX1dEbUZCRHVoUFo5U0ZLcFdreW03NGpOWlE1QWdR?oc=5",
+   "data": "2026-12-14T13:42:49.000Z",
+   "n": 5,
+   "fonti": [
+    {
+     "nome": "La Voix du Nord",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQY2lzei1yOVBOS3Bjbl9Wb0JKMjNza1Z6SFRGVFd6bUkyaHk5ZnRVMmp0dHhYOEdVY0R0aEdYVWFPTGU2NkpucEQ0anlhNlUwd2MwaklyU0U5VVJsM3RWd09GT1ViUmpQeTdYS3hHci1xWE82Yy0xdExSamFKaDVXWGdxWXJNRk5RaWtDR2k2aEl5MVhReDI1a1lpR1Y4NHF0S3V5bEZVeTRGb1FJX1dEbUZCRHVoUFo5U0ZLcFdreW03NGpOWlE1QWdR?oc=5"
+    },
+    {
+     "nome": "Nord Littoral",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNVmdrUy1uQkt3dEhMVDdJZnNhRXFWbjR5S2lqN1pJbm45UXpPb1RWTjN0dmhldVVOZnRnNW9EM21rTHdyQW1jQUpEV2dsN2tvTUs3MGJOQzQwRGpabmpLLWJsNmM2YVdaTEZGZWRfVGhTZmVEckliQWFkd3p2MUx0TVhBSHJyWGhxbExuZW9DTWItdE1hci1oLXVBVGtfUVlPYmNoN2dNVS1PRzVTeGtiZU00YmFNbzlGaXlfTDBmek55eUc3Vi1fUmJvUVVZQQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Rotterdam",
+   "paese": "Paesi Bassi",
+   "c": "NL",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Hitte en wateroverlast in Rotterdam: wat u als bewoner kunt doen",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcFNMalRhc1NBOGtnUWtWS2diemZCUHd6dEFESEl1ZDNGemI1ajZkNjFvMV9lZVNpczl4cUdjREdid1VQWDFtVTJPVW9hN1FaUDR5UUVjOXppaXJuWEl5SGhYb3A1T0xzRWtXeTRyeGtYWDBGNkVybzFuM2dNZU9hdmxtcS1KWkRrSXBTZEtCNWFfQQ?oc=5",
+   "data": "2026-12-14T11:31:16.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Gemeente Rotterdam",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcFNMalRhc1NBOGtnUWtWS2diemZCUHd6dEFESEl1ZDNGemI1ajZkNjFvMV9lZVNpczl4cUdjREdid1VQWDFtVTJPVW9hN1FaUDR5UUVjOXppaXJuWEl5SGhYb3A1T0xzRWtXeTRyeGtYWDBGNkVybzFuM2dNZU9hdmxtcS1KWkRrSXBTZEtCNWFfQQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Sachsen",
+   "paese": "Germania",
+   "c": "DE",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Endlich wieder mehr Wasser in Sachsen-Anhalts Flüssen: Wo jetzt Hochwasser droht",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNYjFsMGhNcnducG41LUhvV0FxX2VISVA4T3hBOFZmVU12X2stWG5qUmZ4elA4M3h0aWNBX1lBVFNyVHJEcXBKNnkyd015OExZOFFmZG9SWWpwaENhZTJmTG55UEdER0l4ODNlTXgtRGZoMjdaQ050Vmc4Zk5LaFhnZW9IdlN3SFZtbTVDSjJxdw?oc=5",
+   "data": "2026-12-14T10:44:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "MDR.de",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNYjFsMGhNcnducG41LUhvV0FxX2VISVA4T3hBOFZmVU12X2stWG5qUmZ4elA4M3h0aWNBX1lBVFNyVHJEcXBKNnkyd015OExZOFFmZG9SWWpwaENhZTJmTG55UEdER0l4ODNlTXgtRGZoMjdaQ050Vmc4Zk5LaFhnZW9IdlN3SFZtbTVDSjJxdw?oc=5"
+    }
+   ]
+  },
+  {
    "luogo": "Aude",
    "paese": "Francia",
    "c": "FR",
@@ -368,7 +422,7 @@
    "titolo": "Gironde - Inondations de 2021 à Blaignac : la commune condamnée à verser 15 654 euros à une habitante",
    "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPV3k5QnRuOUpBd1g5R2VYYU51bjRONFBhYUJDR2JmUkdOLXl2QlBCUkxycXk2TE9sTUFPOXRKeEttQUl6SnBoVUFJN0tWTDJUX2VtcTNQS3dRZ2NKd0RoUVpqOGhPZGp4UFUyX0J3ZF95ZkR5c0cwYlc1Vm01WVdWalQ4TUI1QUJlVE1NSy1ETU8yZE5sbjlPMmxYQ21LTUxsNVZXem1WSFR6Xy1ob2ZxQ2ZMak44WkJjcHFZcmlZaGV0dnhNdnV5cXhyRTRLZzA?oc=5",
    "data": "2026-12-14T08:23:54.000Z",
-   "n": 3,
+   "n": 4,
    "fonti": [
     {
      "nome": "La Semaine des Pyrénées",
@@ -377,6 +431,28 @@
     {
      "nome": "Actu.fr",
      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOVG5BQ2dqZ3NoQ00wN2NFZVV4WVdPZHRWYk1EMXl2NDA2ajZiTnpmOUtTVWFGeGo0R0VpWlZvRDZ0TE5JaF81ZHRNTlNfZ2dYc2hJNlNnNDNWQTdZNXlTQkJhV0ZQbUxVRzVTMENHQUo3SUJFQkpxVVdsUkk0NUR0THNHNnpOa2l2Tkc2dWVpdlN4SGwwRTNYaVpicWJoU2hLOHNmOUtfbm5xRUdxT016M3J6U1BrSHNEVTgyWjdBV2JkNHdfZU9jX2hjUlNpbk5pbUhoTU9VUzlfNFZrM0k1UlFVRFpJclV0dFJHdGhjY1hVVkRjdzBtNmRlWnNiQQ?oc=5"
+    }
+   ]
+  },
+  {
+   "luogo": "Norfolk",
+   "paese": "Regno Unito",
+   "c": "GB",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "STRADE",
+   "titolo": "Flood alert issued for Norfolk Broads amid high tides",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTTZPV2ZXZTlaQ1IzNmZzczVZRWs1ZDlFZVl5Tk1pRHIweHVFcWFHU2NqME9IWlZlZEN1RzBrOVFiT3Yyek1QYkVRcldqZXBZOGh6RzJmUlVlZkkzOUlqdW5jUFE5dVY5RWJXTWRNek9wbnk1d1RsdnRIY0xpQ1N4dmJ1SHo?oc=5",
+   "data": "2026-12-14T07:39:34.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "EDP24",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTTZPV2ZXZTlaQ1IzNmZzczVZRWs1ZDlFZVl5Tk1pRHIweHVFcWFHU2NqME9IWlZlZEN1RzBrOVFiT3Yyek1QYkVRcldqZXBZOGh6RzJmUlVlZkkzOUlqdW5jUFE5dVY5RWJXTWRNek9wbnk1d1RsdnRIY0xpQ1N4dmJ1SHo?oc=5"
+    },
+    {
+     "nome": "Norwich Evening News",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZl9QRmwtNEg0cHE4NHhkcUtnQ044VVE0cUdhS2xqcTMzRlU0QmYxamVSVk9RTUJLb25Fd0o0OUo4bnh4aTlXTDF2MG9nY1ZjTEJodEJJTk13Slp4SDZ1OWRUbFFneEZFTEEyWnRWOW5iR01MSkwwUEt5dEhIVnNybUE3SlZaNGxrcnJoMEVyTQ?oc=5"
     }
    ]
   },
@@ -393,12 +469,8 @@
    "n": 9,
    "fonti": [
     {
-     "nome": "112amsterdam.nl",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbVhGaGxLSmlwWHlOSkdfR3ZlM1FBY0JGbGRJV01LVmdFQUVTcUlxeGZsLTdkTUZoc1d1NjhQZDNZVks0dEpMRDlPSmIxTEpZZHJybmNWU3RZdVEwdE1OT2p5UzRkbG5aZ2hoZzZSeTlkNEhxcXFnR3B3LXdBa2s1ajk5RHE?oc=5"
-    },
-    {
      "nome": "112Amsterdam",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFAzSnEyMVBmUGhVMlIzVWwxT0pubWZQTi1tbXdUWmh5Mks2dXg3aFM2YkJUWlhYQlZrdURtMDY5N3F4Z3FVbXc3cDYwc0ZQOFRGeFdITlFmLWRIVlpSQWZzdzA1VmJEbWlhNUI4MHZ0NWZDRy1JSGJYMjI4V3FSQQ?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbVhGaGxLSmlwWHlOSkdfR3ZlM1FBY0JGbGRJV01LVmdFQUVTcUlxeGZsLTdkTUZoc1d1NjhQZDNZVks0dEpMRDlPSmIxTEpZZHJybmNWU3RZdVEwdE1OT2p5UzRkbG5aZ2hoZzZSeTlkNEhxcXFnR3B3LXdBa2s1ajk5RHE?oc=5"
     },
     {
      "nome": "112Meldkamer.nl",
@@ -407,24 +479,20 @@
    ]
   },
   {
-   "luogo": "Nord",
-   "paese": "Francia",
-   "c": "FR",
+   "luogo": "Sachsen-Anhalt",
+   "paese": "Germania",
+   "c": "DE",
    "area": "eu",
    "gravita": "MEDIA",
    "tipo": "TERRITORIO",
-   "titolo": "Prix, pollution, inondations : l’eau, un enjeu financier « majeur » pour le Valenciennois",
-   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOclVwSDMzMHdUWVlSTlRjWjR1bkdaV0Nubm5IVEpFYlQzTkR5TmpsZkNhM3B0b1ZzTy1QcVZEYkhlR3dWM1dMOFVlZmxCbmdjYmdMLW5LdmJsc3o0TGJERU1SWDdMOVRPc1htNTE1emZCVENsUHhxc3AydFY1T2VzMWxRSmx1djhob2pNMTdsZDBzNlFOT0lUMHUtWXRkaTdkNXNLempoVHlCRU9JV3NfN2JlVGdXY2JhN3oxTkhIdjlSLTExNmlLc3JWYUUtck5U?oc=5",
-   "data": "2026-12-13T17:00:00.000Z",
-   "n": 4,
+   "titolo": "Sachsen-Anhalt: Dauerregen im Burgenlandkreis – Bode-Hochwasser möglich",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTnJHaGpONVpENk81SGozcVdvN2RGOXpjcEE1R19QZWdmVlJkd3dfQ0V0V1VjQTVFOU5nX1MzN250LW43Q1VwRFVwRXNuZ1NMZlVSMFc1VDNqanlKdzN3a2lJNE1zdVM1WG1LaEN4UHBKdlp6d002eDdfdTVfa1FoaFB5RWV4VHVDenR2U3Fmd0txYkxXQ0dVV0Q5RkppbmNycWdZcWF2ckRJZWxVWHNubEEzUEotVjQ?oc=5",
+   "data": "2026-12-14T07:06:22.000Z",
+   "n": 1,
    "fonti": [
     {
-     "nome": "La Voix du Nord",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOclVwSDMzMHdUWVlSTlRjWjR1bkdaV0Nubm5IVEpFYlQzTkR5TmpsZkNhM3B0b1ZzTy1QcVZEYkhlR3dWM1dMOFVlZmxCbmdjYmdMLW5LdmJsc3o0TGJERU1SWDdMOVRPc1htNTE1emZCVENsUHhxc3AydFY1T2VzMWxRSmx1djhob2pNMTdsZDBzNlFOT0lUMHUtWXRkaTdkNXNLempoVHlCRU9JV3NfN2JlVGdXY2JhN3oxTkhIdjlSLTExNmlLc3JWYUUtck5U?oc=5"
-    },
-    {
-     "nome": "Nord Littoral",
-     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNVmdrUy1uQkt3dEhMVDdJZnNhRXFWbjR5S2lqN1pJbm45UXpPb1RWTjN0dmhldVVOZnRnNW9EM21rTHdyQW1jQUpEV2dsN2tvTUs3MGJOQzQwRGpabmpLLWJsNmM2YVdaTEZGZWRfVGhTZmVEckliQWFkd3p2MUx0TVhBSHJyWGhxbExuZW9DTWItdE1hci1oLXVBVGtfUVlPYmNoN2dNVS1PRzVTeGtiZU00YmFNbzlGaXlfTDBmek55eUc3Vi1fUmJvUVVZQQ?oc=5"
+     "nome": "n-tv.de",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTnJHaGpONVpENk81SGozcVdvN2RGOXpjcEE1R19QZWdmVlJkd3dfQ0V0V1VjQTVFOU5nX1MzN250LW43Q1VwRFVwRXNuZ1NMZlVSMFc1VDNqanlKdzN3a2lJNE1zdVM1WG1LaEN4UHBKdlp6d002eDdfdTVfa1FoaFB5RWV4VHVDenR2U3Fmd0txYkxXQ0dVV0Q5RkppbmNycWdZcWF2ckRJZWxVWHNubEEzUEotVjQ?oc=5"
     }
    ]
   },
@@ -501,6 +569,24 @@
    ]
   },
   {
+   "luogo": "Pyrénées",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "TERRITORIO",
+   "titolo": "Thaïlande : Bangkok face aux inondations, les zones à surveiller",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxORGkyLUx0dUFFMEJ5bjB2NDFqQUZKZ2MxeW9hY0E5T0lhcXdseWR1NlJxd1ByMVpCdTdnR2J6bWtKSWpBMF9pa3NPU3RETjUzaXBMSFhhdlI0Rk8tcXhrbkt6TDZnWmZJME1ldkJGY1dvVUJqaTViTFhZdUNkZDl5TFd0bUNiR3hrb1l0RzVYa2c2QQ?oc=5",
+   "data": "2026-12-11T23:59:00.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "horticulture-abadie-pyrenees.com",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxORGkyLUx0dUFFMEJ5bjB2NDFqQUZKZ2MxeW9hY0E5T0lhcXdseWR1NlJxd1ByMVpCdTdnR2J6bWtKSWpBMF9pa3NPU3RETjUzaXBMSFhhdlI0Rk8tcXhrbkt6TDZnWmZJME1ldkJGY1dvVUJqaTViTFhZdUNkZDl5TFd0bUNiR3hrb1l0RzVYa2c2QQ?oc=5"
+    }
+   ]
+  },
+  {
    "luogo": "Essex",
    "paese": "Regno Unito",
    "c": "GB",
@@ -510,7 +596,7 @@
    "titolo": "URGENT flood alerts issued for Essex towns as residents warned",
    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdkVGTUtZaTZLalZCRE05TjdzTWlEQ0tjTTZOVUNfSHJnaE5hQmZLWnVGckY2Q1hya20temhaU181YkFzSGZPQUNoc01LOHVLNmg4dFJGZm1rN0lHWmhyWjhtbXZHRi1halktZUh0VDh2SmR5ek9OTk1OeW9KUElKV3hSbS10cDM2RTZreDg0RXJHWHFVMmhlMGxvNA?oc=5",
    "data": "2026-12-11T10:08:14.000Z",
-   "n": 2,
+   "n": 1,
    "fonti": [
     {
      "nome": "https://www.essexcountynews.co.uk/",
@@ -591,20 +677,20 @@
    ]
   },
   {
-   "luogo": "Nice",
-   "paese": "Francia",
-   "c": "FR",
+   "luogo": "Berlin",
+   "paese": "Germania",
+   "c": "DE",
    "area": "eu",
    "gravita": "MEDIA",
    "tipo": "TERRITORIO",
-   "titolo": "« L’objectif, c’est d’être prêt avant les prochaines intempéries importantes » : le maire de La Crau explique son plan pour limiter les inondations",
-   "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOR2dEbGFBS1hZc3RMQ3BobkhscGNFUjM3d19SWEpPRGl0VlVocDdZM3Z3MnpmRkpMRWxSNTlNMHFlRGJvSUxveEFjQmFMemtNSkRWQm5NNnY3aTVQbzV5MlhlNnVjRGVJT0VGN09EQkp1OWVxRTJMTWpsckh3cDJzTGtCTWowR3JhdTVWdVh0ZHY1X1FFcXZScHBBWjJsZjNvTGdHQWNQUzlkVFdCOUJkaGFjTzd6WTFRcW1PRUZBYzducF9IZ24yRXphSXBOSWlKSFNabG9Na3NHTUpmWEROUW5RMmNPbGEyR2tTRmxicGlISjVfZ2xCSTl5TWI5eHpYT1l6X3pXZW1HaHY2X3V3S1pzY2VieVgx?oc=5",
-   "data": "2026-12-08T18:15:02.000Z",
+   "titolo": "Vorstoß in Berlin: Neues Programm gegen Binnen-Hochwasser",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxObnVtbzl0cl9SM0MyUng3WUdzYUJZMjBSOTM2NUx4VTVDLWdmSUJEOXlPVF9QbjdoNUNab2lsRVBtME9HXzg3SnhhYzRuMm04WW9VQmxNZExHdzYxNFo2eUNQaDU4T1otWldqaW5JQzVWNFlDOC1Fa3drVm5Ua1QtRGp0MW85b3NkLXl5YlNQRnZncUtMVlBzaW1SNXVEUHdOTElhRkZUMnB1NEFkTmZsQXdydVBxZmhab2U2Z1NrVFg?oc=5",
+   "data": "2026-12-10T15:58:08.000Z",
    "n": 1,
    "fonti": [
     {
-     "nome": "Nice-Matin",
-     "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOR2dEbGFBS1hZc3RMQ3BobkhscGNFUjM3d19SWEpPRGl0VlVocDdZM3Z3MnpmRkpMRWxSNTlNMHFlRGJvSUxveEFjQmFMemtNSkRWQm5NNnY3aTVQbzV5MlhlNnVjRGVJT0VGN09EQkp1OWVxRTJMTWpsckh3cDJzTGtCTWowR3JhdTVWdVh0ZHY1X1FFcXZScHBBWjJsZjNvTGdHQWNQUzlkVFdCOUJkaGFjTzd6WTFRcW1PRUZBYzducF9IZ24yRXphSXBOSWlKSFNabG9Na3NHTUpmWEROUW5RMmNPbGEyR2tTRmxicGlISjVfZ2xCSTl5TWI5eHpYT1l6X3pXZW1HaHY2X3V3S1pzY2VieVgx?oc=5"
+     "nome": "Wochenblatt Reporter",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxObnVtbzl0cl9SM0MyUng3WUdzYUJZMjBSOTM2NUx4VTVDLWdmSUJEOXlPVF9QbjdoNUNab2lsRVBtME9HXzg3SnhhYzRuMm04WW9VQmxNZExHdzYxNFo2eUNQaDU4T1otWldqaW5JQzVWNFlDOC1Fa3drVm5Ua1QtRGp0MW85b3NkLXl5YlNQRnZncUtMVlBzaW1SNXVEUHdOTElhRkZUMnB1NEFkTmZsQXdydVBxZmhab2U2Z1NrVFg?oc=5"
     }
    ]
   },
