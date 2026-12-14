@@ -151,6 +151,9 @@ details.pannello > :not(summary) { margin: 1rem 1.4rem 1.25rem; }
 @media (max-width: 34rem) { .casella { grid-template-columns: auto 1fr; } .casella-stato, .casella .link { grid-column: 2; justify-self: start; } }
 
 /* ---------- 2. clienti ---------- */
+.modello-excel { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: -.25rem 0 1.25rem; }
+.modello-excel .bottone { display: inline-flex; align-items: center; gap: .5rem; }
+.modello-excel .aiuto { flex: 1 1 22rem; margin: 0; }
 .carica { position: relative; display: grid; justify-items: center; gap: .35rem; text-align: center; padding: 2.5rem 1rem; margin: 0; border: 2px dashed var(--inchiostro-3); border-radius: var(--r-grande); background: var(--superficie); cursor: pointer; color: var(--inchiostro); transition: background-color .15s, border-color .15s; }
 .carica:hover, .carica.sopra { background: var(--rosso-tenue); border-color: var(--rosso); }
 .carica:focus-within { outline: 2px solid var(--inchiostro); outline-offset: 2px; }

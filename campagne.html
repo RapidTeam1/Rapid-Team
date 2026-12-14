@@ -146,6 +146,10 @@
     <section class="passo" id="p2" hidden aria-labelledby="h2">
       <h1 id="h2" tabindex="-1">A chi la mandi?</h1>
       <p class="guida">Prendi il file Excel dei clienti. Deve avere una colonna con le email; le altre (azienda, referente…) si possono usare nel messaggio.</p>
+      <div class="modello-excel">
+        <button type="button" class="bottone secondario" id="scaricaModello"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica il modello Excel</button>
+        <p class="aiuto">Una riga per cliente: <b>Nome azienda</b>, <b>Referente</b>, <b>Email</b>, <b>Città</b>. Serve solo l'email; il resto, se c'è, finisce nell'email (per esempio «Buongiorno Luca Bianchi,»). Puoi aggiungere altre colonne: diventano campi da inserire nel messaggio. Le email doppie o scritte male vengono scartate da sole.</p>
+      </div>
 
       <label class="carica" id="zonaCarica">
         <input type="file" id="file" accept=".xlsx,.xls,.csv">

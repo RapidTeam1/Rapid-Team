@@ -273,6 +273,20 @@ function disegnaCaselle() {
 function scegliCasella(id) { app.casella = id; salvaImp(); disegnaCaselle(); const c = app.caselle.find((x) => x.id === id); if (!$('emailProva').value) $('emailProva').value = c?.email || ''; }
 
 // ---------------------------------------------------------------- 2. A CHI
+// modello vuoto da riempire: solo l'intestazione (nessun cliente finto che potrebbe partire per sbaglio)
+const COLONNE_MODELLO = ['Nome azienda', 'Referente', 'Email', 'Città'];
+function scaricaModelloExcel() {
+  if (window.XLSX) {
+    const ws = XLSX.utils.aoa_to_sheet([COLONNE_MODELLO]);
+    ws['!cols'] = [{ wch: 34 }, { wch: 26 }, { wch: 34 }, { wch: 18 }];
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Clienti');
+    XLSX.writeFile(wb, 'Clienti per campagna RAPID.xlsx');
+    return;
+  }
+  // senza il lettore di Excel (niente internet): un CSV che Excel apre lo stesso
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob(['\ufeff' + COLONNE_MODELLO.join(';') + '\r\n'], { type: 'text/csv' })), download: 'Clienti per campagna RAPID.csv' });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
 function leggiExcel(file) {
   if (!window.XLSX) return esito('infoFile', 'Il lettore di Excel non si è caricato: serve internet. Ricarica la pagina.', 'errore');
   const r = new FileReader();
@@ -648,6 +662,7 @@ function collega() {
   $('caselle').addEventListener('click', (e) => { const c = e.target.closest('.casella[data-id]'); if (c) scegliCasella(c.dataset.id); });
   $('caselle').addEventListener('keydown', (e) => { const c = e.target.closest('.casella[data-id]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); scegliCasella(c.dataset.id); } });
   // 2
+  $('scaricaModello').addEventListener('click', scaricaModelloExcel);
   $('file').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) leggiExcel(f); });
   const z = $('zonaCarica');
   z.addEventListener('dragenter', () => z.classList.add('sopra'));
