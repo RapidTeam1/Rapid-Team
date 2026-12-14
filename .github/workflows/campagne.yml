@@ -1,0 +1,42 @@
+# Campagne email di Rapid Team: il robot spedisce una email alla volta e ne salva una copia nella Posta inviata.
+# Parte quando Rapid Team salva una campagna (dati/campagne/), ogni mezz'ora come controllo e a mano da «Actions».
+# Il repository è pubblico: il robot nei registri scrive solo numeri, mai indirizzi o nomi.
+name: Campagne email
+on:
+  push:
+    branches: [main]
+    paths: ["dati/campagne/**"]
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: campagne-email
+  cancel-in-progress: false
+jobs:
+  spedisci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: strumenti
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: C'è qualcosa da spedire?
+        id: c
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node strumenti/campagne.mjs --controlla
+      - name: Prepara il robot
+        if: steps.c.outputs.lavoro == '1'
+        run: npm install --no-save --no-audit --no-fund --loglevel=error nodemailer@6 imapflow@1
+      - name: Spedisci
+        if: steps.c.outputs.lavoro == '1'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RAPID_ROBOT: ${{ secrets.RAPID_ROBOT }}
+        run: node strumenti/campagne.mjs

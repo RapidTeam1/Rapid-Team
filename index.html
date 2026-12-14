@@ -1194,6 +1194,7 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
     <nav class="scorc o8" aria-label="Altre sezioni">
       <a href="#statistiche"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><b>Statistiche</b><small id="stat-k">viaggi e clienti visitati</small></a>
       <a href="#spese"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Spese</b><small>per giro, persona e mese</small></a>
+      <a href="campagne.html" id="toCamp" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b>Campagne email</b><small>email ai clienti da info@ ed export@</small></a>
     </nav>
     <details class="inst o9" id="inst">
       <summary>Installa l'app sul telefono</summary>
@@ -1507,7 +1508,7 @@ function cruscotto(){
   const G = GIRI.filter(g => !g.archiviato);
   G.forEach(g => g._s = stato(g));
   G.sort((a,b) => (a._s === "f") - (b._s === "f") || (a._s === "f" ? String(b.dal).localeCompare(a.dal) : String(a.dal).localeCompare(b.dal)));
-  $("#toadm").hidden = !CTX.admin;
+  $("#toadm").hidden = !CTX.admin; { const tc = $("#toCamp"); if (tc) tc.hidden = !CTX.admin; }
   const h = new Date().getHours();
   $("#ciao").textContent = (h < 13 ? "Buongiorno" : h < 18 ? "Buon pomeriggio" : "Buonasera") + ", " + CTX.nome;
   $("#oggi").textContent = cap(GIORNI[d0.getDay()]) + " " + d0.getDate() + " " + MESI_L[d0.getMonth()] + (CTX.admin ? " · amministratore" : "");

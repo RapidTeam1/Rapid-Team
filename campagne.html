@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Campagne email · Rapid Team</title>
+  <link rel="icon" href="icona-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="campagne/campagne.css">
+  <!-- SheetJS: legge e scrive Excel/CSV nel browser. Il file dei clienti non esce dal computer. -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <script src="rt.js"></script>
+  <script src="campagne/campagne.js" type="module"></script>
+</head>
+<body>
+  <header class="testata">
+    <a href="index.html" class="indietro" aria-label="Torna a Rapid Team"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Rapid Team</span></a>
+    <img src="campagne/logo-email.png" alt="RAPID" class="testata-logo">
+    <button type="button" class="testata-titolo" id="vaiElenco">Campagne email</button>
+    <nav class="passi" id="navPassi" aria-label="Passi" hidden>
+      <ol>
+        <li><button type="button" data-vai="1"><span class="n">1</span><span class="t">Da chi</span><small id="r1"></small></button></li>
+        <li><button type="button" data-vai="2"><span class="n">2</span><span class="t">A chi</span><small id="r2"></small></button></li>
+        <li><button type="button" data-vai="3"><span class="n">3</span><span class="t">Messaggio</span><small id="r3"></small></button></li>
+        <li><button type="button" data-vai="4"><span class="n">4</span><span class="t">Invio</span><small id="r4"></small></button></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+    <p class="caricamento" id="caricamento">Apro le campagne…</p>
+    <div class="errore-grande" id="erroreGrande" hidden></div>
+
+    <!-- ============ ELENCO ============ -->
+    <section class="vista" id="vElenco" hidden aria-labelledby="hE">
+      <div class="elenco-testa">
+        <div><h1 id="hE" tabindex="-1">Campagne email</h1>
+        <p class="guida">Email ai clienti da info@ o export@, una alla volta. Le spedisce GitHub da solo, anche a computer spento; una copia finisce nella Posta inviata.</p></div>
+        <button type="button" class="bottone grande" id="nuova">Nuova campagna</button>
+      </div>
+      <div id="avvisoRobot"></div>
+      <div class="campagne" id="campagne"></div>
+      <details class="pannello impostazioni" id="impostazioni">
+        <summary>Impostazioni dell'invio <span class="guida-inline" id="impSintesi"></span></summary>
+        <div class="imp-corpo">
+          <h2>Il robot che spedisce</h2>
+          <div id="robotBox"></div>
+          <h2>Le caselle</h2>
+          <p class="guida">Le password restano cifrate: le possono aprire solo gli amministratori e il robot.</p>
+          <div class="caselle-imp" id="caselleImp"></div>
+          <button type="button" class="bottone secondario" id="aggiungiCasella">Collega una casella</button>
+          <form class="pannello collega" id="formCasella" hidden autocomplete="off">
+            <h2 id="titCasella">Collega la casella</h2>
+            <div class="griglia-2">
+              <label>Indirizzo email
+                <input type="email" id="cEmail" required placeholder="info@rapid.sm" spellcheck="false">
+              </label>
+              <label>Nome che vedono i clienti
+                <input type="text" id="cNome" placeholder="RAPID - Gli Antiallagamento">
+              </label>
+              <label>Password della casella
+                <input type="password" id="cPass" placeholder="la stessa di Outlook" autocomplete="new-password">
+                <small class="aiuto" id="cPassAiuto"></small>
+              </label>
+              <label>Server di posta (uscita e Posta inviata)
+                <input type="text" id="cHost" value="mail.blallo.email" spellcheck="false">
+                <small class="aiuto">In Outlook: Impostazioni account → Cambia → «Server posta in uscita (SMTP)».</small>
+              </label>
+            </div>
+            <details class="avanzate"><summary>Porte (solo se l'informatico lo chiede)</summary>
+              <div class="griglia-2">
+                <label>Invio (SMTP)
+                  <select id="cSicurezza"><option value="ssl">465 · SSL</option><option value="starttls">587 · STARTTLS</option></select>
+                </label>
+                <label>Posta inviata (IMAP)
+                  <select id="cImap"><option value="993">993 · SSL</option></select>
+                </label>
+              </div>
+            </details>
+            <div class="azioni">
+              <button type="submit" class="bottone grande" id="cSalva">Salva la casella</button>
+              <button type="button" class="bottone secondario" id="cAnnulla">Annulla</button>
+              <button type="button" class="link pericolo" id="cTogli" hidden>Scollega questa casella</button>
+            </div>
+            <p class="esito" id="cEsito" role="status"></p>
+            <p class="aiuto">Per controllare che funzioni: crea una campagna e, al passo «Invio», mandati la prova.</p>
+          </form>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ DETTAGLIO DI UNA CAMPAGNA ============ -->
+    <section class="vista" id="vDettaglio" hidden aria-labelledby="hD">
+      <button type="button" class="link" id="tornaElenco">← Tutte le campagne</button>
+      <h1 id="hD" tabindex="-1"></h1>
+      <p class="guida" id="dSotto"></p>
+      <div class="console" id="console" data-stato="attiva">
+        <div class="console-tempo">
+          <p class="console-etichetta" id="dEtichetta"></p>
+          <p class="countdown" id="dNumero">0</p>
+        </div>
+        <div class="console-avanzamento">
+          <div class="barra" role="progressbar" aria-label="Avanzamento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra"><span id="barraPiena"></span></div>
+          <p class="console-riga" aria-live="polite"><span id="contaInviate"></span><span id="contaErrori" class="conta-errori"></span><span id="statoCampagna"></span></p>
+        </div>
+        <div class="comandi" role="group" aria-label="Comandi">
+          <button type="button" class="bottone grande secondario" id="pausa" hidden>Pausa</button>
+          <button type="button" class="bottone grande" id="riprendi" hidden>Riprendi</button>
+          <button type="button" class="bottone grande scuro" id="ferma" hidden>Ferma</button>
+        </div>
+        <p class="console-nota" id="notaCampagna" hidden role="alert"></p>
+      </div>
+      <p class="aiuto" id="dAiuto">Puoi chiudere questa pagina e anche spegnere il computer: l'invio continua da solo. La pagina si aggiorna ogni 20 secondi.</p>
+      <div class="registro-testa">
+        <h2>Registro</h2>
+        <div class="azioni">
+          <button type="button" class="bottone secondario piccolo" id="riprovaErrori" hidden>Riprova quelle con errore</button>
+          <button type="button" class="bottone secondario piccolo" id="esportaXlsx">Scarica il report Excel</button>
+          <button type="button" class="bottone secondario piccolo" id="riusa">Usa come modello</button>
+          <button type="button" class="link pericolo" id="eliminaCampagna">Elimina</button>
+        </div>
+      </div>
+      <div class="tabella-scorre registro">
+        <table class="tabella">
+          <thead><tr><th scope="col">#</th><th scope="col">Email</th><th scope="col">Azienda</th><th scope="col">Stato</th><th scope="col">Ora</th><th scope="col">Dettaglio</th></tr></thead>
+          <tbody id="registro"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 1. DA CHI ============ -->
+    <section class="passo" id="p1" hidden aria-labelledby="h1">
+      <h1 id="h1" tabindex="-1">Da quale casella vuoi scrivere?</h1>
+      <p class="guida">I clienti vedranno questo indirizzo come mittente e le risposte arriveranno lì, in Outlook come sempre.</p>
+      <div class="caselle" id="caselle" role="radiogroup" aria-label="Casella mittente"></div>
+      <div class="avanti">
+        <button type="button" class="bottone secondario" id="annullaNuova">Annulla</button>
+        <button type="button" class="bottone grande" data-avanti="2" id="avanti1" disabled>Avanti: a chi scrivere</button>
+      </div>
+    </section>
+    <!-- ============ 2. A CHI ============ -->
+    <section class="passo" id="p2" hidden aria-labelledby="h2">
+      <h1 id="h2" tabindex="-1">A chi la mandi?</h1>
+      <p class="guida">Prendi il file Excel dei clienti. Deve avere una colonna con le email; le altre (azienda, referente…) si possono usare nel messaggio.</p>
+
+      <label class="carica" id="zonaCarica">
+        <input type="file" id="file" accept=".xlsx,.xls,.csv">
+        <svg class="carica-icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5 M9 13h6 M9 17h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="carica-titolo">Scegli il file dei clienti <span class="carica-o">o trascinalo qui</span></span>
+        <span class="carica-nota">Excel (.xlsx, .xls) o CSV. Viene letto qui: non viene caricato da nessuna parte.</span>
+      </label>
+      <p class="esito" id="infoFile" role="status"></p>
+
+      <div id="mappatura" hidden>
+        <div class="grande-numero" id="riepilogo" aria-live="polite"></div>
+        <label class="foglio" id="sceltaFoglioWrap" hidden>Foglio del file
+          <select id="sceltaFoglio"></select>
+        </label>
+        <details class="pannello" id="colonneWrap">
+          <summary>Controlla le colonne <span class="guida-inline" id="colonneSintesi"></span></summary>
+          <div class="mappa" id="mappa"></div>
+        </details>
+        <details class="pannello" id="scartatiWrap" hidden>
+          <summary id="scartatiTitolo"></summary>
+          <div class="tabella-scorre"><table class="tabella"><thead><tr><th scope="col">Riga</th><th scope="col">Email</th><th scope="col">Perché</th></tr></thead><tbody id="scartati"></tbody></table></div>
+        </details>
+        <details class="pannello" id="anteprimaClienti">
+          <summary>Vedi i primi clienti</summary>
+          <div class="tabella-scorre"><table class="tabella" id="tabClienti"></table></div>
+        </details>
+      </div>
+
+      <div class="avanti">
+        <button type="button" class="bottone secondario" data-avanti="1">Indietro</button>
+        <button type="button" class="bottone grande" data-avanti="3" id="avanti2" disabled>Avanti: scrivi il messaggio</button>
+      </div>
+    </section>
+
+    <!-- ============ 3. MESSAGGIO ============ -->
+    <section class="passo largo" id="p3" hidden aria-labelledby="h3">
+      <div class="p3-testa">
+        <h1 id="h3" tabindex="-1">Scrivi il messaggio</h1>
+        <div class="segmenti" role="radiogroup" aria-label="Modalità">
+          <label><input type="radio" name="vista" value="modifica" checked><span>Modifica</span></label>
+          <label><input type="radio" name="vista" value="anteprima"><span>Anteprima</span></label>
+        </div>
+      </div>
+
+      <label class="oggetto">Oggetto dell'email
+        <input type="text" id="oggetto" spellcheck="true" placeholder="es. Novità RAPID per la stagione 2027">
+      </label>
+
+      <div class="studio" id="studio">
+        <div class="tela" id="tela" aria-label="Email da modificare"></div>
+        <aside class="lato" id="lato">
+          <div class="lato-sez" id="latoBlocco"></div>
+          <div class="lato-sez">
+            <h3>Inserisci un campo</h3>
+            <p class="aiuto">Clicca nel testo (o nell'oggetto) dove vuoi, poi sul campo: per ogni cliente verrà scritto il suo.</p>
+            <div class="campi" id="campi"></div>
+          </div>
+          <div class="lato-sez">
+            <h3>Il saluto</h3>
+            <select id="saluto" aria-label="Formula di saluto"></select>
+            <p class="aiuto" id="salutoAiuto"></p>
+          </div>
+          <div class="lato-sez">
+            <h3>Riga in fondo</h3>
+            <label class="spunta"><input type="checkbox" id="piedeAttivo"> Mostra la riga in fondo</label>
+            <textarea id="piedeTesto" rows="3"></textarea>
+          </div>
+          <div class="lato-sez">
+            <h3>Ricomincia da un modello</h3>
+            <div class="modelli">
+              <button type="button" class="bottone secondario piccolo" data-modello="aggiornamento">Aggiornamento</button>
+              <button type="button" class="bottone secondario piccolo" data-modello="semplice">Solo testo</button>
+              <button type="button" class="bottone secondario piccolo" data-modello="vuoto">Vuoto</button>
+            </div>
+            <div id="mieiModelli"></div>
+            <button type="button" class="link" id="salvaModello">Salva questa email come modello</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="anteprima-vista" id="anteprimaVista" hidden>
+        <div class="anteprima-barra">
+          <label>Come la vede
+            <select id="antCliente"></select>
+          </label>
+          <div class="segmenti" role="radiogroup" aria-label="Schermo">
+            <label><input type="radio" name="schermo" value="pc" checked><span>Computer</span></label>
+            <label><input type="radio" name="schermo" value="tel"><span>Telefono</span></label>
+          </div>
+        </div>
+        <div class="anteprima-testata"><b id="antOggetto"></b><span id="antDa"></span></div>
+        <div class="anteprima-cornice" id="antCornice"><iframe id="antFrame" title="Anteprima dell'email" sandbox="allow-same-origin allow-popups"></iframe></div>
+        <p class="aiuto" id="antAvvisi"></p>
+      </div>
+
+      <div class="avanti">
+        <button type="button" class="bottone secondario" data-avanti="2">Indietro</button>
+        <button type="button" class="bottone grande" data-avanti="4" id="avanti3">Avanti: invio</button>
+      </div>
+    </section>
+
+    <!-- ============ 4. INVIO ============ -->
+    <section class="passo" id="p4" hidden aria-labelledby="h4">
+      <h1 id="h4" tabindex="-1">Invio</h1>
+      <p class="guida" id="riassunto"></p>
+
+      <form class="pannello prova" id="formProva">
+        <h2>1. Prima mandala a te</h2>
+        <p class="guida">Arriva solo a te, con «[PROVA]» nell'oggetto e i dati del primo cliente. Controlla come si vede in Outlook e sul telefono. Ci mette uno o due minuti.</p>
+        <div class="campo-con-bottone">
+          <input type="email" id="emailProva" placeholder="il tuo indirizzo" aria-label="Il tuo indirizzo" autocomplete="email">
+          <button type="submit" class="bottone secondario" id="inviaProva">Mandami la prova</button>
+        </div>
+        <p class="esito" id="esitoProva" role="status"></p>
+      </form>
+
+      <div class="pannello">
+        <h2>2. Poi a tutti</h2>
+        <div class="regolazioni">
+          <label>Una email ogni
+            <select id="intervallo">
+              <option value="30">30 secondi</option>
+              <option value="60">1 minuto</option>
+              <option value="120" selected>2 minuti (consigliato)</option>
+              <option value="180">3 minuti</option>
+              <option value="300">5 minuti</option>
+            </select>
+          </label>
+          <p class="aiuto" id="durata"></p>
+        </div>
+        <p class="console-nota" id="notaInvio" hidden role="alert"></p>
+        <div class="azioni">
+          <button type="button" class="bottone grande" id="avvia">Avvia l'invio</button>
+        </div>
+        <div class="conferma" id="conferma" hidden role="alertdialog" aria-labelledby="confermaTesto">
+          <p id="confermaTesto"></p>
+          <div class="azioni">
+            <button type="button" class="bottone" id="confermaSi">Sì, parti</button>
+            <button type="button" class="bottone secondario" id="confermaNo">Annulla</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="avanti"><button type="button" class="bottone secondario" data-avanti="3">Indietro</button></div>
+    </section>
+  </main>
+
+  <div class="annulla-toast" id="toast" hidden role="status"><span id="toastTesto"></span><button type="button" id="toastAnnulla">Annulla</button></div>
+  <input type="file" id="fileImmagine" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+</body>
+</html>
