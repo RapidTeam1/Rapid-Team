@@ -47,7 +47,7 @@ const RX_URBANO = /strad|\bvi[ae]\b|sottopass|quartier|centro|piazz|negoz|piano 
 // una sola casa, un tubo, una perdita: non è un allagamento cittadino
 const RX_SINGOLO = /(?:^|[^\p{L}])(?:una casa|la casa|casa allagata|appartamento|abitazione allagata|tubo|tubatur|perdita d.acqua|infiltrazion|lavatrice|piscina|una cantina|une maison|maison inondée|ein keller|eine wohnung|una vivienda|un piso|a house|one home|flat flooded|mieszkanie)/iu;
 // non è il fatto ma il dopo: politica, lavori, stime, polemiche
-const RX_NONFATTO = /attes[io] interventi|interventi (?:contro|per)|vertice|prefettura|tavolo|in dubbio|lobbist|\bcop\d*\b|dieci anni|vent.anni|\d+ ?%|sindaco (?:chiede|scrive|attacca)|interrogazion|consiglio comunale|opposizion|polemic|denunc|risarciment|stato di calamit|mancata manutenzione|chi paga|colpa|conseil municipal|polémique|indemnisation|gemeinderat|entschädig|pleno|polémica|indemniza|câmara municipal|gemeenteraad|compensation|council (?:says|meeting)|blame|solidai|solidari|prépare|prévoir|cartes?\b|renatur|sécheress|chiffres|procès|condamn|réveillon|rouvrir|reconnue|calamité|programm|elabora|\bmapa\b|urged|warning system|trésorerie|agricult|agricoltor|landwirt|agricultor|farmers|wat u|kunt doen|tips|consigli|conseils|ratschläge|consejos/i;
+const RX_NONFATTO = /attes[io] interventi|interventi (?:contro|per)|vertice|prefettura|tavolo|in dubbio|lobbist|\bcop\d*\b|dieci anni|vent.anni|\d+ ?%|sindaco (?:chiede|scrive|attacca)|interrogazion|consiglio comunale|opposizion|polemic|denunc|risarciment|stato di calamit|mancata manutenzione|chi paga|colpa|conseil municipal|polémique|indemnisation|gemeinderat|entschädig|pleno|polémica|indemniza|câmara municipal|gemeenteraad|compensation|council (?:says|meeting)|blame|solidai|solidari|prépare|prévoir|cartes?\b|renatur|sécheress|chiffres|procès|condamn|réveillon|rouvrir|reconnue|calamité|programm|elabora|\bmapa\b|urged|warning system|trésorerie|agricult|agricoltor|landwirt|agricultor|farmers|wat u|kunt doen|tips|terminat|revocat|cessat|levée|aufgehoben|desactivad|desactivado|ends|lifted|consigli|conseils|ratschläge|consejos/i;
 // previsioni senza allerta vera: si tengono solo le allerte arancioni o rosse
 const RX_PREVISIONE = /da quando|previsioni|tornano|in arrivo|weekend|prossim[ie] or[ae]|domani|prévisions|demain|vorhersage|morgen|previsión|mañana|previsão|amanhã|verwachting|morgen|forecast|tomorrow|prognoz|jutro/i;
 // gravità alta: persone o tanti edifici coinvolti
@@ -172,7 +172,7 @@ export function raggruppa(articoli) {
 }
 
 // ---------- archivio e statistiche (dove e quando si allaga) ----------
-const STORICO = "notizie/storico-allagamenti.json", STAT = "notizie/statistiche-allagamenti.json", MESI_ARCH = 13;
+const STORICO = "notizie/storico-allagamenti.json", STAT = "notizie/statistiche-allagamenti.json", MESI_ARCH = 37, ANNI = 3;
 export const REGIONI_IT = {
   "Abruzzo": "Abruzzo,Chieti,L'Aquila,Pescara,Teramo", "Basilicata": "Basilicata,Matera,Potenza", "Calabria": "Calabria,Catanzaro,Cosenza,Crotone,Reggio Calabria,Vibo Valentia,Lamezia",
   "Campania": "Campania,Avellino,Benevento,Caserta,Napoli,Salerno,Ischia,Sorrento,Amalfi,Giugliano,Torre del Greco,Castellammare",
@@ -189,11 +189,14 @@ const REG_DI = {}; for (const [r, l] of Object.entries(REGIONI_IT)) for (const x
 const leggiJSON = (f, d) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch (e) { return d; } };
 export function archivia(articoli) {
   const S = leggiJSON(STORICO, { voci: [] }), visti = new Set(S.voci.map(v => v.k));
+  if (S.v !== 2) { S.voci = S.voci.filter(v => v.t); S.v = 2; S.riempiti = []; } // v105: via gli articoli presi con i vecchi filtri (senza titolo)
   const lim = new Date(); lim.setUTCMonth(lim.getUTCMonth() - MESI_ARCH, 1); const limS = lim.toISOString().slice(0, 10);
   for (const a of articoli) { const k = a.c + "|" + chiaveTitolo(a.titolo); if (visti.has(k)) continue; visti.add(k);
     S.voci.push({ k, d: a.data.toISOString().slice(0, 10), c: a.c, l: a.luogo, g: a.gravita, y: a.tipo, t: String(a.titolo).slice(0, 180), u: a.link || "" }); }
   S.voci = S.voci.filter(v => v.d >= limS).sort((x, y) => x.d.localeCompare(y.d));
-  writeFileSync(STORICO, JSON.stringify(S) + "\n");
+  const l13 = new Date(); l13.setUTCMonth(l13.getUTCMonth() - 13, 1); const l13S = l13.toISOString().slice(0, 10);
+  for (const v of S.voci) if (v.d < l13S && v.u) delete v.u; // i link servono solo per i 13 mesi: il file resta leggero
+  S.riempiti = (S.riempiti || []).filter(m => m >= limS.slice(0, 7));
   // un «allagamento» = una località in un giorno (tanti articoli sullo stesso fatto contano una volta)
   const ev = new Map(); for (const v of S.voci) { if (v.g === "ALLERTA") continue; const k = v.c + "|" + v.l + "|" + v.d; if (!ev.has(k)) ev.set(k, v); }
   const oggi = new Date(), mesi = []; for (let i = 11; i >= 0; i--) { const d = new Date(Date.UTC(oggi.getUTCFullYear(), oggi.getUTCMonth() - i, 1)); mesi.push(d.toISOString().slice(0, 7)); }
@@ -212,8 +215,36 @@ export function archivia(articoli) {
   it.luoghi = [...conta(IT.filter(v => !REG_NOMI.has(v.l)), v => v.l)].sort((a, b) => b[1] - a[1]).slice(0, 40); // solo città, non regioni
   const eu = blocco(EU, [...new Set(PAESI.filter(p => p.c !== "IT").map(p => p.nome))], v => nomeP[v.c]);
   eu.luoghi = eu.luoghi.map(([l, n]) => [l, n, (EU.find(v => v.l === l) || {}).c || ""]); // [località, n, Paese]
-  writeFileSync(STAT, JSON.stringify({ aggiornato: new Date().toISOString(), dal: S.voci.length ? S.voci[0].d : null, mesi, italia: it, europa: eu, reg: REG_DI, paesi: nomeP }) + "\n");
+  // ultimi 3 anni (solo i mesi già riempiti dall'archivio di Google News)
+  const m3 = []; for (let i = ANNI * 12 - 1; i >= 0; i--) { const d = new Date(Date.UTC(oggi.getUTCFullYear(), oggi.getUTCMonth() - i, 1)); m3.push(d.toISOString().slice(0, 7)); }
+  const E3 = [...ev.values()].filter(v => v.d >= m3[0]);
+  const blocco3 = (L, zona) => ({ mesi: m3.map(m => L.filter(v => v.d.startsWith(m)).length), totale: L.length,
+    zone: [...conta(L, zona)].sort((a, b) => b[1] - a[1]), luoghi: [...conta(L.filter(v => !REG_NOMI.has(v.l) && v.l !== nomeP[v.c]), v => v.l + "\u0001" + v.c)].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([k, n]) => [...k.split("\u0001"), n]) });
+  const s3 = { mesi: m3, completi: m3.filter(m => (S.riempiti || []).includes(m) || m >= mesi[mesi.length - 1]).length,
+    italia: blocco3(E3.filter(v => v.c === "IT"), v => REG_DI[v.l] || ""), europa: blocco3(E3.filter(v => v.c !== "IT"), v => nomeP[v.c]) };
+  writeFileSync(STORICO, JSON.stringify(S) + "\n");
+  writeFileSync(STAT, JSON.stringify({ aggiornato: new Date().toISOString(), dal: S.voci.length ? S.voci[0].d : null, mesi, italia: it, europa: eu, reg: REG_DI, paesi: nomeP, s3 }) + "\n");
   console.log(`Archivio: ${S.voci.length} articoli; statistiche: ${IT.length} allagamenti in Italia, ${EU.length} in Europa`);
+}
+
+// ---------- mesi passati: Google News mese per mese, con gli stessi filtri ----------
+async function riempi(n, tutti) {
+  const S = leggiJSON(STORICO, { voci: [] }), fatti = new Set(S.v === 2 ? (S.riempiti || []) : []);
+  const o = new Date(), mc = o.toISOString().slice(0, 7), manca = [];
+  for (let i = 1; i <= ANNI * 12; i++) { const d = new Date(Date.UTC(o.getUTCFullYear(), o.getUTCMonth() - i, 1)), m = d.toISOString().slice(0, 7); if (m !== mc && !fatti.has(m)) manca.push(m); }
+  const scelti = manca.slice(0, n); if (!scelti.length) { console.log("Archivio dei 3 anni completo."); return; }
+  for (const m of scelti) {
+    const da = new Date(m + "-01T00:00:00Z"), a = new Date(Date.UTC(da.getUTCFullYear(), da.getUTCMonth() + 1, 1)), C = [];
+    const per = ` after:${da.toISOString().slice(0, 10)} before:${a.toISOString().slice(0, 10)}`;
+    let risposte = 0;
+    for (const p of PAESI) for (const q of p.q.slice(0, p.c === "IT" ? 10 : 3)) {
+      const L = await cerca(p, q, per); if (L.length) risposte++;
+      C.push(...L.filter(x => x.data >= da && x.data < a).map(x => classifica(x, p)).filter(Boolean)); await attesa(900); }
+    if (!risposte) { console.log(`${m}: Google News non ha risposto, riprovo al prossimo giro`); break; }
+    archivia(C); const S2 = leggiJSON(STORICO, { voci: [] }); S2.riempiti = [...new Set([...(S2.riempiti || []), m])].sort();
+    writeFileSync(STORICO, JSON.stringify(S2) + "\n"); archivia([]);
+    console.log(`${m}: ${C.length} articoli tenuti`);
+  }
 }
 
 // ---------- avvio ----------
@@ -224,18 +255,10 @@ async function principale() {
     const L = leggiRSS(readFileSync(arg[1], "utf8")).map(a => classifica(a, p)).filter(Boolean);
     console.log(JSON.stringify(raggruppa(L), null, 1)); return;
   }
-  if (arg[0] === "--storico") {
-    // riempie l'archivio dei mesi passati, un mese alla volta (le ricerche principali di ogni Paese)
-    const n = Math.min(+arg[1] || 12, 12), tutti = [];
-    for (let i = n; i >= 0; i--) { const o = new Date(), da = new Date(Date.UTC(o.getUTCFullYear(), o.getUTCMonth() - i, 1)), a = new Date(Date.UTC(da.getUTCFullYear(), da.getUTCMonth() + 1, 1));
-      const per = ` after:${da.toISOString().slice(0, 10)} before:${a.toISOString().slice(0, 10)}`;
-      for (const p of PAESI) for (const q of p.q.slice(0, p.c === "IT" ? 4 : 2)) {
-        const L = await cerca(p, q, per), C = L.map(x => classifica(x, p)).filter(Boolean);
-        console.log(`${per.trim()} ${p.c} «${q}»: ${L.length} articoli, ${C.length} tenuti`); tutti.push(...C); await attesa(1000); } }
-    if (!existsSync("notizie")) mkdirSync("notizie");
-    archivia(tutti); return;
-  }
+  if (arg[0] === "--storico") { await riempi(+arg[1] || 9, []); return; }
   const tutti = []; let risposte = 0;
+  // ogni giro riempie anche qualche mese passato che manca (gli ultimi 3 anni, dal più recente): in pochi giorni l'archivio è completo
+  const daRiempire = +process.env.MESI_PASSATI || 12;
   for (const p of PAESI) for (const q of p.q) {
     const L = await cerca(p, q); if (L.length) risposte++;
     const C = L.map(a => classifica(a, p)).filter(Boolean);
@@ -250,6 +273,7 @@ async function principale() {
   const it = voci.filter(v => v.area === "it").slice(0, 40), eu = voci.filter(v => v.area !== "it").slice(0, 50);
   if (!existsSync("notizie")) mkdirSync("notizie");
   archivia(freschi);
+  if (daRiempire > 0) await riempi(daRiempire, []);
   writeFileSync(USCITA, JSON.stringify({ aggiornato: new Date().toISOString(), giorni: GIORNI, italia: it, europa: eu }, null, 1) + "\n");
   console.log(`Scritto ${USCITA}: ${it.length} Italia, ${eu.length} Europa`);
 }
