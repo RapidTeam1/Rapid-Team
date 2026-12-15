@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: "17 5 * * *"
     - cron: "17 13 * * *"
+  push:
+    branches: [main]
+    paths: [strumenti/allagamenti.mjs]
   workflow_dispatch:
     inputs:
       storico:

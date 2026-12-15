@@ -9,20 +9,21 @@ const GIORNI = 7;
 const USCITA = "notizie/allagamenti.json";
 
 // ---------- Paesi, lingue e parole da cercare ----------
-const PAESI = [
-  { c: "IT", nome: "Italia", hl: "it", area: "it", q: ["case allagate", "allagamenti", "alluvione", "esondazione fiume", "bomba d'acqua", "cantine allagate", "nubifragio", "allerta rossa maltempo"] },
-  { c: "FR", nome: "Francia", hl: "fr", q: ["inondations", "maisons inondées", "crue", "vigilance rouge inondation"] },
-  { c: "DE", nome: "Germania", hl: "de", q: ["Hochwasser", "Überschwemmung", "Keller überflutet", "Starkregen überflutet"] },
-  { c: "AT", nome: "Austria", hl: "de", q: ["Hochwasser", "Überschwemmung", "Keller überflutet"] },
-  { c: "CH", nome: "Svizzera", hl: "de", q: ["Hochwasser", "Überschwemmung"] },
-  { c: "ES", nome: "Spagna", hl: "es", q: ["inundaciones", "viviendas inundadas", "riada", "DANA inundaciones"] },
-  { c: "PT", nome: "Portogallo", hl: "pt-PT", ceid: "PT:pt-150", q: ["inundações", "casas inundadas", "cheias"] },
-  { c: "BE", nome: "Belgio", hl: "fr", q: ["inondations"] },
-  { c: "BE", nome: "Belgio", hl: "nl", q: ["wateroverlast", "overstroming"] },
-  { c: "NL", nome: "Paesi Bassi", hl: "nl", q: ["wateroverlast", "overstroming"] },
-  { c: "GB", nome: "Regno Unito", hl: "en-GB", ceid: "GB:en", q: ["homes flooded", "flooding", "flood warning"] },
-  { c: "IE", nome: "Irlanda", hl: "en-IE", ceid: "IE:en", q: ["flooding", "homes flooded"] },
-  { c: "PL", nome: "Polonia", hl: "pl", q: ["powódź", "zalane domy", "zalane ulice", "podtopienia"] },
+// v105: si cercano allagamenti urbani, flash flood (bombe d'acqua, nubifragi), esondazioni nei centri e allerte arancioni/rosse
+export const PAESI = [
+  { c: "IT", nome: "Italia", hl: "it", area: "it", q: ["strade allagate", "sottopasso allagato", "bomba d'acqua", "nubifragio allagamenti", "allagamenti città", "esondazione fiume", "esondato torrente", "negozi allagati", "allerta rossa pioggia", "allerta arancione temporali"] },
+  { c: "FR", nome: "Francia", hl: "fr", q: ["rues inondées", "inondations orage", "pluies torrentielles inondations", "crue débordement", "vigilance rouge inondation", "vigilance orange orages"] },
+  { c: "DE", nome: "Germania", hl: "de", q: ["Starkregen überflutet", "Sturzflut", "Straßen überflutet", "Keller vollgelaufen Unwetter", "Hochwasser Innenstadt", "Unwetterwarnung Starkregen"] },
+  { c: "AT", nome: "Austria", hl: "de", q: ["Starkregen überflutet", "Unwetter Überflutungen", "Hochwasser"] },
+  { c: "CH", nome: "Svizzera", hl: "de", q: ["Unwetter überflutet", "Hochwasser"] },
+  { c: "ES", nome: "Spagna", hl: "es", q: ["calles inundadas", "tromba de agua", "DANA inundaciones", "riada desbordamiento", "aviso rojo lluvias"] },
+  { c: "PT", nome: "Portogallo", hl: "pt-PT", ceid: "PT:pt-150", q: ["ruas inundadas", "inundações chuva forte", "cheias"] },
+  { c: "BE", nome: "Belgio", hl: "fr", q: ["inondations orage", "rues inondées"] },
+  { c: "BE", nome: "Belgio", hl: "nl", q: ["wateroverlast straten", "overstroming"] },
+  { c: "NL", nome: "Paesi Bassi", hl: "nl", q: ["wateroverlast", "straten blank", "noodweer"] },
+  { c: "GB", nome: "Regno Unito", hl: "en-GB", ceid: "GB:en", q: ["flash flooding", "streets flooded", "homes flooded", "flood warning river burst banks"] },
+  { c: "IE", nome: "Irlanda", hl: "en-IE", ceid: "IE:en", q: ["flash flooding", "flooding roads homes"] },
+  { c: "PL", nome: "Polonia", hl: "pl", q: ["zalane ulice", "nawałnica podtopienia", "powódź", "zalane piwnice"] },
 ];
 
 // ---------- riconoscimento ----------
@@ -37,16 +38,34 @@ const EVENTO = /allagat|allagamenti|sommers|esondat|straripat|inondat|evacuat|sf
 // …e non un articolo su anniversari, lavori, fondi, rischio, case in vendita, assicurazioni, livelli dei fiumi del giorno
 const NOEVENTO = new RegExp("(?<![\\p{L}])(?:" + String.raw`indemnis|pipit|alcalde|afirma|attend des|canalis|kapotte leiding|waterleiding|tubatur|condott|rottura|burst (?:water )?main|faut-il|anticipe|je vous|quartier|pratiques|contro gli allagamenti|interventi contro|rinviato a giudizio|sentenza|esposto|protesta|stipendi|piazza|piano da|ingegneri|fonds|aide|résilience|préparation|testent|protéger|protection|comment|priorités|avis|médaill|nappes|ayudas|subvencion|actuaci|prevenir|reforzar|seguridad frente|manual|propõe|apoio|solidariedade|ponto de situação|plano|exposição|cartaz|aanpak|woz|loos alarm|government|failing|funding|new kit|prepared|wetlands|green groups|wasserwehr|katastrophenfall|wie sich|warum|anni (?:dall|da|fa)|anniversari|ricord|commemor|mostra|libro|workshop|convegno|progett|lavori|cantier|fondi|milioni|stanziat|finanziament|indennizz|ristori|bando|piano (?:di|per|contro)|prevenzion|rischio(?! idrogeolog| idraulic)|mitig|vasca|paratie|carte del|mappa|studio|assicura|graduatori|alloggi|immobil|in vendita|ans après|anniversaire|livre|exposition|projet|travaux|millions|aide exceptionnelle|prévention|plan d|risque|à vendre|achat|exercice|aménagement|catastrophe naturelle|inondable|pegel|wasserstand|hochwasserschutz|millionen|projekt|jahre nach|jahrestag|versicherung|obras|millones|plan de|prevención|reconstrucci|riesgo|aniversario|años de|homolog|defensas|limpieza|milhões|livro|prevenção|proteção|flood risk|at risk|risk of|defences|defenses|scheme|resilience|strategy|insurance|homes built|plans for|planning|mapped|millions|£|€|anniversary|years after|years since|homeowners|flood-prone|prone|could|why|how to|inside|rocznic|lat temu|lat po|ubezpiecz|odszkodow|milion|projekt|inwestycj|prewencj|ryzyk|zbiornik retencyjn|dotacj` + ")", "iu");
 
-const TIPI = [
-  // [gravità, tipo, parole]
-  ["ALTA", "EDIFICI", /\bcase\b|casa allagat|abitazion|appartament|palazz|cantin|scantinat|garage|box auto|autorimess|negoz|attività commerciali|aziend|capannon|scuol|ospedal|edifici|piano terra|famiglie|evacuat|sfollat|maisons|habitations|logements|caves\b|sous-sols?|commerces|entreprises|écoles|évacu|sinistrés|keller|häuser|wohnungen|gebäude|geschäfte|tiefgarage|schule|evakui|viviendas|casas|bajos|garajes|sótanos|comercios|negocios|colegios|desalojad|evacuad|habitações|moradias|caves|garagens|lojas|escolas|desalojad|huizen|woningen|kelders|winkels|scholen|geëvacueerd|homes|houses|properties|businesses|basements|schools|evacuat|domy|domów|budynk|piwnic|mieszka|szkoł|sklep|ewakuow/i],
-  ["MEDIA", "STRADE", /strad|sottopass|viabilità|autostrad|ferrovi|treni|auto\b|automobil|frana|ponte|routes?\b|autoroute|voitures?|véhicules|pont\b|sncf|trains?\b|straße|strassen|autobahn|unterführung|autos?\b|bahn\b|brücke|carreteras?|calles|coches|vehículos|autopista|trenes|estradas|carros|viaturas|comboios|wegen|straten|snelweg|tunnel|roads?\b|motorway|cars?\b|vehicles|railway|bridge|ulic|drog[aio]\b|drodze|autostrad|most\b|tory|pociąg|samochod/i],
-  ["ALLERTA", "PREVISIONI", /allerta|avviso meteo|vigilance|alerte|warnung|warnstufe|alerta|aviso|waarschuwing|code (?:oranje|rood)|flood warning|weather warning|met office|yellow warning|amber warning|red warning|ostrzeżeni|alert rcb|imgw/i],
-];
+// tipo dell'evento (in quest'ordine)
+const RX_ALLERTA = /allerta|flood alert|avviso meteo|vigilance|alerte|warnung|warnstufe|alerta|aviso|waarschuwing|code (?:oranje|rood)|flood warning|weather warning|met office|amber warning|red warning|ostrzeżeni|alert rcb/i;
+const RX_ALLERTA_FORTE = /arancion|ross[ao]\b|orange|rouge|\brot\b|roja|rojo|naranja|laranja|vermelh|oranje|rood|amber|\bred\b|czerwon|pomarańcz|stufe [34]|unwetterwarnung|stan alarmow/i;
+const RX_FLASH = /bomba d.acqua|bombe d.acqua|nubifrag|temporal|pioggia (?:torrenziale|intensa|battente)|acquazzon|flash flood|pluies? (?:torrentielles|diluviennes)|orages?\b|unwetter|starkregen|sturzflut|wolkenbruch|gewitter|tromba de agua|gota fr[ií]a|\bdana\b|tormenta|chuva forte|chuvada|tempestade|noodweer|hoosbui|wolkbreuk|downpour|torrential|thunderstorm|cloudburst|nawałnic|ulew|oberwanie chmury/i;
+const RX_ESOND = /esond|straripa|tracima|argine|in piena|crue|débord|sorti de son lit|über die ufer|desbord|riada|crecida|transbord|galgou|buiten de oevers|burst (?:its|their) banks|wylał|wezbran|przerwan/i;
+const RX_URBANO = /strad|\bvi[ae]\b|sottopass|quartier|centro|piazz|negoz|piano terra|piani terra|scantinat|cantine|garage|box auto|parchegg|lungomar|\bauto\b|traffico|metro|stazion|scuol|ospedal|tombin|fogn|citt[àa]|\brues?\b|quartiers?|centre|commerces|sous-sols|caves|parking|voitures|routes?|straßen|strassen|keller|unterführung|innenstadt|tiefgarage|ortschaft|calles|garajes|bajos|s[oó]tanos|barrio|carreteras|ruas|garagens|baixa|straten|kelders|tunnel|streets?|roads?|underpass|town|city|basements|shops|homes|houses|properties|ulic|piwnic|domy|miast|osiedl|case\b|abitazion|maisons|habitations|logements|häuser|wohnungen|viviendas|casas|habitações|viaturas|carros|woningen|huizen|allagamenti|überflutungen|inondations|inundaciones|inundações|wateroverlast|flooding|podtopieni/i;
+// una sola casa, un tubo, una perdita: non è un allagamento cittadino
+const RX_SINGOLO = /(?:^|[^\p{L}])(?:una casa|la casa|casa allagata|appartamento|abitazione allagata|tubo|tubatur|perdita d.acqua|infiltrazion|lavatrice|piscina|una cantina|une maison|maison inondée|ein keller|eine wohnung|una vivienda|un piso|a house|one home|flat flooded|mieszkanie)/iu;
+// non è il fatto ma il dopo: politica, lavori, stime, polemiche
+const RX_NONFATTO = /attes[io] interventi|interventi (?:contro|per)|vertice|prefettura|tavolo|in dubbio|lobbist|\bcop\d*\b|dieci anni|vent.anni|\d+ ?%|sindaco (?:chiede|scrive|attacca)|interrogazion|consiglio comunale|opposizion|polemic|denunc|risarciment|stato di calamit|mancata manutenzione|chi paga|colpa|conseil municipal|polémique|indemnisation|gemeinderat|entschädig|pleno|polémica|indemniza|câmara municipal|gemeenteraad|compensation|council (?:says|meeting)|blame|solidai|solidari|prépare|prévoir|cartes?\b|renatur|sécheress|chiffres|procès|condamn|réveillon|rouvrir|reconnue|calamité|programm|elabora|\bmapa\b|urged|warning system|trésorerie|agricult|agricoltor|landwirt|agricultor|farmers/i;
+// previsioni senza allerta vera: si tengono solo le allerte arancioni o rosse
+const RX_PREVISIONE = /da quando|previsioni|tornano|in arrivo|weekend|prossim[ie] or[ae]|domani|prévisions|demain|vorhersage|morgen|previsión|mañana|previsão|amanhã|verwachting|morgen|forecast|tomorrow|prognoz|jutro/i;
+// gravità alta: persone o tanti edifici coinvolti
+const RX_ALTA = /evacuat|sfollat|soccors|dispers|vittim|mort[oi]\b|feriti|famiglie|case allagate|abitazioni|negozi|quartier[ei]|centinaia|decine|stato di emergenza|évacu|sinistr|morts?\b|blessés|disparu|evakui|tote\b|vermisst|verletzt|evacuad|desalojad|muertos|desaparecid|heridos|desalojad|mortos|feridos|geëvacueerd|doden|vermist|evacuated|rescued|dead|missing|injured|dozens|hundreds|dezenas|centenas|ewakuow|zgin|ofiar|rann/i;
+const TIPO_N = { FLASH: "flash flood", ESONDAZIONE: "esondazione", URBANO: "allagamento urbano", ALLERTA: "allerta" };
+// articoli vecchi ripubblicati: se il testo parla di un mese diverso da quello dell'articolo (o del precedente) o di un anno passato, si scarta
+const MESI_RX = [/gennaio|janvier|januar\b|jänner|enero|janeiro|januari|january|styczni/i, /febbraio|février|februar\b|febrero|fevereiro|februari|february|lut(?:y|ego)/i, /\bmarzo\b|\bmars\b|\bmärz\b|\bmarço\b|\bmaart\b|marc(?:a|u)\b/i, /aprile|avril|\bapril\b|abril|kwie/i, /maggio|\bmai\b|\bmayo\b|\bmaio\b|\bmei\b|\bmaja\b/i, /giugno|\bjuin\b|\bjuni\b|\bjunio\b|\bjunho\b|\bjune\b|czerw(?:iec|ca)/i, /luglio|juillet|\bjuli\b|\bjulio\b|\bjulho\b|\bjuly\b|lip(?:iec|ca)/i, /\bagosto\b|\baoût\b|\baugust(?:us)?\b|sierp/i, /settembre|septembre|september|septiembre|setembro|wrze[sś]/i, /ottobre|octobre|oktober|octubre|outubro|october|październik/i, /novembre|november|noviembre|novembro|listopad/i, /dicembre|décembre|dezember|diciembre|dezembro|december|grud/i];
+const RX_ANNI_FA = /anni fa|un anno fa|anno scorso|ans après|il y a \d+ ans|vor \d+ jahren|jahre nach|hace \d+ años|há \d+ anos|jaar geleden|years? ago|last year|lat temu/i;
+export function vecchio(testo, data) {
+  if (RX_ANNI_FA.test(testo)) return true;
+  const y = data.getUTCFullYear(); for (const m of testo.matchAll(/\b(19[5-9]\d|20\d\d)\b/g)) if (+m[1] < y && +m[1] > 1950) return true;
+  const mm = data.getUTCMonth(), ok = new Set([mm, (mm + 11) % 12]);
+  return MESI_RX.some((rx, i) => !ok.has(i) && rx.test(testo));
+}
 
 // luoghi riconoscibili nei titoli, per Paese (capoluoghi, regioni, città principali)
-const LUOGHI = {
-  IT: "Abruzzo,Basilicata,Calabria,Campania,Emilia-Romagna,Emilia,Romagna,Friuli,Lazio,Liguria,Lombardia,Marche,Molise,Piemonte,Puglia,Sardegna,Sicilia,Toscana,Trentino,Alto Adige,Umbria,Valle d'Aosta,Veneto,Agrigento,Alessandria,Ancona,Aosta,Arezzo,Ascoli Piceno,Asti,Avellino,Bari,Barletta,Belluno,Benevento,Bergamo,Biella,Bologna,Bolzano,Brescia,Brindisi,Cagliari,Caltanissetta,Campobasso,Caserta,Catania,Catanzaro,Chieti,Como,Cosenza,Cremona,Crotone,Cuneo,Enna,Fermo,Ferrara,Firenze,Foggia,Forlì,Cesena,Frosinone,Genova,Gorizia,Grosseto,Imperia,Isernia,La Spezia,L'Aquila,Latina,Lecce,Lecco,Livorno,Lodi,Lucca,Macerata,Mantova,Massa,Carrara,Matera,Messina,Milano,Modena,Monza,Napoli,Novara,Nuoro,Oristano,Padova,Palermo,Parma,Pavia,Perugia,Pesaro,Urbino,Pescara,Piacenza,Pisa,Pistoia,Pordenone,Potenza,Prato,Ragusa,Ravenna,Reggio Calabria,Reggio Emilia,Rieti,Rimini,Roma,Rovigo,Salerno,Sassari,Siena,Siracusa,Sondrio,Taranto,Teramo,Terni,Torino,Trapani,Trento,Treviso,Trieste,Udine,Varese,Venezia,Mestre,Verbania,Vercelli,Verona,Vibo Valentia,Vicenza,Viterbo,Faenza,Lugo,Imola,Cesenatico,Riccione,Senigallia,Olbia,Sanremo,Savona,Chiavari,Rapallo,Viareggio,Empoli,Fiumicino,Ostia,Civitavecchia,Ischia,Sorrento,Amalfi,Giugliano,Torre del Greco,Castellammare,Gela,Marsala,Lamezia,Bassano,Legnano,Busto Arsizio,Sesto San Giovanni,Seveso,Cinisello,Bollate,San Marino",
+export const LUOGHI = {
+  IT: "Abruzzo,Basilicata,Calabria,Campania,Emilia-Romagna,Emilia,Romagna,Friuli,Lazio,Liguria,Lombardia,Marche,Molise,Piemonte,Puglia,Sardegna,Sicilia,Toscana,Trentino,Alto Adige,Umbria,Valle d'Aosta,Veneto,Agrigento,Alessandria,Ancona,Aosta,Arezzo,Ascoli Piceno,Asti,Avellino,Bari,Barletta,Belluno,Benevento,Bergamo,Biella,Bologna=Bologna|bolognese,Bolzano,Brescia,Brindisi,Cagliari,Caltanissetta,Campobasso,Caserta,Catania,Catanzaro,Chieti,Como,Cosenza,Cremona,Crotone,Cuneo,Enna,Fermo,Ferrara,Firenze=Firenze|fiorentino|fiorentina|fiorentini,Foggia,Forlì,Cesena,Frosinone,Genova=Genova|genovese|genovesi,Gorizia,Grosseto,Imperia,Isernia,La Spezia,L'Aquila,Latina,Lecce,Lecco,Livorno,Lodi,Lucca,Macerata,Mantova,Massa,Carrara,Matera,Messina,Milano=Milano|milanese|milanesi,Modena,Monza,Napoli=Napoli|napoletano|napoletana,Novara,Nuoro,Oristano,Padova,Palermo=Palermo|palermitano|palermitana,Parma,Pavia,Perugia,Pesaro,Urbino,Pescara,Piacenza,Pisa,Pistoia,Pordenone,Potenza,Prato,Ragusa,Ravenna,Reggio Calabria,Reggio Emilia,Rieti,Rimini,Roma,Rovigo,Salerno,Sassari,Siena,Siracusa,Sondrio,Taranto,Teramo,Terni,Torino=Torino|torinese,Trapani,Trento,Treviso,Trieste,Udine,Varese,Venezia,Mestre,Verbania,Vercelli,Verona,Vibo Valentia,Vicenza,Viterbo,Faenza,Lugo,Imola,Cesenatico,Riccione,Senigallia,Olbia,Sanremo,Savona,Chiavari,Rapallo,Viareggio,Empoli,Fiumicino,Ostia,Civitavecchia,Ischia,Sorrento,Amalfi,Giugliano,Torre del Greco,Castellammare,Gela,Marsala,Lamezia,Bassano,Legnano,Busto Arsizio,Sesto San Giovanni,Seveso,Cinisello,Bollate,San Marino",
   FR: "Paris,Île-de-France,Marseille,Lyon,Toulouse,Nice,Nantes,Montpellier,Strasbourg,Bordeaux,Lille,Rennes,Reims,Toulon,Grenoble,Dijon,Angers,Nîmes,Clermont-Ferrand,Le Havre,Brest,Tours,Amiens,Limoges,Perpignan,Metz,Besançon,Orléans,Rouen,Mulhouse,Caen,Nancy,Avignon,Cannes,Antibes,Menton,Ajaccio,Bastia,Corse,Bretagne,Normandie,Occitanie,Provence,Var,Gard,Hérault,Aude,Alpes-Maritimes,Bouches-du-Rhône,Vaucluse,Gironde,Landes,Pyrénées,Savoie,Haute-Savoie,Isère,Rhône,Loire,Charente,Vendée,Finistère,Morbihan,Pas-de-Calais,Nord,Somme,Ardèche,Drôme,Alsace,Lorraine,Bourgogne,Aquitaine,Hauts-de-France,Grand Est,Seine,Marne,Oise,Yvelines,Essonne",
   DE: "Bayern,Baden-Württemberg,Berlin,Brandenburg,Bremen,Hamburg,Hessen,Niedersachsen,Mecklenburg,Nordrhein-Westfalen,NRW,Rheinland-Pfalz,Saarland,Sachsen,Sachsen-Anhalt,Schleswig-Holstein,Thüringen,München,Köln,Frankfurt,Stuttgart,Düsseldorf,Dortmund,Essen,Leipzig,Dresden,Hannover,Nürnberg,Duisburg,Bochum,Wuppertal,Bielefeld,Bonn,Münster,Karlsruhe,Mannheim,Augsburg,Wiesbaden,Mainz,Freiburg,Regensburg,Passau,Würzburg,Ingolstadt,Ulm,Heidelberg,Koblenz,Trier,Aachen,Kiel,Lübeck,Rostock,Magdeburg,Erfurt,Kassel,Saarbrücken,Ahrtal,Rosenheim,Allgäu,Bodensee,Rhein,Donau,Elbe,Mosel",
   AT: "Wien,Niederösterreich,Oberösterreich,Steiermark,Kärnten,Salzburg,Tirol,Vorarlberg,Burgenland,Graz,Linz,Innsbruck,Klagenfurt,Villach,Wels,St. Pölten,Dornbirn,Bregenz,Steyr,Leoben,Krems,Wiener Neustadt",
@@ -113,12 +132,25 @@ async function cerca(p, q, periodo = " when:" + GIORNI + "d") {
 
 // ---------- classificazione e raggruppamento ----------
 export function classifica(a, p) {
-  const t = a.titolo + " " + a.desc;
-  if (!ACQUA.test(a.titolo) || !EVENTO.test(a.titolo) || NOEVENTO.test(a.titolo) || NO.test(a.titolo) || FUORI.test(a.titolo)) return null;
-  const luogo = luogoDi(a.titolo, p.c) || luogoDi(a.desc, p.c); if (!luogo) return null; // il riepilogo è per località: senza un luogo riconoscibile non serve
-  let gravita = "MEDIA", tipo = "TERRITORIO";
-  for (const [g, ti, rx] of TIPI) if (rx.test(a.titolo) || (g !== "ALLERTA" && rx.test(a.desc))) { gravita = g; tipo = ti; break; }
-  return { ...a, gravita, tipo, paese: p.nome, c: p.c, area: p.area || "eu", luogo };
+  const t = a.titolo, td = a.titolo + " " + a.desc;
+  if (!ACQUA.test(t) && !(RX_ALLERTA.test(t) && RX_FLASH.test(t))) return null;
+  if (NO.test(t) || FUORI.test(t) || NOEVENTO.test(t) || RX_NONFATTO.test(t)) return null;
+  if (vecchio(td, a.data)) return null;
+  let tipo;
+  // un'allerta che racconta anche danni già successi conta come evento
+  const giaSuccesso = /allagat|allagamenti in citt|esondat|straripat|crolla|sommers|evacuat|inondée?s\b|überflutet|vollgelaufen|inundad|alagad|flooded|zalan/i.test(t);
+  if (RX_ALLERTA.test(t) && !giaSuccesso) { if (!RX_ALLERTA_FORTE.test(td)) return null; tipo = "ALLERTA"; }
+  else {
+    if (!EVENTO.test(t) || RX_PREVISIONE.test(t)) return null;
+    tipo = RX_FLASH.test(t) ? "FLASH" : RX_ESOND.test(t) ? "ESONDAZIONE" : RX_URBANO.test(t) ? "URBANO" : null;
+    if (!tipo) tipo = RX_FLASH.test(a.desc) ? "FLASH" : RX_ESOND.test(a.desc) ? "ESONDAZIONE" : RX_URBANO.test(a.desc) ? "URBANO" : null;
+    if (!tipo) return null;
+    // una casa sola (o un tubo) senza strade, quartieri, nubifragi o fiumi: fuori
+    if (RX_SINGOLO.test(t) && !RX_FLASH.test(t) && !RX_ESOND.test(t) && !/strad|quartier|sottopass|negoz|rues|straßen|calles|ruas|straten|streets|ulic/i.test(t)) return null;
+  }
+  const luogo = luogoDi(t, p.c) || luogoDi(a.desc, p.c); if (!luogo) return null; // il riepilogo è per località: senza un luogo riconoscibile non serve
+  const gravita = tipo === "ALLERTA" ? "ALLERTA" : RX_ALTA.test(td) ? "ALTA" : "MEDIA";
+  return { ...a, gravita, tipo: TIPO_N[tipo], paese: p.nome, c: p.c, area: p.area || "eu", luogo };
 }
 const ORD = { ALTA: 0, MEDIA: 1, ALLERTA: 2 };
 const chiaveTitolo = s => norm(s).replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 3).slice(0, 8).join(" ");
@@ -141,7 +173,7 @@ export function raggruppa(articoli) {
 
 // ---------- archivio e statistiche (dove e quando si allaga) ----------
 const STORICO = "notizie/storico-allagamenti.json", STAT = "notizie/statistiche-allagamenti.json", MESI_ARCH = 13;
-const REGIONI_IT = {
+export const REGIONI_IT = {
   "Abruzzo": "Abruzzo,Chieti,L'Aquila,Pescara,Teramo", "Basilicata": "Basilicata,Matera,Potenza", "Calabria": "Calabria,Catanzaro,Cosenza,Crotone,Reggio Calabria,Vibo Valentia,Lamezia",
   "Campania": "Campania,Avellino,Benevento,Caserta,Napoli,Salerno,Ischia,Sorrento,Amalfi,Giugliano,Torre del Greco,Castellammare",
   "Emilia-Romagna": "Emilia-Romagna,Emilia,Romagna,Bologna,Ferrara,Forlì,Cesena,Modena,Parma,Piacenza,Ravenna,Reggio Emilia,Rimini,Faenza,Lugo,Imola,Cesenatico,Riccione",
@@ -159,7 +191,7 @@ export function archivia(articoli) {
   const S = leggiJSON(STORICO, { voci: [] }), visti = new Set(S.voci.map(v => v.k));
   const lim = new Date(); lim.setUTCMonth(lim.getUTCMonth() - MESI_ARCH, 1); const limS = lim.toISOString().slice(0, 10);
   for (const a of articoli) { const k = a.c + "|" + chiaveTitolo(a.titolo); if (visti.has(k)) continue; visti.add(k);
-    S.voci.push({ k, d: a.data.toISOString().slice(0, 10), c: a.c, l: a.luogo, g: a.gravita }); }
+    S.voci.push({ k, d: a.data.toISOString().slice(0, 10), c: a.c, l: a.luogo, g: a.gravita, y: a.tipo, t: String(a.titolo).slice(0, 180), u: a.link || "" }); }
   S.voci = S.voci.filter(v => v.d >= limS).sort((x, y) => x.d.localeCompare(y.d));
   writeFileSync(STORICO, JSON.stringify(S) + "\n");
   // un «allagamento» = una località in un giorno (tanti articoli sullo stesso fatto contano una volta)
@@ -171,16 +203,16 @@ export function archivia(articoli) {
     const per = conta(L, chiave); for (const t of tutti) if (!per.has(t)) per.set(t, 0);
     return { mesi: mesi.map(m => L.filter(v => v.d.startsWith(m)).length), totale: L.length,
       zone: [...per].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
-      luoghi: [...conta(L, v => v.l)].sort((a, b) => b[1] - a[1]).slice(0, 10) };
+      luoghi: [...conta(L, v => v.l)].sort((a, b) => b[1] - a[1]).slice(0, 40) };
   };
   const E = [...ev.values()].filter(v => v.d >= mesi[0]);
   const IT = E.filter(v => v.c === "IT"), EU = E.filter(v => v.c !== "IT");
   const REG_NOMI = new Set("Abruzzo,Basilicata,Calabria,Campania,Emilia-Romagna,Emilia,Romagna,Friuli,Lazio,Liguria,Lombardia,Marche,Molise,Piemonte,Puglia,Sardegna,Sicilia,Toscana,Trentino,Alto Adige,Umbria,Valle d'Aosta,Veneto".split(","));
   const it = blocco(IT, Object.keys(REGIONI_IT).filter(r => r !== "San Marino"), v => REG_DI[v.l] || "");
-  it.luoghi = [...conta(IT.filter(v => !REG_NOMI.has(v.l)), v => v.l)].sort((a, b) => b[1] - a[1]).slice(0, 10); // solo città, non regioni
+  it.luoghi = [...conta(IT.filter(v => !REG_NOMI.has(v.l)), v => v.l)].sort((a, b) => b[1] - a[1]).slice(0, 40); // solo città, non regioni
   const eu = blocco(EU, [...new Set(PAESI.filter(p => p.c !== "IT").map(p => p.nome))], v => nomeP[v.c]);
-  eu.luoghi = eu.luoghi.map(([l, n]) => [l + " · " + (nomeP[(EU.find(v => v.l === l) || {}).c] || ""), n]);
-  writeFileSync(STAT, JSON.stringify({ aggiornato: new Date().toISOString(), dal: S.voci.length ? S.voci[0].d : null, mesi, italia: it, europa: eu }) + "\n");
+  eu.luoghi = eu.luoghi.map(([l, n]) => [l, n, (EU.find(v => v.l === l) || {}).c || ""]); // [località, n, Paese]
+  writeFileSync(STAT, JSON.stringify({ aggiornato: new Date().toISOString(), dal: S.voci.length ? S.voci[0].d : null, mesi, italia: it, europa: eu, reg: REG_DI, paesi: nomeP }) + "\n");
   console.log(`Archivio: ${S.voci.length} articoli; statistiche: ${IT.length} allagamenti in Italia, ${EU.length} in Europa`);
 }
 
@@ -211,10 +243,13 @@ async function principale() {
     tutti.push(...C); await attesa(1200);
   }
   if (!risposte) { console.log("Nessuna fonte ha risposto: lascio il riepilogo di prima."); return; }
-  const voci = raggruppa(tutti);
+  // articoli già visti più di una settimana fa e ripubblicati con una data nuova: fuori
+  const vecchi = new Map(leggiJSON(STORICO, { voci: [] }).voci.map(v => [v.k, v.d])), lim7 = new Date(Date.now() - GIORNI * 864e5).toISOString().slice(0, 10);
+  const freschi = tutti.filter(a => { const d = vecchi.get(a.c + "|" + chiaveTitolo(a.titolo)); return !d || d >= lim7; });
+  const voci = raggruppa(freschi);
   const it = voci.filter(v => v.area === "it").slice(0, 40), eu = voci.filter(v => v.area !== "it").slice(0, 50);
   if (!existsSync("notizie")) mkdirSync("notizie");
-  archivia(tutti);
+  archivia(freschi);
   writeFileSync(USCITA, JSON.stringify({ aggiornato: new Date().toISOString(), giorni: GIORNI, italia: it, europa: eu }, null, 1) + "\n");
   console.log(`Scritto ${USCITA}: ${it.length} Italia, ${eu.length} Europa`);
 }

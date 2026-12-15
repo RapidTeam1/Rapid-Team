@@ -1114,6 +1114,25 @@ html.oceano .mare{display:none}
 @media(hover:hover){.al-t:hover{text-decoration:underline}}
 .al-m{margin-top:4px;font-size:12.5px;color:var(--mut)}.al-m a{color:inherit}
 .al-piu{margin:4px 0 0;min-height:40px;padding:0;border:0;background:none;color:var(--red);font:700 14px inherit;cursor:pointer}
+.al-tabs{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between}
+.al-z{all:unset;cursor:pointer;border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.al-z:hover{color:var(--red)}.al-z:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+.ast-z li .al-z{min-height:28px;display:flex;align-items:center}
+.ast-l .al-z{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--tint,var(--card));white-space:nowrap}.ast-l .al-z:hover{background:color-mix(in srgb,var(--red) 14%,var(--tint,var(--card)));color:var(--ink)}.ast-l .al-z b{margin-left:3px}.ast-l .al-z small{color:var(--mut);margin-left:2px}
+.al-h .al-z b{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
+.al-f{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.al-f button{min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 13px/1 inherit;cursor:pointer}.al-f button span{color:var(--mut);margin-left:3px}.al-f button[aria-pressed=true]{background:color-mix(in srgb,var(--blu) 18%,transparent);border-color:var(--blu)}
+.ast-mesi.anni{height:120px}.ast-mesi.pic{height:96px}
+.al-fin{grid-column:1/-1;display:grid;gap:16px}.al-fin:empty{display:none}
+.al-ws{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
+.al-w{animation:alw-in .35s cubic-bezier(.23,1,.32,1) both}@keyframes alw-in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.al-w{animation:none}}
+.alw-h{display:flex;align-items:flex-start;gap:8px}.alw-h>div{flex:1;min-width:0}.alw-h h3{margin:0;font-size:18px}.alw-h small{color:var(--mut);font-size:12.5px}
+.alw-x{min-width:36px;min-height:36px;border:0;border-radius:999px;background:var(--tint,transparent);color:var(--ink);font-size:15px;cursor:pointer}
+.alw-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}.alw-k span{padding:8px 10px;border-radius:10px;background:var(--tint,var(--card));font-size:13px;line-height:1.25}.alw-k b{font-size:20px}.alw-k small{color:var(--mut)}
+.al-w h4{margin:14px 0 6px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.alw-n{margin:6px 0 0;font-size:13px;color:var(--mut)}.alw-n b{color:var(--ink)}
+.alw-e{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13.5px}.alw-e li{display:grid;grid-template-columns:4.2em 1fr;gap:6px}.alw-e span{color:var(--mut);font-size:12px;padding-top:1px}.alw-e a{color:var(--ink)}.alw-e small{grid-column:2;color:var(--mut)}
+.alc-t{overflow-x:auto}.alc-t table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}.alc-t th,.alc-t td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.alc-t th:first-child,.alc-t tbody th{text-align:left}.alc-t thead th{font-size:12px;color:var(--mut);font-weight:700}
+.alc-t td{position:relative}.alc-b{display:inline-block;height:6px;width:calc(var(--w) * .5);max-width:48px;border-radius:3px;background:var(--blu);margin-right:6px;vertical-align:middle;opacity:.7}
 .al-agg{margin:8px 0 2px;font-size:12px;color:var(--mut);line-height:1.45}
 html.oceano .wb{background:color-mix(in srgb,var(--pag) 68%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
 html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh>h2{text-shadow:0 1px 14px color-mix(in srgb,var(--pag) 85%,transparent)}
@@ -1657,56 +1676,189 @@ function confermaTr(x){ const p = TRP.get(x.nid); if (!p) return; p.stato = "inv
    Mostrano solo i giri e le liste «tuoi»: per te (o creati da te senza «per») e quelli condivisi con te.
    Le spese: chi vede tutto (admin / «vede tutti») vede il totale del team e la sua parte; gli altri solo le proprie. */
 const HX = { tutti: false, spese: null, tr: null, visto: false };
-// ---- allagamenti degli ultimi 7 giorni (v86): li prepara GitHub due volte al giorno in notizie/allagamenti.json (strumenti/allagamenti.mjs)
-const AL = { dati: null, stat: null, quando: 0, carica: null, area: "it", tutte: false };
+// ---- allagamenti (v86, rifatto in v105): notizie degli ultimi 7 giorni, statistiche di 12 mesi e storico di 5 anni.
+// I file li prepara GitHub: notizie/allagamenti.json e statistiche-allagamenti.json (strumenti/allagamenti.mjs, due volte al giorno),
+// storico5-allagamenti.json (strumenti/storico5.mjs, archivio GDELT, una volta al mese), storico-allagamenti.json (gli articoli dei 13 mesi, si scarica solo quando serve).
+// Toccando una regione, una città o un Paese si apre la sua finestra (anche più di una: con 2 o più si vede il confronto).
+const AL = { dati: null, stat: null, s5: null, sto: null, stoP: null, quando: 0, carica: null, area: "it", per: "12", tutte: false, tipo: "", fin: [], zTutte: false };
+const alJson = f => fetch("notizie/" + f + "?t=" + Math.floor(Date.now() / 6e5), { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
 function allagamenti(){
   const box = $("#h-al"); if (!box) return;
-  if (!AL.carica && Date.now() - AL.quando > 30 * 60e3) { const t = Math.floor(Date.now() / 6e5), json = f => fetch("notizie/" + f + "?t=" + t, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
-    AL.carica = Promise.all([json("allagamenti.json"), json("statistiche-allagamenti.json")]).then(([j, st]) => { if (j) AL.dati = j; if (st) AL.stat = st; AL.quando = Date.now(); }) }
+  if (!AL.carica && Date.now() - AL.quando > 30 * 60e3) {
+    AL.carica = Promise.all([alJson("allagamenti.json"), alJson("statistiche-allagamenti.json"), alJson("storico5-allagamenti.json")]).then(([j, st, s5]) => { if (j) AL.dati = j; if (st) AL.stat = st; if (s5) AL.s5 = s5; AL.quando = Date.now(); }) }
   if (AL.carica) AL.carica.catch(() => {}).finally(() => { AL.carica = null; if (!$("#v-home").hidden) disegnaAll(); });
   disegnaAll();
 }
-// statistiche: dove e quando si allaga (ultimi 12 mesi), da notizie/statistiche-allagamenti.json
+// gli articoli dei 13 mesi (file più grande): solo quando si apre una finestra o si scarica
+function alStorico(){ if (AL.sto) return Promise.resolve(AL.sto); if (!AL.stoP) AL.stoP = alJson("storico-allagamenti.json").then(j => (AL.sto = j || { voci: [] })); return AL.stoP; }
+const ML3 = m => MESI_L[+m.slice(5, 7) - 1].slice(0, 3);
+const somma = A => (A || []).reduce((x, y) => x + y, 0);
+// zone: { k, n (nome), c (Paese), t: "paese" | "regione" | "citta" }
+const zonaPaese = c => ({ k: c, n: (AL.stat && AL.stat.paesi && AL.stat.paesi[c]) || (c === "IT" ? "Italia" : c), c, t: "paese" });
+function zonaDa(n, c){
+  const REG = new Set([...Object.values((AL.stat && AL.stat.reg) || {}), ...(((AL.stat || {}).italia || {}).zone || []).map(z => z[0])]);
+  if (c === "IT" && REG.has(n)) return { k: "IT|r|" + n, n, c, t: "regione" };
+  const P = (AL.stat && AL.stat.paesi) || {}; const cp = Object.keys(P).find(x => P[x] === n); if (cp) return zonaPaese(cp);
+  return { k: c + "|" + n, n, c, t: "citta" };
+}
+const zBtn = (z, testo) => `<button type="button" class="al-z" data-z="${esc(JSON.stringify(z))}">${testo}</button>`;
+// eventi della zona negli articoli archiviati (un allagamento = una località in un giorno; le allerte a parte)
+function eventiZona(z){
+  const V = (AL.sto && AL.sto.voci) || [], R = (AL.stat && AL.stat.reg) || {};
+  const ok = z.t === "paese" ? v => v.c === z.c : z.t === "regione" ? v => v.c === "IT" && R[v.l] === z.n : v => v.c === z.c && v.l === z.n;
+  return V.filter(ok);
+}
+const giorniEv = L => { const m = new Map(); for (const v of L) { if (v.g === "ALLERTA") continue; const k = v.l + "|" + v.d; if (!m.has(k)) m.set(k, v); } return [...m.values()]; };
+const s5Di = z => AL.s5 && AL.s5.zone ? AL.s5.zone[z.k] : null;
+function anni5(Z){ // giorni con notizie per anno (l'anno in corso fino a oggi)
+  const M = AL.s5.mesi, Y = new Map(); M.forEach((m, i) => { const y = m.slice(0, 4); Y.set(y, (Y.get(y) || 0) + (Z.g[i] || 0)); }); return [...Y]; }
+function stagione(Z){ const S = Array(12).fill(0); AL.s5.mesi.forEach((m, i) => { S[+m.slice(5, 7) - 1] += Z.g[i] || 0; }); return S; }
+// barre verticali semplici: [[etichetta, valore, titolo]]
+function barre(B, cls, attiva){
+  const max = Math.max(1, ...B.map(b => b[1])), top = B.findIndex(b => b[1] === max && max > 0);
+  return `<div class="ast-mesi ${cls || ""}" style="grid-template-columns:repeat(${B.length},minmax(0,1fr))">${B.map((b, i) => `<div class="ast-m${i === attiva ? " ora" : ""}${i === top ? " top" : ""}" title="${esc(b[2] || b[0])}: ${b[1]}"><span class="ast-b"><span class="ast-v">${b[1] || ""}</span><i style="--h:${(b[1] / max * 100).toFixed(1)}%;--d:${i * 40}"></i></span><small>${esc(b[0])}</small></div>`).join("")}</div>`;
+}
+function righe(Z, n, extra){ // classifica cliccabile: [[zona, valore]]
+  const max = Math.max(1, ...Z.map(z => z[1]));
+  return `<ol class="ast-z">${Z.slice(0, n).map(([z, v]) => `<li>${zBtn(z, esc(z.n))}<i style="--w:${(v / max * 100).toFixed(1)}%"></i><b>${v}</b></li>`).join("")}</ol>${extra || ""}`;
+}
 function statAll(){
   const S = AL.stat; if (!S || !S.mesi) return "";
-  const B = AL.area === "it" ? S.italia : S.europa; if (!B) return "";
-  const max = Math.max(1, ...B.mesi), mc = new Date().toISOString().slice(0, 7);
-  const ML = m => MESI_L[+m.slice(5, 7) - 1];
-  const zone = B.zone || [], piu = zone.filter(z => z[1] > 0).slice(0, 6), zmax = Math.max(1, ...(piu.map(z => z[1])));
-  const zero = zone.filter(z => !z[1]).map(z => z[0]), meno = zero.length ? zero : zone.slice(-3).map(z => z[0] + " (" + z[1] + ")");
-  const top = B.mesi.indexOf(Math.max(...B.mesi));
-  const dal = S.dal ? new Date(S.dal) : null;
+  const it = AL.area === "it", B = it ? S.italia : S.europa; if (!B) return "";
   const tab = [["it", "Italia"], ["eu", "Europa"]].map(([k, t]) => `<button type="button" role="tab" data-al="${k}" aria-selected="${AL.area === k}">${t}</button>`).join("");
-  return `<section class="panel al-st"><div class="ph"><h2>Dove si allaga</h2><span class="cnt">ultimi 12 mesi</span></div>
-  <div class="al-tab" role="tablist">${tab}</div>
-  <div class="ast-top"><div class="ast-n">${odometro(B.totale || 0, "al-" + AL.area)}</div><p>allagamenti ${AL.area === "it" ? "in Italia" : "in Europa"} finiti nelle notizie${B.totale ? ` · il mese peggiore è stato <b>${ML(S.mesi[top])}</b>` : ""}</p></div>
-  <div class="ast-mesi" role="img" aria-label="Allagamenti per mese">${S.mesi.map((m, i) => `<div class="ast-m${m === mc ? " ora" : ""}${i === top && B.mesi[i] ? " top" : ""}" title="${ML(m)} ${m.slice(0, 4)}: ${B.mesi[i]}"><span class="ast-b"><span class="ast-v">${B.mesi[i] || ""}</span><i style="--h:${(B.mesi[i] / max * 100).toFixed(1)}%;--d:${i * 45}"></i></span><small>${ML(m).slice(0, 3)}</small></div>`).join("")}</div>
-  <div class="ast-2"><div><h3>Dove di più</h3>${piu.length ? `<ol class="ast-z">${piu.map(([z, n]) => `<li><span>${esc(z)}</span><i style="--w:${(n / zmax * 100).toFixed(1)}%"></i><b>${n}</b></li>`).join("")}</ol>` : '<p class="hvuoto">Ancora nessun dato.</p>'}</div>
-  <div><h3>Dove di meno</h3><p class="ast-meno">${zero.length ? "Nessun allagamento: " : ""}${esc(meno.join(", "))}</p>
-  ${(B.luoghi || []).length ? `<h3>Le località più colpite</h3><p class="ast-l">${B.luoghi.slice(0, 6).map(([l, n]) => `<span>${esc(l)} <b>${n}</b></span>`).join("")}</p>` : ""}</div></div>
-  <p class="al-agg">Conta i giorni in cui una località è finita nelle notizie per un allagamento (le allerte non contano, più articoli sullo stesso fatto contano una volta). Dipende anche da quanto ne parlano i giornali: è un'indicazione, non un dato ufficiale.${dal ? " Dati dal " + dal.getDate() + " " + MESI_L[dal.getMonth()] + " " + dal.getFullYear() + "." : ""}</p></section>`;
+  const per = [["12", "Ultimi 12 mesi"], ["5", "Ultimi 5 anni"]].map(([k, t]) => `<button type="button" role="tab" data-per="${k}" aria-selected="${AL.per === k}">${t}</button>`).join("");
+  let corpo = "";
+  if (AL.per === "5") {
+    const s5 = AL.s5;
+    if (!s5 || !s5.zone) corpo = '<p class="hvuoto">Lo storico di 5 anni è in preparazione: GitHub lo scarica dall\'archivio GDELT (ci vuole circa un\'ora). Riprova più tardi.</p>';
+    else {
+      const paesi = Object.entries(s5.zone).filter(([k, z]) => z.t === "paese" && (it ? z.c === "IT" : z.c !== "IT"));
+      const Ztot = { g: s5.mesi.map((m, i) => somma(paesi.map(([, z]) => z.g[i] || 0))) };
+      const tot = somma(Ztot.g), A = anni5(Ztot), St = stagione(Ztot), mx = St.indexOf(Math.max(...St));
+      const zone = Object.entries(s5.zone).filter(([k, z]) => it ? (z.t === "regione") : (z.t === "paese" && z.c !== "IT")).map(([k, z]) => [{ k, n: z.n, c: z.c, t: z.t }, somma(z.g)]).sort((a, b) => b[1] - a[1]);
+      const citta = Object.entries(s5.zone).filter(([k, z]) => z.t === "citta" && (it ? z.c === "IT" : z.c !== "IT")).map(([k, z]) => [{ k, n: z.n, c: z.c, t: z.t }, somma(z.g)]).sort((a, b) => b[1] - a[1]);
+      corpo = `<div class="ast-top"><div class="ast-n">${odometro(tot, "al5-" + AL.area)}</div><p>giorni con notizie di allagamenti ${it ? "in Italia" : "in Europa"} dal ${MESI_L[+s5.mesi[0].slice(5) - 1]} ${s5.mesi[0].slice(0, 4)} · il periodo peggiore dell'anno è <b>${MESI_L[mx]}</b></p></div>
+      <h3>Anno per anno</h3>${barre(A.map(([y, v]) => [y, v]), "anni", A.length - 1)}
+      <h3>In quali mesi si allaga di più (somma dei 5 anni)</h3>${barre(St.map((v, i) => [MESI_L[i].slice(0, 3), v, MESI_L[i]]), "", mx)}
+      <div class="ast-2"><div><h3>${it ? "Regioni" : "Paesi"} · 5 anni</h3>${righe(zone, AL.zTutte ? 99 : 8, zone.length > 8 ? `<button type="button" class="al-piu al-zt">${AL.zTutte ? "Mostra meno" : "Vedi tutte (" + zone.length + ")"}</button>` : "")}</div>
+      <div><h3>Le città con più notizie · 5 anni</h3><p class="ast-l">${citta.filter(c => c[1] > 0).slice(0, 16).map(([z, v]) => zBtn(z, esc(z.n) + " <b>" + v + "</b>")).join("") || "—"}</p></div></div>`;
+    }
+  } else {
+    const max = Math.max(1, ...B.mesi), mc = new Date().toISOString().slice(0, 7), top = B.mesi.indexOf(Math.max(...B.mesi));
+    const zone = (B.zone || []).map(([n, v]) => [it ? { k: "IT|r|" + n, n, c: "IT", t: "regione" } : zonaPaese(Object.keys(S.paesi || {}).find(c => S.paesi[c] === n) || n), v]);
+    const piu = zone.filter(z => z[1] > 0), zero = zone.filter(z => !z[1]);
+    const luoghi = (B.luoghi || []).map(([l, n, c]) => [zonaDa(l, it ? "IT" : c), n]);
+    corpo = `<div class="ast-top"><div class="ast-n">${odometro(B.totale || 0, "al-" + AL.area)}</div><p>allagamenti ${it ? "in Italia" : "in Europa"} finiti nelle notizie negli ultimi 12 mesi${B.totale ? ` · il mese peggiore è stato <b>${MESI_L[+S.mesi[top].slice(5) - 1]}</b>` : ""}</p></div>
+    ${barre(S.mesi.map((m, i) => [ML3(m), B.mesi[i], MESI_L[+m.slice(5) - 1] + " " + m.slice(0, 4)]), "", S.mesi.indexOf(mc))}
+    <div class="ast-2"><div><h3>Dove di più</h3>${piu.length ? righe(piu, AL.zTutte ? 99 : 8, piu.length > 8 ? `<button type="button" class="al-piu al-zt">${AL.zTutte ? "Mostra meno" : "Vedi tutte (" + piu.length + ")"}</button>` : "") : '<p class="hvuoto">Ancora nessun dato.</p>'}</div>
+    <div>${zero.length ? `<h3>Nessun allagamento</h3><p class="ast-l">${zero.map(([z]) => zBtn(z, esc(z.n))).join("")}</p>` : ""}
+    ${luoghi.length ? `<h3>Le località più colpite</h3><p class="ast-l">${luoghi.slice(0, 16).map(([z, n]) => zBtn(z, esc(z.n) + (it ? "" : ` <small>${esc(z.c)}</small>`) + " <b>" + n + "</b>")).join("")}</p>` : ""}</div></div>`;
+  }
+  const dal = S.dal ? new Date(S.dal) : null;
+  return `<section class="panel al-st"><div class="ph"><h2>Dove si allaga</h2><span class="cnt">tocca una zona per aprirla</span></div>
+  <div class="al-tabs"><div class="al-tab" role="tablist">${tab}</div><div class="al-tab al-per" role="tablist">${per}</div></div>
+  ${corpo}
+  <p class="al-agg">${AL.per === "5" ? "Storico di 5 anni dall'archivio di notizie GDELT: conta i giorni in cui almeno due articoli parlano di allagamenti in quella zona. Aggiornato ogni mese." : "Conta i giorni in cui una località è finita nelle notizie per un allagamento urbano, un nubifragio o un'esondazione (le allerte non contano, più articoli sullo stesso fatto contano una volta)." + (dal ? " Dati dal " + dal.getDate() + " " + MESI_L[dal.getMonth()] + " " + dal.getFullYear() + "." : "")} Dipende da quanto ne parlano i giornali: è un'indicazione, non un dato ufficiale.</p></section>`;
 }
+const AL_GR = { ALTA: "Alta", MEDIA: "Media", ALLERTA: "Allerta" };
+const alUrl = u => /^https?:\/\//.test(u || "") ? esc(u) : "#";
+const alQuando = s => { const d = new Date(s), n = gg(d0, new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+  return (n === 0 ? "oggi" : n === -1 ? "ieri" : d.getDate() + " " + MESI_L[d.getMonth()].slice(0, 3)) + (String(s).length > 10 ? " " + d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) : ""); };
 function disegnaAll(){
   const box = $("#h-al"); if (!box) return;
   const D = AL.dati;
   if (!D || !D.aggiornato) { box.innerHTML = AL.quando ? "" : '<section class="panel al"><div class="ph"><h2>Allagamenti</h2><span class="cnt">ultimi 7 giorni</span></div><p class="hvuoto">Carico le notizie…</p></section>'; return; }
-  const L = (AL.area === "it" ? D.italia : D.europa) || [], max = AL.tutte ? L.length : 5;
-  const GR = { ALTA: "Alta", MEDIA: "Media", ALLERTA: "Allerta" };
-  const quando = s => { const d = new Date(s), n = gg(d0, new Date(d.getFullYear(), d.getMonth(), d.getDate()));
-    return (n === 0 ? "oggi" : n === -1 ? "ieri" : d.getDate() + " " + MESI_L[d.getMonth()].slice(0, 3)) + " " + d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }); };
-  const url = u => /^https?:\/\//.test(u || "") ? esc(u) : "#";
-  const voce = v => `<li class="al-v al-${esc(v.gravita)}"><div class="al-h"><b>${esc(v.luogo)}</b>${AL.area === "eu" && v.luogo !== v.paese ? `<span class="al-p">${esc(v.paese)}</span>` : ""}<span class="al-g">${GR[v.gravita] || esc(v.gravita)} · ${esc(String(v.tipo || "").toLowerCase())}</span></div>
-    <a class="al-t" href="${url(v.link)}" target="_blank" rel="noopener">${esc(v.titolo)}</a>
-    <div class="al-m">${quando(v.data)} · ${(v.fonti || []).slice(0, 2).map(f => `<a href="${url(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>`).join(", ")}${v.n > 1 ? ` · ${v.n} articoli` : ""}</div></li>`;
-  const agg = new Date(D.aggiornato);
+  const tutte = (AL.area === "it" ? D.italia : D.europa) || [];
+  const tipi = [...new Set(tutte.map(v => v.tipo).filter(Boolean))];
+  if (AL.tipo && !tipi.includes(AL.tipo)) AL.tipo = "";
+  const L = AL.tipo ? tutte.filter(v => v.tipo === AL.tipo) : tutte, max = AL.tutte ? L.length : 6;
+  const voce = v => `<li class="al-v al-${esc(v.gravita)}"><div class="al-h">${zBtn(zonaDa(v.luogo, v.c), "<b>" + esc(v.luogo) + "</b>")}${AL.area === "eu" && v.luogo !== v.paese ? `<span class="al-p">${esc(v.paese)}</span>` : ""}<span class="al-g">${AL_GR[v.gravita] || esc(v.gravita)} · ${esc(String(v.tipo || "").toLowerCase())}</span></div>
+    <a class="al-t" href="${alUrl(v.link)}" target="_blank" rel="noopener">${esc(v.titolo)}</a>
+    <div class="al-m">${alQuando(v.data)} · ${(v.fonti || []).slice(0, 2).map(f => `<a href="${alUrl(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>`).join(", ")}${v.n > 1 ? ` · ${v.n} articoli` : ""}</div></li>`;
+  const filtri = tipi.length > 1 ? `<div class="al-f">${[["", "Tutte", tutte.length], ...tipi.map(t => [t, t.charAt(0).toUpperCase() + t.slice(1), tutte.filter(v => v.tipo === t).length])].map(([k, t, n]) => `<button type="button" data-tipo="${esc(k)}" aria-pressed="${AL.tipo === k}">${esc(t)} <span>${n}</span></button>`).join("")}</div>` : "";
   box.innerHTML = statAll() + `<section class="panel al"><div class="ph"><h2>Allagamenti</h2><span class="cnt">ultimi ${D.giorni || 7} giorni</span></div>
     <div class="al-tab" role="tablist">${[["it", "Italia", D.italia], ["eu", "Europa", D.europa]].map(([k, t, A]) => `<button type="button" role="tab" data-al="${k}" aria-selected="${AL.area === k}">${t} <span>${(A || []).length}</span></button>`).join("")}</div>
+    ${filtri}
     ${L.length ? `<ol class="al-l">${L.slice(0, max).map(voce).join("")}</ol>` : `<p class="hvuoto">Nessun allagamento nelle notizie ${AL.area === "it" ? "italiane" : "europee"} degli ultimi ${D.giorni || 7} giorni.</p>`}
-    ${L.length > 5 ? `<button type="button" class="al-piu">${AL.tutte ? "Mostra solo le prime 5" : "Vedi le altre " + (L.length - 5)}</button>` : ""}
-    <p class="al-agg">Aggiornato ${quando(D.aggiornato)} · dalle notizie di Google News. La gravità è stimata dalle parole del titolo: aprite l'articolo prima di usarla.</p></section>`;
-  box.querySelectorAll("[data-al]").forEach(b => b.onclick = () => { AL.area = b.dataset.al; AL.tutte = false; disegnaAll(); });
+    ${L.length > 6 ? `<button type="button" class="al-piu al-nt">${AL.tutte ? "Mostra solo le prime 6" : "Vedi le altre " + (L.length - 6)}</button>` : ""}
+    <p class="al-agg">Aggiornato ${alQuando(D.aggiornato)} · dalle notizie di Google News: allagamenti urbani, flash flood, esondazioni nei centri e allerte arancioni o rosse. Tocca la località per aprire la sua finestra. La gravità è stimata dal titolo: aprite l'articolo prima di usarla.</p></section>
+    <div id="al-fin" class="al-fin"></div>`;
+  box.querySelectorAll("[data-al]").forEach(b => b.onclick = () => { AL.area = b.dataset.al; AL.tutte = false; AL.tipo = ""; AL.zTutte = false; disegnaAll(); });
+  box.querySelectorAll("[data-per]").forEach(b => b.onclick = () => { AL.per = b.dataset.per; AL.zTutte = false; disegnaAll(); });
+  box.querySelectorAll("[data-tipo]").forEach(b => b.onclick = () => { AL.tipo = b.dataset.tipo; AL.tutte = false; disegnaAll(); });
+  const nt = box.querySelector(".al-nt"); if (nt) nt.onclick = () => { AL.tutte = !AL.tutte; disegnaAll(); };
+  const zt = box.querySelector(".al-zt"); if (zt) zt.onclick = () => { AL.zTutte = !AL.zTutte; disegnaAll(); };
+  if (!box._zon) { box._zon = true; box.addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (!b) return; try { apriZona(JSON.parse(b.dataset.z)); } catch(x) {} }); }
   avviaOdometri(box, false);
-  const piu = box.querySelector(".al-piu"); if (piu) piu.onclick = () => { AL.tutte = !AL.tutte; disegnaAll(); };
+  disegnaFin();
+}
+/* ---- finestre delle zone ---- */
+function apriZona(z){
+  if (AL.fin.some(x => x.k === z.k)) { const el = document.querySelector(`.al-w[data-k="${CSS.escape(z.k)}"]`); if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
+  AL.fin.push(z); if (AL.fin.length > 4) AL.fin.shift();
+  disegnaFin(); alStorico().then(() => disegnaFin());
+  requestAnimationFrame(() => { const el = $("#al-fin"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); });
+}
+function datiZona(z){
+  const ev = eventiZona(z), giorni = giorniEv(ev), S = AL.stat || {}, mesi = S.mesi || [];
+  const m12 = mesi.map(m => giorni.filter(v => v.d.startsWith(m)).length);
+  const D = AL.dati || {}, R = S.reg || {};
+  const news = [...(D.italia || []), ...(D.europa || [])].filter(v => z.t === "paese" ? v.c === z.c : z.t === "regione" ? v.c === "IT" && (R[v.luogo] === z.n) : v.c === z.c && v.luogo === z.n);
+  const Z5 = s5Di(z);
+  return { ev, giorni, m12, mesi, news, Z5, tot12: giorni.length, tot5: Z5 ? somma(Z5.g) : null, art5: Z5 ? somma(Z5.a) : null };
+}
+function finestra(z){
+  const X = datiZona(z), cari = !AL.sto;
+  const sotto = z.t === "paese" ? "Paese" : z.t === "regione" ? "Regione · Italia" : "Città · " + (z.c === "IT" ? ((AL.stat && AL.stat.reg && AL.stat.reg[z.n]) || "Italia") : ((AL.stat && AL.stat.paesi && AL.stat.paesi[z.c]) || z.c));
+  let cin = "";
+  if (X.Z5) { const A = anni5(X.Z5), St = stagione(X.Z5), mx = Math.max(...St), top3 = St.map((v, i) => [i, v]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => MESI_L[x[0]]);
+    cin = `<h4>5 anni · giorni con notizie</h4>${barre(A, "pic anni", A.length - 1)}${top3.length && mx ? `<p class="alw-n">Mesi più a rischio: <b>${top3.join(", ")}</b></p>` : ""}`; }
+  else cin = `<p class="alw-n">${AL.s5 ? "Per questa località lo storico di 5 anni non c'è (GDELT la cerca solo per capoluoghi, regioni, Paesi e le città europee più colpite)." : "Lo storico di 5 anni è in preparazione."}</p>`;
+  const subz = (z.t === "paese" || z.t === "regione") && !cari ? (() => { const m = new Map(); for (const v of X.giorni) if (v.l !== z.n) m.set(v.l, (m.get(v.l) || 0) + 1);
+    const T = [...m].sort((a, b) => b[1] - a[1]).slice(0, 10); return T.length ? `<h4>Le località più colpite · 12 mesi</h4><p class="ast-l">${T.map(([l, n]) => zBtn(zonaDa(l, z.c), esc(l) + " <b>" + n + "</b>")).join("")}</p>` : ""; })() : "";
+  const ult = X.ev.slice().sort((a, b) => b.d.localeCompare(a.d)).slice(0, 8);
+  return `<article class="panel al-w" data-k="${esc(z.k)}"><div class="alw-h"><div><h3>${esc(z.n)}</h3><small>${esc(sotto)}</small></div>
+    <button type="button" class="btn sm" data-xl="${esc(z.k)}">Scarica per Excel</button><button type="button" class="alw-x" data-chiudi="${esc(z.k)}" aria-label="Chiudi ${esc(z.n)}">✕</button></div>
+    <div class="alw-k"><span><b>${X.news.length}</b> notizie<br><small>ultimi 7 giorni</small></span><span><b>${cari ? "…" : X.tot12}</b> allagamenti<br><small>ultimi 12 mesi</small></span><span><b>${X.tot5 == null ? "—" : X.tot5}</b> giorni<br><small>ultimi 5 anni</small></span></div>
+    ${cin}
+    <h4>12 mesi · allagamenti nelle notizie</h4>${cari ? '<p class="alw-n">Carico…</p>' : barre(X.mesi.map((m, i) => [ML3(m).charAt(0), X.m12[i], MESI_L[+m.slice(5) - 1] + " " + m.slice(0, 4)]), "pic")}
+    ${subz}
+    ${ult.length ? `<h4>Ultimi fatti</h4><ul class="alw-e">${ult.map(v => `<li><span>${alQuando(v.d)}</span>${v.t ? `<a href="${alUrl(v.u)}" target="_blank" rel="noopener">${esc(v.t)}</a>` : esc((z.t === "citta" ? "" : v.l + " · ") + "gravità " + (AL_GR[v.g] || v.g || "").toLowerCase())}${z.t !== "citta" && v.t ? ` <small>${esc(v.l)}</small>` : ""}</li>`).join("")}</ul>` : cari ? "" : '<p class="alw-n">Nessun fatto negli ultimi 13 mesi.</p>'}
+  </article>`;
+}
+function confronto(){
+  const F = AL.fin; if (F.length < 2) return "";
+  const X = F.map(z => [z, datiZona(z)]), anni = AL.s5 ? [...new Set(AL.s5.mesi.map(m => m.slice(0, 4)))] : [];
+  const cols = [["7 giorni", x => x.news.length], ["12 mesi", x => AL.sto ? x.tot12 : null], ...anni.map(y => [y, x => x.Z5 ? somma(x.Z5.g.filter((v, i) => AL.s5.mesi[i].startsWith(y))) : null]), ["5 anni", x => x.tot5]];
+  const val = cols.map(([, f]) => X.map(([, x]) => f(x))), mx = val.map(V => Math.max(1, ...V.filter(v => v != null)));
+  return `<section class="panel al-cf"><div class="ph"><h2>Confronto</h2><button type="button" class="btn sm" data-xl="confronto">Scarica per Excel</button></div>
+    <div class="alc-t"><table><thead><tr><th>Zona</th>${cols.map(c => `<th>${esc(c[0])}</th>`).join("")}</tr></thead><tbody>${X.map(([z], r) => `<tr><th>${esc(z.n)}</th>${cols.map((c, j) => { const v = val[j][r]; return `<td>${v == null ? "—" : `<span class="alc-b" style="--w:${(v / mx[j] * 100).toFixed(0)}%"></span>${v}`}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>
+    <p class="al-agg">7 giorni = notizie; 12 mesi = allagamenti nelle notizie (Google News); anni = giorni con notizie (archivio GDELT). Si confrontano le finestre aperte (al massimo 4).</p></section>`;
+}
+function disegnaFin(){
+  const el = $("#al-fin"); if (!el) return;
+  el.innerHTML = AL.fin.length ? confronto() + `<div class="al-ws">${AL.fin.map(finestra).join("")}</div>` : "";
+  el.querySelectorAll("[data-chiudi]").forEach(b => b.onclick = () => { AL.fin = AL.fin.filter(z => z.k !== b.dataset.chiudi); disegnaFin(); });
+  el.querySelectorAll("[data-xl]").forEach(b => b.onclick = () => scaricaAll(b.dataset.xl));
+}
+async function scaricaAll(k){
+  await alStorico();
+  const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"', R = (AL.stat && AL.stat.reg) || {}, P = (AL.stat && AL.stat.paesi) || {};
+  let rows, nome;
+  if (k === "confronto") {
+    const anni = AL.s5 ? [...new Set(AL.s5.mesi.map(m => m.slice(0, 4)))] : [];
+    rows = [["Zona", "Tipo", "Notizie 7 giorni", "Allagamenti 12 mesi", ...anni.map(y => "Giorni " + y), "Giorni 5 anni"],
+      ...AL.fin.map(z => { const x = datiZona(z); return [z.n, z.t, x.news.length, x.tot12, ...anni.map(y => x.Z5 ? somma(x.Z5.g.filter((v, i) => AL.s5.mesi[i].startsWith(y))) : ""), x.tot5 ?? ""]; })];
+    nome = "confronto";
+  } else {
+    const z = AL.fin.find(x => x.k === k); if (!z) return; const x = datiZona(z);
+    rows = [["Data", "Località", z.c === "IT" ? "Regione" : "Paese", "Tipo", "Gravità", "Titolo", "Link"],
+      ...x.ev.slice().sort((a, b) => b.d.localeCompare(a.d)).map(v => [v.d, v.l, v.c === "IT" ? (R[v.l] || "") : (P[v.c] || v.c), v.y || "", AL_GR[v.g] || v.g, v.t || "", v.u || ""])];
+    if (x.Z5) { rows.push([], ["Storico 5 anni (GDELT)"], ["Mese", "Giorni con notizie", "Articoli"]); AL.s5.mesi.forEach((m, i) => rows.push([m, x.Z5.g[i] || 0, x.Z5.a[i] || 0])); }
+    nome = z.n.toLowerCase().replace(/[^\p{L}\d]+/gu, "-");
+  }
+  const blob = new Blob(["﻿" + rows.map(r => r.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const u = URL.createObjectURL(blob), l = document.createElement("a"); l.href = u; l.download = "allagamenti-" + nome + "-" + iso(d0) + ".csv"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
 }
 // molla (fisica alla Apple, come nella pagina del giro): parte dal valore attuale, z = 1 senza rimbalzo
 function molla(da, a, set, o, fine){
