@@ -26,6 +26,26 @@ export const PAESI = [
   { c: "PL", nome: "Polonia", hl: "pl", q: ["zalane ulice", "nawałnica podtopienia", "powódź", "zalane piwnice"] },
 ];
 
+// ---------- testate affidabili (v107) ----------
+// Si tengono solo articoli di giornali, agenzie e TV conosciuti; tutto il resto (siti fatti per la pubblicità, aggregatori, scanner del 112) resta fuori.
+export const FIDATI = new Set(`ansa.it rainews.it rai.it corriere.it repubblica.it ilsole24ore.com lastampa.it ilmessaggero.it ilrestodelcarlino.it lanazione.it ilgiorno.it quotidiano.net ilsecoloxix.it ilmattino.it ilgazzettino.it tgcom24.mediaset.it tg24.sky.it adnkronos.com agi.it ilfattoquotidiano.it ilpost.it avvenire.it today.it fanpage.it lanuovasardegna.it unionesarda.it gds.it lasicilia.it gazzettadelsud.it ilcentro.it lagazzettadelmezzogiorno.it ilpiccolo.it messaggeroveneto.it mattinopadova.it tribunatreviso.it nuovavenezia.it gazzettadimantova.it laprovinciapavese.it iltirreno.it lanuovaferrara.it gazzettadireggio.it gazzettadimodena.it ecodibergamo.it giornaledibrescia.it larena.it ilgiornaledivicenza.it bresciaoggi.it ladige.it altoadige.it primocanale.it corriereadriatico.it ilcorrieredellumbria.it quotidianodipuglia.it leggo.it ilgiornale.it open.online tgla7.it la7.it
+francetvinfo.fr lemonde.fr lefigaro.fr liberation.fr ouest-france.fr leparisien.fr 20minutes.fr bfmtv.com europe1.fr rfi.fr ladepeche.fr sudouest.fr midilibre.fr nicematin.com varmatin.com laprovence.com ledauphine.com leprogres.fr lavoixdunord.fr dna.fr estrepublicain.fr lindependant.fr letelegramme.fr corsematin.com tf1info.fr lci.fr rtl.fr radiofrance.fr francebleu.fr ici.fr lejdd.fr lexpress.fr nouvelobs.com
+tagesschau.de zdf.de zdfheute.de spiegel.de zeit.de faz.net sueddeutsche.de welt.de n-tv.de br.de ndr.de wdr.de swr.de mdr.de hr.de hessenschau.de rbb24.de sr.de t-online.de focus.de stern.de merkur.de tz.de rnd.de stuttgarter-zeitung.de ksta.de rp-online.de waz.de deutschlandfunk.de dw.com orf.at derstandard.at diepresse.com krone.at kurier.at kleinezeitung.at salzburg24.at sn.at tt.com vol.at heute.at srf.ch nzz.ch tagesanzeiger.ch 20min.ch blick.ch watson.ch rts.ch rsi.ch swissinfo.ch luzernerzeitung.ch
+elpais.com elmundo.es rtve.es abc.es lavanguardia.com elperiodico.com 20minutos.es europapress.es efe.com eldiario.es larazon.es antena3.com telecinco.es lasexta.com cadenaser.com cope.es levante-emv.com lasprovincias.es diariodesevilla.es diariosur.es laverdad.es heraldo.es elcorreo.com lavozdegalicia.es elnortedecastilla.es ideal.es informacion.es diariodemallorca.es canarias7.es elconfidencial.com publico.es farodevigo.es lne.es diariodecadiz.es ondacero.es newtral.es
+publico.pt rtp.pt sicnoticias.pt expresso.pt observador.pt dn.pt jn.pt cmjornal.pt tsf.pt cnnportugal.iol.pt tvi.iol.pt noticiasaominuto.com sapo.pt
+rtbf.be lesoir.be dhnet.be lalibre.be sudinfo.be vrt.be hln.be nieuwsblad.be standaard.be gva.be nos.nl nu.nl rtl.nl rtlnieuws.nl ad.nl telegraaf.nl volkskrant.nl nrc.nl omroepbrabant.nl rijnmond.nl nhnieuws.nl l1.nl 1limburg.nl rtvutrecht.nl omroepgelderland.nl gelderlander.nl
+bbc.co.uk bbc.com theguardian.com independent.co.uk telegraph.co.uk thetimes.co.uk news.sky.com sky.com itv.com standard.co.uk manchestereveningnews.co.uk walesonline.co.uk dailyrecord.co.uk scotsman.com heraldscotland.com belfasttelegraph.co.uk yorkshirepost.co.uk rte.ie irishtimes.com independent.ie irishexaminer.com thejournal.ie breakingnews.ie
+tvn24.pl polsatnews.pl rmf24.pl onet.pl wp.pl interia.pl gazeta.pl wyborcza.pl rp.pl pap.pl tvp.info radiozet.pl
+reuters.com apnews.com euronews.com afp.com`.split(/\s+/).filter(Boolean));
+export const fidato = d => { d = String(d || "").toLowerCase().replace(/^www\./, ""); if (!d) return false; if (/today\.it$/.test(d)) return true; /* rete Today (RavennaToday, GenovaToday…) */ const p = d.split("."); for (let i = 0; i < p.length - 1; i++) if (FIDATI.has(p.slice(i).join("."))) return true; return false; };
+// notizie segnalate come sbagliate dai colleghi (bottone «Notizia sbagliata»: l'app le scrive in dati/notizie-escluse.json)
+const ESCL = (() => { try { return JSON.parse(readFileSync("dati/notizie-escluse.json", "utf8")); } catch (e) { return { voci: [] }; } })();
+const ESCL_K = new Set((ESCL.voci || []).map(v => v.k)), ESCL_D = new Map();
+for (const v of ESCL.voci || []) if (v.dominio) ESCL_D.set(v.dominio, (ESCL_D.get(v.dominio) || 0) + 1);
+// un fatto segnalato come sbagliato (località + giorno): fuori tutti gli articoli su quel luogo dal giorno prima al giorno dopo
+export const escluso = a => (ESCL.voci || []).some(v => v.ev && (() => { const [c, l, d] = v.ev.split("|"), t = Date.parse(d); return a.c === c && a.luogo === l && Math.abs(a.data - t) <= 2 * 864e5; })());
+const bloccato = d => (ESCL_D.get(d) || 0) >= 2 || (ESCL.siti || []).includes(d); // un sito segnalato 2 volte (o bloccato da un amministratore) non entra più
+
 // ---------- riconoscimento ----------
 const ACQUA = /allag|idrogeolog|rischio idraulico|piena del|piene|alluvion|esond|inond|nubifrag|bomba d.acqua|acqua alta|crue|submerg|hochwasser|überschwemm|überflut|unterspült|starkregen|inunda|riada|anega|\bdana\b|cheias|alagad|overstroom|overstrom|wateroverlast|ondergelopen|flood|powód|powodz|podtopi|zalan|wezbra|wylał|ulew/i;
 // cose che non sono allagamenti veri (sport, modi di dire, film…)
@@ -106,7 +126,9 @@ export function leggiRSS(xml) {
     else if (!fonte) { const k = titolo.lastIndexOf(" - "); if (k > 20) { fonte = titolo.slice(k + 3); titolo = titolo.slice(0, k); } }
     const link = deEnt(tag(x, "link")), data = new Date(deEnt(tag(x, "pubDate")));
     if (!titolo || !link || isNaN(data)) continue;
-    out.push({ titolo, link, data, fonte: fonte || (fu ? new URL(fu).hostname.replace(/^www\./, "") : ""), desc: deEnt(tag(x, "description")).slice(0, 400) });
+    let dominio = ""; try { dominio = fu ? new URL(fu).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+    if (!dominio) { const u = (link.match(/[?&]url=([^&]+)/) || [])[1]; try { if (u) dominio = new URL(decodeURIComponent(u)).hostname.replace(/^www\./, ""); } catch (e) {} }
+    out.push({ titolo, link, data, fonte: fonte || dominio, dominio, desc: deEnt(tag(x, "description")).slice(0, 400) });
   }
   return out;
 }
@@ -132,7 +154,9 @@ async function cerca(p, q, periodo = " when:" + GIORNI + "d") {
 
 // ---------- classificazione e raggruppamento ----------
 export function classifica(a, p) {
+  if (!fidato(a.dominio) || bloccato(a.dominio) || ESCL_K.has(chiaveTitolo(a.titolo))) return null;
   const t = a.titolo, td = a.titolo + " " + a.desc;
+  if (FUORI.test(a.desc)) return null;
   if (!ACQUA.test(t) && !(RX_ALLERTA.test(t) && RX_FLASH.test(t))) return null;
   if (NO.test(t) || FUORI.test(t) || NOEVENTO.test(t) || RX_NONFATTO.test(t)) return null;
   if (vecchio(td, a.data)) return null;
@@ -148,27 +172,31 @@ export function classifica(a, p) {
     // una casa sola (o un tubo) senza strade, quartieri, nubifragi o fiumi: fuori
     if (RX_SINGOLO.test(t) && !RX_FLASH.test(t) && !RX_ESOND.test(t) && !/strad|quartier|sottopass|negoz|rues|straßen|calles|ruas|straten|streets|ulic/i.test(t)) return null;
   }
-  const luogo = luogoDi(t, p.c) || luogoDi(a.desc, p.c); if (!luogo) return null; // il riepilogo è per località: senza un luogo riconoscibile non serve
+  // il Paese è quello del luogo, non quello del giornale (un giornale francese che parla di Valencia conta per la Spagna)
+  let c = p.c, luogo = luogoDi(t, p.c);
+  if (!luogo) for (const q of PAESI) if (q.c !== p.c) { const l = luogoDi(t, q.c); if (l) { c = q.c; luogo = l; break; } }
+  if (!luogo) luogo = luogoDi(a.desc, p.c);
+  if (!luogo) return null; // il riepilogo è per località: senza un luogo riconoscibile non serve
+  const P = PAESI.find(q => q.c === c);
   const gravita = tipo === "ALLERTA" ? "ALLERTA" : RX_ALTA.test(td) ? "ALTA" : "MEDIA";
-  return { ...a, gravita, tipo: TIPO_N[tipo], paese: p.nome, c: p.c, area: p.area || "eu", luogo };
+  return { ...a, gravita, tipo: TIPO_N[tipo], paese: P.nome, c, area: P.area || "eu", luogo };
 }
 const ORD = { ALTA: 0, MEDIA: 1, ALLERTA: 2 };
 const chiaveTitolo = s => norm(s).replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 3).slice(0, 8).join(" ");
+// un fatto = una località; si mostra solo se ne parlano almeno 2 testate affidabili diverse (una notizia vecchia ripresa da un solo sito non passa)
+export const CONFERME = 2;
 export function raggruppa(articoli) {
-  const lim = Date.now() - GIORNI * 864e5, visti = new Set(), G = new Map();
-  for (const a of articoli.sort((x, y) => y.data - x.data)) {
+  const lim = Date.now() - GIORNI * 864e5, G = new Map();
+  for (const a of articoli.filter(a => a.gravita !== "ALLERTA").sort((x, y) => y.data - x.data)) {
     if (a.data < lim) continue;
-    const k1 = chiaveTitolo(a.titolo); if (visti.has(k1)) { const g = [...G.values()].find(g => g._t.has(k1)); if (g) { g.n++; if (!g.fonti.some(f => f.nome === a.fonte)) g.fonti.push({ nome: a.fonte, url: a.link }); } continue; }
-    visti.add(k1);
-    const k = a.c + "|" + (a.luogo || a.paese) + "|" + a.tipo;
+    const k = a.c + "|" + a.luogo;
     let g = G.get(k);
-    if (!g) { g = { luogo: a.luogo || a.paese, paese: a.paese, c: a.c, area: a.area, gravita: a.gravita, tipo: a.tipo, titolo: a.titolo, link: a.link, data: a.data, n: 0, fonti: [], _t: new Set() }; G.set(k, g); }
-    g.n++; g._t.add(k1);
-    if (!g.fonti.some(f => f.nome === a.fonte)) g.fonti.push({ nome: a.fonte, url: a.link });
+    if (!g) { g = { luogo: a.luogo, paese: a.paese, c: a.c, area: a.area, gravita: a.gravita, tipo: a.tipo, titolo: a.titolo, link: a.link, data: a.data, n: 0, fonti: [], domini: new Set(), k: chiaveTitolo(a.titolo) }; G.set(k, g); }
+    g.n++; if (a.gravita === "ALTA") g.gravita = "ALTA";
+    if (!g.domini.has(a.dominio)) { g.domini.add(a.dominio); g.fonti.push({ nome: a.fonte, url: a.link, dom: a.dominio }); }
   }
-  return [...G.values()].map(({ _t, ...g }) => ({ ...g, data: g.data.toISOString(), fonti: g.fonti.slice(0, 4) }))
-    // prima chi ha un luogo preciso, poi gravità, poi la più recente
-    .sort((a, b) => (a.luogo === a.paese) - (b.luogo === b.paese) || ORD[a.gravita] - ORD[b.gravita] || b.data.localeCompare(a.data));
+  return [...G.values()].filter(g => g.domini.size >= CONFERME).map(({ domini, ...g }) => ({ ...g, data: g.data.toISOString(), fonti: g.fonti.slice(0, 4), testate: domini.size }))
+    .sort((a, b) => ORD[a.gravita] - ORD[b.gravita] || b.data.localeCompare(a.data));
 }
 
 // ---------- archivio e statistiche (dove e quando si allaga) ----------
@@ -189,16 +217,22 @@ const REG_DI = {}; for (const [r, l] of Object.entries(REGIONI_IT)) for (const x
 const leggiJSON = (f, d) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch (e) { return d; } };
 export function archivia(articoli) {
   const S = leggiJSON(STORICO, { voci: [] }), visti = new Set(S.voci.map(v => v.k));
-  if (S.v !== 2) { S.voci = S.voci.filter(v => v.t); S.v = 2; S.riempiti = []; } // v105: via gli articoli presi con i vecchi filtri (senza titolo)
+  if (S.v !== 3) { S.voci = []; S.v = 3; S.riempiti = []; } // v107: archivio rifatto da capo, solo testate affidabili
   const lim = new Date(); lim.setUTCMonth(lim.getUTCMonth() - MESI_ARCH, 1); const limS = lim.toISOString().slice(0, 10);
   for (const a of articoli) { const k = a.c + "|" + chiaveTitolo(a.titolo); if (visti.has(k)) continue; visti.add(k);
-    S.voci.push({ k, d: a.data.toISOString().slice(0, 10), c: a.c, l: a.luogo, g: a.gravita, y: a.tipo, t: String(a.titolo).slice(0, 180), u: a.link || "" }); }
+    S.voci.push({ k, d: a.data.toISOString().slice(0, 10), c: a.c, l: a.luogo, g: a.gravita, y: a.tipo, t: String(a.titolo).slice(0, 180), u: a.link || "", f: a.dominio || "" }); }
   S.voci = S.voci.filter(v => v.d >= limS).sort((x, y) => x.d.localeCompare(y.d));
   const l13 = new Date(); l13.setUTCMonth(l13.getUTCMonth() - 13, 1); const l13S = l13.toISOString().slice(0, 10);
   for (const v of S.voci) if (v.d < l13S && v.u) delete v.u; // i link servono solo per i 13 mesi: il file resta leggero
   S.riempiti = (S.riempiti || []).filter(m => m >= limS.slice(0, 7));
   // un «allagamento» = una località in un giorno (tanti articoli sullo stesso fatto contano una volta)
-  const ev = new Map(); for (const v of S.voci) { if (v.g === "ALLERTA") continue; const k = v.c + "|" + v.l + "|" + v.d; if (!ev.has(k)) ev.set(k, v); }
+  // conta solo se almeno 2 testate diverse ne parlano tra il giorno prima e il giorno dopo
+  const fonti = new Map(); for (const v of S.voci) { if (v.g === "ALLERTA") continue; const k = v.c + "|" + v.l; if (!fonti.has(k)) fonti.set(k, []); fonti.get(k).push(v); }
+  const giorno = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+  const ev = new Map(); for (const v of S.voci) { if (v.g === "ALLERTA") continue; const k = v.c + "|" + v.l + "|" + v.d; if (ev.has(k)) continue;
+    const vic = fonti.get(v.c + "|" + v.l).filter(x => x.d >= giorno(v.d, -1) && x.d <= giorno(v.d, 1));
+    if (new Set(vic.map(x => x.f || x.t)).size >= CONFERME) ev.set(k, v); }
+  S.confermati = [...ev.keys()];
   const oggi = new Date(), mesi = []; for (let i = 11; i >= 0; i--) { const d = new Date(Date.UTC(oggi.getUTCFullYear(), oggi.getUTCMonth() - i, 1)); mesi.push(d.toISOString().slice(0, 7)); }
   const nomeP = Object.fromEntries(PAESI.map(p => [p.c, p.nome]));
   const conta = (L, chiave) => { const m = new Map(); for (const v of L) { const k = chiave(v); if (k) m.set(k, (m.get(k) || 0) + 1); } return m; };
@@ -227,6 +261,70 @@ export function archivia(articoli) {
   console.log(`Archivio: ${S.voci.length} articoli; statistiche: ${IT.length} allagamenti in Italia, ${EU.length} in Europa`);
 }
 
+// ---------- allerte ufficiali (v107) ----------
+// Italia: bollettino di criticità della Protezione Civile (dati aperti su GitHub, CC BY 4.0), zone in allerta arancione o rossa oggi e domani.
+// Europa: Meteoalarm (servizi meteo nazionali, CC BY 4.0), avvisi arancioni e rossi per pioggia, alluvione e temporali ancora in corso.
+const DPC = "pcm-dpc/DPC-Bollettini-Criticita-Idrogeologica-Idraulica";
+// zona d'allerta → regione (ricavato una volta dai comuni di ogni zona, elenco ISTAT)
+const ZONE_REG = (() => { try { return JSON.parse(readFileSync(new URL("./zone-allerta.json", import.meta.url), "utf8")); } catch (e) { return {}; } })();
+const ghH = () => ({ "User-Agent": "RapidTeam", Accept: "application/vnd.github+json", ...(process.env.GITHUB_TOKEN ? { Authorization: "Bearer " + process.env.GITHUB_TOKEN } : {}) });
+const oggiRoma = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+export async function allerteIT() {
+  const out = [];
+  try {
+    const cm = await (await fetch(`https://api.github.com/repos/${DPC}/commits?path=files/topojson&per_page=3`, { headers: ghH() })).json();
+    let file = [], sha = "";
+    for (const c of cm || []) { const det = await (await fetch(`https://api.github.com/repos/${DPC}/commits/${c.sha}`, { headers: ghH() })).json();
+      file = (det.files || []).map(f => f.filename).filter(f => /^files\/topojson\/\d{8}_\d{4}_(today|tomorrow)\.json$/.test(f)); if (file.length) { sha = c.sha; break; } }
+    if (!file.length) { console.log("Protezione Civile: nessun bollettino trovato"); return null; }
+    const nomiCitta = Object.keys(REG_DI).map(n => [norm(n), REG_DI[n]]);
+    const G = new Map(), oggi = oggiRoma();
+    for (const f of file) {
+      const [, ymd, quando] = f.match(/(\d{8})_\d{4}_(today|tomorrow)/), d0 = ymd.slice(0, 4) + "-" + ymd.slice(4, 6) + "-" + ymd.slice(6, 8);
+      const giorno = quando === "today" ? d0 : new Date(Date.parse(d0) + 864e5).toISOString().slice(0, 10);
+      if (giorno < oggi) continue;
+      const j = await (await fetch(`https://raw.githubusercontent.com/${DPC}/${sha}/${f}`)).json();
+      for (const o of Object.values(j.objects || {})) for (const g of o.geometries || []) {
+        const P = g.properties || {}, liv = /ROSSA/i.test(P["Rappresentata nella mappa"] || "") ? "rossa" : /ARANCIONE/i.test(P["Rappresentata nella mappa"] || "") ? "arancione" : "";
+        if (!liv) continue;
+        const rischi = [["Per rischio idraulico", "idraulico"], ["Per rischio idrogeologico", "idrogeologico"], ["Per rischio temporali", "temporali"]].filter(([k]) => /ARANCIONE|ROSSA/i.test(P[k] || "")).map(x => x[1]);
+        const comuni = (P.Comuni || []).map(norm); let reg = ZONE_REG[P["Nome zona"]] || "";
+        if (!reg) for (const [n, r] of nomiCitta) if (comuni.includes(n)) { reg = r; break; }
+        const k = reg + "|" + giorno + "|" + liv; let a = G.get(k);
+        if (!a) { a = { fonte: "Protezione Civile", c: "IT", paese: "Italia", luogo: reg || P["Nome zona"] || "Italia", livello: liv, giorno, rischi: new Set(), zone: [], link: "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/" }; G.set(k, a); }
+        rischi.forEach(x => a.rischi.add(x)); if (P["Nome zona"]) a.zone.push(P["Nome zona"]);
+      }
+    }
+    for (const a of G.values()) out.push({ ...a, rischi: [...a.rischi], zone: [...new Set(a.zone)] });
+    console.log(`Protezione Civile: ${out.length} allerte arancioni/rosse`);
+  } catch (e) { console.log("Protezione Civile non risponde:", e.message); return null; }
+  return out.sort((a, b) => (b.livello === "rossa") - (a.livello === "rossa") || a.giorno.localeCompare(b.giorno) || a.luogo.localeCompare(b.luogo));
+}
+const MA = { FR: "france", DE: "germany", AT: "austria", CH: "switzerland", ES: "spain", PT: "portugal", BE: "belgium", NL: "netherlands", GB: "united-kingdom", IE: "ireland", PL: "poland" };
+const MA_TIPO = { rain: "pioggia", flood: "alluvione", flooding: "alluvione", "rain-flood": "pioggia e alluvione", thunderstorm: "temporali", thunderstorms: "temporali" };
+export function leggiMeteoalarm(xml, c) {
+  const out = [], ora = Date.now(), nome = (PAESI.find(p => p.c === c) || {}).nome || c;
+  for (const m of String(xml).matchAll(/<entry>[\s\S]*?<\/entry>/gi)) {
+    const x = m[0], tit = deEnt(tag(x, "title")), mm = tit.match(/^(orange|red)\s+([a-z-]+)\s+warning/i);
+    if (!mm || !MA_TIPO[mm[2].toLowerCase()]) continue;
+    const scade = Date.parse(deEnt(tag(x, "cap:expires"))); if (!(scade > ora)) continue;
+    if (/cancel|update/i.test(deEnt(tag(x, "cap:message_type"))) && /cancel/i.test(deEnt(tag(x, "cap:message_type")))) continue;
+    out.push({ fonte: "Meteoalarm", c, paese: nome, luogo: deEnt(tag(x, "cap:areaDesc")), livello: mm[1].toLowerCase() === "red" ? "rossa" : "arancione", rischi: [MA_TIPO[mm[2].toLowerCase()]],
+      dal: deEnt(tag(x, "cap:onset")), al: deEnt(tag(x, "cap:expires")), link: "https://meteoalarm.org?region=" + c });
+  }
+  // stesso luogo, livello e tipo: una voce sola
+  const G = new Map(); for (const a of out) { const k = a.luogo + "|" + a.livello + "|" + a.rischi[0]; const g = G.get(k); if (!g || a.dal < g.dal) G.set(k, g ? { ...a, al: a.al > g.al ? a.al : g.al } : a); }
+  return [...G.values()];
+}
+export async function allerteEU() {
+  const out = []; let ok = 0;
+  for (const [c, slug] of Object.entries(MA)) {
+    const xml = await scarica("https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-" + slug);
+    if (!xml) continue; ok++; const L = leggiMeteoalarm(xml, c); out.push(...L); console.log(`Meteoalarm ${c}: ${L.length} allerte arancioni/rosse`); await attesa(500);
+  }
+  return ok ? out.sort((a, b) => (b.livello === "rossa") - (a.livello === "rossa") || a.paese.localeCompare(b.paese)) : null;
+}
+
 // ---------- mesi passati: Google News mese per mese, con gli stessi filtri ----------
 async function riempi(n, tutti) {
   const S = leggiJSON(STORICO, { voci: [] }), fatti = new Set(S.v === 2 ? (S.riempiti || []) : []);
@@ -239,7 +337,7 @@ async function riempi(n, tutti) {
     let risposte = 0;
     for (const p of PAESI) for (const q of p.q.slice(0, p.c === "IT" ? 10 : 3)) {
       const L = await cerca(p, q, per); if (L.length) risposte++;
-      C.push(...L.filter(x => x.data >= da && x.data < a).map(x => classifica(x, p)).filter(Boolean)); await attesa(900); }
+      C.push(...L.filter(x => x.data >= da && x.data < a).map(x => classifica(x, p)).filter(x => x && !escluso(x))); await attesa(900); }
     if (!risposte) { console.log(`${m}: Google News non ha risposto, riprovo al prossimo giro`); break; }
     archivia(C); const S2 = leggiJSON(STORICO, { voci: [] }); S2.riempiti = [...new Set([...(S2.riempiti || []), m])].sort();
     writeFileSync(STORICO, JSON.stringify(S2) + "\n"); archivia([]);
@@ -268,13 +366,15 @@ async function principale() {
   if (!risposte) { console.log("Nessuna fonte ha risposto: lascio il riepilogo di prima."); return; }
   // articoli già visti più di una settimana fa e ripubblicati con una data nuova: fuori
   const vecchi = new Map(leggiJSON(STORICO, { voci: [] }).voci.map(v => [v.k, v.d])), lim7 = new Date(Date.now() - GIORNI * 864e5).toISOString().slice(0, 10);
-  const freschi = tutti.filter(a => { const d = vecchi.get(a.c + "|" + chiaveTitolo(a.titolo)); return !d || d >= lim7; });
+  const freschi = tutti.filter(a => !escluso(a)).filter(a => { const d = vecchi.get(a.c + "|" + chiaveTitolo(a.titolo)); return !d || d >= lim7; });
   const voci = raggruppa(freschi);
   const it = voci.filter(v => v.area === "it").slice(0, 40), eu = voci.filter(v => v.area !== "it").slice(0, 50);
   if (!existsSync("notizie")) mkdirSync("notizie");
   archivia(freschi);
   if (daRiempire > 0) await riempi(daRiempire, []);
-  writeFileSync(USCITA, JSON.stringify({ aggiornato: new Date().toISOString(), giorni: GIORNI, italia: it, europa: eu }, null, 1) + "\n");
+  const prima = leggiJSON(USCITA, {}), aIT = await allerteIT(), aEU = await allerteEU();
+  const allerte = { italia: aIT || ((prima.allerte || {}).italia || []), europa: aEU || ((prima.allerte || {}).europa || []) };
+  writeFileSync(USCITA, JSON.stringify({ aggiornato: new Date().toISOString(), giorni: GIORNI, italia: it, europa: eu, allerte }, null, 1) + "\n");
   console.log(`Scritto ${USCITA}: ${it.length} Italia, ${eu.length} Europa`);
 }
 if (import.meta.url === `file://${process.argv[1]}`) principale().catch(e => { console.error(e); process.exit(1); });

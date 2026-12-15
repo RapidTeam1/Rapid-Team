@@ -1,13 +1,12 @@
 # Riepilogo degli allagamenti (Italia ed Europa, ultimi 7 giorni) per la home di Rapid Team.
-# Gira alle 6:17 e alle 14:17 ora italiana (in UTC d'inverno 5:17 e 13:17) e si può avviare a mano da «Actions».
+# Gira ogni 3 ore (le allerte ufficiali cambiano in fretta) e si può avviare a mano da «Actions».
 name: Allagamenti
 on:
   schedule:
-    - cron: "17 5 * * *"
-    - cron: "17 13 * * *"
+    - cron: "17 */3 * * *"
   push:
     branches: [main]
-    paths: [strumenti/allagamenti.mjs]
+    paths: [strumenti/allagamenti.mjs, dati/notizie-escluse.json]
   workflow_dispatch:
     inputs:
       storico:
@@ -33,6 +32,8 @@ jobs:
           MESI: ${{ github.event.inputs.storico }}
         run: node strumenti/allagamenti.mjs --storico "$MESI"
       - name: Cerca le notizie
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node strumenti/allagamenti.mjs
       - name: Salva il riepilogo
         run: |
