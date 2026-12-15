@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-15T07:46:14.458Z",
+ "aggiornato": "2026-12-15T08:56:25.577Z",
  "giorni": 7,
  "italia": [
   {
@@ -39,24 +39,6 @@
    ]
   },
   {
-   "luogo": "Gela",
-   "paese": "Italia",
-   "c": "IT",
-   "area": "it",
-   "gravita": "MEDIA",
-   "tipo": "allagamento urbano",
-   "titolo": "Pioggia e allagamenti, chiuso un tratto del lungomare: sindaco sul posto, verifiche in varie aree",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxObC1iV1BaZXNVM1pwTmt4VmJyaDBUQ09sSUNwd3BqZ21RNzctQjJtSDRVYmdjTHRzZ1pSbkFpWE9NYjlONV9JU0lOMHJTdjlnaWxtT1lVSlM3QTdNQkdyazJqTnROa0lTVGZrWjhmYkt4dmFUU21sM1Nyc2hiSDBDYnQ3ZkxlZ0o4Ry1YTzk5N3VKY01LQk9jNXBTdTQxMDJKdnliSWdYbnlmTGNLWVptT1NfQUdZZ3ZER3ZmX05wUQ?oc=5",
-   "data": "2026-12-11T08:00:00.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "Quotidiano di Gela",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxObC1iV1BaZXNVM1pwTmt4VmJyaDBUQ09sSUNwd3BqZ21RNzctQjJtSDRVYmdjTHRzZ1pSbkFpWE9NYjlONV9JU0lOMHJTdjlnaWxtT1lVSlM3QTdNQkdyazJqTnROa0lTVGZrWjhmYkt4dmFUU21sM1Nyc2hiSDBDYnQ3ZkxlZ0o4Ry1YTzk5N3VKY01LQk9jNXBTdTQxMDJKdnliSWdYbnlmTGNLWVptT1NfQUdZZ3ZER3ZmX05wUQ?oc=5"
-    }
-   ]
-  },
-  {
    "luogo": "Firenze",
    "paese": "Italia",
    "c": "IT",
@@ -66,7 +48,7 @@
    "titolo": "Temporali forti e rischio idrogeologico, allerta arancione sulla Piana. Codice giallo nel fiorentino",
    "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQaTR0cVdlSjJqaVdidW5Ta0tqQjl4VXc4cTVOVHFaVkY2ei1INFBUc256UWR3bkdxUzZ4ell4OVIxVzlGQ1RSb3JWZGlXMHIyTk4yUlRSVkcxbGNiSUszQkdrTWFwN19pSWxHY19IUGprT3pwNHMzWHlSQnhMZTRrN0ZrZ3hQZHpYeVp3OGNVVUQ1aVF6SWUza1hFUHhBeUo0WnE4WExiRHI2TmIwVV9GWFRyRGNoby1vOXRmblpxUmFjNUY2Mi1pSjM0SGZhUQ?oc=5",
    "data": "2026-12-15T04:59:24.000Z",
-   "n": 4,
+   "n": 3,
    "fonti": [
     {
      "nome": "055 Firenze",
@@ -101,14 +83,14 @@
    "area": "eu",
    "gravita": "MEDIA",
    "tipo": "allagamento urbano",
-   "titolo": "Wateroverlast op Laakkade in Den Haag",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNcHhMc2doclJkeFBKQXgtUGtnUDQ4ekNCZGtjTWsxckdxM0lfeUlEWF9aUS13LU14Y3h0LTM1YUdsZXFGRDlhbUZvNEItWlFuT2laTERKMUZqOHF3UlVYUWtYMUZlak0zSndORlpUa2VjcUlFRTNISXZEMG5UUDZ6OGdBdWlQdw?oc=5",
-   "data": "2026-12-14T14:40:52.000Z",
-   "n": 5,
+   "titolo": "Wateroverlast op Heeswijkplein in Den Haag",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPS1JfNnY3Z2VOTURwb1hmTmthNThZUFZfYXpWODExQ0xLS056MExrcU1DaHdWM1NDZWF3MHhQOEZHUXA1eDRXYUxFYTZ0LVpzZ3Aya2Q2cnoxWFBENk9zeUljRGJUOU9oajI2X1NFeXRXY3F1bl9UeVFienRXNWctYzhSTGhGTmlrcEFHNQ?oc=5",
+   "data": "2026-12-14T11:40:05.000Z",
+   "n": 4,
    "fonti": [
     {
      "nome": "112Meldkamer.nl",
-     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNcHhMc2doclJkeFBKQXgtUGtnUDQ4ekNCZGtjTWsxckdxM0lfeUlEWF9aUS13LU14Y3h0LTM1YUdsZXFGRDlhbUZvNEItWlFuT2laTERKMUZqOHF3UlVYUWtYMUZlak0zSndORlpUa2VjcUlFRTNISXZEMG5UUDZ6OGdBdWlQdw?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPS1JfNnY3Z2VOTURwb1hmTmthNThZUFZfYXpWODExQ0xLS056MExrcU1DaHdWM1NDZWF3MHhQOEZHUXA1eDRXYUxFYTZ0LVpzZ3Aya2Q2cnoxWFBENk9zeUljRGJUOU9oajI2X1NFeXRXY3F1bl9UeVFienRXNWctYzhSTGhGTmlrcEFHNQ?oc=5"
     }
    ]
   },
@@ -156,7 +138,7 @@
     },
     {
      "nome": "Nuevo Diario Web",
-     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNVlhOcmp5c1RYckdhcnd4T1dJZllybExoUjk5eDBJX3ZMLXc2cWdEZGVodlZyd2pNZjdKaXprRGdhMms2MkUxaktDMy0xcWxQekFlTnQ5MVBPdlA2M2tPRHNzd2JPSDluR180VkVFdDRvZ3UzM3FiczRUNGoyVmJmemJGeUxPaXJJSWsyUWhnS0FHeWdhVGFaT1VJaFBuZDBQcUNLbW5pR0o0d1dybzJhREo1aXU0elpXeTdjQnJPeE45WGw4UFRoRzBHWFRZOE53X3pqbWNTQWluLWFvdEE?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQQnZraVVHdmdmTDJXY29NUVJHR3VXay15ZzM2QlBpSVp0a1VMa0pqSTZrZDNWQ09fazlhUTBlTjQ4WUl4Q1hmRUR5TXFwN2hJSjNzMXcyRU1qclMtREUxWlVzYnBOX0xSZ2c1bkw1MnRBLWNhOGlQSlNOM2xvYTNtZEFhaVNhcVFyd1EyaVgtbmVzUjNydVJESmFWRjlZZVd1cE9ZYV9rVXRONTg3ZmQzRzh1Q2JqYWxuaVFMTmc2c3VUQkZWNXVyT0R1NkFfSzFTZnNJVzM1LXM?oc=5"
     },
     {
      "nome": "Diario Panorama",
