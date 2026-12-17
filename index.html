@@ -1177,6 +1177,26 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
 .strip.big .sfill{background:color-mix(in srgb,var(--ink) 16%,transparent)}.strip.big .tk{background:var(--bg);box-shadow:0 0 0 2px color-mix(in srgb,var(--ink) 30%,transparent)}.strip.big .tk.ok{background:var(--ok);box-shadow:0 0 0 2px var(--ok)}
 @media(max-width:800px){.sx-big{grid-template-columns:1fr;gap:18px;padding:22px 20px}.sx-3{border-left:0;padding:16px 0 0;border-top:1px solid var(--line);grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sx-3>div{grid-column:auto;display:grid;grid-template-columns:none;gap:2px;padding:0;border:0}.sx-n .odo-n{text-align:left}.sx-3 small{font-size:13px;line-height:1.3}.sx-mesi span:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.rv.vista{animation:none}}
+/* v108: concorrenti, ricerca clienti, promemoria, posizione a mano */
+.cc{display:inline-block;font:800 11px/1 Archivo,system-ui,sans-serif;letter-spacing:.03em;color:#fff;border-radius:4px;padding:3px 5px;margin-left:5px;vertical-align:1px;background:#334155}
+.cc-AC{background:#0f766e}.cc-TR{background:#7c3aed}.cc-SA{background:#b45309}
+.rich-b{display:inline-block;font-size:12px;font-weight:700;color:#92400e;background:#fef3c7;border-radius:4px;padding:2px 6px;margin-left:5px}
+.rich-b.scad{color:#fff;background:#dc2626}
+.cf{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px;align-items:center}.cf>span{font-size:13px;color:var(--mut);margin-right:2px}
+.cf button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.cf button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.lcerca{position:relative;margin:0 0 10px}.lcerca .in{padding-left:34px}.lcerca svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--mut);pointer-events:none}
+.rc{border:1px solid var(--line);border-radius:8px;margin:-4px 0 12px;max-height:340px;overflow:auto;background:var(--card)}
+.rc a,.rc p{display:block;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;margin:0}.rc a:last-child{border-bottom:0}.rc a:hover{background:var(--tint)}
+.rc small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}.rc p{color:var(--mut)}
+.nopos{border:1px dashed var(--or);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:14px}.nopos p{margin:0 0 8px}.nopos .btn{margin:0 6px 6px 0}
+.ric-q{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+#rich{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+#rich .bx{background:var(--card,#fff);color:var(--ink);border-radius:12px;max-width:520px;width:100%;max-height:85vh;overflow:auto;padding:18px 18px 12px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#rich h3{margin:0 0 4px;font-size:19px}#rich .sub{margin:0 0 12px;color:var(--mut);font-size:14px}
+#rich .r{border-top:1px solid var(--line);padding:10px 0}#rich .r b{font-size:15px}#rich .r small{display:block;color:var(--mut);font-size:13px;margin:2px 0 6px}
+#rich .r .nt{font-size:14px;margin:0 0 8px;white-space:pre-wrap}#rich .r .btn{margin:0 6px 4px 0}
+#rich .ft{display:flex;justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px}
 </style>
 </head>
 <body>
@@ -1627,6 +1647,7 @@ function cruscotto(){
     + " L'avanzamento delle visite («N di M fatte») è condiviso: lo vedono tutti quelli che vedono il giro.";
   disegnaCartelle(G); if (CART) testaCartella();
   riquadriHome(G);
+  setTimeout(() => { if (!$("#v-home").hidden) finestraRichiami(false); }, 700);
   const nk = $("#naz-k"); if (nk) { const n = LISTE.filter(l => l.nazione && !l.archiviato).length; nk.textContent = n ? n + (n === 1 ? " nazione" : " nazioni") + " · lead di tutto il team" : "i lead di tutto il team, per nazione"; }
   const sk = $("#stat-k"); if (sk) { const fatti = baseStat().filter(g => stato(g) === "f").length; sk.textContent = fatti + (fatti === 1 ? " giro concluso" : " giri conclusi") + " · clienti visitati"; }
   if (location.protocol === "https:" && navigator.onLine !== false) { try { fetch("giro.html", {cache:"no-cache"}).catch(() => {}); } catch(e) {} }
@@ -2780,7 +2801,10 @@ function apriLista(id){
   $("#pl-save").hidden = !LEDIT; dirty = false; LOPEN = -1; PREV = null; GS = leggiGS(id);
   if (L.nazione) { $("#pl-tit").textContent = "Mappa " + L.titolo; $("#pl-back").setAttribute("href", "#nazioni"); $("#pl-back").textContent = "← Mappe"; }
   else if (L.da_mappa) { $("#pl-back").setAttribute("href", "#raccogli/" + encodeURIComponent(L.da_mappa)); $("#pl-back").textContent = "← Mappa"; }
+  CONCF = ""; LQ = ""; PIAZZA = -1;
+  if (APRI_K) { const j = L.clienti.findIndex(c => chiaveC(c) === APRI_K); APRI_K = ""; if (j >= 0) LOPEN = j; }
   pannelloL(bozza); mappa();
+  if (LOPEN >= 0) setTimeout(() => { const el = $(`#lp .stp[data-i="${LOPEN}"]`); if (el) el.scrollIntoView({ block: "start" }); const c = L && L.clienti[LOPEN]; if (c && c.pos && MAP) { MAP.panTo(c.pos); MAP.setZoom(14); } }, 400);
   if (IMPF && !id) { const A = IMPF; IMPF = null; apriImport(A); }
 }
 function pannelloL(bozza){
@@ -2808,7 +2832,8 @@ function pannelloL(bozza){
     <p class="hint">Chi riceve la lista può segnare stato dei clienti, appuntamenti e note.</p>
   </fieldset>` : ""}
   <fieldset class="fs"><legend>Clienti (${C.length})${nCt ? ` · <span style="color:var(--or)">${nCt} ${nCt === 1 ? "appuntamento" : "appuntamenti"} da prendere</span>` : ""}</legend>
-    ${C.length ? C.map((c, i) => schedaL(c, i)).join("") : `<p class="hint" style="margin:4px 0 10px">${CTX.config.gmaps_key ? "Cerca un'azienda sulla mappa (o premi Invio per vedere tutte quelle della zona) e premi «Aggiungi alla lista», oppure importa un file Excel." : "La mappa non è attiva: aggiungi i clienti a mano o importali da un file."}</p>`}
+    ${strumentiC(C)}
+    ${C.length ? C.map((c, i) => vedoC(c) ? schedaL(c, i) : "").join("") : `<p class="hint" style="margin:4px 0 10px">${CTX.config.gmaps_key ? "Cerca un'azienda sulla mappa (o premi Invio per vedere tutte quelle della zona) e premi «Aggiungi alla lista», oppure importa un file Excel." : "La mappa non è attiva: aggiungi i clienti a mano o importali da un file."}</p>`}
     ${LEDIT && C.filter(c => c.pos).length > 2 ? '<button class="btn addm" type="button" id="lord">Metti in ordine di percorso</button>' : ""}
     ${LEDIT ? '<button class="btn addm" type="button" id="laddm">+ Aggiungi cliente a mano</button><button class="btn addm" type="button" id="limp">Importa clienti da Excel o CSV</button>' : ""}
   </fieldset>
@@ -2887,7 +2912,8 @@ function pannelloNaz(bozza){
   </fieldset>
   <fieldset class="fs"><legend>Lead (${C.length})${G.length ? " · " + G.length + (G.length === 1 ? " area" : " aree") : ""}</legend>
     ${G.length > 1 ? `<div class="mcd-sum">${G.map(g => `<span>${esc(g.nome)} <b>${g.idx.length}</b></span>`).join("")}</div>` : ""}
-    ${C.length ? G.map(g => `<h4 class="mcd-h">${esc(g.nome)} <span>${g.idx.length} lead</span></h4>` + g.idx.map(i => schedaL(C[i], i)).join("")).join("")
+    ${strumentiC(C)}
+    ${C.length ? G.map(g => { const I = g.idx.filter(i => vedoC(C[i])); return I.length ? `<h4 class="mcd-h">${esc(g.nome)} <span>${I.length} lead</span></h4>` + I.map(i => schedaL(C[i], i)).join("") : ""; }).join("")
       : `<p class="hint" style="margin:4px 0 10px">${CTX.config.gmaps_key ? "Cerca un'azienda sulla mappa (o premi Invio per vedere tutte quelle della zona) e premi «Aggiungi alla lista». L'area (provincia) si assegna da sola." : "La mappa non è attiva: aggiungi i lead a mano."}</p>`}
     ${LEDIT ? '<button class="btn addm" type="button" id="laddm">+ Aggiungi lead a mano</button><button class="btn addm" type="button" id="limp">Importa lead da Excel o CSV</button>' : ""}
   </fieldset>
@@ -2913,7 +2939,7 @@ async function giroDaRaggio(){
   if (dirty) { await salvaL(); if (dirty) return; }
   const ora = new Date().toISOString();
   const X = { id: "l-" + iso(d0).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 8), titolo: "Giro " + r.nome + " (" + L.titolo + ")", zona: r.nome + ", " + r.km + " km",
-    autore: CTX.nome, condiviso: [], archiviato: false, creato: ora, modificato: ora, modificato_da: CTX.nome, da_mappa: L.id, clienti: S.map(x => pulisciC(L.clienti[x.i])) };
+    autore: CTX.nome, condiviso: [], archiviato: false, creato: ora, modificato: ora, modificato_da: CTX.nome, da_mappa: L.id, clienti: S.map(x => { const o = pulisciC(L.clienti[x.i]); delete o.richiamo; delete o.richiamo_nota; delete o.richiamo_di; return o; }) }; // il promemoria resta solo sulla mappa
   const b = $("#rg-crea"); if (b) { b.disabled = true; b.textContent = "Preparo…"; }
   try {
     await RT.salvaLista(CTX, X, null); LISTE.push(X);
@@ -2941,15 +2967,144 @@ $("#nz-nuova").addEventListener("click", async () => {
   catch(x) { toast(x.message || "Non riuscito: riprova.", true); }
   b.disabled = false;
 });
+/* ---------------- v108: concorrenti, data di inserimento, promemoria, ricerca, posizione a mano ---------------- */
+const CONC = [["AC", "Acquastop"], ["TR", "Tritone"], ["SA", "Stop Allagamenti"]];
+const CONC_COL = { AC: "#0f766e", TR: "#7c3aed", SA: "#b45309", ALT: "#334155" };
+// sigle dei concorrenti di un cliente; «ALT» = altro marchio scritto a mano
+const concK = c => (Array.isArray(c.conc) ? c.conc : []).filter(k => CONC.some(([v]) => v === k)).concat(String(c.conc_altro || "").trim() ? ["ALT"] : []);
+const concNome = (c, k) => k === "ALT" ? String(c.conc_altro || "").trim() : (CONC.find(([v]) => v === k) || [k, k])[1];
+const concNomi = c => concK(c).map(k => concNome(c, k)).join(", ");
+const concB = c => concK(c).map(k => `<span class="cc cc-${k}" title="Vende già ${esc(concNome(c, k))}">${esc(k === "ALT" ? "ALTRO" : k)}</span>`).join("");
+let CONCF = "", LQ = "", PIAZZA = -1, APRI_K = "", RC = [];
+const vedoC = c => !CONCF || (CONCF === "NO" ? !concK(c).length : concK(c).includes(CONCF));
+const dataIns = s => { const d = new Date(s); return isNaN(d) ? "" : d.toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" }); };
+const piuGiorni = n => { const d = new Date(d0); d.setDate(d.getDate() + n); return iso(d); };
+const richB = c => !c.richiamo ? "" : `<span class="rich-b${c.richiamo <= iso(d0) ? " scad" : ""}" title="Promemoria${c.richiamo_nota ? ": " + esc(c.richiamo_nota) : ""}">Richiamare ${c.richiamo <= iso(d0) ? "oggi" : dataBreve(c.richiamo)}</span>`;
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+// filtro concorrenti + ricerca: stesse righe per liste e mappe nazioni
+function strumentiC(C){
+  const n = k => C.filter(c => k === "NO" ? !concK(c).length : concK(c).includes(k)).length;
+  const chip = (k, t) => `<button type="button" data-cf="${k}" class="${CONCF === k ? "on" : ""}">${t}</button>`;
+  const conConc = C.filter(c => concK(c).length).length, senza = LEDIT ? C.filter(c => !c.pos && String(c.indirizzo || "").trim()).length : 0;
+  return `<div class="lcerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="lcerca" type="search" value="${esc(LQ)}" placeholder="Cerca tra i clienti già inseriti (nome o città)" autocomplete="off"></div>
+    <div id="lcerca-out">${risultatiC()}</div>
+    ${C.length ? `<div class="cf" role="group" aria-label="Concorrenti sulla mappa"><span>Concorrenti:</span>${chip("", "Tutti")}${CONC.map(([k, nm]) => chip(k, k + " " + n(k))).join("")}${n("ALT") ? chip("ALT", "Altro " + n("ALT")) : ""}${conConc ? chip("NO", "Nessuno " + n("NO")) : ""}</div>` : ""}
+    ${senza ? `<div class="nopos"><p><b>${senza} ${senza === 1 ? "cliente" : "clienti"} senza punto sulla mappa.</b> Di solito sono quelli aggiunti a mano.</p><button class="btn sm" type="button" id="lgeo">Trova la posizione dall'indirizzo</button></div>` : ""}`;
+}
+// ricerca in tutte le liste, le mappe nazioni e i giri che vedo
+function risultatiC(){
+  const q = norm(LQ); if (q.length < 2) return "";
+  const P = q.split(" "), ok = (...t) => { const s = norm(t.join(" ")); return P.every(p => s.includes(p)); }, R = [];
+  const fonti = LISTE.filter(l => !l.archiviato && (!L || l.id !== L.id)).map(l => ({ l, C: l.clienti || [] }));
+  if (L) fonti.unshift({ l: L, C: L.clienti, qui: true });
+  for (const { l, C, qui } of fonti) C.forEach((c, i) => { if (!ok(c.azienda, cittaN(c.indirizzo))) return;
+    R.push({ az: c.azienda, sub: [cittaN(c.indirizzo), qui ? "in questa " + (l.nazione ? "mappa" : "lista") : (l.nazione ? "Mappa " : "Lista ") + l.titolo, c.inserito ? "inserito il " + dataIns(c.inserito) : ""].filter(Boolean).join(" · "),
+      b: concB(c) + richB(c), qui, href: "#raccogli/" + encodeURIComponent(l.id), i, k: chiaveC(c) }); });
+  for (const g of (GIRI || [])) (g.giorni || []).forEach(d => (d.tappe || []).forEach(t => { if (!t.azienda || t.riga || !ok(t.azienda, cittaN(t.indirizzo))) return;
+    R.push({ az: t.azienda, sub: [cittaN(t.indirizzo), "giro " + g.titolo + (d.iso ? " (" + dataBreve(d.iso) + ")" : "")].filter(Boolean).join(" · "), b: "", href: link(g) }); }));
+  RC = R.slice(0, 40);
+  if (!R.length) return `<div class="rc"><p>Nessun cliente con «${esc(LQ.trim())}»: non è ancora stato inserito.</p></div>`;
+  return `<div class="rc">${R.slice(0, 40).map((r, j) => `<a href="${esc(r.href)}" data-rc="${j}">${esc(r.az || "Senza nome")}${r.b}<small>${esc(r.sub)}</small></a>`).join("")}${R.length > 40 ? `<p>… e altri ${R.length - 40}: scrivi qualche lettera in più.</p>` : ""}</div>`;
+}
+// stesso nome già presente altrove: avviso (non blocca)
+function avvisaDoppione(c){
+  const n = norm(c.azienda); if (n.length < 4) return;
+  const dove = [];
+  for (const l of LISTE.filter(l => !l.archiviato)) for (const x of (l.clienti || [])) { if (x === c) continue; const m = norm(x.azienda);
+    if (m && (m === n || (m.length >= 6 && n.includes(m)) || (n.length >= 6 && m.includes(n)))) { dove.push((l.nazione ? "Mappa " : "Lista ") + l.titolo); break; } }
+  if (L) { const gia = L.clienti.filter(x => x !== c && norm(x.azienda) === n).length; if (gia && !dove.length) dove.push("questa " + (L.nazione ? "mappa" : "lista")); }
+  if (dove.length) toast("Attenzione: «" + c.azienda + "» c'è già in " + [...new Set(dove)].slice(0, 3).join(", ") + ". Controlla con «Cerca» prima di salvare.", true);
+}
+// posizione dall'indirizzo scritto (Places, una ricerca, poi resta in memoria sul dispositivo)
+async function posDaIndirizzo(i, zitto){
+  const c = L && L.clienti[i]; if (!c || c.pos) return false;
+  const ind = String(c.indirizzo || "").trim(); if (ind.length < 4) { if (!zitto) toast("Scrivi prima l'indirizzo, oppure metti il punto sulla mappa.", true); return false; }
+  if (!LIB) { await mappa(); if (!LIB) { if (!zitto) toast("Serve la mappa Google attiva (chiave e rete).", true); return false; } }
+  try {
+    const r = await trovaLuogo(ind + (L.nazione && !norm(ind).includes(norm(L.nazione)) ? ", " + L.nazione : ""));
+    if (!r) { if (!zitto) toast("Indirizzo non trovato: usa «Metti il punto sulla mappa».", true); return false; }
+    c.pos = r.pos; delete c._del; PREV = null; salvaBozzaL(); return true;
+  } catch(e) { if (!zitto) toast(quotaFinita(e) ? "Limite giornaliero delle ricerche Google raggiunto: metti il punto sulla mappa." : "Ricerca non riuscita: riprova o metti il punto sulla mappa.", true); return false; }
+}
+async function posTutti(){
+  const b = $("#lgeo"); const I = L.clienti.map((c, i) => !c.pos && String(c.indirizzo || "").trim() ? i : -1).filter(i => i >= 0).slice(0, 25);
+  if (b) { b.disabled = true; b.textContent = "Cerco…"; }
+  let ok = 0; for (const i of I) if (await posDaIndirizzo(i, true)) ok++;
+  pannelloL(); segnaposti(true);
+  toast(ok === I.length ? "Posizione trovata per " + ok + (ok === 1 ? " cliente" : " clienti") + ": controlla i punti e salva." : ok + " su " + I.length + " trovati. Per gli altri apri la scheda e usa «Metti il punto sulla mappa».", ok < I.length);
+}
+function piazza(i){
+  if (!MAP) { toast("La mappa non è attiva.", true); return; }
+  PIAZZA = i; try { MAP.setOptions({ draggableCursor: "crosshair" }); } catch(e) {}
+  const m = $("#map"); if (m) m.scrollIntoView({ block: "center", behavior: "smooth" });
+  toast("Tocca sulla mappa il punto esatto di «" + (L.clienti[i].azienda || "questo cliente") + "».");
+}
+function puntoMesso(ll){
+  const i = PIAZZA; PIAZZA = -1; try { MAP.setOptions({ draggableCursor: null }); } catch(e) {}
+  const c = L && L.clienti[i]; if (!c) return;
+  c.pos = { lat: ll.lat(), lng: ll.lng() }; PREV = null; LOPEN = i; salvaBozzaL(); pannelloL(); segnaposti();
+  toast("Punto messo. Ricordati di salvare.");
+  const el = $(`#lp .stp[data-i="${i}"]`); if (el) el.scrollIntoView({ block: "nearest" });
+}
+/* promemoria «da richiamare»: al momento giusto si apre una finestra a chi l'ha impostato (una volta per apertura dell'app) */
+function richiamiMiei(){
+  const oggi = iso(d0), R = [];
+  for (const l of LISTE.filter(l => !l.archiviato)) for (const c of (l.clienti || []))
+    if (c.richiamo && c.richiamo <= oggi && (c.richiamo_di ? c.richiamo_di === CTX.nome : l.autore === CTX.nome)) R.push({ l, c });
+  return R.sort((a, b) => a.c.richiamo.localeCompare(b.c.richiamo));
+}
+async function cambiaCliente(id, k, fn){
+  for (let t = 0; t < 3; t++) {
+    const fresca = (await RT.liste(CTX)).find(l => l.id === id); if (!fresca) throw new Error("Lista non trovata.");
+    const c = (fresca.clienti || []).find(x => chiaveC(x) === k); if (!c) throw new Error("Il cliente non è più nella lista.");
+    fn(c); const X = Object.assign({}, fresca, { modificato: new Date().toISOString(), modificato_da: CTX.nome });
+    try { await RT.salvaLista(CTX, X, fresca.modificato || ""); const i = LISTE.findIndex(l => l.id === id); if (i >= 0) LISTE[i] = X; else LISTE.push(X); return; }
+    catch(x) { if (!x.conflitto) throw x; }
+  }
+  throw new Error("La lista è appena stata salvata da un collega: riprova tra poco.");
+}
+function finestraRichiami(forza){
+  const R = richiamiMiei(); const v = $("#rich"); if (v) v.remove();
+  if (!R.length) return;
+  try { if (!forza && sessionStorage.getItem("rt-rich-visto")) return; sessionStorage.setItem("rt-rich-visto", "1"); } catch(e) {}
+  const d = document.createElement("div"); d.id = "rich"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "rich-t");
+  d.innerHTML = `<div class="bx"><h3 id="rich-t">Da richiamare</h3><p class="sub">${R.length === 1 ? "Hai un promemoria" : "Hai " + R.length + " promemoria"} per oggi o già passati.</p>
+    ${R.map((r, j) => `<div class="r" data-j="${j}"><b>${esc(r.c.azienda || "Senza nome")}</b>${concB(r.c)}<small>${esc([cittaN(r.c.indirizzo), (r.l.nazione ? "Mappa " : "Lista ") + r.l.titolo, "promemoria del " + dataIns(r.c.richiamo), r.c.telefono].filter(Boolean).join(" · "))}</small>
+      ${r.c.richiamo_nota ? `<p class="nt">${esc(r.c.richiamo_nota)}</p>` : ""}
+      ${r.c.telefono ? `<a class="btn sm" href="tel:${esc(String(r.c.telefono).replace(/[^\d+]/g, ""))}">Chiama</a>` : ""}<button class="btn sm" type="button" data-rx="apri">Apri la scheda</button><button class="btn sm" type="button" data-rx="7">Fra 7 giorni</button><button class="btn sm red" type="button" data-rx="fatto">Fatto</button></div>`).join("")}
+    <div class="ft"><button class="btn sm" type="button" data-rx="chiudi">Più tardi</button></div></div>`;
+  document.body.appendChild(d);
+  const chiudi = () => { d.remove(); document.removeEventListener("keydown", esc_); }, esc_ = e => { if (e.key === "Escape") chiudi(); };
+  document.addEventListener("keydown", esc_);
+  d.addEventListener("click", async e => {
+    if (e.target === d) { chiudi(); return; }
+    const b = e.target.closest("[data-rx]"); if (!b) return; const a = b.dataset.rx;
+    if (a === "chiudi") { chiudi(); return; }
+    const row = b.closest(".r"), r = R[+row.dataset.j];
+    if (a === "apri") { chiudi(); APRI_K = chiaveC(r.c); location.hash = "raccogli/" + encodeURIComponent(r.l.id); return; }
+    row.querySelectorAll("button").forEach(x => x.disabled = true);
+    try {
+      await cambiaCliente(r.l.id, chiaveC(r.c), c => { if (a === "fatto") { delete c.richiamo; delete c.richiamo_nota; delete c.richiamo_di; } else c.richiamo = piuGiorni(7); });
+      row.innerHTML = `<small>${esc(r.c.azienda || "")}: ${a === "fatto" ? "promemoria tolto." : "rimandato al " + dataIns(piuGiorni(7)) + "."}</small>`;
+      if (!d.querySelector(".r button")) setTimeout(chiudi, 900);
+    } catch(x) { toast(x.message || "Non riuscito: riprova.", true); row.querySelectorAll("button").forEach(x => x.disabled = false); }
+  });
+}
 const badgeL = c => c.stato === "appuntamento" ? "Appuntamento" + (c.app_data ? " " + dataBreve(c.app_data) : "") + (c.app_ora ? " " + c.app_ora + (c.app_ora_a ? "–" + c.app_ora_a : "") : "") : c.stato === "contattare" ? "Prendere appuntamento" : "";
 function schedaL(c, i){
   const ap = i === LOPEN, ro = LEDIT ? "" : "disabled";
   const st = statoC(c), isApp = st === "appuntamento", isCt = st === "contattare";
   return `<div class="stp${ap ? " open" : ""}${isApp ? " app" : isCt ? " ctt" : ""}${c.attenzione ? " atn" : ""}" data-i="${i}">
-    <div class="hd" data-act="toggle"><span class="n pt" style="background:${coloreL(c)}" aria-hidden="true"></span><div><div class="tt">${esc(c.azienda || "Nuovo cliente")}</div><div class="ss">${esc(c.indirizzo || "Indirizzo da inserire")}${c.pos ? "" : " · senza posizione"}</div></div><span class="ap${isCt ? " ct" : ""}"><span class="ax">${esc(badgeL(c))}</span> <span class="cv" aria-hidden="true">${ap ? "▲" : "▼"}</span></span></div>
+    <div class="hd" data-act="toggle"><span class="n pt" style="background:${coloreL(c)}" aria-hidden="true"></span><div><div class="tt">${esc(c.azienda || "Nuovo cliente")}${concB(c)}${richB(c)}</div><div class="ss">${esc(c.indirizzo || "Indirizzo da inserire")}${c.pos ? "" : " · senza punto sulla mappa"}</div></div><span class="ap${isCt ? " ct" : ""}"><span class="ax">${esc(badgeL(c))}</span> <span class="cv" aria-hidden="true">${ap ? "▲" : "▼"}</span></span></div>
     ${ap ? `<div class="bd">
       <div class="fl"><span>Stato del cliente</span>${radioStati("st-" + i, st, 'data-c="stato"', STATI, ro)}</div>
+      ${!c.pos && LEDIT ? `<div class="nopos"><p><b>Non è sulla mappa.</b> ${String(c.indirizzo || "").trim() ? "Cerca la posizione dall'indirizzo oppure tocca il punto sulla mappa." : "Scrivi l'indirizzo qui sotto (la posizione si cerca da sola) oppure tocca il punto sulla mappa."}</p>${String(c.indirizzo || "").trim() ? '<button class="btn sm" type="button" data-act="geo">Trova dall\'indirizzo</button>' : ""}<button class="btn sm" type="button" data-act="piazza">Metti il punto sulla mappa</button></div>` : ""}
       ${bottoneAtt('data-c="att"', !!c.attenzione, ro)}
+      <div class="fl"><span>Vende già (concorrenti)</span><div class="share">${CONC.map(([k, nm]) => { const on = concK(c).includes(k); return `<label class="${on ? "on" : ""}"><input type="checkbox" data-c="conc" value="${k}" ${on ? "checked" : ""} ${ro}><span class="cc cc-${k}" style="margin:0">${k}</span> ${nm}</label>`; }).join("")}</div>
+        <input class="in" data-c="conc_altro" value="${esc(c.conc_altro)}" placeholder="Altro marchio concorrente (facoltativo)" style="margin-top:8px" ${ro}></div>
+      <div class="fl"><span>Promemoria: da richiamare il</span><input class="in" type="date" data-c="richiamo" value="${esc(c.richiamo)}" ${ro}>
+        ${LEDIT ? `<div class="ric-q">${[7, 20, 30].map(n => `<button class="btn sm" type="button" data-act="ric" data-n="${n}">Fra ${n} giorni</button>`).join("")}${c.richiamo ? '<button class="btn sm dang" type="button" data-act="noric">Togli promemoria</button>' : ""}</div>` : ""}
+        ${c.richiamo ? `<input class="in" data-c="richiamo_nota" value="${esc(c.richiamo_nota)}" placeholder="Cosa fare (es. richiamare per l'offerta)" style="margin-top:8px" ${ro}><p class="hint" style="margin:6px 0 0">Il ${esc(dataIns(c.richiamo))} a ${esc(c.richiamo_di || CTX.nome)} si apre un avviso quando apre l'app.</p>` : ""}</div>
       <div class="fl"><span>Colore sulla mappa</span><div class="pal" role="radiogroup" aria-label="Colore sulla mappa">${COLORI_L.map(([v, n]) => `<button type="button" class="${v ? "sw" : "sw au"}${(c.colore || "") === v ? " on" : ""}" data-act="col" data-v="${v}" role="radio" aria-checked="${(c.colore || "") === v}" title="${n}" aria-label="${n}" ${v ? `style="background:${v}"` : ""} ${ro}>${v ? "" : "Auto"}</button>`).join("")}</div></div>
       ${isCt ? '<p class="hint" style="margin:-6px 0 10px">Da chiamare per fissare l\'appuntamento. Quando è fissato scegli «Appuntamento» e scrivi giorno e orario.</p>'
         : !isApp ? "" : `<label class="fl"><span>Giorno dell'appuntamento</span><input class="in" type="date" data-c="app_data" value="${esc(c.app_data)}" ${ro}></label>`
@@ -2960,13 +3115,14 @@ function schedaL(c, i){
       <label class="fl"><span>Orari di apertura</span><textarea class="in" data-c="orari" rows="2" ${ro}>${esc(c.orari)}</textarea></label>
       <p class="hint" style="margin:-6px 0 10px">${c.periodi && c.periodi.length ? "«Genera giro» usa gli orari letti da Google solo per avvisare se a quell'ora di solito è chiuso." : "Orari Google non disponibili: da verificare."}</p>
       <label class="fl"><span>Note</span><textarea class="in" data-c="note" rows="3" ${ro}>${esc(c.note)}</textarea></label>
-      ${c.aggiunto && c.aggiunto !== L.autore ? `<p class="hint">Aggiunto da ${esc(c.aggiunto)}</p>` : ""}
+      ${c.inserito ? `<p class="hint">Inserito il ${esc(dataIns(c.inserito))}${c.aggiunto ? " da " + esc(c.aggiunto) : ""}</p>` : c.aggiunto && c.aggiunto !== L.autore ? `<p class="hint">Aggiunto da ${esc(c.aggiunto)}</p>` : ""}
       <div class="pfoot"><button class="btn sm" type="button" data-act="toggle">▲ Chiudi scheda</button>${LEDIT ? `<button class="btn sm dang" type="button" data-act="del">${c._del ? "Tocca di nuovo per togliere" : "Togli dalla lista"}</button>` : ""}</div>
     </div>` : ""}
   </div>`;
 }
 function aggiungiL(c){
-  L.clienti.push(Object.assign({ azienda: "", indirizzo: "", telefono: "", referente: "", orari: "", note: "", appuntamento: false, app_data: "", app_ora: "" }, c, { aggiunto: CTX.nome }));
+  L.clienti.push(Object.assign({ azienda: "", indirizzo: "", telefono: "", referente: "", orari: "", note: "", appuntamento: false, app_data: "", app_ora: "" }, c, { aggiunto: CTX.nome, inserito: c.inserito || new Date().toISOString() }));
+  if (c.azienda) avvisaDoppione(L.clienti[L.clienti.length - 1]);
   LOPEN = L.clienti.length - 1; PREV = null; salvaBozzaL(); pannelloL();
   const el = $(`#lp .stp[data-i="${LOPEN}"]`); if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
@@ -2976,11 +3132,15 @@ $("#lp").addEventListener("input", e => {
   if (x.id === "rg-citta") { rag().citta = x.value; return; }
   if (x.id === "rg-km") { const r = rag(); r.km = +x.value; $("#rg-kmv").textContent = r.km;
     if (r.centro) { calcolaRag(); $("#rg-out").innerHTML = outRag(); clearTimeout(RAGT); RAGT = setTimeout(() => segnaposti(), 200); } return; }
+  if (x.id === "lcerca") { LQ = x.value; $("#lcerca-out").innerHTML = risultatiC(); return; }
   if (x.dataset.gs) { const k = x.dataset.gs; GS[k] = (k === "sabato" || k === "orari") ? x.checked : (k === "ora" || k === "fine") ? oraBella(x.value) : (k === "durata" || k === "giorni") ? +x.value : x.value; salvaGS(); return; }
   if (!LEDIT) return;
   if (x.dataset.l) { L[x.dataset.l] = x.value; salvaBozzaL(); return; }
   const k = x.dataset.c; if (!k) return;
   const i = +x.closest(".stp").dataset.i, c = L.clienti[i];
+  if (k === "conc") { const A = new Set((c.conc || []).filter(v => v !== "ALT")); if (x.checked) A.add(x.value); else A.delete(x.value);
+    c.conc = CONC.map(([v]) => v).filter(v => A.has(v)); if (!c.conc.length) delete c.conc; salvaBozzaL(); pannelloL(); return; }
+  if (k === "richiamo") { if (x.value) { c.richiamo = x.value; c.richiamo_di = CTX.nome; } else { delete c.richiamo; delete c.richiamo_nota; delete c.richiamo_di; } salvaBozzaL(); return; }
   if (k === "att") { if (x.checked) c.attenzione = true; else delete c.attenzione; PREV = null; salvaBozzaL(); pannelloL(); return; }
   if (k === "stato") { c.stato = x.checked ? x.value : "passaggio"; if (c.stato !== "appuntamento") { c.app_data = c.app_ora = ""; delete c.app_ora_a; delete c._fa; }
     c.appuntamento = c.stato === "appuntamento"; PREV = null; salvaBozzaL(); pannelloL(); return; }
@@ -2997,13 +3157,25 @@ $("#lp").addEventListener("input", e => {
 $("#lp").addEventListener("change", e => {
   const x = e.target;
   if (x.dataset.rg !== undefined && RAG) { const i = +x.dataset.rg, k = chiaveC(L.clienti[i]); if (x.checked) { RAG.sel.add(i); RAG.no.delete(k); } else { RAG.sel.delete(i); RAG.no.add(k); } const y = scrollY; $("#rg-out").innerHTML = outRag(); scrollTo(0, y); return; }
+  const kc = x.dataset.c, card = x.closest(".stp");
+  if (kc && card && LEDIT && L) { const i = +card.dataset.i, c = L.clienti[i];
+    if (kc === "indirizzo" && !c.pos && String(c.indirizzo || "").trim().length > 5) { posDaIndirizzo(i, false).then(ok => { if (ok) { pannelloL(); segnaposti(); try { MAP.panTo(c.pos); } catch(e) {} toast("Punto messo dall'indirizzo: controlla che sia giusto, se no usa «Metti il punto sulla mappa»."); } }); return; }
+    if (kc === "azienda") { avvisaDoppione(c); return; }
+    if (kc === "conc_altro" || kc === "richiamo") { pannelloL(); return; } }
   if (x.closest("#lshare")) { L.condiviso = $$("#lshare input:checked").map(c => c.value); $$("#lshare label").forEach(l => l.classList.toggle("on", l.querySelector("input").checked)); salvaBozzaL(); }
 });
 $("#lp").addEventListener("click", e => {
+  const a = e.target.closest("a[data-rc]");
+  if (a && L) { const r = RC[+a.dataset.rc]; if (!r) return;
+    if (r.qui) { e.preventDefault(); CONCF = ""; LOPEN = r.i; pannelloL(); const el = $(`#lp .stp[data-i="${r.i}"]`); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); if (L.clienti[r.i].pos && MAP) MAP.panTo(L.clienti[r.i].pos); }
+    else if (r.k) APRI_K = r.k;
+    return; }
   const b = e.target.closest("button,[data-act=toggle]"); if (!b || !L) return;
   if (b.id === "lbz-si") { const bz = leggiBozzaL(L.id); if (bz) L = bz; dirty = true; PREV = null; pannelloL(); return; }
   if (b.id === "lbz-no") { togliBozzaL(L.id); $("#lbz").remove(); return; }
   if (b.id === "laddm") { aggiungiL({}); return; }
+  if (b.id === "lgeo") { posTutti(); return; }
+  if (b.dataset.cf !== undefined) { CONCF = b.dataset.cf; LOPEN = -1; pannelloL(); return; }
   if (b.id === "limp") { scegliFile(); return; }
   if (b.id === "gen") { genera(); return; }
   if (b.id === "rg-trova") { trovaRaggio(); return; }
@@ -3014,14 +3186,18 @@ $("#lp").addEventListener("click", e => {
   if (b.id === "ldel") { eliminaL(); return; }
   const card = b.closest(".stp"); if (!card) return; const i = +card.dataset.i, C = L.clienti;
   if (b.dataset.act === "toggle") { LOPEN = LOPEN === i ? -1 : i; pannelloL(); if (LOPEN >= 0 && C[i].pos && MAP) MAP.panTo(C[i].pos); return; }
+  if (b.dataset.act === "geo" && LEDIT) { b.disabled = true; posDaIndirizzo(i, false).then(ok => { if (ok) { pannelloL(); segnaposti(); try { MAP.panTo(C[i].pos); MAP.setZoom(15); } catch(e) {} toast("Punto messo: controlla che sia giusto e salva."); } else b.disabled = false; }); return; }
+  if (b.dataset.act === "piazza" && LEDIT) { piazza(i); return; }
+  if (b.dataset.act === "ric" && LEDIT) { C[i].richiamo = piuGiorni(+b.dataset.n); C[i].richiamo_di = CTX.nome; salvaBozzaL(); pannelloL(); return; }
+  if (b.dataset.act === "noric" && LEDIT) { delete C[i].richiamo; delete C[i].richiamo_nota; delete C[i].richiamo_di; salvaBozzaL(); pannelloL(); return; }
   if (b.dataset.act === "col" && LEDIT) { const v = b.dataset.v || ""; if (v) C[i].colore = v; else delete C[i].colore; salvaBozzaL(); pannelloL(); return; }
   if (b.dataset.act === "fascia" && LEDIT) { C[i]._fa = true; pannelloL(); const el = $(`#lp .stp[data-i="${i}"] [data-c="app_ora_a"]`); if (el) el.focus(); return; }
   if (b.dataset.act === "nofascia" && LEDIT) { delete C[i].app_ora_a; delete C[i]._fa; PREV = null; salvaBozzaL(); pannelloL(); return; }
   if (b.dataset.act === "del") { if (C[i]._del) { C.splice(i, 1); LOPEN = -1; PREV = null; salvaBozzaL(); pannelloL(); } else { C[i]._del = 1; b.textContent = "Tocca di nuovo per togliere"; setTimeout(() => { delete C[i]?._del; }, 4000); } }
 });
 // un cliente come si salva (solo i campi pieni)
-function pulisciC(c){ const o = {}; ["azienda","indirizzo","telefono","referente","orari","note","app_data","app_ora","app_ora_a","place_id","maps","aggiunto","colore","mcd","prov"].forEach(k => { const v = String(c[k] ?? "").trim(); if (v) o[k] = v; });
-  o.stato = statoC(c); o.appuntamento = o.stato === "appuntamento"; if (!o.appuntamento || !o.app_ora) { delete o.app_ora_a; } if (!o.appuntamento) { delete o.app_data; delete o.app_ora; } if (c.attenzione) o.attenzione = true; if (c.pos) o.pos = c.pos; if (c.periodi) o.periodi = c.periodi; return o; }
+function pulisciC(c){ const o = {}; ["azienda","indirizzo","telefono","referente","orari","note","app_data","app_ora","app_ora_a","place_id","maps","aggiunto","colore","mcd","prov","conc_altro","inserito","richiamo","richiamo_nota","richiamo_di"].forEach(k => { const v = String(c[k] ?? "").trim(); if (v) o[k] = v; });
+  o.stato = statoC(c); o.appuntamento = o.stato === "appuntamento"; if (!o.appuntamento || !o.app_ora) { delete o.app_ora_a; } if (!o.appuntamento) { delete o.app_data; delete o.app_ora; } if (c.attenzione) o.attenzione = true; const cc = concK(c).filter(k => k !== "ALT"); if (cc.length) o.conc = cc; if (!o.richiamo) { delete o.richiamo_nota; delete o.richiamo_di; } if (c.pos) o.pos = c.pos; if (c.periodi) o.periodi = c.periodi; return o; }
 // stesso cliente in due versioni della mappa: per scheda Google, altrimenti per nome + indirizzo
 const chiaveC = c => c.place_id ? "p:" + c.place_id : "n:" + String(c.azienda || "").trim().toLowerCase() + "|" + String(c.indirizzo || "").trim().toLowerCase();
 // scheda cliente rimasta vuota (es. «Aggiungi a mano» senza scrivere nulla): non conta e si toglie da sola
@@ -3188,7 +3364,7 @@ function aggiungiImp(){
   for (const c of S) {
     const b = c.v && c.v.best, info = !!(b && c.usaInfo), pos = !!(b && b.pos && (info || c.usaPos));
     const x = { azienda: c.azienda, indirizzo: info && b.indirizzo ? b.indirizzo : c.indirizzo, telefono: c.telefono || (info ? b.tel : ""), referente: c.referente || "", orari: c.orari || (info ? b.orari : ""),
-      note: c.note || "", appuntamento: !!c.appuntamento, stato: c.appuntamento ? "appuntamento" : "passaggio", app_data: c.app_data || "", app_ora: c.app_ora || "", aggiunto: CTX.nome };
+      note: c.note || "", appuntamento: !!c.appuntamento, stato: c.appuntamento ? "appuntamento" : "passaggio", app_data: c.app_data || "", app_ora: c.app_ora || "", aggiunto: CTX.nome, inserito: new Date().toISOString() };
     if (pos) x.pos = b.pos; else senza++;
     if (info) { x.place_id = b.id; if (b.maps) x.maps = b.maps; if (b.periodi && b.periodi.length) x.periodi = b.periodi; }
     L.clienti.push(x);
@@ -3449,7 +3625,7 @@ function aGiro(){
       const tappe = g.visite.map(v => { const c = sel[v.k - 1], st = statoC(c);
         // appuntamento con fascia: nel giro resta la fascia (dalle… alle…); con l'ora precisa resta l'ora
         const fa = v.fisso && v.z != null;
-        return { ora: v.fisso ? (fa ? hh(v.m) : hh(v.inizio)) : "", ora_a: fa ? hh(v.z) : "", azienda: c.azienda || "", indirizzo: c.indirizzo || "", telefono: c.telefono || "", referente: c.referente || "", orari: c.orari || "(da verificare)", note: [c.note || "", v.chiuso ? "ATTENZIONE: secondo Google a quest'ora di solito è chiuso" + (c.orari ? " (orari: " + c.orari + ")" : "") + "." : ""].filter(Boolean).join("\n"), portare: "",
+        return { ora: v.fisso ? (fa ? hh(v.m) : hh(v.inizio)) : "", ora_a: fa ? hh(v.z) : "", azienda: c.azienda || "", indirizzo: c.indirizzo || "", telefono: c.telefono || "", referente: c.referente || "", orari: c.orari || "(da verificare)", note: [concK(c).length ? "Vende già: " + concNomi(c) + "." : "", c.note || "", v.chiuso ? "ATTENZIONE: secondo Google a quest'ora di solito è chiuso" + (c.orari ? " (orari: " + c.orari + ")" : "") + "." : ""].filter(Boolean).join("\n"), portare: "",
           etichette: [st === "appuntamento" ? "appuntamento" : st === "contattare" ? "contattare" : "prospezione"].concat(v.chiuso || c.attenzione ? ["attenzione"] : []), pos: c.pos, place_id: c.place_id || "", maps: c.maps || "" }; });
       const luoghi = []; [gi === 0 || !g.partenza ? nomeP : citta(sel[g.partenza - 1].indirizzo), ...g.visite.map(v => citta(sel[v.k - 1].indirizzo))].forEach(x => { if (x && luoghi[luoghi.length - 1] !== x) luoghi.push(x); });
       if (ult && luoghi[luoghi.length - 1] !== nomeP) luoghi.push(nomeP);
@@ -3483,7 +3659,7 @@ async function mappa(){
       const [{ Map, Polyline }, mk, pl] = await Promise.all([google.maps.importLibrary("maps"), google.maps.importLibrary("marker"), google.maps.importLibrary("places")]);
       LIB = { mk, pl, Polyline };
       MAP = new Map($("#map"), { center: { lat: 44.4184, lng: 12.2035 }, zoom: 9, mapId: "DEMO_MAP_ID", mapTypeControl: false, streetViewControl: false, fullscreenControl: false, clickableIcons: true, gestureHandling: "greedy" });
-      MAP.addListener("click", e => { if (e.placeId) { e.stop(); dettaglio(e.placeId); } });
+      MAP.addListener("click", e => { if (PIAZZA >= 0 && MODE === "lista" && L && e.latLng) { if (e.placeId) e.stop(); puntoMesso(e.latLng); return; } if (e.placeId) { e.stop(); dettaglio(e.placeId); } });
     }
     togliRis();
     $("#nomap").hidden = true; $("#sbx").hidden = false; segnaposti(true);
@@ -3523,9 +3699,13 @@ function segnapostiL(centra){
   const pts = [];
   L.clienti.forEach((c, i) => { if (!c.pos) return;
     const st = statoC(c), isApp = st === "appuntamento", isCt = st === "contattare";
-    const fuori = L.nazione && RAG && RAG.centro && !RAG.trovati.some(x => x.i === i);
+    const fuori = (L.nazione && RAG && RAG.centro && !RAG.trovati.some(x => x.i === i)) || !vedoC(c), K = concK(c);
     const content = goccia(fuori ? "#9ca3af" : coloreL(c), c.attenzione);
-    const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: c.azienda + (isApp ? " · APPUNTAMENTO" : isCt ? " · PRENDERE APPUNTAMENTO" : "") + (c.attenzione ? " · ATTENZIONE: LEGGERE LA NOTA" : ""), content, zIndex: 2 + (isApp || isCt ? 2 : 0) });
+    if (K.length) { const t = document.createElement("span"); t.textContent = K.map(k => k === "ALT" ? "+" : k).join("·");
+      t.style.cssText = `position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 4px;border-radius:4px;border:1.5px solid #fff;font:800 10px/1 Archivo,system-ui,sans-serif;color:#fff;background:${fuori ? "#9ca3af" : K.length === 1 ? CONC_COL[K[0]] : "#111827"};box-shadow:0 1px 3px rgba(0,0,0,.4)`;
+      content.appendChild(t); }
+    if (CONCF && !fuori) content.style.transform = "scale(1.15)";
+    const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: c.azienda + (K.length ? " · VENDE GIÀ: " + concNomi(c).toUpperCase() : "") + (isApp ? " · APPUNTAMENTO" : isCt ? " · PRENDERE APPUNTAMENTO" : "") + (c.attenzione ? " · ATTENZIONE: LEGGERE LA NOTA" : ""), content, zIndex: fuori ? 1 : CONCF ? 20 : 2 + (isApp || isCt ? 2 : 0) + (K.length ? 1 : 0) });
     m.addListener("click", () => { LOPEN = i; pannelloL(); const el = $(`#lp .stp[data-i="${i}"]`); if (el) el.scrollIntoView({ block: "nearest" }); });
     MK.push(m); pts.push(c.pos); });
   if (L.nazione && RAG && RAG.centro) try { LINEE.push(new google.maps.Circle({ map: MAP, center: RAG.centro, radius: RAG.km * 1000, strokeColor: "#e41519", strokeOpacity: .8, strokeWeight: 2, fillColor: "#e41519", fillOpacity: .05, clickable: false })); } catch(e) {}
