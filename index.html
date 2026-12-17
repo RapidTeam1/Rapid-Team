@@ -2801,7 +2801,7 @@ function apriLista(id){
   $("#pl-save").hidden = !LEDIT; dirty = false; LOPEN = -1; PREV = null; GS = leggiGS(id);
   if (L.nazione) { $("#pl-tit").textContent = "Mappa " + L.titolo; $("#pl-back").setAttribute("href", "#nazioni"); $("#pl-back").textContent = "← Mappe"; }
   else if (L.da_mappa) { $("#pl-back").setAttribute("href", "#raccogli/" + encodeURIComponent(L.da_mappa)); $("#pl-back").textContent = "← Mappa"; }
-  CONCF = ""; LQ = ""; PIAZZA = -1;
+  CONCF = ""; STATOF = ""; LQ = ""; PIAZZA = -1;
   if (APRI_K) { const j = L.clienti.findIndex(c => chiaveC(c) === APRI_K); APRI_K = ""; if (j >= 0) LOPEN = j; }
   pannelloL(bozza); mappa();
   if (LOPEN >= 0) setTimeout(() => { const el = $(`#lp .stp[data-i="${LOPEN}"]`); if (el) el.scrollIntoView({ block: "start" }); const c = L && L.clienti[LOPEN]; if (c && c.pos && MAP) { MAP.panTo(c.pos); MAP.setZoom(14); } }, 400);
@@ -2975,8 +2975,8 @@ const concK = c => (Array.isArray(c.conc) ? c.conc : []).filter(k => CONC.some((
 const concNome = (c, k) => k === "ALT" ? String(c.conc_altro || "").trim() : (CONC.find(([v]) => v === k) || [k, k])[1];
 const concNomi = c => concK(c).map(k => concNome(c, k)).join(", ");
 const concB = c => concK(c).map(k => `<span class="cc cc-${k}" title="Vende già ${esc(concNome(c, k))}">${esc(k === "ALT" ? "ALTRO" : k)}</span>`).join("");
-let CONCF = "", LQ = "", PIAZZA = -1, APRI_K = "", RC = [];
-const vedoC = c => !CONCF || (CONCF === "NO" ? !concK(c).length : concK(c).includes(CONCF));
+let CONCF = "", STATOF = "", LQ = "", PIAZZA = -1, APRI_K = "", RC = [];
+const vedoC = c => (!CONCF || (CONCF === "NO" ? !concK(c).length : concK(c).includes(CONCF))) && (!STATOF || statoC(c) === STATOF);
 const dataIns = s => { const d = new Date(s); return isNaN(d) ? "" : d.toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" }); };
 const piuGiorni = n => { const d = new Date(d0); d.setDate(d.getDate() + n); return iso(d); };
 const richB = c => !c.richiamo ? "" : `<span class="rich-b${c.richiamo <= iso(d0) ? " scad" : ""}" title="Promemoria${c.richiamo_nota ? ": " + esc(c.richiamo_nota) : ""}">Richiamare ${c.richiamo <= iso(d0) ? "oggi" : dataBreve(c.richiamo)}</span>`;
@@ -2986,24 +2986,21 @@ function strumentiC(C){
   const n = k => C.filter(c => k === "NO" ? !concK(c).length : concK(c).includes(k)).length;
   const chip = (k, t) => `<button type="button" data-cf="${k}" class="${CONCF === k ? "on" : ""}">${t}</button>`;
   const conConc = C.filter(c => concK(c).length).length, senza = LEDIT ? C.filter(c => !c.pos && String(c.indirizzo || "").trim()).length : 0;
-  return `<div class="lcerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="lcerca" type="search" value="${esc(LQ)}" placeholder="Cerca tra i clienti già inseriti (nome o città)" autocomplete="off"></div>
+  return `<div class="lcerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="lcerca" type="search" value="${esc(LQ)}" placeholder="Cerca in questa ${L && L.nazione ? "mappa" : "lista"} (nome o città)" autocomplete="off"></div>
     <div id="lcerca-out">${risultatiC()}</div>
-    ${C.length ? `<div class="cf" role="group" aria-label="Concorrenti sulla mappa"><span>Concorrenti:</span>${chip("", "Tutti")}${CONC.map(([k, nm]) => chip(k, k + " " + n(k))).join("")}${n("ALT") ? chip("ALT", "Altro " + n("ALT")) : ""}${conConc ? chip("NO", "Nessuno " + n("NO")) : ""}</div>` : ""}
+    ${C.length ? `<div class="cf" role="group" aria-label="Concorrenti sulla mappa"><span>Concorrenti:</span>${chip("", "Tutti")}${CONC.map(([k, nm]) => chip(k, k + " " + n(k))).join("")}${n("ALT") ? chip("ALT", "Altro " + n("ALT")) : ""}${conConc ? chip("NO", "Nessuno " + n("NO")) : ""}</div>
+      <div class="cf" role="group" aria-label="Stato sulla mappa"><span>Stato:</span>${[["", "Tutti"], ["contattare", "Da prendere appuntamento"], ["appuntamento", "Appuntamento"]].map(([k, t]) => `<button type="button" data-sf="${k}" class="${STATOF === k ? "on" : ""}">${t}${k ? " " + C.filter(c => statoC(c) === k).length : ""}</button>`).join("")}</div>` : ""}
     ${senza ? `<div class="nopos"><p><b>${senza} ${senza === 1 ? "cliente" : "clienti"} senza punto sulla mappa.</b> Di solito sono quelli aggiunti a mano.</p><button class="btn sm" type="button" id="lgeo">Trova la posizione dall'indirizzo</button></div>` : ""}`;
 }
-// ricerca in tutte le liste, le mappe nazioni e i giri che vedo
+// ricerca solo nella mappa (o lista) aperta
 function risultatiC(){
-  const q = norm(LQ); if (q.length < 2) return "";
+  const q = norm(LQ); if (q.length < 2 || !L) return "";
   const P = q.split(" "), ok = (...t) => { const s = norm(t.join(" ")); return P.every(p => s.includes(p)); }, R = [];
-  const fonti = LISTE.filter(l => !l.archiviato && (!L || l.id !== L.id)).map(l => ({ l, C: l.clienti || [] }));
-  if (L) fonti.unshift({ l: L, C: L.clienti, qui: true });
-  for (const { l, C, qui } of fonti) C.forEach((c, i) => { if (!ok(c.azienda, cittaN(c.indirizzo))) return;
-    R.push({ az: c.azienda, sub: [cittaN(c.indirizzo), qui ? "in questa " + (l.nazione ? "mappa" : "lista") : (l.nazione ? "Mappa " : "Lista ") + l.titolo, c.inserito ? "inserito il " + dataIns(c.inserito) : ""].filter(Boolean).join(" · "),
-      b: concB(c) + richB(c), qui, href: "#raccogli/" + encodeURIComponent(l.id), i, k: chiaveC(c) }); });
-  for (const g of (GIRI || [])) (g.giorni || []).forEach(d => (d.tappe || []).forEach(t => { if (!t.azienda || t.riga || !ok(t.azienda, cittaN(t.indirizzo))) return;
-    R.push({ az: t.azienda, sub: [cittaN(t.indirizzo), "giro " + g.titolo + (d.iso ? " (" + dataBreve(d.iso) + ")" : "")].filter(Boolean).join(" · "), b: "", href: link(g) }); }));
+  L.clienti.forEach((c, i) => { if (!ok(c.azienda, cittaN(c.indirizzo))) return;
+    R.push({ az: c.azienda, sub: [cittaN(c.indirizzo), badgeL(c), c.inserito ? "inserito il " + dataIns(c.inserito) : ""].filter(Boolean).join(" · "),
+      b: concB(c) + richB(c), qui: true, href: "#raccogli/" + encodeURIComponent(L.id), i, k: chiaveC(c) }); });
   RC = R.slice(0, 40);
-  if (!R.length) return `<div class="rc"><p>Nessun cliente con «${esc(LQ.trim())}»: non è ancora stato inserito.</p></div>`;
+  if (!R.length) return `<div class="rc"><p>Nessun cliente con «${esc(LQ.trim())}» in questa ${L.nazione ? "mappa" : "lista"}.</p></div>`;
   return `<div class="rc">${R.slice(0, 40).map((r, j) => `<a href="${esc(r.href)}" data-rc="${j}">${esc(r.az || "Senza nome")}${r.b}<small>${esc(r.sub)}</small></a>`).join("")}${R.length > 40 ? `<p>… e altri ${R.length - 40}: scrivi qualche lettera in più.</p>` : ""}</div>`;
 }
 // stesso nome già presente altrove: avviso (non blocca)
@@ -3167,7 +3164,7 @@ $("#lp").addEventListener("change", e => {
 $("#lp").addEventListener("click", e => {
   const a = e.target.closest("a[data-rc]");
   if (a && L) { const r = RC[+a.dataset.rc]; if (!r) return;
-    if (r.qui) { e.preventDefault(); CONCF = ""; LOPEN = r.i; pannelloL(); const el = $(`#lp .stp[data-i="${r.i}"]`); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); if (L.clienti[r.i].pos && MAP) MAP.panTo(L.clienti[r.i].pos); }
+    if (r.qui) { e.preventDefault(); CONCF = ""; STATOF = ""; LOPEN = r.i; pannelloL(); const el = $(`#lp .stp[data-i="${r.i}"]`); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); if (L.clienti[r.i].pos && MAP) MAP.panTo(L.clienti[r.i].pos); }
     else if (r.k) APRI_K = r.k;
     return; }
   const b = e.target.closest("button,[data-act=toggle]"); if (!b || !L) return;
@@ -3176,6 +3173,7 @@ $("#lp").addEventListener("click", e => {
   if (b.id === "laddm") { aggiungiL({}); return; }
   if (b.id === "lgeo") { posTutti(); return; }
   if (b.dataset.cf !== undefined) { CONCF = b.dataset.cf; LOPEN = -1; pannelloL(); return; }
+  if (b.dataset.sf !== undefined) { STATOF = b.dataset.sf; LOPEN = -1; pannelloL(); return; }
   if (b.id === "limp") { scegliFile(); return; }
   if (b.id === "gen") { genera(); return; }
   if (b.id === "rg-trova") { trovaRaggio(); return; }
@@ -3704,8 +3702,8 @@ function segnapostiL(centra){
     if (K.length) { const t = document.createElement("span"); t.textContent = K.map(k => k === "ALT" ? "+" : k).join("·");
       t.style.cssText = `position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 4px;border-radius:4px;border:1.5px solid #fff;font:800 10px/1 Archivo,system-ui,sans-serif;color:#fff;background:${fuori ? "#9ca3af" : K.length === 1 ? CONC_COL[K[0]] : "#111827"};box-shadow:0 1px 3px rgba(0,0,0,.4)`;
       content.appendChild(t); }
-    if (CONCF && !fuori) content.style.transform = "scale(1.15)";
-    const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: c.azienda + (K.length ? " · VENDE GIÀ: " + concNomi(c).toUpperCase() : "") + (isApp ? " · APPUNTAMENTO" : isCt ? " · PRENDERE APPUNTAMENTO" : "") + (c.attenzione ? " · ATTENZIONE: LEGGERE LA NOTA" : ""), content, zIndex: fuori ? 1 : CONCF ? 20 : 2 + (isApp || isCt ? 2 : 0) + (K.length ? 1 : 0) });
+    if ((CONCF || STATOF) && !fuori) content.style.transform = "scale(1.15)";
+    const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: c.azienda + (K.length ? " · VENDE GIÀ: " + concNomi(c).toUpperCase() : "") + (isApp ? " · APPUNTAMENTO" : isCt ? " · PRENDERE APPUNTAMENTO" : "") + (c.attenzione ? " · ATTENZIONE: LEGGERE LA NOTA" : ""), content, zIndex: fuori ? 1 : CONCF || STATOF ? 20 : 2 + (isApp || isCt ? 2 : 0) + (K.length ? 1 : 0) });
     m.addListener("click", () => { LOPEN = i; pannelloL(); const el = $(`#lp .stp[data-i="${i}"]`); if (el) el.scrollIntoView({ block: "nearest" }); });
     MK.push(m); pts.push(c.pos); });
   if (L.nazione && RAG && RAG.centro) try { LINEE.push(new google.maps.Circle({ map: MAP, center: RAG.centro, radius: RAG.km * 1000, strokeColor: "#e41519", strokeOpacity: .8, strokeWeight: 2, fillColor: "#e41519", fillOpacity: .05, clickable: false })); } catch(e) {}
