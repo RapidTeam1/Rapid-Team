@@ -1,10 +1,24 @@
 {
- "aggiornato": "2026-12-19T01:14:10.281Z",
+ "aggiornato": "2026-12-19T03:59:34.556Z",
  "giorni": 7,
  "italia": [],
  "europa": [],
  "allerte": {
   "italia": [],
-  "europa": []
+  "europa": [
+   {
+    "fonte": "Meteoalarm",
+    "c": "GB",
+    "paese": "Regno Unito",
+    "luogo": "River Yarty from Yarcombe to Axminster",
+    "livello": "arancione",
+    "rischi": [
+     "alluvione"
+    ],
+    "dal": "2026-12-19T03:05:58+00:00",
+    "al": "2026-12-21T03:05:58+00:00",
+    "link": "https://meteoalarm.org?region=GB"
+   }
+  ]
  }
 }
