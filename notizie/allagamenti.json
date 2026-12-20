@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-20T13:08:30.331Z",
+ "aggiornato": "2026-12-20T15:56:16.492Z",
  "giorni": 7,
  "italia": [],
  "europa": [],
@@ -9,19 +9,29 @@
     "fonte": "Protezione Civile",
     "c": "IT",
     "paese": "Italia",
+    "luogo": "Campania",
+    "livello": "arancione",
+    "giorno": "2026-12-21",
+    "rischi": [
+     "idrogeologico"
+    ],
+    "zone": [
+     "Alto Volturno e Matese"
+    ],
+    "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
+   },
+   {
+    "fonte": "Protezione Civile",
+    "c": "IT",
+    "paese": "Italia",
     "luogo": "Emilia-Romagna",
     "livello": "arancione",
-    "giorno": "2026-12-20",
+    "giorno": "2026-12-21",
     "rischi": [
      "idraulico"
     ],
     "zone": [
-     "Montagna bolognese",
-     "Collina bolognese",
-     "Montagna emiliana centrale",
-     "Collina emiliana centrale",
-     "Pianura reggiana",
-     "Pianura reggiana di Po"
+     "Pianura bolognese"
     ],
     "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
    },
@@ -31,48 +41,12 @@
     "paese": "Italia",
     "luogo": "Friuli-Venezia Giulia",
     "livello": "arancione",
-    "giorno": "2026-12-20",
+    "giorno": "2026-12-21",
     "rischi": [
      "idrogeologico"
     ],
     "zone": [
      "Bacino montano del Tagliamento e del Torre"
-    ],
-    "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
-   },
-   {
-    "fonte": "Protezione Civile",
-    "c": "IT",
-    "paese": "Italia",
-    "luogo": "Liguria",
-    "livello": "arancione",
-    "giorno": "2026-12-20",
-    "rischi": [
-     "idrogeologico"
-    ],
-    "zone": [
-     "Bacini Liguri Marittimi di Levante"
-    ],
-    "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
-   },
-   {
-    "fonte": "Protezione Civile",
-    "c": "IT",
-    "paese": "Italia",
-    "luogo": "Toscana",
-    "livello": "arancione",
-    "giorno": "2026-12-20",
-    "rischi": [
-     "idrogeologico"
-    ],
-    "zone": [
-     "Bisenzio e Ombrone Pt",
-     "Lunigiana",
-     "Reno",
-     "Serchio-Garfagnana-Lima",
-     "Serchio-Lucca",
-     "Serchio-Costa",
-     "Versilia"
     ],
     "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
    }
