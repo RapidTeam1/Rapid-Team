@@ -153,30 +153,37 @@ async function cerca(p, q, periodo = " when:" + GIORNI + "d") {
 }
 
 // ---------- classificazione e raggruppamento ----------
+// conteggio dei motivi di scarto (nei registri: solo numeri e nomi delle testate)
+export const MOTIVI = {}, NONFIDATI = {};
+const scarta = m => { MOTIVI[m] = (MOTIVI[m] || 0) + 1; return null; };
 export function classifica(a, p) {
-  if (!fidato(a.dominio) || bloccato(a.dominio) || ESCL_K.has(chiaveTitolo(a.titolo))) return null;
+  if (!fidato(a.dominio)) { NONFIDATI[a.dominio || "(senza sito)"] = (NONFIDATI[a.dominio || "(senza sito)"] || 0) + 1; return scarta("testata non in elenco"); }
+  if (bloccato(a.dominio) || ESCL_K.has(chiaveTitolo(a.titolo))) return scarta("segnalata");
   const t = a.titolo, td = a.titolo + " " + a.desc;
-  if (FUORI.test(a.desc)) return null;
-  if (!ACQUA.test(t) && !(RX_ALLERTA.test(t) && RX_FLASH.test(t))) return null;
-  if (NO.test(t) || FUORI.test(t) || NOEVENTO.test(t) || RX_NONFATTO.test(t)) return null;
-  if (vecchio(td, a.data)) return null;
+  if (FUORI.test(a.desc)) return scarta("fuori Europa");
+  if (!ACQUA.test(t) && !(RX_ALLERTA.test(t) && RX_FLASH.test(t))) return scarta("non parla di acqua");
+  if (NO.test(t) || FUORI.test(t)) return scarta("non allagamento / fuori Europa");
+  if (NOEVENTO.test(t)) return scarta("non è il fatto (lavori, rischio, fondi…)");
+  if (RX_NONFATTO.test(t)) return scarta("politica o dopo");
+  if (vecchio(td, a.data)) return scarta("articolo vecchio");
   let tipo;
   // un'allerta che racconta anche danni già successi conta come evento
   const giaSuccesso = /allagat|allagamenti in citt|esondat|straripat|crolla|sommers|evacuat|inondée?s\b|überflutet|vollgelaufen|inundad|alagad|flooded|zalan/i.test(t);
-  if (RX_ALLERTA.test(t) && !giaSuccesso) { if (!RX_ALLERTA_FORTE.test(td)) return null; tipo = "ALLERTA"; }
+  if (RX_ALLERTA.test(t) && !giaSuccesso) { if (!RX_ALLERTA_FORTE.test(td)) return scarta("allerta gialla"); tipo = "ALLERTA"; }
   else {
-    if (!EVENTO.test(t) || RX_PREVISIONE.test(t)) return null;
+    if (!EVENTO.test(t)) return scarta("nessun fatto nel titolo");
+    if (RX_PREVISIONE.test(t)) return scarta("previsione");
     tipo = RX_FLASH.test(t) ? "FLASH" : RX_ESOND.test(t) ? "ESONDAZIONE" : RX_URBANO.test(t) ? "URBANO" : null;
     if (!tipo) tipo = RX_FLASH.test(a.desc) ? "FLASH" : RX_ESOND.test(a.desc) ? "ESONDAZIONE" : RX_URBANO.test(a.desc) ? "URBANO" : null;
-    if (!tipo) return null;
+    if (!tipo) return scarta("tipo non riconosciuto");
     // una casa sola (o un tubo) senza strade, quartieri, nubifragi o fiumi: fuori
-    if (RX_SINGOLO.test(t) && !RX_FLASH.test(t) && !RX_ESOND.test(t) && !/strad|quartier|sottopass|negoz|rues|straßen|calles|ruas|straten|streets|ulic/i.test(t)) return null;
+    if (RX_SINGOLO.test(t) && !RX_FLASH.test(t) && !RX_ESOND.test(t) && !/strad|quartier|sottopass|negoz|rues|straßen|calles|ruas|straten|streets|ulic/i.test(t)) return scarta("una casa sola");
   }
   // il Paese è quello del luogo, non quello del giornale (un giornale francese che parla di Valencia conta per la Spagna)
   let c = p.c, luogo = luogoDi(t, p.c);
   if (!luogo) for (const q of PAESI) if (q.c !== p.c) { const l = luogoDi(t, q.c); if (l) { c = q.c; luogo = l; break; } }
   if (!luogo) luogo = luogoDi(a.desc, p.c);
-  if (!luogo) return null; // il riepilogo è per località: senza un luogo riconoscibile non serve
+  if (!luogo) return scarta("località non riconosciuta"); // il riepilogo è per località: senza un luogo riconoscibile non serve
   const P = PAESI.find(q => q.c === c);
   const gravita = tipo === "ALLERTA" ? "ALLERTA" : RX_ALTA.test(td) ? "ALTA" : "MEDIA";
   return { ...a, gravita, tipo: TIPO_N[tipo], paese: P.nome, c, area: P.area || "eu", luogo };
@@ -368,6 +375,10 @@ async function principale() {
   const vecchi = new Map(leggiJSON(STORICO, { voci: [] }).voci.map(v => [v.k, v.d])), lim7 = new Date(Date.now() - GIORNI * 864e5).toISOString().slice(0, 10);
   const freschi = tutti.filter(a => !escluso(a)).filter(a => { const d = vecchi.get(a.c + "|" + chiaveTitolo(a.titolo)); return !d || d >= lim7; });
   const voci = raggruppa(freschi);
+  console.log("Scartati per motivo:", JSON.stringify(MOTIVI));
+  console.log("Testate non in elenco (le più frequenti):", JSON.stringify(Object.entries(NONFIDATI).sort((a, b) => b[1] - a[1]).slice(0, 40)));
+  const gr = new Map(); for (const a of freschi.filter(a => a.gravita !== "ALLERTA")) { const k = a.c + "|" + a.luogo; gr.set(k, (gr.get(k) || new Set()).add(a.dominio)); }
+  console.log("Fatti trovati (località: testate):", JSON.stringify([...gr].map(([k, d]) => k + ": " + d.size)));
   const it = voci.filter(v => v.area === "it").slice(0, 40), eu = voci.filter(v => v.area !== "it").slice(0, 50);
   if (!existsSync("notizie")) mkdirSync("notizie");
   archivia(freschi);
