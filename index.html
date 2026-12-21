@@ -1197,6 +1197,8 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
 #rich .r{border-top:1px solid var(--line);padding:10px 0}#rich .r b{font-size:15px}#rich .r small{display:block;color:var(--mut);font-size:13px;margin:2px 0 6px}
 #rich .r .nt{font-size:14px;margin:0 0 8px;white-space:pre-wrap}#rich .r .btn{margin:0 6px 4px 0}
 #rich .ft{display:flex;justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px}
+[aria-selected=true] .al-n{background:rgba(255,255,255,.28);color:inherit}
+.al-sez{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:14px 0 6px}.al-sez span,.al-n{font-size:12px;font-weight:700;border-radius:999px;padding:1px 7px;background:var(--tint);color:var(--mut)}
 </style>
 </head>
 <body>
@@ -1815,19 +1817,16 @@ function disegnaAll(){
     <div class="al-m">${esc(alPeriodo(a))} · <a href="${alUrl(a.link)}" target="_blank" rel="noopener">${esc(a.fonte)}</a></div></li>`;
   const filtri = tipi.length > 1 ? `<div class="al-f">${[["", "Tutte", tutte.length], ...tipi.map(t => [t, t.charAt(0).toUpperCase() + t.slice(1), tutte.filter(v => v.tipo === t).length])].map(([k, t, n]) => `<button type="button" data-tipo="${esc(k)}" aria-pressed="${AL.tipo === k}">${esc(t)} <span>${n}</span></button>`).join("")}</div>` : "";
   box.innerHTML = statAll() + `<section class="panel al"><div class="ph"><h2>Allagamenti</h2><span class="cnt">ultimi ${D.giorni || 7} giorni</span></div>
-    <div class="al-tab" role="tablist">${[["it", "Italia"], ["eu", "Europa"]].map(([k, t]) => `<button type="button" role="tab" data-al="${k}" aria-selected="${AL.area === k}">${t}</button>`).join("")}</div>
-    <div class="al-f al-vis">${[["notizie", "Notizie verificate", tutte.length], ["allerte", "Allerte ufficiali", AA.length]].map(([k, t, n]) => `<button type="button" data-vista="${k}" aria-pressed="${AL.vista === k}">${t} <span>${n}</span></button>`).join("")}</div>
-    ${AL.vista === "allerte" ? (AA.length ? `<ol class="al-l">${AA.map(allerta).join("")}</ol>` : `<p class="hvuoto">Nessuna allerta arancione o rossa per pioggia o alluvioni ${AL.area === "it" ? "in Italia" : "in Europa"}.</p>`)
-      + `<p class="al-agg">Allerte ufficiali: ${AL.area === "it" ? "bollettino di criticità della Protezione Civile (oggi e domani)" : "Meteoalarm, i servizi meteo nazionali europei (pioggia, alluvioni, temporali)"}. Solo livello arancione e rosso.</p></section>`
-    : `${filtri}
-    ${L.length ? `<ol class="al-l">${L.slice(0, max).map(voce).join("")}</ol>` : `<p class="hvuoto">Nessun allagamento confermato ${AL.area === "it" ? "in Italia" : "in Europa"} negli ultimi ${D.giorni || 7} giorni.</p>`}
-    ${L.length > 6 ? `<button type="button" class="al-piu al-nt">${AL.tutte ? "Mostra solo le prime 6" : "Vedi le altre " + (L.length - 6)}</button>` : ""}
-    <p class="al-agg">Aggiornato ${alQuando(D.aggiornato)}. Solo giornali, agenzie e TV affidabili, e solo se il fatto è riportato da almeno 2 testate diverse. Tocca la località per aprire la sua finestra. Se una notizia è sbagliata premi «Notizia sbagliata»: sparisce per tutti e il sito viene controllato.</p></section>`}
+    <div class="al-tab" role="tablist">${[["it", "Italia"], ["eu", "Europa"]].map(([k, t]) => { const n = ((k === "it" ? D.italia : D.europa) || []).filter(v => !AL_NO.has(alChiave(v))).length + (((D.allerte || {})[k === "it" ? "italia" : "europa"]) || []).length; return `<button type="button" role="tab" data-al="${k}" aria-selected="${AL.area === k}">${t}${n ? ` <span class="al-n">${n}</span>` : ""}</button>`; }).join("")}</div>
+    ${!AA.length && !tutte.length ? `<p class="hvuoto">Nessuna allerta arancione o rossa e nessun allagamento confermato ${AL.area === "it" ? "in Italia" : "in Europa"} negli ultimi ${D.giorni || 7} giorni.</p>` : ""}
+    ${AA.length ? `<h3 class="al-sez">Allerte ufficiali in corso <span>${AA.length}</span></h3><ol class="al-l">${AA.map(allerta).join("")}</ol>` : ""}
+    ${tutte.length ? `<h3 class="al-sez">Allagamenti nelle notizie <span>${tutte.length}</span></h3>${filtri}<ol class="al-l">${L.slice(0, max).map(voce).join("")}</ol>
+    ${L.length > 6 ? `<button type="button" class="al-piu al-nt">${AL.tutte ? "Mostra solo le prime 6" : "Vedi le altre " + (L.length - 6)}</button>` : ""}` : AA.length ? `<p class="al-agg">Nessun allagamento confermato dai giornali ${AL.area === "it" ? "in Italia" : "in Europa"} negli ultimi ${D.giorni || 7} giorni.</p>` : ""}
+    <p class="al-agg">Aggiornato ${alQuando(D.aggiornato)}. <b>Allerte</b>: ${AL.area === "it" ? "bollettino della Protezione Civile (oggi e domani)" : "Meteoalarm, i servizi meteo nazionali europei"}, solo arancione e rosso. <b>Notizie</b>: solo giornali, agenzie e TV affidabili, e solo se il fatto è riportato da almeno 2 testate diverse. Tocca una località per aprire la sua finestra; se una notizia è sbagliata premi «Notizia sbagliata».</p></section>
     <div id="al-fin" class="al-fin"></div>`;
   box.querySelectorAll("[data-al]").forEach(b => b.onclick = () => { AL.area = b.dataset.al; AL.tutte = false; AL.tipo = ""; AL.zTutte = false; disegnaAll(); });
   box.querySelectorAll("[data-per]").forEach(b => b.onclick = () => { AL.per = b.dataset.per; AL.zTutte = false; disegnaAll(); });
   box.querySelectorAll("[data-tipo]").forEach(b => b.onclick = () => { AL.tipo = b.dataset.tipo; AL.tutte = false; disegnaAll(); });
-  box.querySelectorAll("[data-vista]").forEach(b => b.onclick = () => { AL.vista = b.dataset.vista; disegnaAll(); });
   box.querySelectorAll("[data-no]").forEach(b => b.onclick = () => segnalaNotizia(b.dataset.no));
   const nt = box.querySelector(".al-nt"); if (nt) nt.onclick = () => { AL.tutte = !AL.tutte; disegnaAll(); };
   const zt = box.querySelector(".al-zt"); if (zt) zt.onclick = () => { AL.zTutte = !AL.zTutte; disegnaAll(); };
