@@ -446,6 +446,28 @@ textarea.in{min-height:64px;resize:vertical;line-height:1.4}
 .pz-end{font-size:13px;padding:9px 12px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--card);margin:0 0 10px}
 .pz-f{position:sticky;bottom:-60px;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;background:var(--bg);border-top:1px solid var(--line)}
 .pz-f .btn.red{flex:1;min-height:46px}
+/* scheda del cliente sopra la mappa (v112): a destra sul computer, dal basso sul telefono */
+.lsch{position:absolute;top:12px;right:12px;bottom:12px;z-index:7;width:min(400px,50%);display:flex;flex-direction:column;pointer-events:none}
+.lsch[hidden]{display:none}
+.lsch>.stp{pointer-events:auto;margin:0;max-height:100%;display:flex;flex-direction:column;box-shadow:0 12px 36px rgba(0,0,0,.28);background:var(--bg);animation:lsch-in .18s ease-out}
+.lsch>.stp>.hd{cursor:default;border-bottom:1px solid var(--line)}
+.lsch>.stp>.bd{overflow:auto;overscroll-behavior:contain;border-top:0;min-height:0;flex:1 1 auto}
+.lsch>.stp>.hd{flex:none}
+.lsch .x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;line-height:1;cursor:pointer;display:inline-grid;place-items:center;vertical-align:middle;margin-left:4px}
+.lsch .x:hover{background:var(--card)}
+@keyframes lsch-in{from{opacity:0;transform:translateX(16px)}}
+#mw.consch .sbx{right:calc(min(400px,50%) + 24px)}
+.stp.sel{border-color:var(--red)!important;box-shadow:inset 4px 0 0 var(--red)}
+.stp.sel .cv{color:var(--red);font-size:12px}
+@media(prefers-reduced-motion:reduce){.lsch>.stp{animation:none}}
+@media(max-width:900px){
+  .lsch{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;max-height:62vh;max-height:62dvh;z-index:40}
+  .lsch>.stp{max-height:62vh;max-height:62dvh;border-radius:18px 18px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom);animation-name:lsch-su}
+  .lsch>.stp>.hd{padding-top:18px;position:relative}
+  .lsch>.stp>.hd::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
+  #mw.consch .sbx{right:12px}
+}
+@keyframes lsch-su{from{transform:translateY(40px);opacity:0}}
 @media(max-width:900px){
   .pl{display:flex;flex-direction:column;height:auto}
   .mw{order:-1;height:46vh;height:46dvh}
@@ -1280,6 +1302,7 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
       <div class="sbx" id="sbx" hidden><input id="cerca" type="search" autocomplete="off" placeholder="Cerca azienda o indirizzo (Invio = cerca nella zona)" aria-label="Cerca azienda o indirizzo"><div class="sug" id="sug" hidden></div></div>
       <div class="pc" id="pc" hidden></div>
       <button class="risx" id="risx" type="button" hidden>Togli i risultati viola</button>
+      <div class="lsch" id="lsch" hidden></div>
     </div>
   </div>
 </div>
@@ -1504,7 +1527,7 @@ function instrada(){
   $("#pl-back").setAttribute("href", "#"); $("#pl-back").textContent = "← Giri"; RAG = null;
   $("#pc").hidden = true; $("#sug").hidden = true;
   if (IMPP) { IMPP.stop = true; IMPP = null; } $("#imp").hidden = true;
-  if (h.startsWith("pianifica")) { MODE = "giro"; $("#pp").hidden = false; $("#lp").hidden = true; const id = h.split("/")[1] || ""; apriPiano(id); $("#v-plan").hidden = false; }
+  if (h.startsWith("pianifica")) { MODE = "giro"; schedaSopra(); $("#pp").hidden = false; $("#lp").hidden = true; const id = h.split("/")[1] || ""; apriPiano(id); $("#v-plan").hidden = false; }
   else if (h.startsWith("raccogli")) { MODE = "lista"; $("#pp").hidden = true; $("#lp").hidden = false; const id = h.split("/")[1] || ""; apriLista(id); $("#v-plan").hidden = false; }
   else if (h === "admin" && CTX.admin) { $("#v-adm").hidden = false; admin(); }
   else if (h.startsWith("cartella/")) { CART = h.slice(9); filtro = "tutti"; filtroL = "attive"; $("#q").value = ""; $("#v-cart").hidden = false; cruscotto(); }
@@ -2804,14 +2827,31 @@ function apriLista(id){
   CONCF = ""; STATOF = ""; LQ = ""; PIAZZA = -1;
   if (APRI_K) { const j = L.clienti.findIndex(c => chiaveC(c) === APRI_K); APRI_K = ""; if (j >= 0) LOPEN = j; }
   pannelloL(bozza); mappa();
-  if (LOPEN >= 0) setTimeout(() => { const el = $(`#lp .stp[data-i="${LOPEN}"]`); if (el) el.scrollIntoView({ block: "start" }); const c = L && L.clienti[LOPEN]; if (c && c.pos && MAP) { MAP.panTo(c.pos); MAP.setZoom(14); } }, 400);
+  if (LOPEN >= 0) setTimeout(() => { const el = $(`#lp .stp[data-i="${LOPEN}"]`); if (el) el.scrollIntoView({ block: "nearest" }); const c = L && L.clienti[LOPEN]; if (c && c.pos) centraSu(c.pos, 14); }, 400);
   if (IMPF && !id) { const A = IMPF; IMPF = null; apriImport(A); }
 }
+/* scheda del cliente aperto: sopra la mappa (a destra sul computer, dal basso sul telefono); nella lista resta solo la riga evidenziata */
+let SCHI = -1;
+function schedaSopra(){
+  const el = $("#lsch"), mw = $("#mw"); if (!el) return;
+  const c = L && MODE === "lista" && !(PVIEW && PREV) && LOPEN >= 0 ? L.clienti[LOPEN] : null;
+  if (!c) { el.hidden = true; el.innerHTML = ""; mw.classList.remove("consch"); SCHI = -1; return; }
+  const bd = el.querySelector(".bd"), y = SCHI === LOPEN && bd ? bd.scrollTop : 0;
+  el.innerHTML = schedaL(c, LOPEN, true); el.hidden = false; mw.classList.add("consch");
+  if (SCHI === LOPEN) { el.firstElementChild.style.animation = "none"; if (y) el.querySelector(".bd").scrollTop = y; }
+  SCHI = LOPEN;
+}
+// centra la mappa sul cliente lasciandolo visibile accanto alla scheda
+function centraSu(pos, zoom){
+  if (!pos || !MAP) return; try { if (zoom) MAP.setZoom(zoom); MAP.panTo(pos);
+    if (!$("#lsch").hidden && innerWidth > 900) MAP.panBy(Math.round(Math.min(400, $("#mw").clientWidth / 2) / 2) + 6, 0); } catch(e) {}
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && MODE === "lista" && LOPEN >= 0 && !$("#v-plan").hidden && !$("#lsch").hidden && ($("#imp") || {}).hidden !== false) { LOPEN = -1; pannelloL(); } });
 function pannelloL(bozza){
   if (!L) return;
   // stato di ogni cliente sempre allineato (vale anche per le liste vecchie, le bozze e i clienti importati)
   L.clienti.forEach(c => { c.stato = statoC(c); syncL(c); });
-  if (PVIEW && PREV) { proposta(); return; }
+  if (PVIEW && PREV) { schedaSopra(); proposta(); return; }
   PVIEW = false; $("#pl-save").textContent = L.nazione ? "Salva mappa" : "Salva lista"; $("#pl-save").hidden = !LEDIT;
   if (L.nazione) { pannelloNaz(bozza); return; }
   const ro = LEDIT ? "" : "disabled";
@@ -2848,7 +2888,7 @@ function pannelloL(bozza){
   </fieldset>
   ${LEDIT && LGEST && L.id ? '<div class="pfoot"><button class="btn sm dang" type="button" id="ldel">Elimina lista</button></div>' : ""}`;
   if (PREV) { const t = PREV.seq.reduce((a, ks) => a + ks.length, 0); $("#genout").innerHTML = `<div class="pz-mini"><span>Proposta pronta: <b>${t} ${t === 1 ? "visita" : "visite"} in ${PREV.seq.length} ${PREV.seq.length === 1 ? "giorno" : "giorni"}</b></span><button class="btn sm" type="button" id="pz-vedi">Vedi la proposta</button></div>`; }
-  segnaposti();
+  schedaSopra(); segnaposti();
 }
 /* ---------------- mappe delle nazioni ----------------
    Una «lista» con il campo nazione: la vede e la modifica tutto il team (RT.destinatariGiro), la elimina solo un amministratore.
@@ -2918,7 +2958,7 @@ function pannelloNaz(bozza){
     ${LEDIT ? '<button class="btn addm" type="button" id="laddm">+ Aggiungi lead a mano</button><button class="btn addm" type="button" id="limp">Importa lead da Excel o CSV</button>' : ""}
   </fieldset>
   ${LGEST && L.id ? '<div class="pfoot"><button class="btn sm dang" type="button" id="ldel">Elimina mappa</button></div>' : ""}`;
-  segnaposti();
+  schedaSopra(); segnaposti();
 }
 async function trovaRaggio(){
   const r = rag(), t = String(r.citta || "").trim();
@@ -3088,11 +3128,11 @@ function finestraRichiami(forza){
   });
 }
 const badgeL = c => c.stato === "appuntamento" ? "Appuntamento" + (c.app_data ? " " + dataBreve(c.app_data) : "") + (c.app_ora ? " " + c.app_ora + (c.app_ora_a ? "–" + c.app_ora_a : "") : "") : c.stato === "contattare" ? "Prendere appuntamento" : "";
-function schedaL(c, i){
-  const ap = i === LOPEN, ro = LEDIT ? "" : "disabled";
+function schedaL(c, i, nelPannello){
+  const sel = i === LOPEN && !nelPannello, ap = i === LOPEN && !!nelPannello, ro = LEDIT ? "" : "disabled";
   const st = statoC(c), isApp = st === "appuntamento", isCt = st === "contattare";
-  return `<div class="stp${ap ? " open" : ""}${isApp ? " app" : isCt ? " ctt" : ""}${c.attenzione ? " atn" : ""}" data-i="${i}">
-    <div class="hd" data-act="toggle"><span class="n pt" style="background:${coloreL(c)}" aria-hidden="true"></span><div><div class="tt">${esc(c.azienda || "Nuovo cliente")}${concB(c)}${richB(c)}</div><div class="ss">${esc(c.indirizzo || "Indirizzo da inserire")}${c.pos ? "" : " · senza punto sulla mappa"}</div></div><span class="ap${isCt ? " ct" : ""}"><span class="ax">${esc(badgeL(c))}</span> <span class="cv" aria-hidden="true">${ap ? "▲" : "▼"}</span></span></div>
+  return `<div class="stp${ap ? " open" : ""}${sel ? " sel" : ""}${isApp ? " app" : isCt ? " ctt" : ""}${c.attenzione ? " atn" : ""}" data-i="${i}"${sel ? ' aria-current="true"' : ""}>
+    <div class="hd"${ap ? "" : ' data-act="toggle"'}><span class="n pt" style="background:${coloreL(c)}" aria-hidden="true"></span><div><div class="tt">${esc(c.azienda || "Nuovo cliente")}${concB(c)}${richB(c)}</div><div class="ss">${esc(c.indirizzo || "Indirizzo da inserire")}${c.pos ? "" : " · senza punto sulla mappa"}</div></div><span class="ap${isCt ? " ct" : ""}"><span class="ax">${esc(badgeL(c))}</span> ${ap ? '<button class="x" type="button" data-act="toggle" aria-label="Chiudi la scheda" title="Chiudi (Esc)">✕</button>' : `<span class="cv" aria-hidden="true">${sel ? "▶" : "▼"}</span>`}</span></div>
     ${ap ? `<div class="bd">
       <div class="fl"><span>Stato del cliente</span>${radioStati("st-" + i, st, 'data-c="stato"', STATI, ro)}</div>
       ${!c.pos && LEDIT ? `<div class="nopos"><p><b>Non è sulla mappa.</b> ${String(c.indirizzo || "").trim() ? "Cerca la posizione dall'indirizzo oppure tocca il punto sulla mappa." : "Scrivi l'indirizzo qui sotto (la posizione si cerca da sola) oppure tocca il punto sulla mappa."}</p>${String(c.indirizzo || "").trim() ? '<button class="btn sm" type="button" data-act="geo">Trova dall\'indirizzo</button>' : ""}<button class="btn sm" type="button" data-act="piazza">Metti il punto sulla mappa</button></div>` : ""}
@@ -3113,7 +3153,7 @@ function schedaL(c, i){
       <p class="hint" style="margin:-6px 0 10px">${c.periodi && c.periodi.length ? "«Genera giro» usa gli orari letti da Google solo per avvisare se a quell'ora di solito è chiuso." : "Orari Google non disponibili: da verificare."}</p>
       <label class="fl"><span>Note</span><textarea class="in" data-c="note" rows="3" ${ro}>${esc(c.note)}</textarea></label>
       ${c.inserito ? `<p class="hint">Inserito il ${esc(dataIns(c.inserito))}${c.aggiunto ? " da " + esc(c.aggiunto) : ""}</p>` : c.aggiunto && c.aggiunto !== L.autore ? `<p class="hint">Aggiunto da ${esc(c.aggiunto)}</p>` : ""}
-      <div class="pfoot"><button class="btn sm" type="button" data-act="toggle">▲ Chiudi scheda</button>${LEDIT ? `<button class="btn sm dang" type="button" data-act="del">${c._del ? "Tocca di nuovo per togliere" : "Togli dalla lista"}</button>` : ""}</div>
+      <div class="pfoot"><button class="btn sm" type="button" data-act="toggle">Chiudi scheda</button>${LEDIT ? `<button class="btn sm dang" type="button" data-act="del">${c._del ? "Tocca di nuovo per togliere" : "Togli dalla lista"}</button>` : ""}</div>
     </div>` : ""}
   </div>`;
 }
@@ -3124,7 +3164,8 @@ function aggiungiL(c){
   const el = $(`#lp .stp[data-i="${LOPEN}"]`); if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 let RAGT = 0;
-$("#lp").addEventListener("input", e => {
+const onLP = (t, f) => { $("#lp").addEventListener(t, f); $("#lsch").addEventListener(t, f); };
+onLP("input", e => {
   const x = e.target; if (!L) return;
   if (x.id === "rg-citta") { rag().citta = x.value; return; }
   if (x.id === "rg-km") { const r = rag(); r.km = +x.value; $("#rg-kmv").textContent = r.km;
@@ -3145,13 +3186,13 @@ $("#lp").addEventListener("input", e => {
   c[k] = k === "app_ora" || k === "app_ora_a" ? oraBella(x.value) : x.value;
   if (k === "app_data" || k === "app_ora" || k === "app_ora_a") { if (k === "app_ora_a" && !c.app_ora_a) c._fa = true; syncL(c); PREV = null; $("#genout").innerHTML = "";
     const card = x.closest(".stp"), on = c.stato === "appuntamento"; card.classList.toggle("app", on); const n = card.querySelector(".n"); n.classList.toggle("ok", on); n.classList.toggle("gr", !on);
-    card.querySelector(".ap .ax").textContent = badgeL(c); }
+    card.querySelector(".ap .ax").textContent = badgeL(c); const rg = $(`#lp .stp[data-i="${i}"] .ap .ax`); if (rg) rg.textContent = badgeL(c); }
   if (k === "azienda" || k === "indirizzo") { const hd = x.closest(".stp").querySelector(".hd");
-    hd.querySelector(".tt").textContent = c.azienda || "Nuovo cliente"; hd.querySelector(".ss").textContent = c.indirizzo || "Indirizzo da inserire";
+    [hd, $(`#lp .stp[data-i="${i}"] .hd`)].forEach(h => { if (!h) return; h.querySelector(".tt").textContent = c.azienda || "Nuovo cliente"; h.querySelector(".ss").textContent = c.indirizzo || "Indirizzo da inserire"; });
     if (k === "indirizzo" && c.pos && !c.place_id) delete c.pos; }
   salvaBozzaL();
 });
-$("#lp").addEventListener("change", e => {
+onLP("change", e => {
   const x = e.target;
   if (x.dataset.rg !== undefined && RAG) { const i = +x.dataset.rg, k = chiaveC(L.clienti[i]); if (x.checked) { RAG.sel.add(i); RAG.no.delete(k); } else { RAG.sel.delete(i); RAG.no.add(k); } const y = scrollY; $("#rg-out").innerHTML = outRag(); scrollTo(0, y); return; }
   const kc = x.dataset.c, card = x.closest(".stp");
@@ -3161,10 +3202,10 @@ $("#lp").addEventListener("change", e => {
     if (kc === "conc_altro" || kc === "richiamo") { pannelloL(); return; } }
   if (x.closest("#lshare")) { L.condiviso = $$("#lshare input:checked").map(c => c.value); $$("#lshare label").forEach(l => l.classList.toggle("on", l.querySelector("input").checked)); salvaBozzaL(); }
 });
-$("#lp").addEventListener("click", e => {
+onLP("click", e => {
   const a = e.target.closest("a[data-rc]");
   if (a && L) { const r = RC[+a.dataset.rc]; if (!r) return;
-    if (r.qui) { e.preventDefault(); CONCF = ""; STATOF = ""; LOPEN = r.i; pannelloL(); const el = $(`#lp .stp[data-i="${r.i}"]`); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); if (L.clienti[r.i].pos && MAP) MAP.panTo(L.clienti[r.i].pos); }
+    if (r.qui) { e.preventDefault(); CONCF = ""; STATOF = ""; LOPEN = r.i; pannelloL(); const el = $(`#lp .stp[data-i="${r.i}"]`); if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); if (L.clienti[r.i].pos) centraSu(L.clienti[r.i].pos); }
     else if (r.k) APRI_K = r.k;
     return; }
   const b = e.target.closest("button,[data-act=toggle]"); if (!b || !L) return;
@@ -3183,13 +3224,13 @@ $("#lp").addEventListener("click", e => {
   if (b.id === "pz-vedi") { PVIEW = true; pannelloL(); return; }
   if (b.id === "ldel") { eliminaL(); return; }
   const card = b.closest(".stp"); if (!card) return; const i = +card.dataset.i, C = L.clienti;
-  if (b.dataset.act === "toggle") { LOPEN = LOPEN === i ? -1 : i; pannelloL(); if (LOPEN >= 0 && C[i].pos && MAP) MAP.panTo(C[i].pos); return; }
+  if (b.dataset.act === "toggle") { LOPEN = LOPEN === i ? -1 : i; pannelloL(); if (LOPEN >= 0 && C[i].pos) centraSu(C[i].pos); return; }
   if (b.dataset.act === "geo" && LEDIT) { b.disabled = true; posDaIndirizzo(i, false).then(ok => { if (ok) { pannelloL(); segnaposti(); try { MAP.panTo(C[i].pos); MAP.setZoom(15); } catch(e) {} toast("Punto messo: controlla che sia giusto e salva."); } else b.disabled = false; }); return; }
   if (b.dataset.act === "piazza" && LEDIT) { piazza(i); return; }
   if (b.dataset.act === "ric" && LEDIT) { C[i].richiamo = piuGiorni(+b.dataset.n); C[i].richiamo_di = CTX.nome; salvaBozzaL(); pannelloL(); return; }
   if (b.dataset.act === "noric" && LEDIT) { delete C[i].richiamo; delete C[i].richiamo_nota; delete C[i].richiamo_di; salvaBozzaL(); pannelloL(); return; }
   if (b.dataset.act === "col" && LEDIT) { const v = b.dataset.v || ""; if (v) C[i].colore = v; else delete C[i].colore; salvaBozzaL(); pannelloL(); return; }
-  if (b.dataset.act === "fascia" && LEDIT) { C[i]._fa = true; pannelloL(); const el = $(`#lp .stp[data-i="${i}"] [data-c="app_ora_a"]`); if (el) el.focus(); return; }
+  if (b.dataset.act === "fascia" && LEDIT) { C[i]._fa = true; pannelloL(); const el = $(`#lsch [data-c="app_ora_a"]`); if (el) el.focus(); return; }
   if (b.dataset.act === "nofascia" && LEDIT) { delete C[i].app_ora_a; delete C[i]._fa; PREV = null; salvaBozzaL(); pannelloL(); return; }
   if (b.dataset.act === "del") { if (C[i]._del) { C.splice(i, 1); LOPEN = -1; PREV = null; salvaBozzaL(); pannelloL(); } else { C[i]._del = 1; b.textContent = "Tocca di nuovo per togliere"; setTimeout(() => { delete C[i]?._del; }, 4000); } }
 });
@@ -3703,8 +3744,9 @@ function segnapostiL(centra){
       t.style.cssText = `position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 4px;border-radius:4px;border:1.5px solid #fff;font:800 10px/1 Archivo,system-ui,sans-serif;color:#fff;background:${fuori ? "#9ca3af" : K.length === 1 ? CONC_COL[K[0]] : "#111827"};box-shadow:0 1px 3px rgba(0,0,0,.4)`;
       content.appendChild(t); }
     if ((CONCF || STATOF) && !fuori) content.style.transform = "scale(1.15)";
-    const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: c.azienda + (K.length ? " · VENDE GIÀ: " + concNomi(c).toUpperCase() : "") + (isApp ? " · APPUNTAMENTO" : isCt ? " · PRENDERE APPUNTAMENTO" : "") + (c.attenzione ? " · ATTENZIONE: LEGGERE LA NOTA" : ""), content, zIndex: fuori ? 1 : CONCF || STATOF ? 20 : 2 + (isApp || isCt ? 2 : 0) + (K.length ? 1 : 0) });
-    m.addListener("click", () => { LOPEN = i; pannelloL(); const el = $(`#lp .stp[data-i="${i}"]`); if (el) el.scrollIntoView({ block: "nearest" }); });
+    if (i === LOPEN) { content.style.transformOrigin = "50% 100%"; content.style.transform = "scale(1.45)"; content.style.filter = "drop-shadow(0 0 6px rgba(228,21,25,.75))"; }
+    const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: c.azienda + (K.length ? " · VENDE GIÀ: " + concNomi(c).toUpperCase() : "") + (isApp ? " · APPUNTAMENTO" : isCt ? " · PRENDERE APPUNTAMENTO" : "") + (c.attenzione ? " · ATTENZIONE: LEGGERE LA NOTA" : ""), content, zIndex: i === LOPEN ? 100 : fuori ? 1 : CONCF || STATOF ? 20 : 2 + (isApp || isCt ? 2 : 0) + (K.length ? 1 : 0) });
+    m.addListener("click", () => { const nuovo = LOPEN !== i; LOPEN = nuovo ? i : -1; pannelloL(); if (!nuovo) return; const el = $(`#lp .stp[data-i="${i}"]`); if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); centraSu(c.pos); });
     MK.push(m); pts.push(c.pos); });
   if (L.nazione && RAG && RAG.centro) try { LINEE.push(new google.maps.Circle({ map: MAP, center: RAG.centro, radius: RAG.km * 1000, strokeColor: "#e41519", strokeOpacity: .8, strokeWeight: 2, fillColor: "#e41519", fillOpacity: .05, clickable: false })); } catch(e) {}
   if (centra) adatta(pts);
