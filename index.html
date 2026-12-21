@@ -472,6 +472,14 @@ textarea.in{min-height:64px;resize:vertical;line-height:1.4}
   .lsch{max-height:56vh;max-height:56dvh}
   .lsch>.stp{max-height:56vh;max-height:56dvh;touch-action:pan-y}
   .lsch>.stp>.hd{touch-action:none}
+  /* v117: la scheda scorre solo su e giù, mai di lato (anche se un campo, es. la data su iPhone, fosse più largo) */
+  .lsch,.lsch>.stp,.lsch>.stp>.bd{overflow-x:hidden;overscroll-behavior-x:none;max-width:100vw}
+  .lsch>.stp>.bd{touch-action:pan-y;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+  .lsch .bd *{max-width:100%;min-width:0;box-sizing:border-box}
+  .lsch .bd input,.lsch .bd select,.lsch .bd textarea{width:100%}
+  .lsch .bd input[type=date],.lsch .bd input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-height:44px}
+  .lsch .bd input[type=checkbox],.lsch .bd input[type=radio]{width:auto}
+  html.lsch-tel,html.lsch-tel body{overflow-x:hidden;touch-action:pan-y}
 }
 @keyframes lsch-su{from{transform:translateY(40px);opacity:0}}
 @media(max-width:900px){
@@ -2902,7 +2910,7 @@ function trascinaScheda(card){
   if (!card || !telefono()) return; const hd = card.querySelector(".hd"); if (!hd) return;
   let y0 = null, dy = 0;
   hd.addEventListener("touchstart", e => { if (e.target.closest("button")) return; y0 = e.touches[0].clientY; dy = 0; card.style.transition = "none"; }, { passive: true });
-  hd.addEventListener("touchmove", e => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); card.style.transform = `translateY(${dy}px)`; e.preventDefault(); }, { passive: false });
+  hd.addEventListener("touchmove", e => { e.preventDefault(); if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); card.style.transform = `translate3d(0,${dy}px,0)`; }, { passive: false });
   const fine = () => { if (y0 == null) return; y0 = null; card.style.transition = "transform .28s cubic-bezier(.34,1.3,.64,1)";
     if (dy > 90) { card.style.transform = "translateY(110%)"; setTimeout(() => { LOPEN = -1; pannelloL(); }, 180); } else card.style.transform = ""; };
   hd.addEventListener("touchend", fine); hd.addEventListener("touchcancel", fine);
