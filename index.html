@@ -476,6 +476,8 @@ textarea.in{min-height:64px;resize:vertical;line-height:1.4}
   .wb h1{font-size:16px}
 }
 @media(max-width:420px){.three{grid-template-columns:1fr 1fr}}
+.pc-r{display:grid;grid-template-columns:80px minmax(0,1fr) 46px auto;gap:8px;align-items:center;margin-bottom:8px}
+.pc-r input[type=color]{width:46px;height:40px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 /* ---------- amministrazione ---------- */
 .adm{max-width:1100px;margin:0 auto;padding:18px max(3vw,14px) 60px}
 .atabs{display:flex;gap:6px;margin:4px 0 16px;flex-wrap:wrap}
@@ -1352,7 +1354,7 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
 <div id="v-adm" hidden>
   <div class="wb"><a class="ghost" href="#">← Giri</a><h1>Amministrazione</h1><span class="msg" id="adm-msg"></span></div>
   <div class="adm">
-    <div class="atabs" id="atabs"><button type="button" data-t="giri" aria-pressed="true">Giri</button><button type="button" data-t="team" aria-pressed="false">Team</button><button type="button" data-t="imp" aria-pressed="false">Impostazioni</button><button type="button" data-t="dati" aria-pressed="false">Importa dati</button></div>
+    <div class="atabs" id="atabs"><button type="button" data-t="giri" aria-pressed="true">Giri</button><button type="button" data-t="pers" aria-pressed="false">Personalizza</button><button type="button" data-t="team" aria-pressed="false">Team</button><button type="button" data-t="imp" aria-pressed="false">Impostazioni</button><button type="button" data-t="dati" aria-pressed="false">Importa dati</button></div>
     <div id="adm-body"></div>
   </div>
 </div>
@@ -1462,7 +1464,7 @@ $("#lf").addEventListener("submit", async e => { e.preventDefault(); if (!scelto
 $("#esci").addEventListener("click", () => { RT.sess.del(); location.hash = ""; location.reload(); });
 
 async function entra(s){
-  CTX = await RT.carica(s);
+  CTX = await RT.carica(s); applicaConc(CTX.config);
   if (CTX.pubErrata) await correggiChiave();
   [GIRI, LISTE, SPUNTE] = await Promise.all([RT.giri(CTX), RT.liste(CTX).catch(() => []), RT.spunte(CTX, true).catch(() => ({}))]);
   $("#lock").style.display = "none"; $("#lock").classList.remove("attesa");
@@ -2254,7 +2256,7 @@ function pannelloViaggio(){
   box.innerHTML = `<div class="ph"><h2>Carburante e autostrada (stima dal percorso)</h2></div>
     <p class="hint">Per ogni giornata: partenza da ${esc(V.partenza)} (o dall'hotel della sera prima), le visite fatte nell'ordine del giro, l'hotel o il rientro. Benzina = km × consumo × prezzo. Autostrada = km sui tratti a pagamento × pedaggio medio: contano solo le tratte dove Google segnala pedaggi, senza le autostrade gratuite e le strade per arrivare al casello. Quando inserisci l'importo vero (casello o Telepass) la stima di quel giorno sparisce da sola.</p>
     <div class="spg2 spv3"><label class="cf2"><span>Prezzo benzina (€/l)</span><input class="in" id="vp" inputmode="decimal" value="${String(V.prezzo).replace(".", ",")}"></label>
-      <label class="cf2"><span>Consumo Fiat Grande Punto (l/100 km)</span><input class="in" id="vc" inputmode="decimal" value="${String(V.consumo).replace(".", ",")}"></label>
+      <label class="cf2"><span>Consumo dell'auto (l/100 km)</span><input class="in" id="vc" inputmode="decimal" value="${String(V.consumo).replace(".", ",")}"></label>
       <label class="cf2"><span>Pedaggio medio (€ ogni 100 km, IVA compresa)</span><input class="in" id="vt" inputmode="decimal" value="${String(Math.round(V.tariffa * 10000) / 100).replace(".", ",")}"></label>
       <label class="cf2"><span>Partenza e rientro</span><input class="in" id="vr" value="${esc(V.partenza)}"></label></div>
     <div class="sw"><button class="btn dk" type="button" id="vsave">Salva valori</button><span class="hint" id="vmsg"></span></div>
@@ -2808,7 +2810,8 @@ function salvaBozzaL(){ if (!LEDIT) return; dirty = true; try { localStorage.set
 function leggiBozzaL(id){ try { return JSON.parse(localStorage.getItem(LBOZZA + (id || "nuovo") + "-" + CTX.nome) || "null"); } catch(e) { return null; } }
 function togliBozzaL(id){ try { localStorage.removeItem(LBOZZA + (id || "nuovo") + "-" + CTX.nome); } catch(e) {} }
 function leggiGS(id){ let g = null; try { g = JSON.parse(localStorage.getItem(GSK + (id || "nuovo")) || "null"); } catch(e) {}
-  g = Object.assign({ partenza: "Ravenna", dal: prossimoLavorativo(), ora: "8:30", durata: 30, giorni: 1, orari: false, fine: "18:30", sabato: false }, g || {});
+  const D = (CTX && CTX.config && CTX.config.giro) || {};
+  g = Object.assign({ partenza: D.partenza || "Ravenna", dal: prossimoLavorativo(), ora: D.ora || "8:30", durata: +D.durata || 30, giorni: 1, orari: false, fine: D.fine || "18:30", sabato: !!D.sabato }, g || {});
   if (!(+g.giorni >= 1)) g.giorni = 1;
   if (g.dal < iso(d0)) g.dal = prossimoLavorativo(); return g; }
 function salvaGS(){ try { localStorage.setItem(GSK + (L.id || "nuovo"), JSON.stringify(GS)); } catch(e) {} }
@@ -3008,8 +3011,16 @@ $("#nz-nuova").addEventListener("click", async () => {
   b.disabled = false;
 });
 /* ---------------- v108: concorrenti, data di inserimento, promemoria, ricerca, posizione a mano ---------------- */
-const CONC = [["AC", "Acquastop"], ["TR", "Tritone"], ["SA", "Stop Allagamenti"]];
+const CONC_BASE = [["AC", "Acquastop", "#0f766e"], ["TR", "Tritone", "#7c3aed"], ["SA", "Stop Allagamenti", "#b45309"]];
+let CONC = CONC_BASE.map(([k, n]) => [k, n]);
 const CONC_COL = { AC: "#0f766e", TR: "#7c3aed", SA: "#b45309", ALT: "#334155" };
+// v113: i concorrenti si cambiano in Amministrazione → Personalizza (config.concorrenti = [{ k, nome, col }])
+function applicaConc(cfg){
+  const X = Array.isArray(cfg && cfg.concorrenti) && cfg.concorrenti.length ? cfg.concorrenti.filter(x => x && x.k && x.nome).map(x => [x.k, x.nome, x.col || "#334155"]) : CONC_BASE;
+  CONC = X.map(([k, n]) => [k, n]); Object.keys(CONC_COL).forEach(k => { if (k !== "ALT") delete CONC_COL[k]; }); X.forEach(([k, , c]) => CONC_COL[k] = c);
+  let st = document.getElementById("cc-stile"); if (!st) { st = document.createElement("style"); st.id = "cc-stile"; document.head.appendChild(st); }
+  st.textContent = X.map(([k, , c]) => `.cc-${k}{background:${c}}`).join("");
+}
 // sigle dei concorrenti di un cliente; «ALT» = altro marchio scritto a mano
 const concK = c => (Array.isArray(c.conc) ? c.conc : []).filter(k => CONC.some(([v]) => v === k)).concat(String(c.conc_altro || "").trim() ? ["ALT"] : []);
 const concNome = (c, k) => k === "ALT" ? String(c.conc_altro || "").trim() : (CONC.find(([v]) => v === k) || [k, k])[1];
@@ -3960,6 +3971,7 @@ function admin(){
         if (await lavora("Eliminazione", () => RT.eliminaGiro(CTX, g.id, g.titolo))) { GIRI = GIRI.filter(x => x.id !== g.id); toast("Giro eliminato."); admin(); } }
     };
   }
+  else if (ATAB === "pers") { personalizza(B); }
   else if (ATAB === "dati") {
     B.innerHTML = `<div class="box"><h3>Importa dati preparati da Claude</h3><p>Giri già fatti con le visite segnate, esiti delle visite e liste clienti, tutto da un file <b>.json</b>. I dati non passano da nessun sito: il file resta sul tuo computer e qui viene cifrato come il resto del programma. Se importi due volte lo stesso file non si creano doppioni.</p>
       <label class="btn" style="cursor:pointer">Scegli il file…<input type="file" accept=".json,application/json" id="imf" hidden></label><div id="imr" style="margin-top:14px"></div></div>`;
@@ -4063,6 +4075,40 @@ function admin(){
       })) toast("Chiave GitHub salvata: ora tutti possono salvare giri e liste.");
       admin(); };
   }
+}
+/* ---------- v113: Personalizza (testi, concorrenti, valori di partenza) senza toccare il codice ---------- */
+function personalizza(B){
+  const T = CTX.config.testi || {}, K = Object.keys(T).sort((a, b) => a.localeCompare(b, "it"));
+  const X = (Array.isArray(CTX.config.concorrenti) && CTX.config.concorrenti.length ? CTX.config.concorrenti.map(x => [x.k, x.nome, x.col]) : CONC_BASE);
+  const G = Object.assign({ partenza: "Ravenna", ora: "8:30", durata: 30, fine: "18:30", sabato: false }, CTX.config.giro || {});
+  const rigaC = ([k, n, c]) => `<div class="pc-r"><input class="in" data-k value="${esc(k || "")}" maxlength="4" placeholder="Sigla" aria-label="Sigla"><input class="in" data-n value="${esc(n || "")}" placeholder="Nome del marchio" aria-label="Nome del marchio"><input type="color" data-c value="${esc(c || "#334155")}" aria-label="Colore"><button class="btn sm dang" type="button" data-x aria-label="Togli">Togli</button></div>`;
+  B.innerHTML = `<div class="box"><h3>Testi dell'app</h3><p>Puoi riscrivere qualsiasi testo fisso dell'app: titoli, etichette, bottoni, spiegazioni, anche quelli dentro i campi. Premi «Modifica i testi», vai nella pagina che ti interessa e tocca il testo. Con «Usa l'app» nella barra in basso torni a usare l'app normalmente (per cambiare pagina), con «Fine» esci. La modifica vale per tutto il team, ovunque compaia quel testo; i colleghi la vedono entro qualche minuto.</p>
+      <div class="sw"><button class="btn dk" type="button" id="mt-on">Modifica i testi</button></div>
+      ${K.length ? `<div class="tw" style="margin-top:12px"><table class="t"><thead><tr><th>Testo originale</th><th>Ora si legge</th><th></th></tr></thead><tbody>${K.map((k, i) => `<tr><td data-rt-no>${esc(k)}</td><td><b>${esc(T[k])}</b></td><td class="a"><button class="btn sm" type="button" data-rip="${i}">Torna all'originale</button></td></tr>`).join("")}</tbody></table></div>` : '<p class="hint" style="margin-top:10px">Nessun testo cambiato finora.</p>'}</div>
+    <div class="box"><h3>Concorrenti</h3><p>Le sigle compaiono sopra i segnaposto, nei filtri e nella scheda del cliente («Vende già»). Se togli un concorrente, i clienti già segnati non perdono il dato: rimettendo la stessa sigla ricompare.</p>
+      <div id="pc-l">${X.map(rigaC).join("")}</div>
+      <div class="sw" style="margin-top:10px"><button class="btn" type="button" id="pc-add">+ Aggiungi concorrente</button><button class="btn dk" type="button" id="pc-save">Salva concorrenti</button></div></div>
+    <div class="box"><h3>Valori di partenza di «Genera giro»</h3><p>Sono i valori già scritti quando si apre «Genera giro» in una lista nuova (chi li ha cambiati in una lista tiene i suoi). Benzina, consumo, pedaggio e indirizzo della sede si cambiano in Spese → «Carburante e autostrada».</p>
+      <div class="two"><label class="fl"><span>Città di partenza</span><input class="in" id="gd-p" value="${esc(G.partenza)}"></label><label class="fl"><span>Ora di partenza</span><input class="in" type="time" id="gd-o" value="${esc(oraInput(G.ora))}"></label></div>
+      <div class="two"><label class="fl"><span>Durata di una visita (minuti)</span><input class="in" type="number" min="5" max="240" step="5" id="gd-d" value="${esc(G.durata)}"></label><label class="fl"><span>Ultima visita finita entro</span><input class="in" type="time" id="gd-f" value="${esc(oraInput(G.fine))}"></label></div>
+      <label class="chk"><input type="checkbox" id="gd-s" ${G.sabato ? "checked" : ""}> Si lavora anche il sabato</label>
+      <div class="sw"><button class="btn dk" type="button" id="gd-save">Salva valori</button></div></div>`;
+  $("#mt-on").onclick = () => RT.modoTesti(CTX);
+  B.querySelectorAll("[data-rip]").forEach(b => b.onclick = async () => { const k = K[+b.dataset.rip];
+    if (await lavora("Ripristino del testo", async () => { CTX.config = await RT.modifica("dati/config.json", CTX.tok, c => { c = c || {}; const T2 = Object.assign({}, c.testi || {}); delete T2[k]; c.testi = T2; return c; }, "Testi dell'app aggiornati (" + CTX.nome + ")"); RT.testi(CTX.config.testi); })) toast("Testo originale ripristinato."); admin(); });
+  $("#pc-add").onclick = () => { $("#pc-l").insertAdjacentHTML("beforeend", rigaC(["", "", "#334155"])); const r = $("#pc-l").lastElementChild; r.querySelector("[data-k]").focus(); };
+  $("#pc-l").onclick = e => { const b = e.target.closest("[data-x]"); if (b) b.closest(".pc-r").remove(); };
+  $("#pc-save").onclick = async () => { const L2 = [], visti = new Set();
+    for (const r of $$("#pc-l .pc-r")) { const k = r.querySelector("[data-k]").value.trim().toUpperCase(), n = r.querySelector("[data-n]").value.trim(), c = r.querySelector("[data-c]").value;
+      if (!k && !n) continue;
+      if (!/^[A-Z0-9]{1,4}$/.test(k) || k === "ALT" || k === "NO") { toast("Sigla non valida: «" + (k || "vuota") + "». Usa da 1 a 4 lettere o numeri (non ALT o NO).", true); return; }
+      if (!n) { toast("Scrivi il nome del marchio per la sigla " + k + ".", true); return; }
+      if (visti.has(k)) { toast("La sigla " + k + " è ripetuta.", true); return; } visti.add(k); L2.push({ k, nome: n, col: c }); }
+    if (await lavora("Salvataggio concorrenti", () => salvaConfig({ concorrenti: L2 }))) { applicaConc(CTX.config); toast("Concorrenti salvati."); } admin(); };
+  $("#gd-save").onclick = async () => { const d = +$("#gd-d").value, p2 = $("#gd-p").value.trim();
+    if (!p2) { toast("Scrivi la città di partenza.", true); return; } if (!(d >= 5 && d <= 240)) { toast("Durata della visita tra 5 e 240 minuti.", true); return; }
+    const giro = { partenza: p2, ora: oraBella($("#gd-o").value) || "8:30", durata: d, fine: oraBella($("#gd-f").value) || "18:30", sabato: $("#gd-s").checked };
+    if (await lavora("Salvataggio valori", () => salvaConfig({ giro }))) toast("Valori salvati: valgono per le liste nuove."); admin(); };
 }
 async function salvaConfig(cambi){
   CTX.config = await RT.modifica("dati/config.json", CTX.tok, c => Object.assign(c || {}, cambi), "Impostazioni aggiornate (" + CTX.nome + ")");

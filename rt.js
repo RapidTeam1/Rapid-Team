@@ -168,6 +168,7 @@ window.RT = (() => {
     try { const pub = await S.importKey("jwk", { kty: "RSA", n: s.jwk.n, e: s.jwk.e, alg: "RSA-OAEP-256", ext: true }, { name: "RSA-OAEP", hash: "SHA-256" }, true, ["encrypt"]);
       ctx.pubGiusta = tob64(await S.exportKey("spki", pub)); ctx.pubErrata = ctx.pubGiusta !== io.pub; } catch (e) { ctx.pubErrata = false; }
     colori(config.colori);
+    try { testi(config.testi); if (ctx.admin && sessionStorage.getItem("rt-mt")) setTimeout(() => modoTesti(ctx), 0); } catch (e) {}
     return ctx;
   }
   async function buste(ctx, path) {
@@ -555,9 +556,138 @@ window.RT = (() => {
   const visita = t => !(t && t.riga);
   const eliminaLista = (ctx, id, titolo) => modifica("dati/liste.json", ctx.tok, lista => (lista || []).filter(b => b.id !== id), "Lista clienti eliminata: " + titolo + " (" + ctx.nome + ")");
 
+
+  /* ---------- testi modificabili dagli amministratori (v113) ----------
+     config.testi = { "testo originale": "testo nuovo" }. Vale per ogni testo fisso dell'app (e per i segnaposto dei campi)
+     ovunque compaia, su tutte le pagine; i testi non toccati restano quelli del codice. */
+  let TESTI = {}, OSS = null;
+  const ORIG = new WeakMap(), ORIGP = new WeakMap();
+  const NO_TX = new Set(["SCRIPT", "STYLE", "TEXTAREA", "SELECT", "OPTION", "CODE", "NOSCRIPT", "SVG", "svg"]);
+  const normT = s => String(s || "").replace(/\s+/g, " ").trim();
+  const haT = k => Object.prototype.hasOwnProperty.call(TESTI, k);
+  function txNodo(n) {
+    const p = n.parentElement; if (!p || NO_TX.has(p.nodeName) || p.closest("[data-rt-no], svg")) return;
+    const v = n.nodeValue, t = normT(v); if (!t) return;
+    let k = ORIG.get(n);
+    if (k != null && t !== k && !(haT(k) && t === normT(TESTI[k]))) { ORIG.delete(n); k = null; } // l'app ha cambiato il testo: si riparte
+    if (k == null) k = t;
+    const voluto = haT(k) ? normT(TESTI[k]) : k;
+    if (haT(k)) ORIG.set(n, k);
+    if (t !== voluto) { const m = v.match(/^(\s*)[\s\S]*?(\s*)$/); n.nodeValue = m[1] + voluto + m[2]; }
+    if (!haT(k)) ORIG.delete(n);
+  }
+  function txPh(el) {
+    const v = el.getAttribute("placeholder"); if (v == null) return; const t = normT(v); if (!t) return;
+    let k = ORIGP.get(el); if (k != null && t !== k && !(haT(k) && t === normT(TESTI[k]))) { ORIGP.delete(el); k = null; }
+    if (k == null) k = t; const voluto = haT(k) ? normT(TESTI[k]) : k;
+    if (haT(k)) ORIGP.set(el, k); else ORIGP.delete(el);
+    if (t !== voluto) el.setAttribute("placeholder", voluto);
+  }
+  function txSotto(root) {
+    if (!root) return;
+    if (root.nodeType === 3) return txNodo(root);
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1 && root.hasAttribute("placeholder")) txPh(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) txNodo(n);
+    if (root.querySelectorAll) root.querySelectorAll("[placeholder]").forEach(txPh);
+  }
+  function testi(map) {
+    TESTI = Object.assign({}, map || {});
+    if (!OSS && (Object.keys(TESTI).length || sessionStorage.getItem("rt-mt"))) {
+      OSS = new MutationObserver(R => { for (const r of R) {
+        if (r.type === "characterData") txNodo(r.target);
+        else if (r.type === "attributes") txPh(r.target);
+        else r.addedNodes.forEach(txSotto); } });
+      const via = () => { OSS.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["placeholder"] }); txSotto(document.body); };
+      if (document.body) via(); else document.addEventListener("DOMContentLoaded", via);
+    } else if (document.body) txSotto(document.body);
+  }
+  const origDi = n => n.nodeType === 3 ? (ORIG.get(n) || normT(n.nodeValue)) : (ORIGP.get(n) || normT(n.getAttribute("placeholder")));
+  // modalità «Modifica testi»: una barra in basso; con «Modifica» acceso ogni tocco apre il testo toccato invece di usare l'app
+  let MT = null;
+  function modoTesti(ctx, acceso) {
+    if (acceso === false) { sessionStorage.removeItem("rt-mt"); if (MT) MT.fine(); return; }
+    if (!ctx || !ctx.admin || MT) return;
+    sessionStorage.setItem("rt-mt", "1"); testi(ctx.config.testi);
+    const st = document.createElement("style"); st.textContent = `
+.rt-mt-on .rt-mt-h{outline:2px dashed #e41519!important;outline-offset:2px;cursor:text!important}
+.rt-mt-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 20px);background:#111827;color:#fff;border-radius:14px;padding:8px 10px 8px 14px;font:600 13px/1.3 Archivo,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.rt-mt-bar button{border:0;border-radius:9px;padding:8px 12px;font:700 13px Archivo,system-ui,sans-serif;cursor:pointer;background:#374151;color:#fff}
+.rt-mt-bar button.on{background:#e41519}
+.rt-mt-dlg{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.rt-mt-dlg>div{width:min(520px,100%);max-height:90vh;overflow:auto;background:#fff;color:#111;border-radius:16px;padding:18px;font:15px/1.4 Archivo,system-ui,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.rt-mt-dlg h3{margin:0 0 10px;font-size:18px}.rt-mt-dlg small{display:block;color:#555;margin:10px 0 4px;font-weight:700}
+.rt-mt-dlg .o{background:#f3f4f6;border-radius:10px;padding:8px 10px;white-space:pre-wrap}
+.rt-mt-dlg textarea{width:100%;box-sizing:border-box;min-height:90px;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font:15px/1.4 Archivo,system-ui,sans-serif}
+.rt-mt-dlg .b{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.rt-mt-dlg .b button{border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:9px 14px;font:700 14px Archivo,system-ui,sans-serif;cursor:pointer}
+.rt-mt-dlg .b .s{background:#e41519;border-color:#e41519;color:#fff}.rt-mt-dlg .b .r{color:#b91c1c}.rt-mt-dlg p{margin:8px 0 0;font-size:13px;color:#555}`;
+    document.head.appendChild(st);
+    const bar = document.createElement("div"); bar.className = "rt-mt-bar"; bar.setAttribute("data-rt-no", "");
+    bar.innerHTML = '<span>Modifica testi</span><button type="button" data-m="1" class="on">Tocca per modificare</button><button type="button" data-m="0">Usa l\'app</button><button type="button" data-f>Fine</button>';
+    document.body.appendChild(bar);
+    let attivo = true, hov = null;
+    const segna = on => { attivo = on; document.documentElement.classList.toggle("rt-mt-on", on); bar.querySelector('[data-m="1"]').classList.toggle("on", on); bar.querySelector('[data-m="0"]').classList.toggle("on", !on); if (!on && hov) { hov.classList.remove("rt-mt-h"); hov = null; } };
+    segna(true);
+    const nodoDa = e => {
+      const t = e.target; if (!t || t.closest && t.closest("[data-rt-no]")) return null;
+      if ((t.nodeName === "INPUT" || t.nodeName === "TEXTAREA") && normT(t.getAttribute("placeholder")) && !t.value) return t;
+      let n = null;
+      try { if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(e.clientX, e.clientY); n = c && c.offsetNode; }
+        else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(e.clientX, e.clientY); n = r && r.startContainer; } } catch (x) {}
+      if (n && n.nodeType === 3 && normT(n.nodeValue) && t.contains(n)) return n;
+      for (const c of t.childNodes) if (c.nodeType === 3 && normT(c.nodeValue)) return c;
+      return null;
+    };
+    const blocca = e => { if (!attivo || (e.target.closest && e.target.closest("[data-rt-no]"))) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); };
+    const clic = e => {
+      if (!attivo || (e.target.closest && e.target.closest("[data-rt-no]"))) return;
+      blocca(e); const n = nodoDa(e); if (!n) return; if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      apriTesto(n);
+    };
+    const sopra = e => { if (!attivo) return; const n = nodoDa(e), el = n ? (n.nodeType === 3 ? n.parentElement : n) : null;
+      if (hov && hov !== el) hov.classList.remove("rt-mt-h"); hov = el; if (el) el.classList.add("rt-mt-h"); };
+    function apriTesto(n) {
+      const k = origDi(n), ph = n.nodeType === 1, ora = haT(k) ? TESTI[k] : k;
+      const d = document.createElement("div"); d.className = "rt-mt-dlg"; d.setAttribute("data-rt-no", "");
+      d.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Modifica testo"><h3>${ph ? "Testo dentro il campo" : "Modifica testo"}</h3>
+        <small>Testo originale</small><div class="o"></div><small>Nuovo testo</small><textarea></textarea>
+        <p>Cambia questo testo ovunque compaia nell'app, per tutto il team. Non scrivere nomi di clienti o dati riservati: i testi non sono cifrati.</p>
+        <div class="b"><button type="button" class="s">Salva</button>${haT(k) ? '<button type="button" class="r">Torna all\'originale</button>' : ""}<button type="button" class="x">Annulla</button></div></div>`;
+      d.querySelector(".o").textContent = k; const ta = d.querySelector("textarea"); ta.value = ora;
+      document.body.appendChild(d); ta.focus(); ta.select();
+      const chiudi = () => d.remove();
+      const salva = async nuovo => {
+        const bs = d.querySelectorAll("button"); bs.forEach(b => b.disabled = true);
+        try {
+          if (!ctx.tok) throw new Error("Il salvataggio non è attivo: manca la chiave GitHub.");
+          ctx.config = await modifica("dati/config.json", ctx.tok, c => { c = c || {}; const T = Object.assign({}, c.testi || {});
+            if (nuovo == null || normT(nuovo) === k) delete T[k]; else T[k] = normT(nuovo);
+            c.testi = T; return c; }, "Testi dell'app aggiornati (" + ctx.nome + ")");
+          testi(ctx.config.testi); chiudi();
+          avviso(nuovo == null || normT(nuovo) === k ? "Testo originale ripristinato." : "Testo salvato: i colleghi lo vedono entro qualche minuto.");
+        } catch (x) { bs.forEach(b => b.disabled = false); avviso(x.message || "Salvataggio non riuscito: riprova.", true); }
+      };
+      d.addEventListener("click", e => { if (e.target === d) chiudi(); });
+      d.querySelector(".x").onclick = chiudi;
+      d.querySelector(".s").onclick = () => { const v = normT(ta.value); if (v === normT(ora)) { chiudi(); return; } if (!v) { avviso("Il testo non può restare vuoto: usa «Torna all'originale».", true); return; } salva(v); };
+      const r = d.querySelector(".r"); if (r) r.onclick = () => salva(null);
+      ta.addEventListener("keydown", e => { if (e.key === "Escape") chiudi(); if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) d.querySelector(".s").click(); });
+    }
+    function avviso(t, err) { const a = document.createElement("div"); a.setAttribute("data-rt-no", ""); a.textContent = t;
+      a.style.cssText = `position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:2147483002;background:${err ? "#b91c1c" : "#111827"};color:#fff;border-radius:12px;padding:10px 14px;font:600 14px Archivo,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:calc(100% - 24px)`;
+      document.body.appendChild(a); setTimeout(() => a.remove(), err ? 7000 : 3500); }
+    ["pointerdown", "mousedown", "mouseup", "touchstart", "touchend", "dblclick", "submit", "change", "input", "keydown"].forEach(t => window.addEventListener(t, blocca, true));
+    window.addEventListener("click", clic, true); window.addEventListener("mouseover", sopra, true);
+    bar.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.f != null) modoTesti(ctx, false); else segna(b.dataset.m === "1"); });
+    MT = { fine() { ["pointerdown", "mousedown", "mouseup", "touchstart", "touchend", "dblclick", "submit", "change", "input", "keydown"].forEach(t => window.removeEventListener(t, blocca, true));
+      window.removeEventListener("click", clic, true); window.removeEventListener("mouseover", sopra, true);
+      if (hov) hov.classList.remove("rt-mt-h"); document.documentElement.classList.remove("rt-mt-on"); bar.remove(); st.remove(); MT = null; } };
+  }
+
   return { REPO, BRANCH, COLORI, BUSTE, ESITI, esiti, destEsito, ok, esc, b64, tob64, sess, apriChiave, privata, password, nuovoUtente, ricifraChiave, chiude, apre, riconsegna,
     destinatariGiro, leggi, daAPI, daSito, modifica, carica, giri, liste, salvaGiro, salvaLista, eliminaGiro, eliminaLista, colori,
     normC, codaNote, inviaNote, cartelleDi, SPUNTE, chiaveVisita, chiaveContenuto, spunte, salvaSpunte, coda, applica, fatteGiro,
     SPESE, CAT_SPESA, ALIQUOTE, aliquote, scorpora, euro, spese, salvaSpesa, salvaSpese, eliminaSpesa, VIAGGIO, viaggio,
-    idb, riduciFoto, caricaFoto, apriFoto, eliminaFoto, pulisciFoto, segnaTrascritto, eliminaEsito, vedi, visita, FOTO_REPO, FOTO_GIORNI };
+    idb, riduciFoto, caricaFoto, apriFoto, eliminaFoto, pulisciFoto, segnaTrascritto, eliminaEsito, vedi, visita, FOTO_REPO, FOTO_GIORNI, testi, modoTesti };
 })();
