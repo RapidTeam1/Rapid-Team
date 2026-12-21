@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-21T10:17:36.826Z",
+ "aggiornato": "2026-12-21T13:19:42.428Z",
  "giorni": 7,
  "italia": [
   {
@@ -12,7 +12,7 @@
    "titolo": "L’ondata di maltempo in Toscana. Pioggia record, allagamenti e strade in ginocchio per le frane. Fiumi al limite, ma hanno tenuto",
    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9yVzIyREYxYWdMRnJUWl9LbG1QUUlFdWtRc2pzUXVZVTVKWjF6TEY5bnluQlhMQjJBY2R6TjkyLWtpMm0yQlVUeWl2NzJEWmNsS1BGZ1RPVGwwLUd4NGVNVDZ0cklsMjRfM1R0cWhralBYMERzajVF?oc=5",
    "data": "2026-12-21T09:05:19.000Z",
-   "n": 1,
+   "n": 2,
    "fonti": [
     {
      "nome": "La Nazione",
@@ -21,6 +21,28 @@
     }
    ],
    "k": "ondata maltempo toscana pioggia record allagamenti strade ginocchio",
+   "testate": 1,
+   "confermata": false
+  },
+  {
+   "luogo": "Prato",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Prato, frane e allagamenti in Valbisenzio. Bisenzio da record, pioggia da paura",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9ORkZENzVfLUdyTEx1ZThVcHRfUk9MUVlOQmJCWmkwcWJYUnhtemJTM1d2LUl5Y2ZMalMwRXliNlVHUUpCM3gyNm4wMU5aU3M5UXdURjdZVzBwZFBUdHUxcVpKbFBPa0VLV21pU1RXVjEtaEZTUHctNl9B?oc=5",
+   "data": "2026-12-21T09:05:19.000Z",
+   "n": 3,
+   "fonti": [
+    {
+     "nome": "La Nazione",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9ORkZENzVfLUdyTEx1ZThVcHRfUk9MUVlOQmJCWmkwcWJYUnhtemJTM1d2LUl5Y2ZMalMwRXliNlVHUUpCM3gyNm4wMU5aU3M5UXdURjdZVzBwZFBUdHUxcVpKbFBPa0VLV21pU1RXVjEtaEZTUHctNl9B?oc=5",
+     "dom": "lanazione.it"
+    }
+   ],
+   "k": "prato frane allagamenti valbisenzio bisenzio record pioggia paura",
    "testate": 1,
    "confermata": false
   },
@@ -43,28 +65,6 @@
     }
    ],
    "k": "maltempo bologna prime evacuazioni allagato sottopasso triumvirato",
-   "testate": 1,
-   "confermata": false
-  },
-  {
-   "luogo": "Prato",
-   "paese": "Italia",
-   "c": "IT",
-   "area": "it",
-   "gravita": "MEDIA",
-   "tipo": "esondazione",
-   "titolo": "Maltempo, frane e allagamenti in Valbisenzio. A Prato il Bisenzio in piena fa impressione",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB3a1QxWmU5ekxGWmFGZUdNX0xJT0NoaTd0TXV1WTh4TDFPUmtCN2pUY0VnV1FOendMTGNVcDRrSlhnT2JzR1pZTURLWENHZExiWldmc2R5VzV6Y09wbU1nRm9Bc196cGtuUDduU01UUjlJMlJiQU5MTHprNA?oc=5",
-   "data": "2026-12-20T11:35:55.000Z",
-   "n": 2,
-   "fonti": [
-    {
-     "nome": "La Nazione",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB3a1QxWmU5ekxGWmFGZUdNX0xJT0NoaTd0TXV1WTh4TDFPUmtCN2pUY0VnV1FOendMTGNVcDRrSlhnT2JzR1pZTURLWENHZExiWldmc2R5VzV6Y09wbU1nRm9Bc196cGtuUDduU01UUjlJMlJiQU5MTHprNA?oc=5",
-     "dom": "lanazione.it"
-    }
-   ],
-   "k": "maltempo frane allagamenti valbisenzio prato bisenzio piena impressione",
    "testate": 1,
    "confermata": false
   },
@@ -113,7 +113,52 @@
    "confermata": false
   }
  ],
- "europa": [],
+ "europa": [
+  {
+   "luogo": "Brabant",
+   "paese": "Paesi Bassi",
+   "c": "NL",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Vlaamse regering erkent wateroverlast in Vlaams-Brabant als ramp: getroffen inwoners kunnen steun aanvragen",
+   "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQSXNFUGpWYmU1bU1nelhRYUM5Qm9wU205T1RZQnVJbnlacmk3dk5BX3g4SGhqY2VGaUNicVl2eWs0LTlWQTVXalhWRTliZWZsUWpmM0pyY2VXTHhPMnNDT0gtcDhxT3VXTm1lSUZwWlN3RXF6bGVUODFjVzVOcEowV0dWNWRGMHRRVEJra21BeGFmSjVaQVQ4U2lCS05Tem5vTmU1S2JXVFlMTmZKRklpWGlKcHVCS1J1bnpyTFp1ZWVhWGpVVndjdDlKeEJRSmhmd2NKRk84LXNpTGRRRGRJTmNDcmxqOGNXLVUyWW95QzVzZFN6VmdZM0tMQ1I?oc=5",
+   "data": "2026-12-21T09:31:04.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Nieuwsblad",
+     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQSXNFUGpWYmU1bU1nelhRYUM5Qm9wU205T1RZQnVJbnlacmk3dk5BX3g4SGhqY2VGaUNicVl2eWs0LTlWQTVXalhWRTliZWZsUWpmM0pyY2VXTHhPMnNDT0gtcDhxT3VXTm1lSUZwWlN3RXF6bGVUODFjVzVOcEowV0dWNWRGMHRRVEJra21BeGFmSjVaQVQ4U2lCS05Tem5vTmU1S2JXVFlMTmZKRklpWGlKcHVCS1J1bnpyTFp1ZWVhWGpVVndjdDlKeEJRSmhmd2NKRk84LXNpTGRRRGRJTmNDcmxqOGNXLVUyWW95QzVzZFN6VmdZM0tMQ1I?oc=5",
+     "dom": "nieuwsblad.be"
+    }
+   ],
+   "k": "vlaamse regering erkent wateroverlast vlaams brabant ramp getroffen",
+   "testate": 1,
+   "confermata": false
+  },
+  {
+   "luogo": "A Coruña",
+   "paese": "Spagna",
+   "c": "ES",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Tempesta Diane, le onde provocano allagamenti nell’acquario di A Coruña: il video",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQ0xWbHI2WFVkeG9tNERYSnRCZFVRR05LMTNlV1RQeHJDWGJaaHIxVXVKTFB1amwtZVotUXM5RnNuWDhQRlNwZm12VGh5VlFZMFVVZnRTQVBLX3RUemd1cGp5RGxhUFhDSlJVak04QnNJcHlieG01V0lUWkpHRE5lazJGSVFPN1FDaklOUzRobmFYT2RQ0gGaAUFVX3lxTFBVcFhpWGNIb0lPZWhCajBUV1RSV0Q0V25nYnFCSnpnYjU1RGZhVlFSSDNQdEp3NUZFUEN4Z1BFVERTZGJfU2xnV3VQWjNuTVBjNEJrZS1EcUpCWnI3bFduVjcxVmpqSy1ZaTdTMkZBTVBLLWNNaFBvNlZkTy1lakRuMEV1TTEtVHlpSFVqSl91T1pEYzRKdzNLS1E?oc=5",
+   "data": "2026-12-21T07:59:09.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "TGLA7",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQ0xWbHI2WFVkeG9tNERYSnRCZFVRR05LMTNlV1RQeHJDWGJaaHIxVXVKTFB1amwtZVotUXM5RnNuWDhQRlNwZm12VGh5VlFZMFVVZnRTQVBLX3RUemd1cGp5RGxhUFhDSlJVak04QnNJcHlieG01V0lUWkpHRE5lazJGSVFPN1FDaklOUzRobmFYT2RQ0gGaAUFVX3lxTFBVcFhpWGNIb0lPZWhCajBUV1RSV0Q0V25nYnFCSnpnYjU1RGZhVlFSSDNQdEp3NUZFUEN4Z1BFVERTZGJfU2xnV3VQWjNuTVBjNEJrZS1EcUpCWnI3bFduVjcxVmpqSy1ZaTdTMkZBTVBLLWNNaFBvNlZkTy1lakRuMEV1TTEtVHlpSFVqSl91T1pEYzRKdzNLS1E?oc=5",
+     "dom": "tg.la7.it"
+    }
+   ],
+   "k": "tempesta diane onde provocano allagamenti nell acquario coruna",
+   "testate": 1,
+   "confermata": false
+  }
+ ],
  "allerte": {
   "italia": [
    {
