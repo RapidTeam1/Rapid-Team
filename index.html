@@ -1198,6 +1198,7 @@ html.oceano .top .sub,html.oceano .top h1,html.oceano .sx-luoghi,html.oceano .vh
 #rich .r .nt{font-size:14px;margin:0 0 8px;white-space:pre-wrap}#rich .r .btn{margin:0 6px 4px 0}
 #rich .ft{display:flex;justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px}
 [aria-selected=true] .al-n{background:rgba(255,255,255,.28);color:inherit}
+.al-dc{font-size:11px;font-weight:700;color:#92400e;background:#fef3c7;border-radius:4px;padding:1px 5px;text-transform:none}
 .al-sez{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:14px 0 6px}.al-sez span,.al-n{font-size:12px;font-weight:700;border-radius:999px;padding:1px 7px;background:var(--tint);color:var(--mut)}
 </style>
 </head>
@@ -1808,7 +1809,7 @@ function disegnaAll(){
   const tipi = [...new Set(tutte.map(v => v.tipo).filter(Boolean))];
   if (AL.tipo && !tipi.includes(AL.tipo)) AL.tipo = "";
   const L = AL.tipo ? tutte.filter(v => v.tipo === AL.tipo) : tutte, max = AL.tutte ? L.length : 6;
-  const voce = v => `<li class="al-v al-${esc(v.gravita)}"><div class="al-h">${zBtn(zonaDa(v.luogo, v.c), "<b>" + esc(v.luogo) + "</b>")}${AL.area === "eu" && v.luogo !== v.paese ? `<span class="al-p">${esc(v.paese)}</span>` : ""}<span class="al-g">${AL_GR[v.gravita] || esc(v.gravita)} · ${esc(String(v.tipo || "").toLowerCase())}</span></div>
+  const voce = v => `<li class="al-v al-${esc(v.gravita)}"><div class="al-h">${zBtn(zonaDa(v.luogo, v.c), "<b>" + esc(v.luogo) + "</b>")}${AL.area === "eu" && v.luogo !== v.paese ? `<span class="al-p">${esc(v.paese)}</span>` : ""}<span class="al-g">${v.testate < 2 ? '<span class="al-dc">da confermare</span> ' : ""}${AL_GR[v.gravita] || esc(v.gravita)} · ${esc(String(v.tipo || "").toLowerCase())}</span></div>
     <a class="al-t" href="${alUrl(v.link)}" target="_blank" rel="noopener">${esc(v.titolo)}</a>
     <div class="al-m">${alQuando(v.data)} · ${(v.fonti || []).slice(0, 3).map(f => `<a href="${alUrl(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>`).join(", ")}${v.testate > 3 ? ` e altre ${v.testate - 3}` : ""}<button type="button" class="al-no" data-no="${esc(alChiave(v))}">Notizia sbagliata</button></div></li>`;
   const AA = ((D.allerte || {})[AL.area === "it" ? "italia" : "europa"]) || [];
@@ -1822,7 +1823,7 @@ function disegnaAll(){
     ${AA.length ? `<h3 class="al-sez">Allerte ufficiali in corso <span>${AA.length}</span></h3><ol class="al-l">${AA.map(allerta).join("")}</ol>` : ""}
     ${tutte.length ? `<h3 class="al-sez">Allagamenti nelle notizie <span>${tutte.length}</span></h3>${filtri}<ol class="al-l">${L.slice(0, max).map(voce).join("")}</ol>
     ${L.length > 6 ? `<button type="button" class="al-piu al-nt">${AL.tutte ? "Mostra solo le prime 6" : "Vedi le altre " + (L.length - 6)}</button>` : ""}` : AA.length ? `<p class="al-agg">Nessun allagamento confermato dai giornali ${AL.area === "it" ? "in Italia" : "in Europa"} negli ultimi ${D.giorni || 7} giorni.</p>` : ""}
-    <p class="al-agg">Aggiornato ${alQuando(D.aggiornato)}. <b>Allerte</b>: ${AL.area === "it" ? "bollettino della Protezione Civile (oggi e domani)" : "Meteoalarm, i servizi meteo nazionali europei"}, solo arancione e rosso. <b>Notizie</b>: solo giornali, agenzie e TV affidabili, e solo se il fatto è riportato da almeno 2 testate diverse. Tocca una località per aprire la sua finestra; se una notizia è sbagliata premi «Notizia sbagliata».</p></section>
+    <p class="al-agg">Aggiornato ${alQuando(D.aggiornato)}. <b>Allerte</b>: ${AL.area === "it" ? "bollettino della Protezione Civile (oggi e domani)" : "Meteoalarm, i servizi meteo nazionali europei"}, solo arancione e rosso. <b>Notizie</b>: solo giornali, agenzie e TV affidabili; «da confermare» = per ora ne parla una sola testata. Tocca una località per aprire la sua finestra; se una notizia è sbagliata premi «Notizia sbagliata».</p></section>
     <div id="al-fin" class="al-fin"></div>`;
   box.querySelectorAll("[data-al]").forEach(b => b.onclick = () => { AL.area = b.dataset.al; AL.tutte = false; AL.tipo = ""; AL.zTutte = false; disegnaAll(); });
   box.querySelectorAll("[data-per]").forEach(b => b.onclick = () => { AL.per = b.dataset.per; AL.zTutte = false; disegnaAll(); });

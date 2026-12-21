@@ -36,7 +36,8 @@ publico.pt rtp.pt sicnoticias.pt expresso.pt observador.pt dn.pt jn.pt cmjornal.
 rtbf.be lesoir.be dhnet.be lalibre.be sudinfo.be vrt.be hln.be nieuwsblad.be standaard.be gva.be nos.nl nu.nl rtl.nl rtlnieuws.nl ad.nl telegraaf.nl volkskrant.nl nrc.nl omroepbrabant.nl rijnmond.nl nhnieuws.nl l1.nl 1limburg.nl rtvutrecht.nl omroepgelderland.nl gelderlander.nl
 bbc.co.uk bbc.com theguardian.com independent.co.uk telegraph.co.uk thetimes.co.uk news.sky.com sky.com itv.com standard.co.uk manchestereveningnews.co.uk walesonline.co.uk dailyrecord.co.uk scotsman.com heraldscotland.com belfasttelegraph.co.uk yorkshirepost.co.uk rte.ie irishtimes.com independent.ie irishexaminer.com thejournal.ie breakingnews.ie
 tvn24.pl polsatnews.pl rmf24.pl onet.pl wp.pl interia.pl gazeta.pl wyborcza.pl rp.pl pap.pl tvp.info radiozet.pl
-reuters.com apnews.com euronews.com afp.com`.split(/\s+/).filter(Boolean));
+reuters.com apnews.com euronews.com afp.com
+franceinfo.fr actu.fr cnews.fr augsburger-allgemeine.de ostsee-zeitung.de ka-news.de 055firenze.it`.split(/\s+/).filter(Boolean));
 export const fidato = d => { d = String(d || "").toLowerCase().replace(/^www\./, ""); if (!d) return false; if (/today\.it$/.test(d)) return true; /* rete Today (RavennaToday, GenovaToday…) */ const p = d.split("."); for (let i = 0; i < p.length - 1; i++) if (FIDATI.has(p.slice(i).join("."))) return true; return false; };
 // notizie segnalate come sbagliate dai colleghi (bottone «Notizia sbagliata»: l'app le scrive in dati/notizie-escluse.json)
 const ESCL = (() => { try { return JSON.parse(readFileSync("dati/notizie-escluse.json", "utf8")); } catch (e) { return { voci: [] }; } })();
@@ -67,7 +68,7 @@ const RX_URBANO = /strad|\bvi[ae]\b|sottopass|quartier|centro|piazz|negoz|piano 
 // una sola casa, un tubo, una perdita: non è un allagamento cittadino
 const RX_SINGOLO = /(?:^|[^\p{L}])(?:una casa|la casa|casa allagata|appartamento|abitazione allagata|tubo|tubatur|perdita d.acqua|infiltrazion|lavatrice|piscina|una cantina|une maison|maison inondée|ein keller|eine wohnung|una vivienda|un piso|a house|one home|flat flooded|mieszkanie)/iu;
 // non è il fatto ma il dopo: politica, lavori, stime, polemiche
-const RX_NONFATTO = /attes[io] interventi|interventi (?:contro|per)|vertice|prefettura|tavolo|in dubbio|lobbist|\bcop\d*\b|dieci anni|vent.anni|\d+ ?%|sindaco (?:chiede|scrive|attacca)|interrogazion|consiglio comunale|opposizion|polemic|denunc|risarciment|stato di calamit|mancata manutenzione|chi paga|colpa|conseil municipal|polémique|indemnisation|gemeinderat|entschädig|pleno|polémica|indemniza|câmara municipal|gemeenteraad|compensation|council (?:says|meeting)|blame|solidai|solidari|prépare|prévoir|cartes?\b|renatur|sécheress|chiffres|procès|condamn|réveillon|rouvrir|reconnue|calamité|programm|elabora|\bmapa\b|urged|warning system|trésorerie|agricult|agricoltor|landwirt|agricultor|farmers|wat u|kunt doen|tips|terminat|revocat|cessat|levée|aufgehoben|desactivad|desactivado|ends|lifted|consigli|conseils|ratschläge|consejos/i;
+const RX_NONFATTO = /ricors|\btar\b|tribunal|processo|indagin|attes[io] interventi|interventi (?:contro|per)|vertice|prefettura|tavolo|in dubbio|lobbist|\bcop\d*\b|dieci anni|vent.anni|\d+ ?%|sindaco (?:chiede|scrive|attacca)|interrogazion|consiglio comunale|opposizion|polemic|denunc|risarciment|stato di calamit|mancata manutenzione|chi paga|colpa|conseil municipal|polémique|indemnisation|gemeinderat|entschädig|pleno|polémica|indemniza|câmara municipal|gemeenteraad|compensation|council (?:says|meeting)|blame|solidai|solidari|prépare|prévoir|cartes?\b|renatur|sécheress|chiffres|procès|condamn|réveillon|rouvrir|reconnue|calamité|programm|elabora|\bmapa\b|urged|warning system|trésorerie|agricult|agricoltor|landwirt|agricultor|farmers|wat u|kunt doen|tips|terminat|revocat|cessat|levée|aufgehoben|desactivad|desactivado|ends|lifted|consigli|conseils|ratschläge|consejos/i;
 // previsioni senza allerta vera: si tengono solo le allerte arancioni o rosse
 const RX_PREVISIONE = /da quando|previsioni|tornano|in arrivo|weekend|prossim[ie] or[ae]|domani|prévisions|demain|vorhersage|morgen|previsión|mañana|previsão|amanhã|verwachting|morgen|forecast|tomorrow|prognoz|jutro/i;
 // gravità alta: persone o tanti edifici coinvolti
@@ -190,7 +191,7 @@ export function classifica(a, p) {
 }
 const ORD = { ALTA: 0, MEDIA: 1, ALLERTA: 2 };
 const chiaveTitolo = s => norm(s).replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 3).slice(0, 8).join(" ");
-// un fatto = una località; si mostra solo se ne parlano almeno 2 testate affidabili diverse (una notizia vecchia ripresa da un solo sito non passa)
+// un fatto = una località; con almeno 2 testate affidabili diverse è «confermato», con una sola si mostra «da confermare»
 export const CONFERME = 2;
 export function raggruppa(articoli) {
   const lim = Date.now() - GIORNI * 864e5, G = new Map();
@@ -202,8 +203,8 @@ export function raggruppa(articoli) {
     g.n++; if (a.gravita === "ALTA") g.gravita = "ALTA";
     if (!g.domini.has(a.dominio)) { g.domini.add(a.dominio); g.fonti.push({ nome: a.fonte, url: a.link, dom: a.dominio }); }
   }
-  return [...G.values()].filter(g => g.domini.size >= CONFERME).map(({ domini, ...g }) => ({ ...g, data: g.data.toISOString(), fonti: g.fonti.slice(0, 4), testate: domini.size }))
-    .sort((a, b) => ORD[a.gravita] - ORD[b.gravita] || b.data.localeCompare(a.data));
+  return [...G.values()].map(({ domini, ...g }) => ({ ...g, data: g.data.toISOString(), fonti: g.fonti.slice(0, 4), testate: domini.size, confermata: domini.size >= CONFERME }))
+    .sort((a, b) => (b.confermata - a.confermata) || ORD[a.gravita] - ORD[b.gravita] || b.data.localeCompare(a.data));
 }
 
 // ---------- archivio e statistiche (dove e quando si allaga) ----------
