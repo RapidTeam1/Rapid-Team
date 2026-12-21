@@ -40,6 +40,8 @@ vec3 acqua(vec2 p,float t,vec3 c1,vec3 c2,float prof,float rip,out float w,out f
 
   // ---------- 1. lo sfondo di tutte le pagine ----------
   function sfondo() {
+    // v114: niente più acqua animata dietro le pagine: sfondo fermo e pannelli a vetro (stile in index.html / giro.html, classe «vetro»)
+    document.documentElement.classList.add("oceano", "vetro"); return;
     if (document.getElementById("oceano")) return;
     const cv = document.createElement("canvas"); cv.id = "oceano"; cv.setAttribute("aria-hidden", "true");
     const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" }); if (!gl) return;
