@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-21T08:59:41.270Z",
+ "aggiornato": "2026-12-21T09:12:57.728Z",
  "giorni": 7,
  "italia": [
   {
@@ -91,30 +91,7 @@
    "confermata": false
   }
  ],
- "europa": [
-  {
-   "luogo": "Nord",
-   "paese": "Francia",
-   "c": "FR",
-   "area": "eu",
-   "gravita": "MEDIA",
-   "tipo": "flash flood",
-   "titolo": "Esondazioni, allagamenti e frane Così i temporali autorigeneranti hanno devastato l'entroterra nord",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcFBZQk5nQzcxbTBMdTYwQmh5RFUzc2c2RXgtSU1nZC1QTGdqenBDSC1relBlRWdXVG9ZQk5rME42N2JqY05veWZNUFZ3WGxMZmx1V2hwdUlrVWhUREhwaWV5ZC1UVjc2UFhCSzA0eFhmRE9wbmw1VnF3U3hLdUZzUE9TMm9xYmp4QmxTdUR4a2x1LUNCRS0wRGNMYjhuYXBDVVJCMnNfbkhiQjYxUE9KVkJDT0FVQTVLb3BHM0ZlUmxYUmhnWlJpN0Vn0gHPAUFVX3lxTE9WNUpSSkxtaWVjakNMdk9PdXhKS1RTN3llWHVjcENhU2FLS1FwaWJ5d01HSlZuSExBZ3lVNGRvLTJXemtwVWdQajU0WUFvbk5MQmpBV1M2dHhhYlYxV25IVDc1WlhDVmxEOVVkUU1pX1dhdXhLU1oyX2taekl0c3FrWElpeWxFSXRKUnBtQlg4M2lSS0JkVU5ocWZhcldVV0xGNjZ6LVI4SU96OHA5UmxjRkh2T1JFSDFmRHRoc2hqLUtabndZS0R5WWswMktldw?oc=5",
-   "data": "2026-12-15T02:20:04.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "Corriere Adriatico",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcFBZQk5nQzcxbTBMdTYwQmh5RFUzc2c2RXgtSU1nZC1QTGdqenBDSC1relBlRWdXVG9ZQk5rME42N2JqY05veWZNUFZ3WGxMZmx1V2hwdUlrVWhUREhwaWV5ZC1UVjc2UFhCSzA0eFhmRE9wbmw1VnF3U3hLdUZzUE9TMm9xYmp4QmxTdUR4a2x1LUNCRS0wRGNMYjhuYXBDVVJCMnNfbkhiQjYxUE9KVkJDT0FVQTVLb3BHM0ZlUmxYUmhnWlJpN0Vn0gHPAUFVX3lxTE9WNUpSSkxtaWVjakNMdk9PdXhKS1RTN3llWHVjcENhU2FLS1FwaWJ5d01HSlZuSExBZ3lVNGRvLTJXemtwVWdQajU0WUFvbk5MQmpBV1M2dHhhYlYxV25IVDc1WlhDVmxEOVVkUU1pX1dhdXhLU1oyX2taekl0c3FrWElpeWxFSXRKUnBtQlg4M2lSS0JkVU5ocWZhcldVV0xGNjZ6LVI4SU96OHA5UmxjRkh2T1JFSDFmRHRoc2hqLUtabndZS0R5WWswMktldw?oc=5",
-     "dom": "corriereadriatico.it"
-    }
-   ],
-   "k": "esondazioni allagamenti frane cosi temporali autorigeneranti hanno devastato",
-   "testate": 1,
-   "confermata": false
-  }
- ],
+ "europa": [],
  "allerte": {
   "italia": [
    {
