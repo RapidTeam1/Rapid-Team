@@ -1,8 +1,120 @@
 {
- "aggiornato": "2026-12-21T08:46:21.132Z",
+ "aggiornato": "2026-12-21T08:59:41.270Z",
  "giorni": 7,
- "italia": [],
- "europa": [],
+ "italia": [
+  {
+   "luogo": "Bologna",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Maltempo a Bologna: prime evacuazioni, allagato il sottopasso di Via Triumvirato",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkF3cFFnbGJ2UFRPXzNScXpPQ3FwT3NRWV9PMG5aUUswTm4xZXBfMzJxZWVFSGpuY1g1cTZYRDlpMWFDeGc4SVBuc0w0b1hBRXJLcjBuWFcyVUN4Mmt0WTV3dWhidlpjSkpyU01wYUtJZ1R4TFdPendVc2QtQkVwdXNjZVpCN2tteXJ3QVUya1lwWEhmQk1BcnpOOWQ?oc=5",
+   "data": "2026-12-20T15:26:15.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "BolognaToday",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkF3cFFnbGJ2UFRPXzNScXpPQ3FwT3NRWV9PMG5aUUswTm4xZXBfMzJxZWVFSGpuY1g1cTZYRDlpMWFDeGc4SVBuc0w0b1hBRXJLcjBuWFcyVUN4Mmt0WTV3dWhidlpjSkpyU01wYUtJZ1R4TFdPendVc2QtQkVwdXNjZVpCN2tteXJ3QVUya1lwWEhmQk1BcnpOOWQ?oc=5",
+     "dom": "bolognatoday.it"
+    }
+   ],
+   "k": "maltempo bologna prime evacuazioni allagato sottopasso triumvirato",
+   "testate": 1,
+   "confermata": false
+  },
+  {
+   "luogo": "Prato",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "esondazione",
+   "titolo": "Maltempo, frane e allagamenti in Valbisenzio. A Prato il Bisenzio in piena fa impressione",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB3a1QxWmU5ekxGWmFGZUdNX0xJT0NoaTd0TXV1WTh4TDFPUmtCN2pUY0VnV1FOendMTGNVcDRrSlhnT2JzR1pZTURLWENHZExiWldmc2R5VzV6Y09wbU1nRm9Bc196cGtuUDduU01UUjlJMlJiQU5MTHprNA?oc=5",
+   "data": "2026-12-20T11:35:55.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "La Nazione",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB3a1QxWmU5ekxGWmFGZUdNX0xJT0NoaTd0TXV1WTh4TDFPUmtCN2pUY0VnV1FOendMTGNVcDRrSlhnT2JzR1pZTURLWENHZExiWldmc2R5VzV6Y09wbU1nRm9Bc196cGtuUDduU01UUjlJMlJiQU5MTHprNA?oc=5",
+     "dom": "lanazione.it"
+    }
+   ],
+   "k": "maltempo frane allagamenti valbisenzio prato bisenzio piena impressione",
+   "testate": 1,
+   "confermata": false
+  },
+  {
+   "luogo": "Firenze",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Maltempo, strade allagate e alberi caduti. Fermi alcuni treni, diversi blackout. Tramvia ferma",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaWpQQl8zZ0tkSTdyeUEtbXVRNnFGYkNRSTZjLUxMX1lqXzFScWs5RkV5NE1nWGdxUWRDYlBfSndMa0tjc0ozbE5kVWlIclBZNkY3QXFUaUxaZTBqTzcteVJlLWxDUVpjeHFKSTBNOTZES0dHajJ4ZkFSTGtpbmJBZmZfRWhQNFVMWmwzVk1RZEgyRWJ5Wmx4NjFYdTd0RU5XUXp2Z0dVTDh4RHN4cllpRQ?oc=5",
+   "data": "2026-12-20T10:03:51.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "055 Firenze",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaWpQQl8zZ0tkSTdyeUEtbXVRNnFGYkNRSTZjLUxMX1lqXzFScWs5RkV5NE1nWGdxUWRDYlBfSndMa0tjc0ozbE5kVWlIclBZNkY3QXFUaUxaZTBqTzcteVJlLWxDUVpjeHFKSTBNOTZES0dHajJ4ZkFSTGtpbmJBZmZfRWhQNFVMWmwzVk1RZEgyRWJ5Wmx4NjFYdTd0RU5XUXp2Z0dVTDh4RHN4cllpRQ?oc=5",
+     "dom": "055firenze.it"
+    }
+   ],
+   "k": "maltempo strade allagate alberi caduti fermi alcuni treni",
+   "testate": 1,
+   "confermata": false
+  },
+  {
+   "luogo": "Roma",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "flash flood",
+   "titolo": "Bomba d'acqua a Roma: fulmini, alberi caduti e strade allagate",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPcF9ZaXhTVy1UZElwOGRMSlBUZFBTWENjckM4WEVBN3RYakNqeHRFTnZOYTlwQ0kyUmRlRlZTYWhGTVI2eUtSVF92TUF2ZWlhdGgxNWhwMWd2SXdKd2tXVHBybjlmd1NOWUxnVWhHbjFDYnRKbm54OXBSUnQ1dmdET1MxeGZsUjMwNFpSalJPRU5rZm1tMV9WNEYzaV9ERG1FbGlPRjFiVEZLdkV5Q3FhaVk3Y3A1RVZSWmNoYU5lTHNrOEFhcWdsbERieWxyV2PSAasBQVVfeXFMTTNRR0x2MWtHRDZBdEtlWFZYdnVyTjhxWnNqdVlFbHJva2ZxYXJHZGl0SUlGbWRZV3dna1NuQUt6eV9peWcxOFhJRzdDQmVxMHNFV2JDOGtlV3dMQ192NWxFa2V1NzM1VkpmLTFGbm94aE9zRFBLUDEtNkVqZkoySkFGU0V2aHkzdWtjQnlLYkR0d2NtejVvSTU0TC1kZ2tlLURnd3lJYnZsM2lR?oc=5",
+   "data": "2026-12-15T21:47:03.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Il Messaggero",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPcF9ZaXhTVy1UZElwOGRMSlBUZFBTWENjckM4WEVBN3RYakNqeHRFTnZOYTlwQ0kyUmRlRlZTYWhGTVI2eUtSVF92TUF2ZWlhdGgxNWhwMWd2SXdKd2tXVHBybjlmd1NOWUxnVWhHbjFDYnRKbm54OXBSUnQ1dmdET1MxeGZsUjMwNFpSalJPRU5rZm1tMV9WNEYzaV9ERG1FbGlPRjFiVEZLdkV5Q3FhaVk3Y3A1RVZSWmNoYU5lTHNrOEFhcWdsbERieWxyV2PSAasBQVVfeXFMTTNRR0x2MWtHRDZBdEtlWFZYdnVyTjhxWnNqdVlFbHJva2ZxYXJHZGl0SUlGbWRZV3dna1NuQUt6eV9peWcxOFhJRzdDQmVxMHNFV2JDOGtlV3dMQ192NWxFa2V1NzM1VkpmLTFGbm94aE9zRFBLUDEtNkVqZkoySkFGU0V2aHkzdWtjQnlLYkR0d2NtejVvSTU0TC1kZ2tlLURnd3lJYnZsM2lR?oc=5",
+     "dom": "ilmessaggero.it"
+    }
+   ],
+   "k": "bomba acqua roma fulmini alberi caduti strade allagate",
+   "testate": 1,
+   "confermata": false
+  }
+ ],
+ "europa": [
+  {
+   "luogo": "Nord",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "flash flood",
+   "titolo": "Esondazioni, allagamenti e frane Così i temporali autorigeneranti hanno devastato l'entroterra nord",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcFBZQk5nQzcxbTBMdTYwQmh5RFUzc2c2RXgtSU1nZC1QTGdqenBDSC1relBlRWdXVG9ZQk5rME42N2JqY05veWZNUFZ3WGxMZmx1V2hwdUlrVWhUREhwaWV5ZC1UVjc2UFhCSzA0eFhmRE9wbmw1VnF3U3hLdUZzUE9TMm9xYmp4QmxTdUR4a2x1LUNCRS0wRGNMYjhuYXBDVVJCMnNfbkhiQjYxUE9KVkJDT0FVQTVLb3BHM0ZlUmxYUmhnWlJpN0Vn0gHPAUFVX3lxTE9WNUpSSkxtaWVjakNMdk9PdXhKS1RTN3llWHVjcENhU2FLS1FwaWJ5d01HSlZuSExBZ3lVNGRvLTJXemtwVWdQajU0WUFvbk5MQmpBV1M2dHhhYlYxV25IVDc1WlhDVmxEOVVkUU1pX1dhdXhLU1oyX2taekl0c3FrWElpeWxFSXRKUnBtQlg4M2lSS0JkVU5ocWZhcldVV0xGNjZ6LVI4SU96OHA5UmxjRkh2T1JFSDFmRHRoc2hqLUtabndZS0R5WWswMktldw?oc=5",
+   "data": "2026-12-15T02:20:04.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Corriere Adriatico",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcFBZQk5nQzcxbTBMdTYwQmh5RFUzc2c2RXgtSU1nZC1QTGdqenBDSC1relBlRWdXVG9ZQk5rME42N2JqY05veWZNUFZ3WGxMZmx1V2hwdUlrVWhUREhwaWV5ZC1UVjc2UFhCSzA0eFhmRE9wbmw1VnF3U3hLdUZzUE9TMm9xYmp4QmxTdUR4a2x1LUNCRS0wRGNMYjhuYXBDVVJCMnNfbkhiQjYxUE9KVkJDT0FVQTVLb3BHM0ZlUmxYUmhnWlJpN0Vn0gHPAUFVX3lxTE9WNUpSSkxtaWVjakNMdk9PdXhKS1RTN3llWHVjcENhU2FLS1FwaWJ5d01HSlZuSExBZ3lVNGRvLTJXemtwVWdQajU0WUFvbk5MQmpBV1M2dHhhYlYxV25IVDc1WlhDVmxEOVVkUU1pX1dhdXhLU1oyX2taekl0c3FrWElpeWxFSXRKUnBtQlg4M2lSS0JkVU5ocWZhcldVV0xGNjZ6LVI4SU96OHA5UmxjRkh2T1JFSDFmRHRoc2hqLUtabndZS0R5WWswMktldw?oc=5",
+     "dom": "corriereadriatico.it"
+    }
+   ],
+   "k": "esondazioni allagamenti frane cosi temporali autorigeneranti hanno devastato",
+   "testate": 1,
+   "confermata": false
+  }
+ ],
  "allerte": {
   "italia": [
    {
