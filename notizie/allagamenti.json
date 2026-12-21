@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-21T13:19:42.428Z",
+ "aggiornato": "2026-12-21T16:07:54.148Z",
  "giorni": 7,
  "italia": [
   {
@@ -12,7 +12,7 @@
    "titolo": "L’ondata di maltempo in Toscana. Pioggia record, allagamenti e strade in ginocchio per le frane. Fiumi al limite, ma hanno tenuto",
    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9yVzIyREYxYWdMRnJUWl9LbG1QUUlFdWtRc2pzUXVZVTVKWjF6TEY5bnluQlhMQjJBY2R6TjkyLWtpMm0yQlVUeWl2NzJEWmNsS1BGZ1RPVGwwLUd4NGVNVDZ0cklsMjRfM1R0cWhralBYMERzajVF?oc=5",
    "data": "2026-12-21T09:05:19.000Z",
-   "n": 2,
+   "n": 1,
    "fonti": [
     {
      "nome": "La Nazione",
@@ -160,53 +160,7 @@
   }
  ],
  "allerte": {
-  "italia": [
-   {
-    "fonte": "Protezione Civile",
-    "c": "IT",
-    "paese": "Italia",
-    "luogo": "Campania",
-    "livello": "arancione",
-    "giorno": "2026-12-21",
-    "rischi": [
-     "idrogeologico"
-    ],
-    "zone": [
-     "Alto Volturno e Matese"
-    ],
-    "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
-   },
-   {
-    "fonte": "Protezione Civile",
-    "c": "IT",
-    "paese": "Italia",
-    "luogo": "Emilia-Romagna",
-    "livello": "arancione",
-    "giorno": "2026-12-21",
-    "rischi": [
-     "idraulico"
-    ],
-    "zone": [
-     "Pianura bolognese"
-    ],
-    "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
-   },
-   {
-    "fonte": "Protezione Civile",
-    "c": "IT",
-    "paese": "Italia",
-    "luogo": "Friuli-Venezia Giulia",
-    "livello": "arancione",
-    "giorno": "2026-12-21",
-    "rischi": [
-     "idrogeologico"
-    ],
-    "zone": [
-     "Bacino montano del Tagliamento e del Torre"
-    ],
-    "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
-   }
-  ],
+  "italia": [],
   "europa": []
  }
 }
