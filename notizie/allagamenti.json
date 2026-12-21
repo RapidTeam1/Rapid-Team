@@ -1,7 +1,29 @@
 {
- "aggiornato": "2026-12-21T09:12:57.728Z",
+ "aggiornato": "2026-12-21T10:17:36.826Z",
  "giorni": 7,
  "italia": [
+  {
+   "luogo": "Toscana",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "L’ondata di maltempo in Toscana. Pioggia record, allagamenti e strade in ginocchio per le frane. Fiumi al limite, ma hanno tenuto",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9yVzIyREYxYWdMRnJUWl9LbG1QUUlFdWtRc2pzUXVZVTVKWjF6TEY5bnluQlhMQjJBY2R6TjkyLWtpMm0yQlVUeWl2NzJEWmNsS1BGZ1RPVGwwLUd4NGVNVDZ0cklsMjRfM1R0cWhralBYMERzajVF?oc=5",
+   "data": "2026-12-21T09:05:19.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "La Nazione",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9yVzIyREYxYWdMRnJUWl9LbG1QUUlFdWtRc2pzUXVZVTVKWjF6TEY5bnluQlhMQjJBY2R6TjkyLWtpMm0yQlVUeWl2NzJEWmNsS1BGZ1RPVGwwLUd4NGVNVDZ0cklsMjRfM1R0cWhralBYMERzajVF?oc=5",
+     "dom": "lanazione.it"
+    }
+   ],
+   "k": "ondata maltempo toscana pioggia record allagamenti strade ginocchio",
+   "testate": 1,
+   "confermata": false
+  },
   {
    "luogo": "Bologna",
    "paese": "Italia",
