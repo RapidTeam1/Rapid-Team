@@ -16,6 +16,7 @@ Le note interne (persone, decisioni, cose da fare) stanno in `CLAUDE.local.md`, 
 | `rt.js` | libreria comune `window.RT`: sessione, cifratura, lettura/scrittura dei dati su GitHub, spunte, esiti, foto, spese |
 | `genera.js` | motore di «Genera giro» (`GEN.pianifica`, `GEN.ordine`, `GEN.riordina`) |
 | `importa.js` | lettura e riconoscimento dei file Excel/CSV da importare |
+| `traduttore.js` | **Traduttore** (`#traduttore`, v125): traduce mentre si scrive, riga per riga con memoria in pagina; Google Cloud Translation v2 con la chiave della mappa (`config.gmaps_key`), altrimenti il traduttore interno di Chrome/Edge; glossario in `config.glossario` e `config.non_tradurre`; si animano solo le parole cambiate. Il testo scritto resta sul dispositivo (sessionStorage `rt-trad`) |
 | `report.js` | report del giorno in Excel e PDF |
 | `sw.js`, `manifest.webmanifest`, icone | app installabile e aggiornamenti |
 | `PRODUCT.md` | descrizione del prodotto per il lavoro grafico |
