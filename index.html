@@ -1335,7 +1335,10 @@ html.mela .wb{background:var(--gl-f);border-bottom:1px solid var(--gl-b)}
   html.con-side #v-home .top .hdr-acts,html.con-side #v-home .top .lgk,html.con-side #v-home .org,html.con-side .scorc{display:none}
   html.con-side .wb .ghost[href="#"]{display:none}
   html.con-side .wb .lgk{display:none}
-  html.con-side .wrap{max-width:1240px}
+  html.con-side .wrap{max-width:2600px;padding-left:20px;padding-right:28px}
+  html.con-side .wb{padding-left:20px;padding-right:28px}
+  html.con-side .adm{max-width:2600px;padding-left:20px;padding-right:28px}
+  html.con-side #cart-s .cgrid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 }
 @media(max-width:1099px){
   html.con-side .tabbar:not([hidden]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;padding:6px;border-radius:24px}
@@ -1353,13 +1356,20 @@ html.mela .wb{background:var(--gl-f);border-bottom:1px solid var(--gl-b)}
   html.con-side #h-fare{order:1}html.con-side #h-app{order:2}html.con-side #h-ct{order:3}
   html.con-side #h-vic{order:4;grid-column:span 2}html.con-side #h-sp{order:5}
   html.con-side #h-pres{order:6;grid-column:1/-1}html.con-side #h-tr{order:7}
-  html.con-side #h-strade{order:8;grid-column:span 2}html.con-side #cart-s{order:9}
+  html.con-side #h-strade{order:8;grid-column:1/-1}html.con-side #cart-s{order:9;grid-column:1/-1}
   html.con-side #h-al{order:10;grid-column:1/-1}html.con-side #inst{order:11}
   html.con-side .dash2 .panel{height:100%;box-sizing:border-box}
 }
 @media(min-width:1100px) and (max-width:1299px){
   html.con-side main.dash2{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense}
   html.con-side #h-fare{grid-column:1/-1}
+}
+/* schermi grandi: quattro colonne, la pagina usa tutta la larghezza */
+@media(min-width:1700px){
+  html.con-side main.dash2{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.con-side #h-sp{order:4}html.con-side #h-vic{order:5}html.con-side #h-strade{order:6;grid-column:span 2}
+  html.con-side #h-pres{order:7}html.con-side #h-tr{order:8;grid-column:1/-1}
+  html.con-side #h-vic:empty~#h-strade,html.con-side #h-vic[hidden]~#h-strade{grid-column:1/-1}
 }
 /* numeri principali (Statistiche e Spese) */
 .k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
