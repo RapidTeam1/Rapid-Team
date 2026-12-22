@@ -504,7 +504,7 @@ textarea.in{min-height:64px;resize:vertical;line-height:1.4}
 .lnk{background:none;border:0;padding:0;color:var(--blu);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
 .pres-b{margin:0 0 12px}
 .pres-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-.pres-r span{display:block;font-size:12.5px;color:var(--mut)}.pres-a{display:flex;gap:6px;flex:none}
+.pres-r span{display:block;font-size:12.5px;color:var(--mut)}.pres-r .pres-a{display:flex;gap:10px;flex:none}
 .pc-r{display:grid;grid-template-columns:80px minmax(0,1fr) 46px auto;gap:8px;align-items:center;margin-bottom:8px}
 .pc-r input[type=color]{width:46px;height:40px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 /* ---------- amministrazione ---------- */
@@ -1141,7 +1141,7 @@ html.oceano .mare,html.mela .mare{display:none}
 .ast-mesi{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:150px;align-items:end;margin:14px 0 0}
 .ast-m{display:flex;flex-direction:column;height:100%;text-align:center;min-width:0;gap:4px}.ast-b{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:3px}
 .ast-m i{display:block;height:calc(var(--h) * .82);min-height:3px;border-radius:6px 6px 3px 3px;background:color-mix(in srgb,var(--blu) 45%,transparent);transform-origin:bottom;animation:ast-su .9s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--d,0) * 1ms)}
-.ast-m.top i{background:var(--blu)}.ast-m.ora small{color:var(--ink);font-weight:700}
+.ast-m.picco i{background:var(--blu)}.ast-m.ora small{color:var(--ink);font-weight:700}
 .ast-v{font-size:11.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}.ast-m small{font-size:11.5px;color:var(--mut)}
 @keyframes ast-su{from{transform:scaleY(0)}to{transform:none}}
 .ast-2{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}@media(max-width:560px){.ast-2{grid-template-columns:1fr}}
@@ -1293,6 +1293,79 @@ html.mela .lsch>.stp{animation:mela-lato .38s var(--molla)}@keyframes mela-lato{
 @media(prefers-reduced-motion:reduce){html.mela .lsch>.stp{animation:mela-fade .2s ease}@keyframes mela-fade{from{opacity:0}}}
 @media(prefers-reduced-transparency:reduce){html.mela .wb,html.mela .lsch>.stp,html.mela #toast,html.mela .sug,html.mela .pc,html.mela .sbx input{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-contrast:more){html.mela{--line:#8e8e93;--mut:#3a3a3c}html.mela .box{box-shadow:0 0 0 1px var(--line)}}
+
+/* ---------- v119: sfondo «da Mac», widget di vetro, menu laterale ---------- */
+html.mela{--muro:radial-gradient(900px 640px at 8% 0%,rgba(0,113,227,.28),transparent 62%),radial-gradient(760px 560px at 96% 6%,rgba(228,21,25,.18),transparent 60%),radial-gradient(900px 700px at 55% 100%,rgba(88,86,214,.22),transparent 62%),linear-gradient(140deg,#dde8f6 0%,#eceefa 45%,#f5e8ee 100%);
+  --gl:rgba(255,255,255,.58);--gl-f:rgba(255,255,255,.72);--gl-b:rgba(255,255,255,.78);--gl-o:0 10px 34px rgba(30,45,90,.10),inset 0 1px 0 rgba(255,255,255,.9);--mut:#515154;--line:rgba(60,60,67,.12);background:#e6ecf6}
+@media(prefers-color-scheme:dark){html.mela:not([data-theme=light]){--muro:radial-gradient(900px 640px at 8% 0%,rgba(10,132,255,.30),transparent 62%),radial-gradient(760px 560px at 96% 6%,rgba(228,21,25,.22),transparent 60%),radial-gradient(900px 700px at 55% 100%,rgba(94,92,230,.26),transparent 62%),linear-gradient(140deg,#0b1220 0%,#0f1426 50%,#1a1020 100%);
+  --gl:rgba(30,32,42,.55);--gl-f:rgba(36,38,48,.72);--gl-b:rgba(255,255,255,.09);--gl-o:0 10px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);--mut:#a1a1a6;--line:rgba(255,255,255,.10);background:#0b1020}}
+html.mela[data-theme=dark]{--muro:radial-gradient(900px 640px at 8% 0%,rgba(10,132,255,.30),transparent 62%),radial-gradient(760px 560px at 96% 6%,rgba(228,21,25,.22),transparent 60%),radial-gradient(900px 700px at 55% 100%,rgba(94,92,230,.26),transparent 62%),linear-gradient(140deg,#0b1220 0%,#0f1426 50%,#1a1020 100%);
+  --gl:rgba(30,32,42,.55);--gl-f:rgba(36,38,48,.72);--gl-b:rgba(255,255,255,.09);--gl-o:0 10px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);--mut:#a1a1a6;--line:rgba(255,255,255,.10);background:#0b1020}
+html.mela body{background:transparent}
+html.mela body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--muro);pointer-events:none}
+html.mela .top{background:transparent}
+html.mela .panel,html.mela .box,html.mela .sx-big,html.mela .ct-imp,html.mela #v-home .ho,html.mela #v-home .odo,html.mela #v-home .org,html.mela #v-home .panel,html.mela .side,html.mela .tabbar{background:var(--gl);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--gl-b);box-shadow:var(--gl-o)}
+html.mela .panel,html.mela .box,html.mela .sh-top,html.mela .sx-big,html.mela .ct-imp,html.mela #v-home .ho,html.mela #v-home .odo{border-radius:22px}
+html.mela .sh-top{background:var(--gl)!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--gl-b);box-shadow:var(--gl-o)}
+html.mela #v-home .panel{border-radius:22px}
+html.mela .srch,html.mela .in{background:var(--gl-f)}
+/* telefono: lo sfondo è già sfumato, la sfocatura sui riquadri non si vede e pesa: resta solo sulla barra in basso */
+@media(max-width:1099px){html.mela .panel,html.mela .box,html.mela .sh-top,html.mela .sx-big,html.mela .ct-imp,html.mela #v-home .ho,html.mela #v-home .odo,html.mela #v-home .org,html.mela #v-home .panel{-webkit-backdrop-filter:none;backdrop-filter:none}html.mela .tabbar{background:var(--gl-f)}}
+html.mela .wb{background:var(--gl-f);border-bottom:1px solid var(--gl-b)}
+/* menu laterale */
+.side,.tabbar{display:none}
+.side-lg img{height:24px;display:block;margin:2px 10px 0}
+.side-nav{display:flex;flex-direction:column;gap:2px}
+.side-nav a,.tabbar a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.side-nav a:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.side-nav a.on{background:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--bg);font-weight:650}
+.side-az{display:flex;flex-direction:column;gap:8px;padding:14px 4px 0;border-top:1px solid var(--line)}
+.side-az button{font:inherit;font-size:14px;font-weight:600;padding:10px 12px;border-radius:12px;border:1px solid var(--gl-b);background:var(--gl-f);color:var(--ink);text-align:left;cursor:pointer}
+.side-az .side-p{background:var(--red);border-color:var(--red);color:#fff}
+.side-io{margin-top:auto;display:flex;align-items:center;gap:8px;padding:14px 4px 0;border-top:1px solid var(--line);font-size:13px}
+.side-io>div:not(.side-x){flex:1;min-width:0}.side-io b,.side-io #side-ruolo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.side-io #side-ruolo{display:block;font-size:12px}
+.side-io b{display:block;font-weight:650}.side-io span#side-ruolo{color:var(--mut)}
+.side-av{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;flex:none}
+.side-x{margin-left:auto;display:flex;gap:0;flex:none}
+.side-x button{width:26px;height:30px;border-radius:9px;border:0;background:transparent;color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.side-x button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+@media(min-width:1100px){
+  html.con-side .side:not([hidden]){display:flex;flex-direction:column;gap:16px;position:fixed;left:16px;top:16px;bottom:16px;width:236px;box-sizing:border-box;padding:18px 12px;border-radius:24px;overflow:auto;z-index:40}
+  html.con-side body{padding-left:268px}
+  html.con-side #v-home .top .hdr-acts,html.con-side #v-home .top .lgk,html.con-side #v-home .org,html.con-side .scorc{display:none}
+  html.con-side .wb .ghost[href="#"]{display:none}
+  html.con-side .wb .lgk{display:none}
+  html.con-side .wrap{max-width:1240px}
+}
+@media(max-width:1099px){
+  html.con-side .tabbar:not([hidden]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;padding:6px;border-radius:24px}
+  .tabbar a{flex-direction:column;gap:2px;padding:6px 0;font-size:10.5px;font-weight:600;color:var(--mut);justify-content:center}
+  .tabbar a.on{color:var(--red)}
+  html.con-side body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  html.con-side main.dash2{margin-top:-68px}
+}
+/* home a griglia di widget (computer con menu laterale) */
+@media(min-width:1100px){
+  html.con-side main.dash2{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:-58px;align-items:stretch}
+  html.con-side .hero-g>*{display:grid}html.con-side .hero-g .odo{align-content:start}
+  html.con-side .dash2 .colA,html.con-side .dash2 .colB{display:contents}
+  html.con-side .dash2 .colA>:empty,html.con-side .dash2 .colB>:empty{display:none}
+  html.con-side #h-fare{order:1}html.con-side #h-app{order:2}html.con-side #h-ct{order:3}
+  html.con-side #h-vic{order:4;grid-column:span 2}html.con-side #h-sp{order:5}
+  html.con-side #h-pres{order:6;grid-column:1/-1}html.con-side #h-tr{order:7}
+  html.con-side #h-strade{order:8;grid-column:span 2}html.con-side #cart-s{order:9}
+  html.con-side #h-al{order:10;grid-column:1/-1}html.con-side #inst{order:11}
+  html.con-side .dash2 .panel{height:100%;box-sizing:border-box}
+}
+/* «Da fare oggi» */
+.fare .fa-l{display:flex;flex-direction:column}
+.fa-r{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.fa-r span:not(.fa-ic){flex:1;min-width:0}.fa-r b{display:block;font-weight:600}.fa-r small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fa-r i{font-style:normal;font-size:14px;font-weight:600;color:var(--blu)}
+.fa-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.fa-ic.or{background:color-mix(in srgb,var(--or) 14%,transparent);color:var(--or)}.fa-ic.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.fa-ic.bl{background:color-mix(in srgb,var(--blu) 14%,transparent);color:var(--blu)}.fa-ic.rd{background:color-mix(in srgb,var(--att) 14%,transparent);color:var(--att)}
+@media(prefers-reduced-transparency:reduce){html.mela .panel,html.mela .box,html.mela .sh-top,html.mela .sx-big,html.mela .ct-imp,html.mela #v-home .ho,html.mela #v-home .odo,html.mela #v-home .org,html.mela #v-home .panel,html.mela .side,html.mela .tabbar{background:var(--bg)!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -1312,6 +1385,35 @@ html.mela .lsch>.stp{animation:mela-lato .38s var(--molla)}@keyframes mela-lato{
 
 <div id="off" hidden>Senza rete: stai usando i giri salvati su questo dispositivo.</div>
 
+<!-- v119: menu laterale (computer) e barra in basso (telefono) -->
+<aside class="side" id="side" hidden aria-label="Menu">
+  <a class="side-lg" href="#" aria-label="Home di Rapid Team"><img class="lg" id="side-lg" alt="RAPID"></a>
+  <nav class="side-nav" aria-label="Sezioni">
+    <a href="#" data-k="home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg><span>Home</span></a>
+    <a href="#nazioni" data-k="naz"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Mappe clienti</span></a>
+    <a href="#" data-k="cart" id="side-cart"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>La mia cartella</span></a>
+    <a href="#statistiche" data-k="stat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Statistiche</span></a>
+    <a href="#spese" data-k="spese"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Spese</span></a>
+    <a href="#trascrivi" data-k="tr" class="side-adm" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>Da trascrivere</span></a>
+    <a href="campagne.html" data-k="camp" class="side-adm" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Campagne email</span></a>
+    <a href="#admin" data-k="adm" class="side-adm" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Amministrazione</span></a>
+  </nav>
+  <div class="side-az">
+    <button type="button" class="side-p" data-side="nuovo">+ Nuovo giro</button>
+    <button type="button" data-side="raccogli">Raccogli clienti</button>
+    <button type="button" data-side="importa">Importa Excel</button>
+  </div>
+  <div class="side-io"><span class="side-av" id="side-av">?</span><div><b id="side-nome"></b><span id="side-ruolo"></span></div>
+    <span class="side-x"><button type="button" data-side="tema" aria-label="Tema chiaro o scuro" title="Tema chiaro o scuro"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2"/></svg></button><button type="button" data-side="cpw" aria-label="Cambia password" title="Cambia password"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3"/></svg></button><button type="button" data-side="esci" aria-label="Esci" title="Esci"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></span></div>
+</aside>
+<nav class="tabbar" id="tabbar" hidden aria-label="Sezioni">
+  <a href="#" data-k="home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg><span>Home</span></a>
+  <a href="#nazioni" data-k="naz"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Mappe</span></a>
+  <a href="#" data-k="cart" id="tab-cart"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Cartella</span></a>
+  <a href="#statistiche" data-k="stat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Statistiche</span></a>
+  <a href="#spese" data-k="spese"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Spese</span></a>
+</nav>
+
 <!-- CRUSCOTTO -->
 <div id="v-home" hidden>
 <header class="top hero">
@@ -1327,6 +1429,7 @@ html.mela .lsch>.stp{animation:mela-lato .38s var(--molla)}@keyframes mela-lato{
 <main class="wrap dash2">
   <section id="prossimo" hidden></section>
   <div class="colA">
+    <div id="h-fare" class="o0"></div>
     <div id="h-vic" class="o0" hidden></div>
     <div id="h-pres" class="o0" hidden></div>
     <div id="h-strade" class="o1"></div>
@@ -1611,7 +1714,7 @@ function instrada(){
   else if (h === "nazioni") { $("#v-naz").hidden = false; nazioni(); }
   else if (h === "trascrivi") { $("#v-tr").hidden = false; trascrivi(true); }
   else { CART = ""; $("#v-home").hidden = false; cruscotto(); }
-  scrollTo(0, 0);
+  aggiornaSide(); scrollTo(0, 0);
 }
 
 /* ---------------- cruscotto ---------------- */
@@ -1849,7 +1952,7 @@ const anniCompleti = () => { const s3 = AL.stat && AL.stat.s3; return s3 ? Math.
 // barre verticali semplici: [[etichetta, valore, titolo]]
 function barre(B, cls, attiva){
   const max = Math.max(1, ...B.map(b => b[1])), top = B.findIndex(b => b[1] === max && max > 0);
-  return `<div class="ast-mesi ${cls || ""}" style="grid-template-columns:repeat(${B.length},minmax(0,1fr))">${B.map((b, i) => `<div class="ast-m${i === attiva ? " ora" : ""}${i === top ? " top" : ""}" title="${esc(b[2] || b[0])}: ${b[1]}"><span class="ast-b"><span class="ast-v">${b[1] || ""}</span><i style="--h:${(b[1] / max * 100).toFixed(1)}%;--d:${i * 40}"></i></span><small>${esc(b[0])}</small></div>`).join("")}</div>`;
+  return `<div class="ast-mesi ${cls || ""}" style="grid-template-columns:repeat(${B.length},minmax(0,1fr))">${B.map((b, i) => `<div class="ast-m${i === attiva ? " ora" : ""}${i === top ? " picco" : ""}" title="${esc(b[2] || b[0])}: ${b[1]}"><span class="ast-b"><span class="ast-v">${b[1] || ""}</span><i style="--h:${(b[1] / max * 100).toFixed(1)}%;--d:${i * 40}"></i></span><small>${esc(b[0])}</small></div>`).join("")}</div>`;
 }
 function righe(Z, n, extra){ // classifica cliccabile: [[zona, valore]]
   const max = Math.max(1, ...Z.map(z => z[1]));
@@ -2140,7 +2243,7 @@ function riquadriHome(G){
   if (!prima) home.querySelectorAll("#h-tr .htr, #h-sp .htot").forEach(x => { const k = x.querySelector("[data-k]"); if (k && !ODO_VISTI.has(k.dataset.k)) { x.classList.remove("entra"); void x.offsetWidth; x.style.setProperty("--i", 0); x.classList.add("entra"); } });
   avviaOdometri(home, prima); requestAnimationFrame(() => avviaStrisce(home, prima));
   const b = $("#hx-piu"); if (b) b.onclick = () => { HX.tutti = !HX.tutti; riquadriHome(G); };
-  presentazioni(att); vicini();
+  HX.fare = { AP, CT, att }; disegnaFare(); presentazioni(att); vicini();
   // dati secondari: partono dopo che la pagina è già disegnata
   if (CTX.admin && !TRL && !HX.tr) HX.tr = new Promise(r => setTimeout(r, 1800)).then(() => RT.esiti(CTX)).then(L => { TRL = L; if (!$("#v-home").hidden && daTrascrivere(L).length) riquadriHome(G); }).catch(() => {}).finally(() => { HX.tr = null; });
   if (!SPL && !HX.spese && !HX.speseKo) { setTimeout(() => { if (!SPL && !HX.speseLente) { HX.speseLente = true; if (!$("#v-home").hidden) riquadriHome(G); } }, 3500); }
@@ -4172,6 +4275,40 @@ function admin(){
   }
 }
 
+
+/* ---------- v119: menu laterale / barra in basso ---------- */
+function aggiornaSide(){
+  const s = $("#side"), t = $("#tabbar"); if (!s || !CTX) return;
+  const h = decodeURIComponent(location.hash.slice(1)), mappa = h.startsWith("pianifica") || h.startsWith("raccogli");
+  document.documentElement.classList.toggle("con-side", !mappa); s.hidden = mappa; t.hidden = mappa;
+  const mia = "#cartella/" + encodeURIComponent(CTX.nome); $("#side-cart").setAttribute("href", mia); $("#tab-cart").setAttribute("href", mia);
+  const k = h === "" ? "home" : h === "cartella/" + CTX.nome ? "cart" : h.startsWith("cartella/") ? "" : { nazioni: "naz", statistiche: "stat", spese: "spese", admin: "adm", trascrivi: "tr" }[h] || "";
+  $$("#side [data-k], #tabbar [data-k]").forEach(a => { a.classList.toggle("on", a.dataset.k === k); if (a.dataset.k === k) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  $$("#side .side-adm").forEach(a => a.hidden = !CTX.admin);
+  if (!s.dataset.ok) { s.dataset.ok = "1"; const lg = $(".top .lg"); if (lg) $("#side-lg").src = lg.src;
+    $("#side-nome").textContent = CTX.nome; $("#side-av").textContent = (CTX.nome || "?").slice(0, 1).toUpperCase(); $("#side-ruolo").textContent = CTX.admin ? "Admin" : "Commerciale";
+    s.addEventListener("click", e => { const b = e.target.closest("[data-side]"); if (!b) return; const a = b.dataset.side;
+      if (a === "nuovo") location.hash = "pianifica"; else if (a === "raccogli") location.hash = "raccogli"; else if (a === "importa") scegliFile();
+      else { const x = $("#" + a); if (x) x.click(); } }); }
+}
+/* ---------- v119: «Da fare oggi» in cima alla home ---------- */
+function disegnaFare(){
+  const box = $("#h-fare"); if (!box || !HX.fare) return;
+  const { AP, CT, att } = HX.fare, R = [];
+  const ic = (c, t) => `<span class="fa-ic ${c}" aria-hidden="true">${t}</span>`;
+  if (CT.length) { const da = [...new Set(CT.map(x => x.sub.split(" · ").pop()))]; R.push(`<a class="fa-r" href="#h-ct" data-sc="#h-ct">${ic("or", CT.length)}<span><b>Fissa ${CT.length === 1 ? "1 appuntamento" : CT.length + " appuntamenti"}</b><small>${esc(da.slice(0, 2).join(", "))}${da.length > 2 ? " e altri" : ""}</small></span><i>Vedi</i></a>`); }
+  const oggi = iso(d0), apO = AP.filter(a => a.giorno === oggi);
+  if (apO.length) R.push(`<a class="fa-r" href="#h-app" data-sc="#h-app">${ic("ok", apO.length)}<span><b>${apO.length === 1 ? "1 appuntamento oggi" : apO.length + " appuntamenti oggi"}</b><small>${esc(apO.map(a => (a.o ? a.o + " " : "") + a.az).slice(0, 2).join(" · "))}</small></span><i>Vedi</i></a>`);
+  else if (AP.length) R.push(`<a class="fa-r" href="#h-app" data-sc="#h-app">${ic("ok", AP.length)}<span><b>${AP.length === 1 ? "1 appuntamento" : AP.length + " appuntamenti"} questa settimana</b><small>il primo: ${esc(AP[0].q + " · " + AP[0].az)}</small></span><i>Vedi</i></a>`);
+  const tr = CTX.admin && TRL ? daTrascrivere(TRL).length : 0;
+  if (tr) R.push(`<a class="fa-r" href="#trascrivi">${ic("ok", tr)}<span><b>Trascrivi ${tr === 1 ? "1 esito" : tr + " esiti"} nel CRM</b><small>Visite fatte dai colleghi</small></span><i>Apri</i></a>`);
+  if (CTX.admin) for (const g of att.filter(g => g._s === "p" && g.dal && !presFatta(g.id) && (n => n >= 2 && n <= 12)(gg(d0, dt(g.dal))))) R.push(`<a class="fa-r" href="#h-pres" data-sc="#h-pres">${ic("bl", "@")}<span><b>Avvisa i clienti di «${esc(g.titolo)}»</b><small>Il giro parte tra ${gg(d0, dt(g.dal))} giorni</small></span><i>Prepara</i></a>`);
+  const v = (VIC.ris || []).filter(e => !VIC_NO.has(e.k) && !e.area)[0];
+  if (v) R.push(`<a class="fa-r" href="#h-vic" data-sc="#h-vic">${ic("rd", v.V.length)}<span><b>Chiama i contatti di ${esc(v.luogo)}</b><small>${esc(v.tipo)} ${esc(quandoV(v.data))}</small></span><i>Vedi</i></a>`);
+  box.innerHTML = `<section class="panel fare"><div class="ph"><h2>Da fare oggi</h2>${R.length ? `<span class="cnt">${R.length}</span>` : ""}</div>
+    ${R.length ? `<div class="fa-l">${R.join("")}</div>` : '<p class="hvuoto">Tutto in ordine: niente di urgente per oggi.</p>'}</section>`;
+  box.onclick = e => { const a = e.target.closest("[data-sc]"); if (!a) return; const el = $(a.dataset.sc); if (el && !el.hidden) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); const d = el.querySelector("details"); if (d) d.open = true; } };
+}
 /* ---------- v118: allagamenti vicino ai tuoi contatti ----------
    Incrocia gli allagamenti e le allerte arancioni/rosse degli ultimi giorni (notizie/allagamenti.json) con i clienti e i lead
    che vedi (liste, mappe nazioni, giri). Il luogo della notizia si trova con Google (una volta per luogo, poi resta sul dispositivo):
@@ -4214,15 +4351,18 @@ async function calcolaVicini(){
   for (const e of per.values()) {
     let a = null; try { a = await areaDi(e.luogo, e.paese); } catch(x) { continue; } if (!a) continue;
     const dentro = a.box ? c => c.pos.lat >= a.box[0] && c.pos.lat <= a.box[2] && c.pos.lng >= a.box[1] && c.pos.lng <= a.box[3] : c => kmTra(a, c.pos) <= VIC_KM;
-    const V = C.filter(dentro).map(c => ({ ...c, km: Math.round(kmTra(a, c.pos)) })).sort((x, y) => x.km - y.km);
-    if (V.length) out.push({ ...e, area: !!a.box, V });
+    const V = C.filter(dentro).map(c => ({ ...c, km: Math.round(kmTra(a, c.pos)) })).sort((x, y) => (x.lead - y.lead) || x.km - y.km);
+    if (V.length) out.push({ ...e, area: !!a.box, box: a.box, lat: a.lat, lng: a.lng, V });
   }
-  return out.sort((x, y) => (x.all - y.all) || y.data.localeCompare(x.data));
+  // una regione con dentro città già elencate non si ripete (i suoi contatti sono già lì)
+  const dentroB = (x, b) => x.lat >= b[0] && x.lat <= b[2] && x.lng >= b[1] && x.lng <= b[3];
+  const tieni = out.filter(e => !(e.area && !e.all && out.some(x => !x.area && x.paese === e.paese && dentroB(x, e.box))));
+  return tieni.sort((x, y) => (x.all - y.all) || y.data.localeCompare(x.data));
 }
 function vicini(){
   if (!$("#h-vic")) return;
-  if (VIC.ris) return disegnaVicini();
-  if (VIC.p) return; VIC.p = new Promise(r => setTimeout(r, 2200)).then(calcolaVicini).then(R => { VIC.ris = R; if (!$("#v-home").hidden) disegnaVicini(); }).catch(() => {}).finally(() => { VIC.p = null; });
+  if (VIC.ris) { disegnaFare(); return disegnaVicini(); }
+  if (VIC.p) return; VIC.p = new Promise(r => setTimeout(r, 2200)).then(calcolaVicini).then(R => { VIC.ris = R; if (!$("#v-home").hidden) { disegnaVicini(); disegnaFare(); } }).catch(() => {}).finally(() => { VIC.p = null; });
 }
 const quandoV = s => { const n = gg(dt(s), d0); return n <= 0 ? "oggi" : n === 1 ? "ieri" : n + " giorni fa"; };
 function disegnaVicini(){
@@ -4233,8 +4373,8 @@ function disegnaVicini(){
   box.innerHTML = `<section class="panel vic"><div class="ph"><h2>Allagamenti vicino ai tuoi contatti <span class="cnt ct">${nC}</span></h2></div>
     <p class="hint vic-h">Chi ha appena visto l'acqua è il cliente più ricettivo: è il momento di chiamarlo.</p>
     ${R.map((e, i) => { const tutti = VIC.tutti[e.k], V = tutti ? e.V : e.V.slice(0, 6), nl = e.V.filter(c => c.lead).length;
-      return `<details class="vic-e"${i === 0 ? " open" : ""}><summary><span class="vic-t"><b>${esc(e.luogo)}</b>${e.paese && e.paese !== "Italia" ? " (" + esc(e.paese) + ")" : ""} · ${esc(e.tipo)} · ${esc(quandoV(e.data))}${e.conf ? "" : ' <span class="vic-dc">da confermare</span>'}</span>
-        <span class="vic-n">${e.V.length} ${e.V.length === 1 ? "contatto" : "contatti"}${nl ? ` (${nl} lead)` : ""} ${e.area ? "nella zona" : "entro " + VIC_KM + " km"}</span></summary>
+      return `<details class="vic-e"><summary><span class="vic-t"><b>${esc(e.luogo)}</b>${e.paese && e.paese !== "Italia" ? " (" + esc(e.paese) + ")" : ""} · ${esc(e.tipo)} · ${esc(quandoV(e.data))}${e.conf ? "" : ' <span class="vic-dc">da confermare</span>'}</span>
+        <span class="vic-n">${e.V.length - nl ? (e.V.length - nl) + (e.V.length - nl === 1 ? " cliente" : " clienti") : ""}${e.V.length - nl && nl ? " · " : ""}${nl ? nl + " lead" : ""} ${e.area ? "nella zona" : "entro " + VIC_KM + " km"} ›</span></summary>
         <ul class="vic-l">${V.map((c, j) => `<li><div><b>${esc(c.az)}</b><span>${esc(c.dove)}${e.area ? "" : " · " + c.km + " km"} · ${esc(c.da)}</span></div>
           <span class="vic-a">${c.tel ? `<a class="btn sm" href="tel:${esc(String(c.tel).replace(/[^\d+]/g, ""))}">Chiama</a>` : ""}<button class="btn sm" type="button" data-vic="${i}|${j}">Apri</button></span></li>`).join("")}</ul>
         <div class="vic-f">${e.V.length > 6 ? `<button class="lnk" type="button" data-vtutti="${esc(e.k)}">${tutti ? "Mostra meno" : "Mostra tutti (" + e.V.length + ")"}</button>` : ""}${e.link ? `<a class="lnk" href="${esc(e.link)}" target="_blank" rel="noopener">${e.all ? "Vedi l'allerta" : "Leggi la notizia"}</a>` : ""}<button class="lnk" type="button" data-vfatto="${esc(e.k)}">Fatto, togli</button></div></details>`; }).join("")}
