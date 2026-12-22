@@ -1399,6 +1399,7 @@ html.mela .kp{background:var(--gl);border:1px solid var(--gl-b);box-shadow:var(-
 @media(min-width:1240px){.ct-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1240px),(max-width:620px){.ct-2 .gw{flex-wrap:wrap;padding-bottom:12px}.ct-2 .g{flex:1 1 100%;padding-bottom:4px}.ct-2 .gw .ed{padding:6px 12px}.ct-2 .g+.ed{margin-left:80px}}
 @media(max-width:560px){.ct-2 .g+.ed{margin-left:70px}}
+.al-dove{font-size:15px;align-self:center}
 /* «Da fare oggi» */
 .fare .fa-l{display:flex;flex-direction:column}
 .fa-r{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
@@ -1950,6 +1951,10 @@ const HX = { tutti: false, spese: null, tr: null, visto: false };
 // I file li prepara GitHub (strumenti/allagamenti.mjs, due volte al giorno): notizie/allagamenti.json, statistiche-allagamenti.json (con s3 = 3 anni)
 // e storico-allagamenti.json (gli articoli dei 3 anni, si scarica solo quando si apre una finestra).
 // Toccando una regione, una città o un Paese si apre la sua finestra (anche più di una: con 2 o più si vede il confronto).
+// v123: mercato di ogni persona («it» Italia, «est» estero, «tutti»): decide quali allagamenti vede in home. Si cambia in Amministrazione → Team (config.mercati)
+const MERC_BASE = { Andrea: "it", Marco: "it", Dana: "est", Susannah: "est" };
+const MERC_NOMI = { it: "Italia", est: "Estero", tutti: "Italia ed estero" };
+const mercato = n => { const v = ((CTX.config || {}).mercati || {})[n] || MERC_BASE[n]; return MERC_NOMI[v] ? v : "tutti"; };
 const AL = { dati: null, stat: null, sto: null, stoP: null, quando: 0, carica: null, area: "it", per: "12", tutte: false, tipo: "", fin: [], zTutte: false, vista: "notizie" };
 // notizie segnalate da questo telefono (spariscono subito; per tutti dal prossimo aggiornamento di GitHub, pochi minuti)
 const AL_NO = (() => { try { return new Set(JSON.parse(localStorage.getItem("rt-al-no") || "[]")); } catch (e) { return new Set(); } })();
@@ -2003,7 +2008,7 @@ function righe(Z, n, extra){ // classifica cliccabile: [[zona, valore]]
 function statAll(){
   const S = AL.stat; if (!S || !S.mesi) return "";
   const it = AL.area === "it", B = it ? S.italia : S.europa; if (!B) return "";
-  const tab = [["it", "Italia"], ["eu", "Europa"]].map(([k, t]) => `<button type="button" role="tab" data-al="${k}" aria-selected="${AL.area === k}">${t}</button>`).join("");
+  const tab = mercato(CTX.nome) !== "tutti" ? "" : [["it", "Italia"], ["eu", "Europa"]].map(([k, t]) => `<button type="button" role="tab" data-al="${k}" aria-selected="${AL.area === k}">${t}</button>`).join("");
   const per = [["12", "Ultimi 12 mesi"], ["3", "Ultimi 3 anni"]].map(([k, t]) => `<button type="button" role="tab" data-per="${k}" aria-selected="${AL.per === k}">${t}</button>`).join("");
   let corpo = "";
   if (AL.per === "3") {
@@ -2034,7 +2039,7 @@ function statAll(){
   }
   const dal = S.dal ? new Date(S.dal) : null;
   return `<section class="panel al-st"><div class="ph"><h2>Dove si allaga</h2><span class="cnt">tocca una zona per aprirla</span></div>
-  <div class="al-tabs"><div class="al-tab" role="tablist">${tab}</div><div class="al-tab al-per" role="tablist">${per}</div></div>
+  <div class="al-tabs">${tab ? `<div class="al-tab" role="tablist">${tab}</div>` : `<b class="al-dove">${it ? "Italia" : "Europa"}</b>`}<div class="al-tab al-per" role="tablist">${per}</div></div>
   ${corpo}
   <p class="al-agg">${AL.per === "3" ? "Archivio di 3 anni dalle notizie di Google News, con gli stessi filtri delle notizie: allagamenti urbani, nubifragi ed esondazioni (le allerte non contano). Un allagamento = una località in un giorno." : "Conta i giorni in cui una località è finita nelle notizie per un allagamento urbano, un nubifragio o un'esondazione (le allerte non contano, più articoli sullo stesso fatto contano una volta)." + (dal ? " Dati dal " + dal.getDate() + " " + MESI_L[dal.getMonth()] + " " + dal.getFullYear() + "." : "")} Dipende da quanto ne parlano i giornali: è un'indicazione, non un dato ufficiale.</p></section>`;
 }
@@ -2044,7 +2049,7 @@ const alQuando = s => { const d = new Date(s), n = gg(d0, new Date(d.getFullYear
   return (n === 0 ? "oggi" : n === -1 ? "ieri" : d.getDate() + " " + MESI_L[d.getMonth()].slice(0, 3)) + (String(s).length > 10 ? " " + d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) : ""); };
 function disegnaAll(){
   const box = $("#h-al"); if (!box) return;
-  const D = AL.dati;
+  const D = AL.dati, mio = mercato(CTX.nome); if (mio !== "tutti") AL.area = mio === "it" ? "it" : "eu";
   if (!D || !D.aggiornato) { box.innerHTML = AL.quando ? "" : '<section class="panel al"><div class="ph"><h2>Allagamenti</h2><span class="cnt">ultimi 7 giorni</span></div><p class="hvuoto">Carico le notizie…</p></section>'; return; }
   const tutte = ((AL.area === "it" ? D.italia : D.europa) || []).filter(v => !AL_NO.has(alChiave(v)));
   const tipi = [...new Set(tutte.map(v => v.tipo).filter(Boolean))];
@@ -2058,8 +2063,8 @@ function disegnaAll(){
     <div class="al-t">${esc(a.rischi.length ? "Rischio " + a.rischi.join(", ") : "Pioggia e alluvioni")}${a.zone && a.zone.length ? ` · ${esc(a.zone.slice(0, 4).join(", "))}${a.zone.length > 4 ? " e altre " + (a.zone.length - 4) + " zone" : ""}` : ""}</div>
     <div class="al-m">${esc(alPeriodo(a))} · <a href="${alUrl(a.link)}" target="_blank" rel="noopener">${esc(a.fonte)}</a></div></li>`;
   const filtri = tipi.length > 1 ? `<div class="al-f">${[["", "Tutte", tutte.length], ...tipi.map(t => [t, t.charAt(0).toUpperCase() + t.slice(1), tutte.filter(v => v.tipo === t).length])].map(([k, t, n]) => `<button type="button" data-tipo="${esc(k)}" aria-pressed="${AL.tipo === k}">${esc(t)} <span>${n}</span></button>`).join("")}</div>` : "";
-  box.innerHTML = statAll() + `<section class="panel al"><div class="ph"><h2>Allagamenti</h2><span class="cnt">ultimi ${D.giorni || 7} giorni</span></div>
-    <div class="al-tab" role="tablist">${[["it", "Italia"], ["eu", "Europa"]].map(([k, t]) => { const n = ((k === "it" ? D.italia : D.europa) || []).filter(v => !AL_NO.has(alChiave(v))).length + (((D.allerte || {})[k === "it" ? "italia" : "europa"]) || []).length; return `<button type="button" role="tab" data-al="${k}" aria-selected="${AL.area === k}">${t}${n ? ` <span class="al-n">${n}</span>` : ""}</button>`; }).join("")}</div>
+  box.innerHTML = statAll() + `<section class="panel al"><div class="ph"><h2>Allagamenti</h2><span class="cnt">${mio === "tutti" ? "" : AL.area === "it" ? "Italia · " : "Europa · "}ultimi ${D.giorni || 7} giorni</span></div>
+    ${mio !== "tutti" ? "" : `<div class="al-tab" role="tablist">${[["it", "Italia"], ["eu", "Europa"]].map(([k, t]) => { const n = ((k === "it" ? D.italia : D.europa) || []).filter(v => !AL_NO.has(alChiave(v))).length + (((D.allerte || {})[k === "it" ? "italia" : "europa"]) || []).length; return `<button type="button" role="tab" data-al="${k}" aria-selected="${AL.area === k}">${t}${n ? ` <span class="al-n">${n}</span>` : ""}</button>`; }).join("")}</div>`}
     ${!AA.length && !tutte.length ? `<p class="hvuoto">Nessuna allerta arancione o rossa e nessun allagamento confermato ${AL.area === "it" ? "in Italia" : "in Europa"} negli ultimi ${D.giorni || 7} giorni.</p>` : ""}
     ${AA.length ? `<h3 class="al-sez">Allerte ufficiali in corso <span>${AA.length}</span></h3><ol class="al-l">${AA.map(allerta).join("")}</ol>` : ""}
     ${tutte.length ? `<h3 class="al-sez">Allagamenti nelle notizie <span>${tutte.length}</span></h3>${filtri}<ol class="al-l">${L.slice(0, max).map(voce).join("")}</ol>
@@ -4237,10 +4242,11 @@ function admin(){
   }
   else if (ATAB === "team") {
     const ruolo = u => u.admin ? "admin" : u.tutti ? "tutti" : "suoi";
-    B.innerHTML = `<div class="box"><h3>Team</h3><p>«Vede tutti i giri»: vede anche i giri e le liste clienti degli altri (in lettura, salvo quelli condivisi o assegnati a lui). «Solo i suoi»: vede i giri e le liste creati da lui e quelli condivisi con lui. Chi riceve un giro o una lista, o è in «Il giro è per», può modificarli. Gli strumenti di amministrazione sono solo per gli amministratori.</p>
-      <div class="tw"><table class="t"><thead><tr><th>Nome</th><th>Ruolo</th><th>Cartella viaggi</th><th></th></tr></thead><tbody>
+    B.innerHTML = `<div class="box"><h3>Team</h3><p>«Vede tutti i giri»: vede anche i giri e le liste clienti degli altri (in lettura, salvo quelli condivisi o assegnati a lui). «Solo i suoi»: vede i giri e le liste creati da lui e quelli condivisi con lui. Chi riceve un giro o una lista, o è in «Il giro è per», può modificarli. Gli strumenti di amministrazione sono solo per gli amministratori. «Mercato»: decide quali allagamenti vede in home (Italia, estero o tutti e due).</p>
+      <div class="tw"><table class="t"><thead><tr><th>Nome</th><th>Ruolo</th><th>Mercato</th><th>Cartella viaggi</th><th></th></tr></thead><tbody>
       ${CTX.utenti.map(u => `<tr data-n="${esc(u.nome)}"><td><b>${esc(u.nome)}</b>${u.nome === CTX.nome ? ' <span class="hint">(tu)</span>' : ""}</td>
         <td><select class="in" data-a="ruolo" style="max-width:240px" ${u.nome === CTX.nome ? "disabled" : ""}><option value="suoi" ${ruolo(u) === "suoi" ? "selected" : ""}>Solo i suoi giri</option><option value="tutti" ${ruolo(u) === "tutti" ? "selected" : ""}>Vede tutti i giri</option><option value="admin" ${ruolo(u) === "admin" ? "selected" : ""}>Amministratore</option></select></td>
+        <td><select class="in" data-a="merc" aria-label="Mercato di ${esc(u.nome)}" style="max-width:190px">${Object.entries(MERC_NOMI).map(([k, t]) => `<option value="${k}"${mercato(u.nome) === k ? " selected" : ""}>${t}</option>`).join("")}</select></td>
         <td><label class="sw2" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" data-a="cart" ${u.nocart ? "" : "checked"} style="width:18px;height:18px">${u.nocart ? "No" : "Sì"}</label></td>
         <td class="a"><button class="btn sm" type="button" data-a="pw">Nuova password</button>${u.nome === CTX.nome ? "" : '<button class="btn sm dang" type="button" data-a="rm">Rimuovi</button>'}</td></tr>`).join("")}
       </tbody></table></div><div id="pwout"></div></div>
@@ -4251,6 +4257,7 @@ function admin(){
     B.onchange = async e => { const s = e.target, n0 = s.closest("tr") && s.closest("tr").dataset.n;
       if (s.dataset.a === "cart") { const U = CTX.utenti.map(u => { if (u.nome !== n0) return u; const x = Object.assign({}, u); if (s.checked) delete x.nocart; else x.nocart = true; return x; });
         if (await lavora("Aggiornamento del team", () => aggiornaTeam(U))) toast(s.checked ? n0 + " ha di nuovo la cartella viaggi." : n0 + " non ha più la cartella viaggi."); admin(); return; }
+      if (s.dataset.a === "merc") { const v = s.value; if (await lavora("Aggiornamento del mercato", () => salvaMercato(n0, v))) { VIC.ris = null; toast(n0 + ": " + MERC_NOMI[v] + "."); } admin(); return; }
       if (s.dataset.a !== "ruolo") return; const n = n0;
       const U = CTX.utenti.map(u => u.nome === n ? Object.assign({}, u, { admin: s.value === "admin", tutti: s.value === "tutti" }) : u);
       if (await lavora("Aggiornamento del team", () => aggiornaTeam(U))) toast("Ruolo di " + n + " aggiornato."); admin(); };
@@ -4374,8 +4381,9 @@ async function calcolaVicini(){
   if (!AL.dati) { const j = await alJson("allagamenti.json"); if (j) AL.dati = j; }
   const D = AL.dati; if (!D || !CTX.config.gmaps_key) return [];
   const C = contattiConPunto(); if (!C.length) return [];
-  const E = [...(D.italia || []), ...(D.europa || [])].filter(v => !AL_NO.has(alChiave(v))).map(v => ({ k: "n|" + alChiave(v), luogo: v.luogo, paese: v.paese || "", tipo: v.tipo || "allagamento", data: String(v.data || "").slice(0, 10), conf: v.confermata !== false, link: v.link, titolo: v.titolo, all: false }));
-  const AA = [...((D.allerte || {}).italia || []), ...((D.allerte || {}).europa || [])].map(a => ({ k: "a|" + a.c + "|" + a.luogo + "|" + a.giorno, luogo: a.luogo, paese: a.paese || "", tipo: "allerta " + (a.livello || "") + (a.rischi && a.rischi.length ? " (" + a.rischi.join(", ") + ")" : ""), data: a.giorno, conf: true, link: a.link, titolo: (a.zone || []).join(", "), all: true }));
+  const mio = mercato(CTX.nome), siIt = mio !== "est", siEst = mio !== "it";
+  const E = [...(siIt && D.italia || []), ...(siEst && D.europa || [])].filter(v => !AL_NO.has(alChiave(v))).map(v => ({ k: "n|" + alChiave(v), luogo: v.luogo, paese: v.paese || "", tipo: v.tipo || "allagamento", data: String(v.data || "").slice(0, 10), conf: v.confermata !== false, link: v.link, titolo: v.titolo, all: false }));
+  const AA = [...(siIt && (D.allerte || {}).italia || []), ...(siEst && (D.allerte || {}).europa || [])].map(a => ({ k: "a|" + a.c + "|" + a.luogo + "|" + a.giorno, luogo: a.luogo, paese: a.paese || "", tipo: "allerta " + (a.livello || "") + (a.rischi && a.rischi.length ? " (" + a.rischi.join(", ") + ")" : ""), data: a.giorno, conf: true, link: a.link, titolo: (a.zone || []).join(", "), all: true }));
   // un luogo una volta sola (tengo la notizia più recente)
   const per = new Map(); for (const e of [...E, ...AA]) { if (VIC_NO.has(e.k)) continue; const q = e.paese + "|" + e.luogo + "|" + e.all; const x = per.get(q); if (!x || e.data > x.data) per.set(q, e); }
   const out = [];
@@ -4502,6 +4510,9 @@ async function aggiornaTeam(U){
   if (CTX.config.gh) { const gh = await RT.chiude(CTX.tok, pub); await salvaConfigRaw(c => Object.assign(c || {}, { gh })); }
   await RT.modifica("dati/utenti.json", CTX.tok, () => pub, "Team aggiornato (" + CTX.nome + ")");
   CTX.utenti = pub; CTX.io = pub.find(u => u.nome === CTX.nome) || CTX.io;
+}
+async function salvaMercato(n, v){
+  CTX.config = await RT.modifica("dati/config.json", CTX.tok, c => { c = c || {}; c.mercati = Object.assign({}, c.mercati, { [n]: v }); return c; }, "Mercati del team aggiornati (" + CTX.nome + ")");
 }
 async function salvaConfigRaw(fn){ CTX.config = await RT.modifica("dati/config.json", CTX.tok, fn, "Team aggiornato: chiave GitHub (" + CTX.nome + ")"); }
 
