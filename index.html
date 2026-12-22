@@ -1357,6 +1357,38 @@ html.mela .wb{background:var(--gl-f);border-bottom:1px solid var(--gl-b)}
   html.con-side #h-al{order:10;grid-column:1/-1}html.con-side #inst{order:11}
   html.con-side .dash2 .panel{height:100%;box-sizing:border-box}
 }
+@media(min-width:1100px) and (max-width:1299px){
+  html.con-side main.dash2{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense}
+  html.con-side #h-fare{grid-column:1/-1}
+}
+/* numeri principali (Statistiche e Spese) */
+.k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kp{padding:16px 18px;border-radius:22px;display:grid;gap:6px;align-content:start;min-width:0}
+.kp>span{font-size:13.5px;font-weight:600;color:var(--mut);display:flex;justify-content:space-between;gap:8px}.kp em{font-style:normal;color:var(--ink)}
+.kp>b{font-size:clamp(23px,2.3vw,36px);font-weight:700;letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kp>b .odo-n{font-size:inherit;letter-spacing:inherit;line-height:inherit;color:inherit}
+.kp small{font-size:13px;color:var(--mut)}.kp small i{font-style:normal;color:var(--att)}
+.kp>.sbar{height:6px;min-width:0;gap:0;justify-content:flex-start}
+html.mela .kp{background:var(--gl);border:1px solid var(--gl-b);box-shadow:var(--gl-o)}
+@media(min-width:1100px){html.mela .kp{-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}}
+@media(max-width:900px){.k4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kp{padding:14px}.kp>b{font-size:24px}}
+.sp2{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:18px}
+@media(max-width:1320px){.sp2{grid-template-columns:minmax(0,1fr)}}
+.voci{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:14px}
+.voci li{display:grid;grid-template-columns:1fr auto 38px;gap:2px 10px;align-items:baseline;font-size:14px}
+.voci b{font-variant-numeric:tabular-nums}.voci em{font-style:normal;color:var(--mut);font-size:13px;text-align:right}
+.voci i{grid-column:1/-1;height:6px;border-radius:9px;background:linear-gradient(var(--blu),var(--blu)) 0/var(--w) 100% no-repeat color-mix(in srgb,var(--ink) 8%,transparent)}
+.vval{margin:0 0 10px}.vval summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--mut);padding:4px 0}
+.spt td a{color:var(--ink);font-weight:600;text-decoration:none}.spt td a:hover{text-decoration:underline}
+#v-spese .sh-top,#v-stat .sh-top{align-items:center}
+.tb td.bar{display:table-cell}.s2{align-items:stretch}.s2>.panel{display:flex;flex-direction:column}.s2 .trend{flex:1 0 190px;height:190px;max-height:300px}.s2 .leg{white-space:nowrap}.s2 .more{align-self:flex-start}
+.sp2 .spt td:first-child{white-space:nowrap}.sp2 .spt td,.sp2 .spt th{padding-left:6px;padding-right:6px}
+@media(max-width:700px){#v-spese .sf,#v-stat .sf{width:100%}#v-spese .sf label:not(.sw2),#v-stat .sf label:not(.sw2){flex:1 1 130px;min-width:0}#v-spese .sf .in,#v-stat .sf .in{min-width:0;width:100%}#v-spese .sf .btn{flex:1 1 100%}}
+/* cartella: giri e liste affiancati; dove lo spazio è stretto i bottoni vanno sotto il titolo */
+.ct-2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media(min-width:1240px){.ct-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1240px),(max-width:620px){.ct-2 .gw{flex-wrap:wrap;padding-bottom:12px}.ct-2 .g{flex:1 1 100%;padding-bottom:4px}.ct-2 .gw .ed{padding:6px 12px}.ct-2 .g+.ed{margin-left:80px}}
+@media(max-width:560px){.ct-2 .g+.ed{margin-left:70px}}
 /* «Da fare oggi» */
 .fare .fa-l{display:flex;flex-direction:column}
 .fa-r{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
@@ -1365,7 +1397,7 @@ html.mela .wb{background:var(--gl-f);border-bottom:1px solid var(--gl-b)}
 .fa-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
 .fa-ic.or{background:color-mix(in srgb,var(--or) 14%,transparent);color:var(--or)}.fa-ic.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
 .fa-ic.bl{background:color-mix(in srgb,var(--blu) 14%,transparent);color:var(--blu)}.fa-ic.rd{background:color-mix(in srgb,var(--att) 14%,transparent);color:var(--att)}
-@media(prefers-reduced-transparency:reduce){html.mela .panel,html.mela .box,html.mela .sh-top,html.mela .sx-big,html.mela .ct-imp,html.mela #v-home .ho,html.mela #v-home .odo,html.mela #v-home .org,html.mela #v-home .panel,html.mela .side,html.mela .tabbar{background:var(--bg)!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){html.mela .kp,html.mela .panel,html.mela .box,html.mela .sh-top,html.mela .sx-big,html.mela .ct-imp,html.mela #v-home .ho,html.mela #v-home .odo,html.mela #v-home .org,html.mela #v-home .panel,html.mela .side,html.mela .tabbar{background:var(--bg)!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -1497,13 +1529,13 @@ html.mela .wb{background:var(--gl-f);border-bottom:1px solid var(--gl-b)}
   <div class="wb"><a class="ghost" href="#">← Cartelle</a><h1 id="ct-tit">Cartella</h1><span class="msg" id="ct-msg"></span><button class="btn red" type="button" id="ct-nuovo">+ Nuovo giro</button></div>
   <div class="wrap cwrap">
     <p class="ct-chi" id="ct-chi"></p>
-    <section class="panel">
+    <div class="ct-2"><section class="panel">
       <div class="ph"><h2>Giri</h2></div>
       <div class="tabs" role="group" aria-label="Filtra i giri" id="tabs"></div>
       <input class="srch" id="q" type="search" placeholder="Cerca giro, zona, azienda o collega" aria-label="Cerca giro">
       <ul id="lista"></ul>
     </section>
-    <section id="liste-s" class="panel"><div class="ph"><h2>Liste clienti</h2><span><a class="mini" href="#" id="importa2">Importa file</a> · <a class="mini" href="#raccogli">+ Nuova</a></span></div><div class="tabs" id="ltabs"></div><ul id="liste"></ul></section>
+    <section id="liste-s" class="panel"><div class="ph"><h2>Liste clienti</h2><span><a class="mini" href="#" id="importa2">Importa file</a> · <a class="mini" href="#raccogli">+ Nuova</a></span></div><div class="tabs" id="ltabs"></div><ul id="liste"></ul></section></div>
     <details class="ct-imp"><summary>Accesso e impostazioni della cartella</summary><div id="ct-acc"></div></details>
   </div>
 </div>
@@ -2302,23 +2334,25 @@ async function speseVista(forza){
   const perGiro = giriL.map(id => { const A = L.filter(x => x.giro === id), g = GIRI.find(y => y.id === id); return { id, g, tit: (g && g.titolo) || A[0].giroTitolo || id, dal: g ? g.dal : A.map(x => x.giorno).sort()[0], chi: [...new Set(A.map(x => x.chi))].join(", "), c: Object.fromEntries(cats.map(k => [k, som(A.filter(x => x.cat === k), "netto")])), tot: som(A, "netto"), gg: new Set(A.map(x => x.giorno)).size }; }).sort((a, b) => String(b.dal).localeCompare(String(a.dal)));
   const mesi = [...new Set(L.map(x => String(x.giorno).slice(0, 7)))].sort().reverse();
   const nomeMese = m => new Date(m + "-01T12:00:00").toLocaleDateString("it-IT", { month: "long", year: "numeric" });
-  B.innerHTML = `<div class="sh-top"><div><h2>Quanto abbiamo speso</h2><button class="btn red" type="button" id="spn-apri" style="margin-top:12px">+ Nuova spesa</button><p>Prezzi senza IVA: l'IVA viene scorporata dal prezzo dello scontrino con l'aliquota della voce (${RT.CAT_SPESA.map(([k, n]) => n.toLowerCase() + " " + RT.aliquote(CTX.config)[k] + "%").join(", ")}).${CTX.tutti ? "" : " Vedi solo le tue spese."}</p></div>
-      <div class="sf"><label>Anno ${sel("spa", SPF.anno, anni.map(a => [a, a]), "Tutti")}</label>${CTX.tutti ? `<label>Persona ${sel("spc", SPF.chi, chi.map(n => [n, n]), "Tutto il team")}</label>` : ""}<label>Giro ${sel("spg", SPF.giro, giri, "Tutti i giri")}</label></div></div>
-    ${L.length ? `<div class="spk">
-      <div class="big"><b>${E(tot)} <em>+ IVA</em></b><span>spesa totale</span><small>IVA scorporata: ${E(iva)}</small></div>
-      ${cats.map(k => `<div><b>${E(perCat(k))} <em>+ IVA</em></b><span>${NC[k]}</span></div>`).join("")}
-      <div><b>${giorni ? E(tot / giorni) : "—"}</b><span>al giorno di viaggio (${giorni} ${giorni === 1 ? "giorno" : "giorni"})</span></div>
-      <div><b>${fatte ? E(tot / fatte) : "—"}</b><span>per visita fatta (${fatte} ${fatte === 1 ? "visita" : "visite"})</span></div></div>
+  B.innerHTML = `<div class="sh-top"><div><h2>Quanto abbiamo speso</h2><p>Prezzi senza IVA.${CTX.tutti ? "" : " Vedi solo le tue spese."}</p></div>
+      <div class="sf"><label>Anno ${sel("spa", SPF.anno, anni.map(a => [a, a]), "Tutti")}</label>${CTX.tutti ? `<label>Persona ${sel("spc", SPF.chi, chi.map(n => [n, n]), "Tutto il team")}</label>` : ""}<label>Giro ${sel("spg", SPF.giro, giri, "Tutti i giri")}</label><button class="btn red" type="button" id="spn-apri">+ Nuova spesa</button></div></div>
+    ${L.length ? `<section class="k4">
+      <div class="kp"><span>Spesa totale</span><b>${E(tot)}</b><small>+ IVA ${E(iva)}</small></div>
+      <div class="kp"><span>Al giorno di viaggio</span><b>${giorni ? E(tot / giorni) : "—"}</b><small>${giorni} ${giorni === 1 ? "giorno" : "giorni"}</small></div>
+      <div class="kp"><span>Per visita fatta</span><b>${fatte ? E(tot / fatte) : "—"}</b><small>${fatte} ${fatte === 1 ? "visita" : "visite"}</small></div>
+      <div class="kp"><span>Per giro</span><b>${perGiro.length ? E(tot / perGiro.length) : "—"}</b><small>${perGiro.length} ${perGiro.length === 1 ? "giro" : "giri"}</small></div></section>
+    <div class="sp2"><div class="panel"><div class="ph"><h2>Per voce</h2></div>
+      <ul class="voci">${cats.map(k => [k, perCat(k)]).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li><span>${NC[k]}</span><b>${E(v)}</b><em>${tot ? Math.round(v / tot * 100) : 0}%</em><i style="--w:${tot ? (v / tot * 100).toFixed(1) : 0}%"></i></li>`).join("")}</ul></div>
+    <div class="panel"><div class="ph"><h2>Per mese</h2></div>
+      <div class="tw"><table class="t spt"><thead><tr><th>Mese</th>${cats.map(k => `<th class="n">${NC[k]}</th>`).join("")}<th class="n">Totale</th></tr></thead><tbody>
+      ${mesi.map(m => { const A = L.filter(x => String(x.giorno).startsWith(m)); return `<tr><td>${esc(nomeMese(m))}</td>${cats.map(k => `<td class="n">${E(som(A.filter(x => x.cat === k), "netto"))}</td>`).join("")}<td class="n"><b>${E(som(A, "netto"))}</b></td></tr>`; }).join("")}
+      </tbody></table></div></div></div>
     <div class="panel"><div class="ph"><h2>Per giro</h2><button class="mini btnlink" type="button" id="spx">Scarica per Excel</button></div>
       <div class="tw"><table class="t spt"><thead><tr><th>Giro</th><th>Chi</th>${cats.map(k => `<th class="n">${NC[k]}</th>`).join("")}<th class="n">Totale</th><th class="n">Al giorno</th></tr></thead><tbody>
       ${perGiro.map(r => `<tr><td>${r.g ? `<a href="giro.html?id=${esc(encodeURIComponent(r.id))}">${esc(r.tit)}</a>` : esc(r.tit)}<small>${r.g ? esc(periodo(r.g)) + " " + esc(String(r.g.dal).slice(0, 4)) : ""}</small></td><td>${esc(r.chi)}</td>${cats.map(k => `<td class="n">${r.c[k] ? E(r.c[k]) : "—"}</td>`).join("")}<td class="n"><b>${E(r.tot)}</b></td><td class="n">${E(r.tot / Math.max(1, r.gg))}</td></tr>`).join("")}
       </tbody></table></div></div>
-    <div class="panel"><div class="ph"><h2>Per mese</h2></div>
-      <div class="tw"><table class="t spt"><thead><tr><th>Mese</th>${cats.map(k => `<th class="n">${NC[k]}</th>`).join("")}<th class="n">Totale</th></tr></thead><tbody>
-      ${mesi.map(m => { const A = L.filter(x => String(x.giorno).startsWith(m)); return `<tr><td>${esc(nomeMese(m))}</td>${cats.map(k => `<td class="n">${E(som(A.filter(x => x.cat === k), "netto"))}</td>`).join("")}<td class="n"><b>${E(som(A, "netto"))}</b></td></tr>`; }).join("")}
-      </tbody></table></div></div>
     <div class="panel"><div class="ph"><h2>Dettaglio delle spese (${L.length})</h2><button class="mini btnlink" type="button" id="spd-tutti">${perGiro.length > 1 ? "Apri tutti" : ""}</button></div>
-      <p class="hint" style="margin:0 0 10px">Tocca un giro per vedere gli scontrini. Le voci con «stima» sono calcolate dal percorso: si sostituiscono inserendo lo scontrino vero.</p>
+      <p class="hint" style="margin:0 0 10px">Tocca un giro per vedere gli scontrini. Le voci con «stima» sono calcolate dal percorso: si sostituiscono inserendo lo scontrino vero. L'IVA è scorporata dal prezzo dello scontrino con l'aliquota della voce (${RT.CAT_SPESA.map(([k, n]) => n.toLowerCase() + " " + RT.aliquote(CTX.config)[k] + "%").join(", ")}).</p>
       ${perGiro.map((r, gi) => { const A = L.filter(x => x.giro === r.id).sort((a, b) => String(a.giorno).localeCompare(String(b.giorno)) || cats.indexOf(a.cat) - cats.indexOf(b.cat));
         return `<details class="spd"${perGiro.length === 1 ? " open" : ""}><summary><span class="spd-t"><b>${esc(r.tit)}</b><small>${r.g ? esc(periodo(r.g)) + " " + esc(String(r.g.dal).slice(0, 4)) + " · " : ""}${esc(r.chi)} · ${A.length} ${A.length === 1 ? "spesa" : "spese"}</small></span><span class="spd-n"><b>${E(r.tot)}</b><small>+ IVA</small></span></summary>
         <div class="tw"><table class="t spt spd-tb"><thead><tr><th>Data</th><th>Spesa</th><th>Chi</th><th class="n">Scontrino</th><th class="n">IVA</th><th class="n">Senza IVA</th><th></th></tr></thead><tbody>
@@ -2429,12 +2463,12 @@ function pannelloViaggio(){
       <td>${ESCLUSI_AUTO.includes(g.id) ? (A.length ? `Benzina inserita a mano; autostrada <b>${E(a)} + IVA</b>` : '<span class="hint">Benzina già inserita a mano: si calcola solo l\'autostrada</span>') : A.length ? `${km} km: benzina <b>${E(c)} + IVA</b>${a ? `, autostrada <b>${E(a)} + IVA</b>` : ""}${dettaglio(A)}` : '<span class="hint">Da calcolare</span>'}</td>
       <td class="n">${`<button class="btn sm${A.length ? "" : " red"}" type="button" data-calc="${esc(g.id)}">${A.length ? "Ricalcola" : "Calcola"}</button>`}</td></tr>`; };
   box.innerHTML = `<div class="ph"><h2>Carburante e autostrada (stima dal percorso)</h2></div>
-    <p class="hint">Per ogni giornata: partenza da ${esc(V.partenza)} (o dall'hotel della sera prima), le visite fatte nell'ordine del giro, l'hotel o il rientro. Benzina = km × consumo × prezzo. Autostrada = km sui tratti a pagamento × pedaggio medio: contano solo le tratte dove Google segnala pedaggi, senza le autostrade gratuite e le strade per arrivare al casello. Quando inserisci l'importo vero (casello o Telepass) la stima di quel giorno sparisce da sola.</p>
+    <details class="vval"><summary>Valori usati per la stima: ${String(V.prezzo).replace(".", ",")} €/l · ${String(V.consumo).replace(".", ",")} l/100 km · ${String(Math.round(V.tariffa * 10000) / 100).replace(".", ",")} € ogni 100 km</summary><p class="hint">Per ogni giornata: partenza da ${esc(V.partenza)} (o dall'hotel della sera prima), le visite fatte nell'ordine del giro, l'hotel o il rientro. Benzina = km × consumo × prezzo. Autostrada = km sui tratti a pagamento × pedaggio medio: contano solo le tratte dove Google segnala pedaggi, senza le autostrade gratuite e le strade per arrivare al casello. Quando inserisci l'importo vero (casello o Telepass) la stima di quel giorno sparisce da sola.</p>
     <div class="spg2 spv3"><label class="cf2"><span>Prezzo benzina (€/l)</span><input class="in" id="vp" inputmode="decimal" value="${String(V.prezzo).replace(".", ",")}"></label>
       <label class="cf2"><span>Consumo dell'auto (l/100 km)</span><input class="in" id="vc" inputmode="decimal" value="${String(V.consumo).replace(".", ",")}"></label>
       <label class="cf2"><span>Pedaggio medio (€ ogni 100 km, IVA compresa)</span><input class="in" id="vt" inputmode="decimal" value="${String(Math.round(V.tariffa * 10000) / 100).replace(".", ",")}"></label>
       <label class="cf2"><span>Partenza e rientro</span><input class="in" id="vr" value="${esc(V.partenza)}"></label></div>
-    <div class="sw"><button class="btn dk" type="button" id="vsave">Salva valori</button><span class="hint" id="vmsg"></span></div>
+    <div class="sw"><button class="btn dk" type="button" id="vsave">Salva valori</button><span class="hint" id="vmsg"></span></div></details>
     <div class="tw"><table class="t spt"><thead><tr><th>Giro</th><th>Stima</th><th></th></tr></thead><tbody>${giri.map(riga).join("") || '<tr><td colspan="3" class="hint">Nessun giro fatto.</td></tr>'}</tbody></table></div>`;
   $("#sp-body").appendChild(box);
   const n = id => { const v = parseFloat(String($(id).value).replace(",", ".")); return isFinite(v) && v > 0 ? v : null; };
@@ -2495,7 +2529,7 @@ function statistiche(){
   const persone = [...new Set(base.flatMap(g => RT.cartelleDi(g)))].filter(Boolean).sort();
   STATF = STATF || { anno: "", chi: "", prog: false, tab: "reg", q: "" };
   B.innerHTML = `<section class="sh-top">
-    <div><h2 class="w">${CTX.admin ? "I nostri viaggi" : "I miei viaggi"}</h2><p>${CTX.admin ? "Tutti i giri del team. Si aggiorna da solo a ogni visita segnata come fatta." : "I tuoi giri. Si aggiorna da solo a ogni visita segnata come fatta."}</p></div>
+    <div><h2 class="w">${CTX.admin ? "I nostri viaggi" : "I miei viaggi"}</h2><p>${CTX.admin ? "Tutti i giri del team." : "I tuoi giri."}</p></div>
     <div class="sf">
       <label>Periodo<select class="in" id="sf-a"><option value="">Tutti gli anni</option><option value="12">Ultimi 12 mesi</option>${anni.map(a => `<option value="${a}">${a}</option>`).join("")}</select></label>
       ${CTX.admin ? `<label>Persona<select class="in" id="sf-p"><option value="">Tutto il team</option>${persone.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("")}</select></label>` : ""}
@@ -2546,26 +2580,14 @@ function calcolaStat(){
   const barra = r => { const tot = Math.max(1, r.visite), daf = r.visite - r.fatte - r.mancate;
     return `<span class="sbar" title="${r.fatte} fatte · ${r.mancate} non visitate · ${daf} da fare"><i class="f" style="width:${r.fatte / tot * 100}%"></i><i class="m" style="width:${r.mancate / tot * 100}%"></i><i class="d" style="width:${daf / tot * 100}%"></i></span>`; };
   const pcTxt = v => v == null ? '<span class="mut">—</span>' : `<b class="${v === 100 ? "ok" : v >= 80 ? "" : "ko"}">${v}%</b>`;
-  const anello = T.pc == null ? 0 : T.pc, daf = T.visite - T.fatte - T.mancate;
-  // v83: apertura — un numero protagonista, tre secondari, la strada dell'anno; tutto scorre quando entra nello schermo
+  const daf = T.visite - T.fatte - T.mancate;
+  // v120: quattro riquadri con i numeri principali
   const nProv = rP.filter(r => !/Non riconosciuta/.test(r.k)).length, nReg = rR.filter(r => !/Non riconosciuta/.test(r.k)).length;
-  const mesiA = (() => { const ks = Object.keys(M).sort(); if (!ks.length) return []; const ult = ks[ks.length - 1], [y, mm] = ult.split("-").map(Number), out = [];
-    for (let i = 11; i >= 0; i--) { const d = new Date(y, mm - 1 - i, 1); out.push(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0")); } return out; })();
-  const maxMA = Math.max(1, ...mesiA.map(m => (M[m] || {}).visite || 0)), meseOra = oggi.slice(0, 7), iOra = mesiA.findIndex(m => m >= meseOra);
-  const stradaAnno = mesiA.length ? `<div class="sx-road rv"><div class="sx-rl"><b>La strada degli ultimi 12 mesi</b><span>ogni tacca è un mese: più è grande, più visite</span></div>
-    <div class="sx-rw"><span class="strip big" style="--n:12"><span class="sfill" data-p="${(iOra < 0 ? 11 : iOra) / 11}"></span><span class="srail">${mesiA.map((m, i) => { const v = (M[m] || {}).visite || 0, f = (M[m] || {}).fatte || 0;
-      return `<i class="tk${f ? " ok" : ""}${v ? "" : " vuoto"}" style="left:${i / 11 * 100}%;--z:${v ? .7 + v / maxMA * 1.3 : .6}" title="${MESI_L[+m.slice(5) - 1]} ${m.slice(0, 4)}: ${v} visite, ${f} fatte"></i>`; }).join("")}
-      <span class="scar" data-p="${(iOra < 0 ? 11 : iOra) / 11}">${AUTO_SVG}</span></span></span>
-      <div class="sx-mesi">${mesiA.map((m, i) => `<span style="left:${i / 11 * 100}%">${MESI[+m.slice(5) - 1]}</span>`).join("")}</div></div></div>` : "";
-  const kpi = `<section class="sx-hero">
-    <div class="sx-big rv"><div class="sx-main"><div class="sx-num" data-n="${T.fatte}">${odometro(T.fatte, "st-f-" + Date.now())}</div><span class="sx-d"><b class="sx-l">${T.fatte === 1 ? "visita fatta" : "visite fatte"}</b> su ${T.visite} ${T.visite === 1 ? "visita" : "visite"}${T.pc != null ? ` · <b>${T.pc}%</b>` : ""}${T.mancate ? ` · <em>${T.mancate} non ${T.mancate === 1 ? "visitata" : "visitate"}</em>` : ""}</span>${T.visite ? barra(T) : ""}</div>
-    <dl class="sx-3">
-      <div><span class="sx-n">${odometro(T.giri)}</span><small>${T.giri === 1 ? "viaggio" : "viaggi"}</small></div>
-      <div><span class="sx-n">${odometro(T.giorni)}</span><small>${T.giorni === 1 ? "giorno in viaggio" : "giorni in viaggio"}</small></div>
-      <div><span class="sx-n">${odometro(T.clienti)}</span><small>clienti diversi</small></div>
-    </dl></div>
-    <p class="sx-luoghi rv">${rC.length} ${rC.length === 1 ? "città" : "città"} · ${nProv} ${nProv === 1 ? "provincia" : "province"} · ${nReg} ${nReg === 1 ? "regione" : "regioni"}${daf ? ` · ${daf} visite ancora da fare` : ""}</p>
-    ${stradaAnno}</section>`;
+  const kpi = `<section class="k4">
+    <div class="kp rv"><span>${T.fatte === 1 ? "Visita fatta" : "Visite fatte"}${T.pc != null ? `<em>${T.pc}%</em>` : ""}</span><b>${odometro(T.fatte)}</b>${T.visite ? barra(T) : ""}<small>su ${T.visite} ${T.visite === 1 ? "visita" : "visite"}${T.mancate ? ` · <i>${T.mancate} non ${T.mancate === 1 ? "visitata" : "visitate"}</i>` : ""}${daf ? ` · ${daf} da fare` : ""}</small></div>
+    <div class="kp rv"><span>${T.giri === 1 ? "Viaggio" : "Viaggi"}</span><b>${odometro(T.giri)}</b><small>${nReg} ${nReg === 1 ? "regione" : "regioni"} · ${nProv} ${nProv === 1 ? "provincia" : "province"}</small></div>
+    <div class="kp rv"><span>${T.giorni === 1 ? "Giorno in viaggio" : "Giorni in viaggio"}</span><b>${odometro(T.giorni)}</b><small>${T.giorni ? (T.fatte / T.giorni).toFixed(1).replace(".", ",") + " visite al giorno" : "—"}</small></div>
+    <div class="kp rv"><span>Clienti diversi</span><b>${odometro(T.clienti)}</b><small>in ${rC.length} città</small></div></section>`;
   // andamento per mese
   const mesi = Object.keys(M).sort().slice(-12), maxM = Math.max(1, ...mesi.map(m => M[m].visite));
   const trend = mesi.length ? `<section class="panel"><div class="ph"><h2>Mese per mese</h2><span class="leg"><i class="f"></i>fatte <i class="m"></i>non visitate <i class="d"></i>da fare</span></div>
@@ -2583,7 +2605,7 @@ function calcolaStat(){
     ${CTX.config.gmaps_key ? `<div class="pfoot"><button class="btn sm" type="button" id="st-map-b">${STATMAPON ? "Chiudi la mappa" : "Mostra sulla mappa"}</button><span class="hint">Ogni pallino è una visita; il numero raggruppa le visite vicine (tocca per avvicinarti). Verde = fatta, arancione = non visitata, grigio = da fare. Aprire la mappa conta come un caricamento Google.</span></div><div id="st-map" class="smap"${STATMAPON ? "" : " hidden"}></div>` : ""}</section>`;
   // non visitati
   const nonv = `<section class="panel"><div class="ph"><h2>Clienti non visitati (${NV.length})</h2>${NV.length ? '<a class="mini" href="#" data-csv="nv">Scarica per Excel</a>' : ""}</div>
-    ${NV.length ? `<p class="hint" style="margin:0 0 8px">Visite di giorni già passati rimaste senza spunta verde: o non sono state fatte, o qualcuno ha dimenticato di segnarle.</p><ul class="nvl">${NV.map((x, i) => `<li${i >= 15 ? ' class="xtra" hidden' : ""}><span class="dot"></span><div><b>${esc(x.t.azienda || "—")}</b><span>${esc(x.citta)} · ${esc(dataIt(x.d))} · <a href="${esc(link(x.g))}">${esc(x.g.titolo)}</a> · ${esc(RT.cartelleDi(x.g).join(", "))}</span></div></li>`).join("")}</ul>${NV.length > 15 ? `<button class="btn sm more" type="button" data-more="1">Mostra tutti (${NV.length})</button>` : ""}`
+    ${NV.length ? `<p class="hint" style="margin:0 0 8px">Visite di giorni già passati rimaste senza spunta verde: o non sono state fatte, o qualcuno ha dimenticato di segnarle.</p><ul class="nvl">${NV.map((x, i) => `<li${i >= 5 ? ' class="xtra" hidden' : ""}><span class="dot"></span><div><b>${esc(x.t.azienda || "—")}</b><span>${esc(x.citta)} · ${esc(dataIt(x.d))} · <a href="${esc(link(x.g))}">${esc(x.g.titolo)}</a> · ${esc(RT.cartelleDi(x.g).join(", "))}</span></div></li>`).join("")}</ul>${NV.length > 5 ? `<button class="btn sm more" type="button" data-more="1">Mostra tutti (${NV.length})</button>` : ""}`
       : '<p class="vuoto">Nessuna visita saltata: tutte le visite dei giorni passati sono segnate come fatte.</p>'}</section>`;
   // persone (solo amministratori, tutto il team)
   const pers = CTX.admin && !F.chi && rU.length > 1 ? `<section class="panel"><div class="ph"><h2>Per persona</h2><a class="mini" href="#" data-csv="per">Scarica per Excel</a></div><div class="pgrid">${rU.map(r => `<div class="pcard"><b>${esc(r.k)}</b><span>${r.giri} ${r.giri === 1 ? "viaggio" : "viaggi"} · ${r.giorni} ${r.giorni === 1 ? "giorno" : "giorni"} · ${r.visite} visite</span>${barra(r)}<span>${r.fatte} fatte · <span class="${r.mancate ? "ko" : ""}">${r.mancate} non visitate</span> · ${pcTxt(r.pc)} fatte</span></div>`).join("")}</div></section>` : "";
@@ -2592,7 +2614,6 @@ function calcolaStat(){
     ${V.map(v => `<tr><td class="nw">${esc(periodo(v.g))} ${esc(String(v.g.dal).slice(0, 4))}</td><td><a href="${esc(link(v.g))}"><b>${esc(v.g.titolo)}</b></a><small>${esc(RT.cartelleDi(v.g).join(", "))}</small></td><td><span class="es ${v.esito[0]}">${v.esito[1]}</span></td><td>${barra({ visite: v.nv, fatte: v.nf, mancate: v.nm })}<small>${v.nf} · <span class="${v.nm ? "ko" : ""}">${v.nm}</span> · ${v.nv - v.nf - v.nm} di ${v.nv}</small></td><td>${esc(v.regs)}</td><td class="n">${v.gg}</td></tr>`).join("") || '<tr><td colspan="6" class="hint">Nessun giro in questo periodo.</td></tr>'}
     </tbody></table></div></section>`;
   $("#st-out").innerHTML = kpi + `<div class="s2">${trend}${nonv}</div>` + luoghi + pers + viaggi;
-  { const nh = $("#st-out .sx-num"); if (nh && window.OCEANO) OCEANO.numero(nh, +nh.dataset.n, STAT_PRIMA); }
   if (STAT_PRIMA) { STAT_PRIMA = false; $$("#st-out > .s2 > section, #st-out > section.panel").forEach(x => x.classList.add("rv")); rivela($("#st-out")); }
   else { $$("#st-out .rv").forEach(x => x.classList.remove("rv")); avviaOdometri($("#st-out"), false); requestAnimationFrame(() => avviaStrisce($("#st-out"), false)); } // ricerca, schede, aggiornamenti: niente animazione
   if (STATMAPON) mappaStat();
