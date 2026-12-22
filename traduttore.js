@@ -12,7 +12,7 @@ const GLOSS0 = [
 const FISSI0 = "RAPID, CLICK, MODERNA, CLOSE, FULL, CLEAR, GATE, MOD, MODU, TORRICELLI";
 // inglese britannico: Google risponde spesso con la grafia americana
 const UK = [["aluminum", "aluminium"], ["color", "colour"], ["colors", "colours"], ["center", "centre"], ["centers", "centres"], ["meter", "metre"], ["meters", "metres"], ["centimeters", "centimetres"], ["millimeters", "millimetres"], ["catalog", "catalogue"], ["gray", "grey"], ["customize", "customise"], ["customized", "customised"], ["organize", "organise"], ["organized", "organised"], ["specialized", "specialised"], ["favorite", "favourite"]];
-const S = { a: "en", tutte: false, da: "it", mem: new Map(), giro: 0, stop: null, t: 0, google: true, senza: new Set(), esce: {}, pronto: false, cambi: 0 };
+const S = { a: "en", tutte: false, da: "it", mem: new Map(), giro: 0, stop: null, t: 0, google: true, err: {}, esce: {}, pronto: false, cambi: 0 };
 const el = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const gloss = () => Array.isArray(CTX.config.glossario) ? CTX.config.glossario : GLOSS0;
@@ -58,8 +58,7 @@ const CSS = `
 .trg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-content:start}
 .trg .trp{min-height:170px;animation:trcar .6s var(--spr) backwards;animation-delay:calc(var(--n)*55ms)}.trg .tro{font-size:17px}
 @keyframes trcar{from{opacity:0;transform:translateY(34px) scale(.94)}}
-.trm{border-radius:18px;padding:14px 18px;background:var(--gl-f);border:1px solid var(--gl-b);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:14.5px;line-height:1.5}.trm>div{flex:1 1 300px}.trm ol{margin:6px 0 0;padding-left:20px}
-.trm progress{width:180px;accent-color:var(--red)}
+.trst{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:2px 0 12px;font-size:14px;line-height:1.4;color:var(--mut)}.trst[hidden]{display:none}.trst span{flex:1 1 150px}.trst b{color:var(--ink)}.trst progress{width:100%;height:8px;accent-color:var(--red)}
 .trgl summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
 .trgl .r{display:grid;grid-template-columns:repeat(6,minmax(96px,1fr)) auto;gap:6px;margin-bottom:6px}.trgl .sc{overflow-x:auto}.trgl .r span{font-size:13px;color:var(--mut);font-weight:600}
 #trv{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:7vmin;background:var(--red);color:#fff;font-weight:700;letter-spacing:-.025em;line-height:1.16;text-align:center;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
@@ -67,7 +66,7 @@ const CSS = `
 @media(max-width:819px){.trd{padding-top:12px}.trp{min-height:34vh;border-radius:22px;padding:14px 16px 12px}.tr2{gap:10px}.trs{bottom:122px}.trx{position:relative;left:auto;top:auto;margin:-28px auto;width:48px;height:48px}}
 @media(max-width:1099px){html.con-side .tabbar:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(min-width:1100px){.trp,.trl{-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}}
-@media(prefers-reduced-transparency:reduce){.trp,.trl,.trm{background:var(--bg)!important;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.trp,.trl{background:var(--bg)!important;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){#v-trad *{animation:none!important;transition:none!important}}`;
 
 /* ---------- glossario: le parole decise restano come le avete scritte ---------- */
@@ -100,38 +99,64 @@ async function conGoogle(righe, a, da, signal){
       out.push(P); } }
   return { out, vista };
 }
-const entro = (p, ms) => Promise.race([p, new Promise((_, n) => setTimeout(() => n(Object.assign(new Error("tempo"), { niente: true })), ms))]);
-let RIL = null; const TR = new Map();
-async function conChrome(righe, a, signal){
-  if (!("Translator" in self)) throw Object.assign(new Error("niente"), { niente: true });
-  let da = S.da; if ("LanguageDetector" in self) { try { RIL = RIL || await entro(LanguageDetector.create(), 2500); const d = await RIL.detect(righe.join("\n").slice(0, 800)); if (d[0] && d[0].confidence > .5) da = d[0].detectedLanguage.slice(0, 2); } catch(e) {} }
-  if (da === a) return { out: righe.map(t => [{ t }]), vista: da };
-  const k = da + a; if (!TR.has(k)) { const o = { sourceLanguage: da, targetLanguage: a }, st = await Translator.availability(o);
-    if (st === "unavailable") throw Object.assign(new Error("niente"), { niente: true });
-    if (st !== "available" && !navigator.userActivation.isActive) throw Object.assign(new Error("premi"), { premi: a });
-    let vivo = false, tempo; // se dopo 15 secondi lo scaricamento non è partito, si rinuncia
-    const fermo15 = new Promise((_, n) => { tempo = setTimeout(() => { if (!vivo) n(Object.assign(new Error("tempo"), { niente: true })); }, 15000); });
-    try { TR.set(k, await Promise.race([fermo15, Translator.create(Object.assign(o, { monitor(m){ m.addEventListener("downloadprogress", e => { vivo = vivo || e.loaded > 0; avviso("scarica", a, e.loaded); }); } }))])); } finally { clearTimeout(tempo); } }
-  const T = TR.get(k), out = [];
+// lingua del testo: il riconoscitore di Chrome se è già pronto, altrimenti le parole più comuni (non deve mai consumare il clic che serve a preparare una lingua)
+const SPIA = { it: "il lo la gli che di è per non con una sono del della vi ci anche grazie abbiamo buongiorno come questo nel", en: "the and you is are of to for with we our have this that please thank can your hello", fr: "le les des est et vous nous pour avec une dans que sur bonjour merci pas du sont avons votre", de: "der die das und ist nicht mit für wir sie ein eine den von zu haben danke auf bitte guten", es: "el los las que es para con una por usted gracias hola del está son como nuestro pero necesitamos", pt: "os as que é para com uma não você obrigado olá do da em são por nosso está precisamos" };
+for (const k in SPIA) SPIA[k] = new Set(SPIA[k].split(" "));
+let RIL = null;
+async function riconosci(t){
+  if ("LanguageDetector" in self) { try { if (!RIL && await LanguageDetector.availability() === "available") RIL = await LanguageDetector.create();
+      if (RIL) { const d = await RIL.detect(t.slice(0, 800)); if (d[0] && d[0].confidence > .5 && NOME[d[0].detectedLanguage.slice(0, 2)]) return d[0].detectedLanguage.slice(0, 2); } } catch(e) {} }
+  const W = t.toLowerCase().match(/\p{L}+/gu) || [], P = Object.keys(SPIA).map(k => [k, W.filter(w => SPIA[k].has(w)).length]).sort((a, b) => b[1] - a[1]);
+  return P[0][1] && P[0][1] > P[1][1] ? P[0][0] : S.da;
+}
+// una lingua si prepara una volta sola: Chrome vuole un clic per ognuna e qui se ne scarica una alla volta
+const TR = new Map(); let PREP = "";
+const guasto = e => Object.assign(new Error(e.message || ""), { stato: e.name === "NotAllowedError" ? "premi" : "errore", nome: e.name || "Errore" });
+async function traduttoreDi(da, a, voluto){
+  const k = da + a, o = { sourceLanguage: da, targetLanguage: a }; if (TR.has(k)) return TR.get(k);
+  const st = await Translator.availability(o); if (TR.has(k)) return TR.get(k);
+  if (st === "unavailable") throw Object.assign(new Error("non disponibile"), { stato: "manca" });
+  if (S.err[a] && !voluto) throw S.err[a];
+  if (st !== "available") {
+    if (PREP) throw Object.assign(new Error("in coda"), { stato: "coda" });
+    if (!navigator.userActivation.isActive) throw Object.assign(new Error("serve un clic"), { stato: "premi" });
+    PREP = a; statoL(a, "scarica", 0); }
+  delete S.err[a];
+  const crea = () => Translator.create({ sourceLanguage: da, targetLanguage: a, monitor(m){ m.addEventListener("downloadprogress", e => { if (PREP === a) statoL(a, "scarica", e.loaded); }); } });
+  // secondo tentativo da solo: a volte Chrome risponde con un errore quando ha appena finito di preparare la lingua
+  const p = crea().catch(async e => { if (e.name === "NotAllowedError") throw e; await new Promise(z => setTimeout(z, 1200)); if (await Translator.availability(o) !== "available") throw e; return crea(); });
+  TR.set(k, p);
+  try { return await p; }
+  catch(e) { TR.delete(k); const x = guasto(e); if (x.stato === "errore") S.err[a] = x; throw x; }
+  finally { if (PREP === a) { PREP = ""; setTimeout(() => parti(0), 0); } }
+}
+async function brano(T, t){
+  try { return await T.translate(t); }
+  catch(e) { const F = t.match(/[^.!?;]+[.!?;]*\s*/g) || []; if (e.name !== "QuotaExceededError" || F.length < 2) throw e; // riga troppo lunga: una frase alla volta
+    let o = ""; for (const x of F) o += (await T.translate(x)).trim() + " "; return o.trim(); }
+}
+async function conChrome(righe, a, da, signal, voluto){
+  if (da === a) return righe.map(t => [{ t }]);
+  const T = await traduttoreDi(da, a, voluto), out = [];
   for (const r of righe) { if (signal.aborted) throw new DOMException("", "AbortError");
     const P = pezzi(r, a, da), F = P.filter(p => p.f); let n = 0;
-    let t = await T.translate(P.map(p => p.f ? `{${n++}}` : p.t).join(""));
-    if (F.some((_, j) => !t.includes(`{${j}}`))) { out.push([{ t: await T.translate(r) }]); continue; }
-    out.push(t.split(/(\{\d+\})/).filter(Boolean).map(x => { const m = /^\{(\d+)\}$/.exec(x); return m && F[+m[1]] ? F[+m[1]] : { t: a === "en" ? britannico(x) : x }; })); }
-  return { out, vista: da };
+    try { const t = await brano(T, P.map(p => p.f ? `{${n++}}` : p.t).join(""));
+      if (F.some((_, j) => !t.includes(`{${j}}`))) { out.push([{ t: await brano(T, r) }]); continue; }
+      out.push(t.split(/(\{\d+\})/).filter(Boolean).map(x => { const m = /^\{(\d+)\}$/.exec(x); return m && F[+m[1]] ? F[+m[1]] : { t: a === "en" ? britannico(x) : x }; })); }
+    catch(e) { TR.delete(da + a); throw S.err[a] = guasto(e); } }
+  return out;
 }
 // traduce solo le righe nuove; restituisce un elenco di pezzi, a capo compresi
-async function traduci(testo, a, signal){
-  const R = testo.split("\n"), chi = () => a + "|" + S.da + "|", nuove = [...new Set(R.filter(r => /\p{L}/u.test(r) && !S.mem.has(chi() + r)))];
-  if (nuove.length) { let x = null;
-    if ("Translator" in self && !S.senza.has(a)) { try { x = await conChrome(nuove, a, signal); if (NOME[x.vista]) S.da = x.vista; } catch(e) { if (!e.niente) throw e; S.senza.add(a); } }
-    if (!x) { if (!S.google || !CTX.config.gmaps_key) throw Object.assign(new Error("niente"), { niente: true });
-      try { x = await conGoogle(nuove, a, S.da, signal);
-        if (x.vista && x.vista !== S.da && NOME[x.vista]) { const prima = S.da, t = testo.toLowerCase(); S.da = x.vista; if (gloss().some(g => g[a] && [prima, S.da].some(d => g[d] && t.includes(g[d].toLowerCase())))) x = await conGoogle(nuove, a, S.da, signal); } }
-      catch(e) { if (!e.stato) throw e; if (e.stato !== 429) S.google = false; throw Object.assign(new Error("niente"), { niente: true }); } }
+async function traduci(testo, a, signal, voluto){
+  const R = testo.split("\n"), da = S.da, chi = a + "|" + da + "|", nuove = [...new Set(R.filter(r => /\p{L}/u.test(r) && !S.mem.has(chi + r)))];
+  if (nuove.length) { let x;
+    if ("Translator" in self) x = await conChrome(nuove, a, da, signal, voluto);
+    else { if (!S.google || !CTX.config.gmaps_key) throw Object.assign(new Error(""), { stato: "manca" });
+      try { x = (await conGoogle(nuove, a, da, signal)).out; }
+      catch(e) { if (e.name === "AbortError") throw e; if (e.stato && e.stato !== 429) S.google = false; throw Object.assign(new Error(""), e.stato ? { stato: "manca" } : { stato: "errore", nome: "Rete" }); } }
     if (S.mem.size > 1500) S.mem.clear();
-    nuove.forEach((r, i) => S.mem.set(chi() + r, x.out[i])); }
-  return R.flatMap((r, i) => (i ? [{ t: "\n" }] : []).concat(S.mem.get(chi() + r) || [{ t: r }]));
+    nuove.forEach((r, i) => S.mem.set(chi + r, x[i])); }
+  return R.flatMap((r, i) => (i ? [{ t: "\n" }] : []).concat(S.mem.get(chi + r) || [{ t: r }]));
 }
 
 /* ---------- disegno: si muovono solo le parole cambiate ---------- */
@@ -148,38 +173,47 @@ function scrivi(box, P){
   box.insertBefore(fr, dopo); box._k = K; box._t = P.map(p => p.t).join("");
 }
 const testoDi = b => b && b._t || "";
-function avviso(che, a, x){
-  const m = el("tr-avv"); if (!che) { m.hidden = true; m.dataset.c = ""; return; }
-  if (che !== "scarica" && m.dataset.c === che) return; m.hidden = false; m.dataset.c = che;
-  if (che === "scarica") m.innerHTML = `<div><b>Preparo ${esc(NOME[a])}.</b> Succede solo la prima volta su questo computer.</div><progress max="1" value="${+x || 0}"></progress>`;
-  else if (che === "premi") { m.innerHTML = `<div><b>${esc(NOME[a])} va preparato una volta</b> su questo computer, poi resta pronto.</div><button type="button" class="trgo">Prepara</button>`; m.querySelector("button").onclick = () => parti(0); }
-  else if (che === "rete") m.innerHTML = "<div><b>Traduzione non riuscita.</b> Controlla la rete: riprovo appena scrivi.</div>";
-  else m.innerHTML = `<div><b>Su questo dispositivo il traduttore non è disponibile.</b> Apri Rapid Team dal computer con Chrome o Edge.</div>`;
+// stato di una lingua, scritto nel suo riquadro
+function statoL(a, che, x){
+  const b = document.querySelector(`#v-trad .tro[data-l="${a}"]`); if (!b) return; const p = b.closest(".trp"), s = p.querySelector(".trst");
+  if (!che) { s.hidden = true; s.dataset.c = ""; return; }
+  if (che === "scarica" && s.dataset.c === "scarica") { s.querySelector("progress").value = x; return; }
+  p.classList.remove("lav"); s.hidden = false; s.dataset.c = che;
+  const bot = t => `<button type="button" class="trgo">${t}</button>`;
+  s.innerHTML = che === "scarica" ? `<span>Preparo la lingua. Succede solo la prima volta.</span><progress max="1" value="${+x || 0}"></progress>`
+    : che === "premi" ? `<span>Da preparare una volta su questo computer.</span>${bot("Prepara")}`
+    : che === "coda" ? `<span>In attesa: ne preparo una alla volta.</span>`
+    : che === "manca" ? `<span>${"Translator" in self ? "Questo browser non traduce in questa lingua." : "Qui il traduttore non è disponibile: apri Rapid Team dal computer con Chrome o Edge."}</span>`
+    : `<span><b>Non riuscita.</b> Errore del browser: ${esc(x && x.nome || "sconosciuto")}</span>${bot("Riprova")}`;
+  const k = s.querySelector("button"); if (k) k.onclick = () => parti(0, a);
 }
-function parti(attesa){
+function parti(attesa, voluto){
   clearTimeout(S.t); if (S.stop) S.stop.abort(); const testo = el("tr-in").value, giro = ++S.giro;
   try { sessionStorage.setItem("rt-trad", testo); } catch(e) {}
   el("tr-n").textContent = testo.length ? testo.length.toLocaleString("it-IT") + " caratteri" : ""; el("tr-svuota").disabled = !testo;
-  const mete = S.tutte ? LING.map(l => l[0]).filter(k => k !== S.da) : [S.a];
   document.querySelectorAll("#v-trad .trs").forEach(s => s.classList.toggle("via", !!testo.trim()));
-  if (!testo.trim()) { S.da = "it"; el("tr-da").textContent = "la lingua si riconosce da sola"; document.querySelectorAll("#v-trad .tro").forEach(b => scrivi(b, [])); bottoni(); fermo(); return; }
-  S.t = setTimeout(async () => { S.stop = new AbortController(); const sg = S.stop.signal, luce = setTimeout(() => document.querySelectorAll("#v-trad .usc").forEach(p => p.classList.add("lav")), 180);
-    let guaio = "";
-    for (const a of mete) { try { const P = await traduci(testo, a, sg); if (giro !== S.giro) break; const b = document.querySelector(`#v-trad .tro[data-l="${a}"]`); if (b) { scrivi(b, P); b.closest(".trp").classList.remove("lav"); } }
-      catch(e) { if (e.name === "AbortError" || giro !== S.giro) break; guaio = e.premi ? "premi" : e.niente ? "spento" : "rete"; const b = document.querySelector(`#v-trad .tro[data-l="${a}"]`); if (b) scrivi(b, []); avviso(guaio, a); if (guaio !== "premi") break; } }
-    clearTimeout(luce); if (giro !== S.giro) return; fermo();
-    // la lingua riconosciuta è quella d'arrivo: si traduce verso l'italiano (o dall'italiano all'inglese)
-    if (!guaio && !S.tutte && S.da === S.a && testo.trim().length > 12) { lingua(S.a === "it" ? "en" : "it"); return; }
-    if (!guaio && S.tutte && document.querySelector(`#v-trad .tro[data-l="${S.da}"]`)) { uscite(); parti(0); return; }
-    el("tr-da").textContent = NOME[S.da] || S.da; bottoni();
-    if (!guaio) avviso(""); }, attesa);
+  if (!testo.trim()) { S.da = "it"; el("tr-da").textContent = "la lingua si riconosce da sola"; document.querySelectorAll("#v-trad .tro").forEach(b => { scrivi(b, []); if (PREP !== b.dataset.l) statoL(b.dataset.l, ""); }); bottoni(); fermo(); return; }
+  S.t = setTimeout(async () => { S.stop = new AbortController(); const sg = S.stop.signal;
+    const da = await riconosci(testo); if (giro !== S.giro) return; S.da = da; el("tr-da").textContent = NOME[da];
+    // il testo è già nella lingua d'arrivo: si traduce verso l'italiano (o dall'italiano all'inglese)
+    if (!S.tutte && da === S.a && testo.trim().length > 12) { lingua(da === "it" ? "en" : "it"); return; }
+    if (S.tutte && document.querySelector(`#v-trad .tro[data-l="${da}"]`)) uscite();
+    const mete = S.tutte ? LING.map(l => l[0]).filter(k => k !== da) : [S.a]; if (voluto) mete.sort((x, y) => (y === voluto) - (x === voluto));
+    document.querySelectorAll("#v-trad .usc").forEach(p => p._ok = false);
+    const luce = setTimeout(() => document.querySelectorAll("#v-trad .usc").forEach(p => { if (p.querySelector(".trst").hidden && !p._ok) p.classList.add("lav"); }), 180);
+    // ogni lingua va per conto suo: se una non è pronta o sbaglia, le altre arrivano lo stesso
+    await Promise.all(mete.map(async a => { const b = document.querySelector(`#v-trad .tro[data-l="${a}"]`); if (!b) return; const p = b.closest(".trp");
+      try { const P = await traduci(testo, a, sg, voluto === a); if (giro !== S.giro) return; statoL(a, ""); scrivi(b, P); }
+      catch(e) { if (e.name === "AbortError" || giro !== S.giro) return; scrivi(b, []); statoL(a, e.stato || "errore", e.stato ? e : { nome: e.name }); }
+      p._ok = true; p.classList.remove("lav"); bottoni(); }));
+    clearTimeout(luce); if (giro === S.giro) fermo(); }, attesa);
 }
 const fermo = () => document.querySelectorAll("#v-trad .lav").forEach(p => p.classList.remove("lav"));
 const bottoni = () => document.querySelectorAll("#v-trad .usc").forEach(p => p.querySelectorAll("[data-z]").forEach(b => b.disabled = !testoDi(p.querySelector(".tro"))));
 
 /* ---------- pannelli ---------- */
 const pannello = (k, n, tutte) => `<section class="trp usc" style="--n:${n}" aria-label="${NOME[k]}"><div class="trh"><b>${NOME[k]}</b></div>${tutte ? "" : `<div class="trs nu" aria-hidden="true">${LING.find(l => l[0] === k)[2]}</div>`}<div class="tro" data-l="${k}" lang="${k}" data-rt-no ${tutte ? "" : 'aria-live="polite"'}></div>
-  <div class="trb"><button type="button" class="pri" data-z="copia" disabled>Copia</button><button type="button" data-z="voce" disabled>Ascolta</button>${tutte ? "" : '<button type="button" data-z="mostra" disabled>Mostra al cliente</button>'}</div></section>`;
+  <div class="trst" role="status" hidden></div><div class="trb"><button type="button" class="pri" data-z="copia" disabled>Copia</button><button type="button" data-z="voce" disabled>Ascolta</button>${tutte ? "" : '<button type="button" data-z="mostra" disabled>Mostra al cliente</button>'}</div></section>`;
 function uscite(){
   const v = el("tr-usc"); el("tr-gira").hidden = S.tutte;
   v.className = S.tutte ? "trg" : ""; v.style.display = S.tutte ? "" : "contents"; el("tr-2").style.gridTemplateColumns = S.tutte ? "minmax(0,1fr)" : ""; el("tr-2").firstElementChild.style.minHeight = S.tutte ? "190px" : "";
@@ -190,7 +224,7 @@ function lingua(k){
   S.tutte = k === "tutte"; if (!S.tutte) S.a = k; try { localStorage.setItem("rt-trad-l", k); } catch(e) {}
   document.querySelectorAll("#tr-l button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === k)));
   pillola(); const b = document.querySelector("#tr-l [aria-pressed=true]"), L = el("tr-l"); L.scrollTo({ left: b.offsetLeft - L.clientWidth / 2 + b.offsetWidth / 2, behavior: calmo() ? "auto" : "smooth" });
-  uscite(); avviso(""); parti(0);
+  uscite(); parti(0);
 }
 function gira(){
   const b = document.querySelector("#v-trad .tro"), t = testoDi(b), da = NOME[S.da] ? S.da : "it", verso = S.a; if (da === verso) return;
@@ -229,7 +263,6 @@ window.traduttore = app => {
   const B = el("trad-body");
   if (!S.pronto) { S.pronto = true; const st = document.createElement("style"); st.textContent = CSS; document.head.append(st);
     B.innerHTML = `<div class="trl" id="tr-l" role="group" aria-label="Traduci in"><i></i>${LING.map(([k, n]) => `<button type="button" data-l="${k}">${n}</button>`).join("")}<button type="button" data-l="tutte">Tutte</button></div>
-      <div class="trm" id="tr-avv" role="status" hidden></div>
       <div class="tr2" id="tr-2"><section class="trp"><div class="trh"><b>Il tuo testo</b><span id="tr-da">la lingua si riconosce da sola</span></div><textarea id="tr-in" aria-label="Testo da tradurre" placeholder="Scrivi o incolla: traduco mentre scrivi"></textarea><div class="trb"><button type="button" id="tr-incolla">Incolla</button><button type="button" id="tr-svuota" disabled>Svuota</button><small id="tr-n"></small></div></section>
         <button type="button" class="trx" id="tr-gira" aria-label="Scambia le lingue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg></button><div id="tr-usc"></div></div>
       <details class="box trgl" id="tr-gl"></details>`;
