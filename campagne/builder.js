@@ -54,13 +54,20 @@ export function modello(tipo) {
       { tipo: 'immagine', src: '', alt: '', larghezza: 'piena', link: '' },
       firma,
     ],
+    // v118: email ai clienti di un giro, qualche giorno prima (i campi arrivano dal giro: Quando, Citta, Conferma)
+    giro: [
+      { tipo: 'logo', allinea: 'sinistra' },
+      { tipo: 'testo', html: `<p>${V('Saluto', 'Saluto')}</p><p>vi scriviamo perché ${V('Quando', 'Quando')} saremo in zona con il nostro giro di visite e ci farebbe piacere passare da voi per presentarvi dal vivo i dispositivi antiallagamento RAPID, prodotti in Italia.${V('Conferma', 'Conferma')}</p><p>Se preferite un altro giorno o un altro orario, rispondete pure a questa email.</p>` },
+      { tipo: 'pulsante', testo: 'Vedi i nostri prodotti', link: 'https://www.rapid.sm', colore: 'rosso', allinea: 'sinistra' },
+      firma,
+    ],
     vuoto: [{ tipo: 'logo', allinea: 'sinistra' }],
   }[tipo] || [];
   return base.map((b) => ({ id: nuovoId(), ...structuredClone(b) }));
 }
 
 // oggetto proposto con il modello (si usa solo se l'oggetto è ancora vuoto)
-export const OGGETTO_MODELLO = { duefoto: 'Novità RAPID per {{Nome_Azienda}}' };
+export const OGGETTO_MODELLO = { duefoto: 'Novità RAPID per {{Nome_Azienda}}', giro: 'RAPID in zona {{Quando}}' };
 
 export function nuovoBlocco(tipo) {
   const d = {

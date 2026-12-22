@@ -490,6 +490,21 @@ textarea.in{min-height:64px;resize:vertical;line-height:1.4}
   .wb h1{font-size:16px}
 }
 @media(max-width:420px){.three{grid-template-columns:1fr 1fr}}
+.vic .vic-h{margin:2px 0 8px}
+.vic-e{border-top:1px solid var(--line);padding:8px 0}
+.vic-e summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline;list-style:none}
+.vic-e summary::-webkit-details-marker{display:none}
+.vic-t{font-size:15px}.vic-n{font-size:13px;font-weight:650;color:var(--att)}
+.vic-dc{font-size:11px;font-weight:700;color:var(--or);background:color-mix(in srgb,var(--or) 14%,transparent);padding:1px 7px;border-radius:999px;margin-left:4px}
+.vic-l{list-style:none;margin:8px 0 4px;padding:0}
+.vic-l li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed var(--line)}
+.vic-l li span{display:block;font-size:12.5px;color:var(--mut)}
+.vic-a{display:flex;gap:6px;flex:none}
+.vic-f{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+.lnk{background:none;border:0;padding:0;color:var(--blu);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+.pres-b{margin:0 0 12px}
+.pres-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.pres-r span{display:block;font-size:12.5px;color:var(--mut)}.pres-a{display:flex;gap:6px;flex:none}
 .pc-r{display:grid;grid-template-columns:80px minmax(0,1fr) 46px auto;gap:8px;align-items:center;margin-bottom:8px}
 .pc-r input[type=color]{width:46px;height:40px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 /* ---------- amministrazione ---------- */
@@ -1312,6 +1327,8 @@ html.mela .lsch>.stp{animation:mela-lato .38s var(--molla)}@keyframes mela-lato{
 <main class="wrap dash2">
   <section id="prossimo" hidden></section>
   <div class="colA">
+    <div id="h-vic" class="o0" hidden></div>
+    <div id="h-pres" class="o0" hidden></div>
     <div id="h-strade" class="o1"></div>
     <div id="h-app" class="o3"></div>
     <div id="h-ct" class="o4"></div>
@@ -2123,6 +2140,7 @@ function riquadriHome(G){
   if (!prima) home.querySelectorAll("#h-tr .htr, #h-sp .htot").forEach(x => { const k = x.querySelector("[data-k]"); if (k && !ODO_VISTI.has(k.dataset.k)) { x.classList.remove("entra"); void x.offsetWidth; x.style.setProperty("--i", 0); x.classList.add("entra"); } });
   avviaOdometri(home, prima); requestAnimationFrame(() => avviaStrisce(home, prima));
   const b = $("#hx-piu"); if (b) b.onclick = () => { HX.tutti = !HX.tutti; riquadriHome(G); };
+  presentazioni(att); vicini();
   // dati secondari: partono dopo che la pagina è già disegnata
   if (CTX.admin && !TRL && !HX.tr) HX.tr = new Promise(r => setTimeout(r, 1800)).then(() => RT.esiti(CTX)).then(L => { TRL = L; if (!$("#v-home").hidden && daTrascrivere(L).length) riquadriHome(G); }).catch(() => {}).finally(() => { HX.tr = null; });
   if (!SPL && !HX.spese && !HX.speseKo) { setTimeout(() => { if (!SPL && !HX.speseLente) { HX.speseLente = true; if (!$("#v-home").hidden) riquadriHome(G); } }, 3500); }
@@ -2682,6 +2700,7 @@ function pannello(bozza){
   $("#pp").innerHTML = `
   ${bozza ? `<div class="bozza" id="bz">Hai una bozza non salvata${bozza.titolo ? ": «" + esc(bozza.titolo) + "»" : ""}. <button class="btn sm" type="button" id="bz-si">Riprendi</button><button class="btn sm" type="button" id="bz-no">Scarta</button></div>` : ""}
   ${PGEST ? "" : `<div class="collab">Giro di <b>${esc(P.autore)}</b>${(P.per || []).length ? " per " + esc(P.per.join(", ")) : ""}: puoi segnare lo stato delle visite (senza appuntamento, prendere appuntamento, appuntamento con orario fisso o fascia, attenzione: leggere la nota), le ore, le note e aggiungere o spostare visite. A chi è assegnato e con chi è condiviso lo decide ${esc(P.autore)} (o un amministratore).</div>`}
+  ${CTX.admin && P.id ? '<div class="pres-b"><button class="btn sm" type="button" id="pres">Email di presentazione ai clienti del giro</button></div>' : ""}
   <fieldset class="fs"><legend>Il giro</legend>
     <label class="fl"><span>Titolo</span><input class="in" data-p="titolo" value="${esc(P.titolo)}" placeholder="Es. Giro Liguria di Ponente"></label>
     <div class="two"><label class="fl"><span>Dal</span><input class="in" type="date" data-p="dal" value="${esc(P.dal)}"></label><label class="fl"><span>Al</span><input class="in" type="date" data-p="al" value="${esc(P.al)}"></label></div>
@@ -2793,6 +2812,7 @@ $("#pp").addEventListener("click", e => {
   if (b.id === "bz-si") { const bz = leggiBozza(P.id); if (bz) { P = bz; allineaGiorni(); } dirty = true; pannello(); mappa(); return; }
   if (b.id === "bz-no") { togliBozza(P.id); $("#bz").remove(); return; }
   if (b.dataset.d != null) { CUR = +b.dataset.d; OPEN = -1; pannello(); return; }
+  if (b.id === "pres") { if (dirty) { toast("Prima salva il giro, poi prepara l'email.", true); return; } preparaEmailGiro(P); return; }
   if (b.id === "addm") { aggiungi({ azienda: "", indirizzo: "", etichette: [] }); return; }
   if (b.id === "addh") { aggiungi({ riga: "hotel", azienda: "", indirizzo: "", telefono: "", note: "", etichette: [] }); return; }
   if (b.id === "addps") { aggiungi({ riga: "pausa", azienda: "", note: "", etichette: [] }); return; }
@@ -4150,6 +4170,112 @@ function admin(){
       })) toast("Chiave GitHub salvata: ora tutti possono salvare giri e liste.");
       admin(); };
   }
+}
+
+/* ---------- v118: allagamenti vicino ai tuoi contatti ----------
+   Incrocia gli allagamenti e le allerte arancioni/rosse degli ultimi giorni (notizie/allagamenti.json) con i clienti e i lead
+   che vedi (liste, mappe nazioni, giri). Il luogo della notizia si trova con Google (una volta per luogo, poi resta sul dispositivo):
+   città = cerchio di 25 km; regione o zona grande = il suo riquadro. Niente viene salvato su GitHub. */
+const VIC = { aree: null, ris: null, p: null, tutti: {} };
+const VIC_KM = 25;
+const VIC_NO = (() => { try { return new Set(JSON.parse(localStorage.getItem("rt-vic-no") || "[]")); } catch (e) { return new Set(); } })();
+const kmTra = (a, b) => { const R = 6371, r = x => x * Math.PI / 180, dl = r(b.lat - a.lat), dn = r(b.lng - a.lng);
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+function areeSalvate(){ if (!VIC.aree) { try { VIC.aree = JSON.parse(localStorage.getItem("rt-aree") || "{}"); } catch(e) { VIC.aree = {}; } } return VIC.aree; }
+async function areaDi(luogo, paese){
+  const A = areeSalvate(), k = (paese + "|" + luogo).toLowerCase(); if (A[k] !== undefined) return A[k];
+  await caricaMaps(CTX.config.gmaps_key); const pl = await google.maps.importLibrary("places");
+  const { places } = await pl.Place.searchByText({ textQuery: luogo + ", " + paese, fields: ["location", "viewport"], maxResultCount: 1, language: "it" });
+  const P = places && places[0]; let r = null;
+  if (P && P.location) { r = { lat: P.location.lat(), lng: P.location.lng() };
+    if (P.viewport) { const ne = P.viewport.getNorthEast(), sw = P.viewport.getSouthWest(); const diag = kmTra({ lat: ne.lat(), lng: ne.lng() }, { lat: sw.lat(), lng: sw.lng() });
+      if (diag > 60) r.box = [sw.lat(), sw.lng(), ne.lat(), ne.lng()]; } }
+  A[k] = r; try { localStorage.setItem("rt-aree", JSON.stringify(A)); } catch(e) {} return r;
+}
+// tutti i contatti con un punto sulla mappa che puoi vedere (senza doppioni)
+function contattiConPunto(){
+  const M = new Map();
+  for (const l of LISTE) { if (l.archiviato) continue;
+    for (const c of (l.clienti || [])) { if (!c.pos) continue; const k = chiaveC(c); if (M.has(k)) continue;
+      M.set(k, { az: c.azienda || "Cliente", dove: luogo(c).citta, tel: c.telefono || "", pos: c.pos, da: (l.nazione ? "mappa " : "lista ") + l.titolo, lead: !!l.nazione, apri: { lista: l.id, k } }); } }
+  for (const g of GIRI) (g.giorni || []).forEach((d, di) => (d.tappe || []).forEach((t, j) => { if (!RT.visita(t) || !t.pos) return;
+    const k = chiaveC(t); if (M.has(k)) return; M.set(k, { az: t.azienda || "Cliente", dove: luogo(t).citta, tel: t.telefono || "", pos: t.pos, da: "giro " + g.titolo, lead: false, apri: { href: link(g) + "#g" + (di + 1) + "s" + (j + 1) } }); }));
+  return [...M.values()];
+}
+async function calcolaVicini(){
+  if (!AL.dati) { const j = await alJson("allagamenti.json"); if (j) AL.dati = j; }
+  const D = AL.dati; if (!D || !CTX.config.gmaps_key) return [];
+  const C = contattiConPunto(); if (!C.length) return [];
+  const E = [...(D.italia || []), ...(D.europa || [])].filter(v => !AL_NO.has(alChiave(v))).map(v => ({ k: "n|" + alChiave(v), luogo: v.luogo, paese: v.paese || "", tipo: v.tipo || "allagamento", data: String(v.data || "").slice(0, 10), conf: v.confermata !== false, link: v.link, titolo: v.titolo, all: false }));
+  const AA = [...((D.allerte || {}).italia || []), ...((D.allerte || {}).europa || [])].map(a => ({ k: "a|" + a.c + "|" + a.luogo + "|" + a.giorno, luogo: a.luogo, paese: a.paese || "", tipo: "allerta " + (a.livello || "") + (a.rischi && a.rischi.length ? " (" + a.rischi.join(", ") + ")" : ""), data: a.giorno, conf: true, link: a.link, titolo: (a.zone || []).join(", "), all: true }));
+  // un luogo una volta sola (tengo la notizia più recente)
+  const per = new Map(); for (const e of [...E, ...AA]) { if (VIC_NO.has(e.k)) continue; const q = e.paese + "|" + e.luogo + "|" + e.all; const x = per.get(q); if (!x || e.data > x.data) per.set(q, e); }
+  const out = [];
+  for (const e of per.values()) {
+    let a = null; try { a = await areaDi(e.luogo, e.paese); } catch(x) { continue; } if (!a) continue;
+    const dentro = a.box ? c => c.pos.lat >= a.box[0] && c.pos.lat <= a.box[2] && c.pos.lng >= a.box[1] && c.pos.lng <= a.box[3] : c => kmTra(a, c.pos) <= VIC_KM;
+    const V = C.filter(dentro).map(c => ({ ...c, km: Math.round(kmTra(a, c.pos)) })).sort((x, y) => x.km - y.km);
+    if (V.length) out.push({ ...e, area: !!a.box, V });
+  }
+  return out.sort((x, y) => (x.all - y.all) || y.data.localeCompare(x.data));
+}
+function vicini(){
+  if (!$("#h-vic")) return;
+  if (VIC.ris) return disegnaVicini();
+  if (VIC.p) return; VIC.p = new Promise(r => setTimeout(r, 2200)).then(calcolaVicini).then(R => { VIC.ris = R; if (!$("#v-home").hidden) disegnaVicini(); }).catch(() => {}).finally(() => { VIC.p = null; });
+}
+const quandoV = s => { const n = gg(dt(s), d0); return n <= 0 ? "oggi" : n === 1 ? "ieri" : n + " giorni fa"; };
+function disegnaVicini(){
+  const box = $("#h-vic"), R = (VIC.ris || []).filter(e => !VIC_NO.has(e.k));
+  if (!R.length) { box.hidden = true; box.innerHTML = ""; return; }
+  const nC = new Set(R.flatMap(e => e.V.map(c => c.az + "|" + c.dove))).size;
+  box.hidden = false;
+  box.innerHTML = `<section class="panel vic"><div class="ph"><h2>Allagamenti vicino ai tuoi contatti <span class="cnt ct">${nC}</span></h2></div>
+    <p class="hint vic-h">Chi ha appena visto l'acqua è il cliente più ricettivo: è il momento di chiamarlo.</p>
+    ${R.map((e, i) => { const tutti = VIC.tutti[e.k], V = tutti ? e.V : e.V.slice(0, 6), nl = e.V.filter(c => c.lead).length;
+      return `<details class="vic-e"${i === 0 ? " open" : ""}><summary><span class="vic-t"><b>${esc(e.luogo)}</b>${e.paese && e.paese !== "Italia" ? " (" + esc(e.paese) + ")" : ""} · ${esc(e.tipo)} · ${esc(quandoV(e.data))}${e.conf ? "" : ' <span class="vic-dc">da confermare</span>'}</span>
+        <span class="vic-n">${e.V.length} ${e.V.length === 1 ? "contatto" : "contatti"}${nl ? ` (${nl} lead)` : ""} ${e.area ? "nella zona" : "entro " + VIC_KM + " km"}</span></summary>
+        <ul class="vic-l">${V.map((c, j) => `<li><div><b>${esc(c.az)}</b><span>${esc(c.dove)}${e.area ? "" : " · " + c.km + " km"} · ${esc(c.da)}</span></div>
+          <span class="vic-a">${c.tel ? `<a class="btn sm" href="tel:${esc(String(c.tel).replace(/[^\d+]/g, ""))}">Chiama</a>` : ""}<button class="btn sm" type="button" data-vic="${i}|${j}">Apri</button></span></li>`).join("")}</ul>
+        <div class="vic-f">${e.V.length > 6 ? `<button class="lnk" type="button" data-vtutti="${esc(e.k)}">${tutti ? "Mostra meno" : "Mostra tutti (" + e.V.length + ")"}</button>` : ""}${e.link ? `<a class="lnk" href="${esc(e.link)}" target="_blank" rel="noopener">${e.all ? "Vedi l'allerta" : "Leggi la notizia"}</a>` : ""}<button class="lnk" type="button" data-vfatto="${esc(e.k)}">Fatto, togli</button></div></details>`; }).join("")}
+    ${R.some(e => e.area) ? '<p class="hint vic-h">Per regioni e allerte la zona è approssimata (il riquadro della regione).</p>' : ""}</section>`;
+  box.onclick = ev => { const b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.vic) { const [i, j] = b.dataset.vic.split("|").map(Number), c = R[i].V.slice(0, VIC.tutti[R[i].k] ? undefined : 6)[j] || R[i].V[j];
+      if (c.apri.href) location.href = c.apri.href; else { APRI_K = c.apri.k; location.hash = "raccogli/" + encodeURIComponent(c.apri.lista); } return; }
+    if (b.dataset.vtutti) { VIC.tutti[b.dataset.vtutti] = !VIC.tutti[b.dataset.vtutti]; disegnaVicini(); return; }
+    if (b.dataset.vfatto) { VIC_NO.add(b.dataset.vfatto); try { localStorage.setItem("rt-vic-no", JSON.stringify([...VIC_NO].slice(-300))); } catch(e) {} disegnaVicini(); } };
+}
+
+/* ---------- v118: email di presentazione ai clienti di un giro (solo amministratori: le Campagne email sono loro) ----------
+   Qualche giorno prima della partenza la home lo ricorda; il bottone prepara la campagna con i clienti del giro che hanno un'email. */
+const RX_EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
+function emailDi(t){ for (const v of Object.values(t || {})) { const x = Array.isArray(v) ? v.join(" ") : typeof v === "string" ? v : ""; const m = x.match(RX_EMAIL); if (m) return m[0]; } return ""; }
+function preparaEmailGiro(g){
+  const righe = [], senza = [], visti = new Set();
+  (g.giorni || []).forEach(d => (d.tappe || []).forEach(t => { if (!RT.visita(t)) return;
+    const em = emailDi(t); if (!em) { senza.push(t.azienda || "Cliente"); return; } if (visti.has(em.toLowerCase())) return; visti.add(em.toLowerCase());
+    const giorno = d.iso || g.dal, D = dt(giorno), app = (t.etichette || []).includes("appuntamento") && t.ora;
+    righe.push({ email: em, azienda: t.azienda || "", referente: t.referente || "", citta: luogo(t).citta === "—" ? "" : luogo(t).citta,
+      quando: GIORNI[D.getDay()] + " " + D.getDate() + " " + MESI_L[D.getMonth()], ora: app ? t.ora + (t.ora_a ? "–" + t.ora_a : "") : "",
+      conferma: app ? (t.ora_a ? ` Vi confermiamo l'appuntamento tra le ${t.ora} e le ${t.ora_a}.` : ` Vi confermiamo l'appuntamento alle ${t.ora}.`) : "" }); }));
+  if (!righe.length) { toast("Nessun cliente di questo giro ha un'email nella scheda" + (senza.length ? " (" + senza.length + " senza email)" : "") + ".", true); return; }
+  try { sessionStorage.setItem("rt-email-giro", JSON.stringify({ id: g.id, titolo: g.titolo || "giro", righe, senza })); } catch(e) { toast("Troppi dati per preparare l'email.", true); return; }
+  location.href = "campagne.html#giro";
+}
+const presFatta = id => { try { return !!localStorage.getItem("rt-pres-" + id); } catch(e) { return false; } };
+function presentazioni(att){
+  const box = $("#h-pres"); if (!box) return;
+  const G = CTX.admin ? att.filter(g => g._s === "p" && g.dal && !presFatta(g.id) && (n => n >= 2 && n <= 12)(gg(d0, dt(g.dal)))) : [];
+  if (!G.length) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = `<section class="panel pres"><div class="ph"><h2>Avvisa i clienti del giro</h2></div>
+    ${G.map(g => { const n = gg(d0, dt(g.dal)), T = tappe(g), ce = T.filter(t => emailDi(t)).length;
+      return `<div class="pres-r"><div><b>${esc(g.titolo)}</b><span>parte ${n === 1 ? "domani" : "tra " + n + " giorni"} · ${ce} di ${T.length} clienti con email</span></div>
+        <span class="pres-a"><button class="btn sm red" type="button" data-pres="${esc(g.id)}"${ce ? "" : " disabled"}>Prepara l'email</button><button class="btn sm" type="button" data-nopres="${esc(g.id)}">Non serve</button></span></div>`; }).join("")}
+    <p class="hint">L'email parte solo quando la confermi in Campagne email, dopo averla controllata.</p></section>`;
+  box.onclick = ev => { const b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.pres) { const g = GIRI.find(x => x.id === b.dataset.pres); if (g) preparaEmailGiro(g); }
+    if (b.dataset.nopres) { try { localStorage.setItem("rt-pres-" + b.dataset.nopres, "no"); } catch(e) {} presentazioni(att); } };
 }
 /* ---------- v113: Personalizza (testi, concorrenti, valori di partenza) senza toccare il codice ---------- */
 function personalizza(B){

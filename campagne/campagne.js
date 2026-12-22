@@ -294,7 +294,7 @@ function leggiExcel(file) {
     try {
       const csv = /\.csv$/i.test(file.name);
       const wb = csv ? XLSX.read(new TextDecoder('utf-8').decode(r.result).replace(/^﻿/, ''), { type: 'string', raw: true }) : XLSX.read(r.result, { type: 'array', cellDates: true });
-      app.workbook = wb; app.fileName = file.name;
+      app.workbook = wb; app.fileName = file.name; app.daGiro = null;
       const sel = $('sceltaFoglio'); sel.innerHTML = '';
       wb.SheetNames.forEach((n) => sel.add(new Option(n, n)));
       $('sceltaFoglioWrap').hidden = wb.SheetNames.length < 2;
@@ -312,6 +312,10 @@ function caricaFoglio(nome) {
   const visti = new Map();
   app.headers = grid[hi].map((h, i) => { const b = String(h).trim() || `Colonna_${i + 1}`; const n = (visti.get(b) || 0) + 1; visti.set(b, n); return n > 1 ? `${b}_${n}` : b; });
   app.rows = grid.slice(hi + 1).map((r, i) => { const o = { __row: hi + i + 2 }; app.headers.forEach((h, j) => { o[h] = String(r[j] ?? '').trim(); }); return o; }).filter((o) => app.headers.some((h) => o[h] !== ''));
+  usaRighe();
+}
+// abbina le colonne ai campi e prepara i destinatari (dal file Excel o dai clienti di un giro)
+function usaRighe() {
   const usate = new Set();
   for (const f of app.fields) {
     const def = CAMPI_BASE.find((b) => b.name === f.name);
@@ -322,9 +326,30 @@ function caricaFoglio(nome) {
   esito('infoFile', '');
   $('zonaCarica').classList.add('caricato');
   $('zonaCarica').querySelector('.carica-titolo').textContent = app.fileName;
-  $('zonaCarica').querySelector('.carica-nota').textContent = `${app.rows.length} righe · clicca per cambiare file`;
+  $('zonaCarica').querySelector('.carica-nota').textContent = app.daGiro ? `${app.rows.length} clienti con email presi dal giro · clicca per usare un file Excel` : `${app.rows.length} righe · clicca per cambiare file`;
   $('mappatura').hidden = false;
   disegnaColonne(); ricostruisciContatti();
+  if (app.daGiro && app.daGiro.senza.length) {
+    app.rejected.push(...app.daGiro.senza.map((x, i) => ({ row: '—', email: x, reason: 'Nella scheda del cliente non c\'è un\'email' })));
+    $('scartatiWrap').hidden = false;
+    $('scartatiTitolo').textContent = `Vedi i ${app.daGiro.senza.length === 1 ? 'cliente' : app.daGiro.senza.length + ' clienti'} del giro senza email`;
+    $('scartati').innerHTML = app.rejected.map((r) => `<tr><td>${r.row}</td><td>${escapeHtml(r.email || '—')}</td><td>${escapeHtml(r.reason)}</td></tr>`).join('');
+  }
+}
+/* v118: email di presentazione ai clienti di un giro (arrivano da Rapid Team in sessionStorage «rt-email-giro») */
+function daGiro() {
+  let d = null; try { d = JSON.parse(sessionStorage.getItem('rt-email-giro') || 'null'); } catch { d = null; }
+  if (!d || !Array.isArray(d.righe)) return false;
+  sessionStorage.removeItem('rt-email-giro');
+  app.daGiro = { id: d.id, titolo: d.titolo, senza: d.senza || [] };
+  app.workbook = null; app.fileName = 'Giro «' + d.titolo + '»';
+  app.headers = ['Email', 'Nome_Azienda', 'Referente', 'Citta', 'Quando', 'Ora', 'Conferma'];
+  app.rows = d.righe.map((r, i) => ({ __row: i + 1, Email: r.email || '', Nome_Azienda: r.azienda || '', Referente: r.referente || '', Citta: r.citta || '', Quando: r.quando || '', Ora: r.ora || '', Conferma: r.conferma || '' }));
+  app.fields.forEach((f) => { f.column = ''; });
+  usaRighe();
+  usaModello({ blocchi: modello('giro') }, OGGETTO_MODELLO.giro, false);
+  app.passo = 1; disegnaCaselle(); aggiornaPassi(); mostra('nuova');
+  return true;
 }
 function disegnaColonne() {
   const box = $('mappa'); box.innerHTML = '';
@@ -551,6 +576,7 @@ async function confermaAvvio() {
     const C = nuovaC({ prova: false });
     const path = await salvaCampagna(C, `Campagne: nuova campagna (${C.destinatari.length} email, ${ctx.nome})`);
     app.campagne.unshift({ path, stato: 'attiva', C });
+    if (app.daGiro) { try { localStorage.setItem('rt-pres-' + app.daGiro.id, new Date().toISOString()); } catch { /* niente */ } app.daGiro = null; }
     $('conferma').hidden = true; $('avvia').hidden = false;
     // nuova campagna pulita la prossima volta
     app.contacts = []; app.rows = []; $('mappatura').hidden = true; $('zonaCarica').classList.remove('caricato');
@@ -748,7 +774,7 @@ disegnaTema();
     if (imp.casella && app.caselle.some((c) => c.id === imp.casella)) app.casella = imp.casella;
     else if (app.caselle.length === 1) app.casella = app.caselle[0].id;
     $('caricamento').hidden = true;
-    disegnaCaselle(); aggiornaPassi(); mostra('elenco');
+    disegnaCaselle(); aggiornaPassi(); if (!(location.hash === '#giro' && daGiro())) mostra('elenco');
   } catch (e) {
     $('caricamento').hidden = true;
     $('erroreGrande').hidden = false;
