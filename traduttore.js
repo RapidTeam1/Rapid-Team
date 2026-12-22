@@ -1,5 +1,5 @@
 /* Rapid Team: Traduttore (v125, #traduttore). Traduce mentre si scrive, una riga alla volta: le righe già tradotte restano in memoria e non si ripagano.
-   Motore: Google Cloud Translation con la stessa chiave della mappa; se non risponde, il traduttore interno di Chrome/Edge.
+   Motore: il traduttore interno di Chrome/Edge (gratis, niente da configurare). Solo dove manca (es. iPhone) prova Google Cloud Translation con la chiave della mappa, se attivo.
    Glossario: config.glossario = [{ it, en, fr, de, es, pt }], config.non_tradurre = "CLICK, MODERNA, …". Niente di ciò che si scrive viene salvato su GitHub. */
 (() => {
 "use strict";
@@ -12,7 +12,7 @@ const GLOSS0 = [
 const FISSI0 = "RAPID, CLICK, MODERNA, CLOSE, FULL, CLEAR, GATE, MOD, MODU, TORRICELLI";
 // inglese britannico: Google risponde spesso con la grafia americana
 const UK = [["aluminum", "aluminium"], ["color", "colour"], ["colors", "colours"], ["center", "centre"], ["centers", "centres"], ["meter", "metre"], ["meters", "metres"], ["centimeters", "centimetres"], ["millimeters", "millimetres"], ["catalog", "catalogue"], ["gray", "grey"], ["customize", "customise"], ["customized", "customised"], ["organize", "organise"], ["organized", "organised"], ["specialized", "specialised"], ["favorite", "favourite"]];
-const S = { a: "en", tutte: false, da: "it", mem: new Map(), giro: 0, stop: null, t: 0, google: true, motivo: "", esce: {}, pronto: false, cambi: 0 };
+const S = { a: "en", tutte: false, da: "it", mem: new Map(), giro: 0, stop: null, t: 0, google: true, senza: new Set(), esce: {}, pronto: false, cambi: 0 };
 const el = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const gloss = () => Array.isArray(CTX.config.glossario) ? CTX.config.glossario : GLOSS0;
@@ -124,10 +124,11 @@ async function conChrome(righe, a, signal){
 async function traduci(testo, a, signal){
   const R = testo.split("\n"), chi = () => a + "|" + S.da + "|", nuove = [...new Set(R.filter(r => /\p{L}/u.test(r) && !S.mem.has(chi() + r)))];
   if (nuove.length) { let x = null;
-    if (S.google && CTX.config.gmaps_key) { try { x = await conGoogle(nuove, a, S.da, signal);
-        if (x.vista && x.vista !== S.da && NOME[x.vista]) { const prima = S.da; S.da = x.vista; if (gloss().some(g => g[S.da] && g[a] && testo.toLowerCase().includes(g[S.da].toLowerCase())) || gloss().some(g => g[prima] && g[a] && testo.toLowerCase().includes(g[prima].toLowerCase()))) x = await conGoogle(nuove, a, S.da, signal); } }
-      catch(e) { if (e.name === "AbortError") throw e; if (!e.stato) throw e; S.google = false; S.motivo = e.stato === 429 ? "limite" : "spento"; avviso("spento"); } }
-    if (!x) { x = await conChrome(nuove, a, signal); if (NOME[x.vista]) S.da = x.vista; }
+    if ("Translator" in self && !S.senza.has(a)) { try { x = await conChrome(nuove, a, signal); if (NOME[x.vista]) S.da = x.vista; } catch(e) { if (!e.niente) throw e; S.senza.add(a); } }
+    if (!x) { if (!S.google || !CTX.config.gmaps_key) throw Object.assign(new Error("niente"), { niente: true });
+      try { x = await conGoogle(nuove, a, S.da, signal);
+        if (x.vista && x.vista !== S.da && NOME[x.vista]) { const prima = S.da, t = testo.toLowerCase(); S.da = x.vista; if (gloss().some(g => g[a] && [prima, S.da].some(d => g[d] && t.includes(g[d].toLowerCase())))) x = await conGoogle(nuove, a, S.da, signal); } }
+      catch(e) { if (!e.stato) throw e; if (e.stato !== 429) S.google = false; throw Object.assign(new Error("niente"), { niente: true }); } }
     if (S.mem.size > 1500) S.mem.clear();
     nuove.forEach((r, i) => S.mem.set(chi() + r, x.out[i])); }
   return R.flatMap((r, i) => (i ? [{ t: "\n" }] : []).concat(S.mem.get(chi() + r) || [{ t: r }]));
@@ -153,9 +154,7 @@ function avviso(che, a, x){
   if (che === "scarica") m.innerHTML = `<div><b>Preparo ${esc(NOME[a])}.</b> Succede solo la prima volta su questo computer.</div><progress max="1" value="${+x || 0}"></progress>`;
   else if (che === "premi") { m.innerHTML = `<div><b>${esc(NOME[a])} va preparato una volta</b> su questo computer, poi resta pronto.</div><button type="button" class="trgo">Prepara</button>`; m.querySelector("button").onclick = () => parti(0); }
   else if (che === "rete") m.innerHTML = "<div><b>Traduzione non riuscita.</b> Controlla la rete: riprovo appena scrivi.</div>";
-  else { const lim = S.motivo === "limite", chr = "Translator" in self;
-    m.innerHTML = `<div><b>${lim ? "Limite giornaliero di Google raggiunto." : "Google Traduttore non è ancora attivo."}</b> ${chr ? "Intanto uso il traduttore di questo browser." : "Su questo dispositivo per ora non posso tradurre."}${!lim ? (CTX.admin ? `<ol><li>In Google Cloud, nel progetto della mappa, attiva «Cloud Translation API».</li><li>In Credenziali apri «Rapid Team - Google Maps» e aggiungila alle API consentite.</li><li>In Quote metti 16.000 caratteri al giorno: così resti nel gratuito.</li></ol>` : " Chiedi a un amministratore di attivarlo.") : ""}</div>${!lim ? '<button type="button" class="trgo">Riprova</button>' : ""}`;
-    const b = m.querySelector("button"); if (b) b.onclick = () => { S.google = true; m.dataset.c = ""; parti(0); }; }
+  else m.innerHTML = `<div><b>Su questo dispositivo il traduttore non è disponibile.</b> Apri Rapid Team dal computer con Chrome o Edge.</div>`;
 }
 function parti(attesa){
   clearTimeout(S.t); if (S.stop) S.stop.abort(); const testo = el("tr-in").value, giro = ++S.giro;
@@ -173,7 +172,7 @@ function parti(attesa){
     if (!guaio && !S.tutte && S.da === S.a && testo.trim().length > 12) { lingua(S.a === "it" ? "en" : "it"); return; }
     if (!guaio && S.tutte && document.querySelector(`#v-trad .tro[data-l="${S.da}"]`)) { uscite(); parti(0); return; }
     el("tr-da").textContent = NOME[S.da] || S.da; bottoni();
-    if (!guaio) avviso(S.google ? "" : "spento"); }, attesa);
+    if (!guaio) avviso(""); }, attesa);
 }
 const fermo = () => document.querySelectorAll("#v-trad .lav").forEach(p => p.classList.remove("lav"));
 const bottoni = () => document.querySelectorAll("#v-trad .usc").forEach(p => p.querySelectorAll("[data-z]").forEach(b => b.disabled = !testoDi(p.querySelector(".tro"))));
