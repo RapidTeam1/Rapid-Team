@@ -417,6 +417,17 @@ textarea.in{min-height:64px;resize:vertical;line-height:1.4}
 .pday .end{display:block;padding:8px 12px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 .pv ul.av{margin:0 0 10px;padding-left:18px;list-style:disc;font-size:13px}
 /* proposta di giro (04/12/2026): un giorno alla volta */
+/* v128: scelta sulla mappa dei clienti da visitare */
+.scb{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;width:max-content;max-width:calc(100% - 24px);padding:8px;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.28);font-size:14px}
+.scb[hidden]{display:none}.scb .t{padding:0 6px;font-weight:600}.scb .btn{margin:0;width:auto;min-height:44px;white-space:nowrap}
+#mw.conscb .risx{bottom:98px}
+#mw.consch .scb{left:calc((100% - min(400px,50%)) / 2);max-width:calc(50% - 24px)}
+.stp.sce .n.pt{width:24px;height:24px;margin:2px}
+.stp .n.sc{font-size:13px;line-height:1}
+.stp.atn .n.pt.sc::after,.stp.sce.atn .n::after{top:-10px;right:-11px}
+.stp .n.no{background:var(--bg)!important;border-color:var(--line2);box-shadow:none}
+.stp.sce.si{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media(max-width:900px){.scb{bottom:22px;padding:6px;gap:6px}.scb{flex-wrap:nowrap}.scb .t{font-size:13px}.scb .t.q{display:none}.scb .btn{padding-left:12px;padding-right:12px;font-size:14px}#mw.conscb .risx{bottom:88px}#mw.consch .scb{display:none}}
 .pz-mini{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:14px}
 .pz-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;font-size:15px}
 .pz-st{border:2px solid #dc2626;background:rgba(220,38,38,.08);color:var(--tx,inherit);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}.pz-st b{color:#dc2626}
@@ -1523,6 +1534,7 @@ html.mela .kp{background:var(--gl);border:1px solid var(--gl-b);box-shadow:var(-
       <div class="sbx" id="sbx" hidden><input id="cerca" type="search" autocomplete="off" placeholder="Cerca azienda o indirizzo (Invio = cerca nella zona)" aria-label="Cerca azienda o indirizzo"><div class="sug" id="sug" hidden></div></div>
       <div class="pc" id="pc" hidden></div>
       <button class="risx" id="risx" type="button" hidden>Togli i risultati viola</button>
+      <div class="scb" id="scb" role="group" aria-label="Clienti da visitare" hidden></div>
       <div class="lsch" id="lsch" hidden></div>
     </div>
   </div>
@@ -3028,7 +3040,7 @@ const citta = ind => { const p = String(ind || "").split(",").map(s => s.trim())
 function prossimoLavorativo(){ const d = new Date(d0); do d.setDate(d.getDate() + 1); while (d.getDay() === 0 || d.getDay() === 6); return iso(d); }
 function nuovaL(){ return { id: "", titolo: "", zona: "", condiviso: [], autore: CTX.nome, creato: "", archiviato: false, clienti: [] }; }
 const copia = o => JSON.parse(JSON.stringify(o));
-function salvaBozzaL(){ if (!LEDIT) return; dirty = true; try { localStorage.setItem(LBOZZA + (L.id || "nuovo") + "-" + CTX.nome, JSON.stringify(L)); } catch(e) {} }
+function salvaBozzaL(){ if (!LEDIT) return; dirty = true; salvaSce(); try { localStorage.setItem(LBOZZA + (L.id || "nuovo") + "-" + CTX.nome, JSON.stringify(L)); } catch(e) {} }
 function leggiBozzaL(id){ try { return JSON.parse(localStorage.getItem(LBOZZA + (id || "nuovo") + "-" + CTX.nome) || "null"); } catch(e) { return null; } }
 function togliBozzaL(id){ try { localStorage.removeItem(LBOZZA + (id || "nuovo") + "-" + CTX.nome); } catch(e) {} }
 function leggiGS(id){ let g = null; try { g = JSON.parse(localStorage.getItem(GSK + (id || "nuovo")) || "null"); } catch(e) {}
@@ -3042,23 +3054,64 @@ function apriLista(id){
   let bozza = null;
   $("#pl-tit").textContent = id ? "Lista clienti" : "Nuova lista clienti"; $("#pl-save").textContent = "Salva lista"; LGEST = true;
   if (id) { const X = LISTE.find(l => l.id === id);
-    if (!X) { $("#lp").innerHTML = '<p class="empty">Lista non trovata o non visibile per te.</p>'; $("#pl-save").hidden = true; L = null; return; }
+    if (!X) { $("#lp").innerHTML = '<p class="empty">Lista non trovata o non visibile per te.</p>'; $("#pl-save").hidden = true; L = null; schedaSopra(); return; }
     L = copia(X); LEDIT = puoModificareL(X); LGEST = puoGestire(X);
     const b = LEDIT && leggiBozzaL(id); if (b && JSON.stringify(b) !== JSON.stringify(L)) bozza = b;
   } else { L = nuovaL(); LEDIT = true; bozza = leggiBozzaL(""); }
   $("#pl-save").hidden = !LEDIT; dirty = false; LOPEN = -1; PREV = null; GS = leggiGS(id);
   if (L.nazione) { $("#pl-tit").textContent = "Mappa " + L.titolo; $("#pl-back").setAttribute("href", "#nazioni"); $("#pl-back").textContent = "← Mappe"; }
   else if (L.da_mappa) { $("#pl-back").setAttribute("href", "#raccogli/" + encodeURIComponent(L.da_mappa)); $("#pl-back").textContent = "← Mappa"; }
-  CONCF = ""; STATOF = ""; LQ = ""; PIAZZA = -1;
+  CONCF = ""; STATOF = ""; LQ = ""; PIAZZA = -1; SCM = false; caricaSce();
   if (APRI_K) { const j = L.clienti.findIndex(c => chiaveC(c) === APRI_K); APRI_K = ""; if (j >= 0) LOPEN = j; }
   pannelloL(bozza); mappa();
   if (LOPEN >= 0) setTimeout(() => { rigaInVista(LOPEN); const c = L && L.clienti[LOPEN]; if (c && c.pos) centraSu(c.pos, 14); }, 400);
   if (IMPF && !id) { const A = IMPF; IMPF = null; apriImport(A); }
 }
+/* ---------------- v128: scegliere sulla mappa chi visitare ----------------
+   SCE = clienti scelti (oggetti di L.clienti), SCM = si sta scegliendo (un tocco sul segnaposto o sulla riga sceglie, non apre la scheda).
+   La scelta è personale e resta su questo dispositivo: niente salvataggi su GitHub. Nessuno scelto = valgono tutti. */
+const SCK = "rt-scelti-";
+let SCE = new Set(), SCM = false;
+const scelti = () => L ? L.clienti.filter(c => SCE.has(c)) : [];
+const chiaveSce = id => SCK + (id || "nuovo") + "-" + CTX.nome;
+function salvaSce(){ if (!L) return; try { const K = scelti().map(chiaveC); if (K.length) localStorage.setItem(chiaveSce(L.id), JSON.stringify(K)); else localStorage.removeItem(chiaveSce(L.id)); } catch(e) {} }
+function caricaSce(){ let K = []; try { K = JSON.parse(localStorage.getItem(chiaveSce(L.id)) || "[]"); } catch(e) {} const S = new Set(K); SCE = new Set(L.clienti.filter(c => S.has(chiaveC(c)))); }
+function modoScelta(si){ SCM = si; if (si) { LOPEN = -1; if (PIAZZA >= 0) { PIAZZA = -1; try { MAP.setOptions({ draggableCursor: null }); } catch(e) {} } $("#pc").hidden = true; } pannelloL(); }
+function scegliC(i){
+  const c = L && L.clienti[i]; if (!c) return;
+  if (SCE.has(c)) SCE.delete(c); else SCE.add(c);
+  salvaSce(); togliProposta();
+  // si aggiornano solo la riga e il segnaposto toccati: niente sfarfallio della mappa
+  const el = $(`#lp .stp[data-i="${i}"]`); if (el) el.outerHTML = schedaL(c, i);
+  const m = MK.find(x => x._i === i); if (m) { m.content = contenutoL(c, i); m.zIndex = zetaL(c, i); }
+  disegnaScelta();
+}
+function togliProposta(){ if (!PREV) return; PREV = null; const g = $("#genout"); if (g) g.innerHTML = ""; }
+function disegnaScelta(){
+  const b = $("#scb"); if (!b) return;
+  const ok = !!L && MODE === "lista" && !(PVIEW && PREV) && L.clienti.length > 0, n = ok ? scelti().length : 0;
+  b.hidden = !ok; $("#mw").classList.toggle("conscb", ok); if (!ok) { b.innerHTML = ""; return; }
+  const quanti = n === 1 ? "1 scelto" : n + " scelti";
+  b.innerHTML = !SCM ? `<button class="btn" type="button" data-sc="on">${n ? "Da visitare: " + quanti : "Scegli chi visitare"}</button>`
+    : `<span class="t${n ? " q" : ""}" role="status">${n ? quanti : "Tocca i clienti da visitare"}</span>${n ? '<button class="btn" type="button" data-sc="zero">Azzera</button>' : ""}<button class="btn" type="button" data-sc="off">Fine</button>${n ? `<button class="btn red" type="button" data-sc="giro">${L.nazione ? "Prepara giro" : "Vai al giro"} (${n})</button>` : ""}`;
+  const g = $("#gen"), h = $("#gen-sc");
+  if (g) g.textContent = n ? "Genera giro con " + (n === 1 ? "il cliente scelto" : "i " + n + " scelti") : "Genera giro";
+  if (h) h.innerHTML = n ? `<div class="pz-mini" style="margin:0 0 12px"><span>Solo <b>${quanti} su ${L.clienti.length}</b>: gli altri restano nella lista.</span><button class="btn sm" type="button" data-sc="zero">Usa tutti</button></div>` : "";
+}
+function azioneScelta(b){
+  const a = b.dataset.sc;
+  if (a === "on") { modoScelta(true); return; }
+  if (a === "off") { modoScelta(false); return; }
+  if (a === "zero") { SCE.clear(); salvaSce(); togliProposta(); pannelloL(); return; }
+  if (L.nazione) { giroDaScelti(b); return; }
+  modoScelta(false); const g = $("#lp .gen"); if (g) g.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+}
+$("#scb").addEventListener("click", e => { const b = e.target.closest("button[data-sc]"); if (b && L) azioneScelta(b); });
 /* scheda del cliente aperto: sopra la mappa (a destra sul computer, dal basso sul telefono); nella lista resta solo la riga evidenziata */
 let SCHI = -1;
 function schedaSopra(){
   const el = $("#lsch"), mw = $("#mw"); if (!el) return;
+  disegnaScelta();
   const c = L && MODE === "lista" && !(PVIEW && PREV) && LOPEN >= 0 ? L.clienti[LOPEN] : null;
   if (!c) { el.hidden = true; el.innerHTML = ""; mw.classList.remove("consch"); SCHI = -1; bloccaPagina(false); return; }
   const bd = el.querySelector(".bd"), y = SCHI === LOPEN && bd ? bd.scrollTop : 0;
@@ -3097,6 +3150,7 @@ function pannelloL(bozza){
   if (!L) return;
   // stato di ogni cliente sempre allineato (vale anche per le liste vecchie, le bozze e i clienti importati)
   L.clienti.forEach(c => { c.stato = statoC(c); syncL(c); });
+  if (LOPEN >= 0) SCM = false; // aprire una scheda chiude la scelta
   if (PVIEW && PREV) { schedaSopra(); proposta(); return; }
   PVIEW = false; $("#pl-save").textContent = L.nazione ? "Salva mappa" : "Salva lista"; $("#pl-save").hidden = !LEDIT;
   if (L.nazione) { pannelloNaz(bozza); return; }
@@ -3128,6 +3182,7 @@ function pannelloL(bozza){
     <div class="two"><label class="fl"><span>Data di inizio</span><input class="in" type="date" data-gs="dal" value="${esc(GS.dal)}"></label><label class="fl"><span>Ora di partenza</span><input class="in" type="time" data-gs="ora" value="${esc(oraInput(GS.ora))}"></label></div>
     <div class="three"><label class="fl"><span>Giorni del giro</span><input class="in" type="number" min="1" max="10" data-gs="giorni" value="${esc(GS.giorni)}"></label><label class="fl"><span>Durata visita (min)</span><input class="in" type="number" min="5" max="240" step="5" data-gs="durata" value="${esc(GS.durata)}"></label><label class="fl"><span>Ultima visita finita entro</span><input class="in" type="time" data-gs="fine" value="${esc(oraInput(GS.fine))}"></label></div>
     <label class="chk"><input type="checkbox" data-gs="sabato" ${GS.sabato ? "checked" : ""}> Lavoro anche il sabato</label>
+    <div id="gen-sc"></div>
     <button class="btn red" type="button" id="gen">Genera giro</button>
     <p class="hint" style="margin:-4px 0 10px">L'ordine è lo stesso di «Metti in ordine di percorso» (in linea d'aria, dalla città di partenza e ritorno). Con più giorni il percorso viene tagliato in giorni consecutivi con un carico simile: si dorme fuori e il giorno dopo si riparte dall'ultima visita. Gli appuntamenti con la data restano nel loro giorno (in un giro di 1 giorno basta l'ora). Gli appuntamenti con l'ora vengono messi nel punto del giorno dove si arriva in tempo; gli orari di apertura non cambiano l'ordine. Se qualcosa non torna compare un avviso in rosso e correggi tu.</p>
     <div class="pv" id="genout"></div>
@@ -3179,6 +3234,7 @@ function outRag(){
     <div class="rg-l">${T.map(x => { const c = L.clienti[x.i], b = badgeL(c);
       return `<label class="chk rg-r"><input type="checkbox" data-rg="${x.i}" ${r.sel.has(x.i) ? "checked" : ""}><span><b>${esc(c.azienda || "Senza nome")}</b><small>${esc(cittaN(c.indirizzo) || "")} · ${esc(areaC(c, L.clienti))} · ${Math.round(x.km)} km${b ? " · " + esc(b) : ""}</small></span></label>`; }).join("")}</div>
     ${n > 24 ? '<p class="hint" style="color:var(--or)">«Genera giro» lavora con al massimo 24 clienti per volta: togli qualche lead o riduci il raggio.</p>' : ""}
+    <button class="btn" type="button" id="rg-mappa" ${n ? "" : "disabled"}>Scegli sulla mappa</button>
     <button class="btn red" type="button" id="rg-crea" ${n ? "" : "disabled"}>Prepara il giro con ${n} lead</button>
     <p class="hint">Si crea una lista nella tua cartella con questi lead e la partenza da ${esc(r.nome)}: lì scegli data e giorni e premi «Genera giro». La mappa resta com'è.</p>`;
 }
@@ -3220,19 +3276,28 @@ async function trovaRaggio(){
 }
 async function giroDaRaggio(){
   const r = RAG; if (!r || !r.centro) return;
-  const S = r.trovati.filter(x => r.sel.has(x.i)); if (!S.length) return;
+  await creaGiroDa(r.trovati.filter(x => r.sel.has(x.i)).map(x => L.clienti[x.i]), r.nome, r.nome + ", " + r.km + " km", r.nome, () => $("#rg-crea"));
+}
+// v128: lead scelti uno per uno sulla mappa. In Italia si parte dalla città predefinita, all'estero la si scrive nella lista creata
+async function giroDaScelti(){
+  const C = scelti(), aree = [...new Set(C.map(c => areaC(c, L.clienti)))].filter(a => a !== "Senza area").slice(0, 2).join(", ") || "lead scelti";
+  await creaGiroDa(C, aree, aree, /^ital/i.test(L.titolo.trim()) ? null : "", () => $('#scb [data-sc="giro"]'));
+}
+async function creaGiroDa(C, nome, zona, partenza, bottone){
+  if (!C.length) return;
   if (!CTX.tok) { toast("Il salvataggio non è ancora attivo: l'amministratore deve inserire la chiave GitHub nelle impostazioni.", true); return; }
   if (dirty) { await salvaL(); if (dirty) return; }
   const ora = new Date().toISOString();
-  const X = { id: "l-" + iso(d0).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 8), titolo: "Giro " + r.nome + " (" + L.titolo + ")", zona: r.nome + ", " + r.km + " km",
-    autore: CTX.nome, condiviso: [], archiviato: false, creato: ora, modificato: ora, modificato_da: CTX.nome, da_mappa: L.id, clienti: S.map(x => { const o = pulisciC(L.clienti[x.i]); delete o.richiamo; delete o.richiamo_nota; delete o.richiamo_di; return o; }) }; // il promemoria resta solo sulla mappa
-  const b = $("#rg-crea"); if (b) { b.disabled = true; b.textContent = "Preparo…"; }
+  const X = { id: "l-" + iso(d0).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 8), titolo: "Giro " + nome + " (" + L.titolo + ")", zona,
+    autore: CTX.nome, condiviso: [], archiviato: false, creato: ora, modificato: ora, modificato_da: CTX.nome, da_mappa: L.id, clienti: C.map(c => { const o = pulisciC(c); delete o.richiamo; delete o.richiamo_nota; delete o.richiamo_di; return o; }) }; // il promemoria resta solo sulla mappa
+  const b = bottone(), t = b ? b.textContent : ""; if (b) { b.disabled = true; b.textContent = "Preparo…"; }
   try {
     await RT.salvaLista(CTX, X, null); LISTE.push(X);
-    try { localStorage.setItem(GSK + X.id, JSON.stringify(Object.assign(leggiGS(""), { partenza: r.nome, giorni: 1 }))); } catch(e) {}
-    toast("Lista creata nella tua cartella con " + S.length + " lead: scegli data e giorni e premi «Genera giro».");
+    try { localStorage.setItem(GSK + X.id, JSON.stringify(Object.assign(leggiGS(""), { giorni: 1 }, partenza === null ? {} : { partenza }))); } catch(e) {}
+    SCE.clear(); salvaSce(); SCM = false;
+    toast("Lista creata nella tua cartella con " + C.length + " lead: scegli " + (partenza === "" ? "città di partenza, " : "") + "data e giorni e premi «Genera giro».");
     location.hash = "raccogli/" + encodeURIComponent(X.id);
-  } catch(x) { toast(x.message || "Non riuscito: riprova.", true); if (b) { b.disabled = false; b.textContent = "Prepara il giro con " + S.length + " lead"; } }
+  } catch(x) { toast(x.message || "Non riuscito: riprova.", true); if (b) { b.disabled = false; b.textContent = t; } }
 }
 function nazioni(){
   const N = LISTE.filter(l => l.nazione && !l.archiviato).sort((a, b) => String(a.titolo).localeCompare(String(b.titolo), "it"));
@@ -3386,8 +3451,9 @@ const badgeL = c => c.stato === "appuntamento" ? "Appuntamento" + (c.app_data ? 
 function schedaL(c, i, nelPannello){
   const sel = i === LOPEN && !nelPannello, ap = i === LOPEN && !!nelPannello, ro = LEDIT ? "" : "disabled";
   const st = statoC(c), isApp = st === "appuntamento", isCt = st === "contattare";
-  return `<div class="stp${ap ? " open" : ""}${sel ? " sel" : ""}${isApp ? " app" : isCt ? " ctt" : ""}${c.attenzione ? " atn" : ""}" data-i="${i}"${sel ? ' aria-current="true"' : ""}>
-    <div class="hd"${ap ? "" : ' data-act="toggle"'}><span class="n pt" style="background:${coloreL(c)}" aria-hidden="true"></span><div><div class="tt">${esc(c.azienda || "Nuovo cliente")}${concB(c)}${richB(c)}</div><div class="ss">${esc(c.indirizzo || "Indirizzo da inserire")}${c.pos ? "" : " · senza punto sulla mappa"}</div></div><span class="ap${isCt ? " ct" : ""}"><span class="ax">${esc(badgeL(c))}</span> ${ap ? '<button class="x" type="button" data-act="toggle" aria-label="Chiudi la scheda" title="Chiudi (Esc)">✕</button>' : `<span class="cv" aria-hidden="true">${sel ? "▶" : "▼"}</span>`}</span></div>
+  const sce = SCE.has(c), scm = SCM && !nelPannello;
+  return `<div class="stp${scm ? " sce" + (sce ? " si" : "") : ""}${ap ? " open" : ""}${sel ? " sel" : ""}${isApp ? " app" : isCt ? " ctt" : ""}${c.attenzione ? " atn" : ""}" data-i="${i}"${sel ? ' aria-current="true"' : ""}>
+    <div class="hd"${ap ? "" : ' data-act="toggle"'}${scm ? ` role="checkbox" tabindex="0" aria-checked="${sce}"` : ""}><span class="n pt${scm || sce ? (sce ? " sc" : " no") : ""}" style="background:${coloreL(c)}${sce && !scm ? ";width:22px;height:22px;margin:3px" : ""}" aria-hidden="true">${sce ? "✓" : ""}</span><div><div class="tt">${esc(c.azienda || "Nuovo cliente")}${concB(c)}${richB(c)}</div><div class="ss">${esc(c.indirizzo || "Indirizzo da inserire")}${c.pos ? "" : " · senza punto sulla mappa"}</div></div><span class="ap${isCt ? " ct" : ""}"><span class="ax">${esc(badgeL(c))}</span> ${ap ? '<button class="x" type="button" data-act="toggle" aria-label="Chiudi la scheda" title="Chiudi (Esc)">✕</button>' : scm ? "" : `<span class="cv" aria-hidden="true">${sel ? "▶" : "▼"}</span>`}</span></div>
     ${ap ? `<div class="bd">
       <div class="fl"><span>Stato del cliente</span>${radioStati("st-" + i, st, 'data-c="stato"', STATI, ro)}</div>
       ${!c.pos && LEDIT ? `<div class="nopos"><p><b>Non è sulla mappa.</b> ${String(c.indirizzo || "").trim() ? "Cerca la posizione dall'indirizzo oppure tocca il punto sulla mappa." : "Scrivi l'indirizzo qui sotto (la posizione si cerca da sola) oppure tocca il punto sulla mappa."}</p>${String(c.indirizzo || "").trim() ? '<button class="btn sm" type="button" data-act="geo">Trova dall\'indirizzo</button>' : ""}<button class="btn sm" type="button" data-act="piazza">Metti il punto sulla mappa</button></div>` : ""}
@@ -3460,11 +3526,14 @@ onLP("change", e => {
 onLP("click", e => {
   const a = e.target.closest("a[data-rc]");
   if (a && L) { const r = RC[+a.dataset.rc]; if (!r) return;
+    if (r.qui && SCM) { e.preventDefault(); scegliC(r.i); const c = L.clienti[r.i]; if (c.pos && MAP) MAP.panTo(c.pos); toast((c.azienda || "Cliente") + (SCE.has(c) ? ": da visitare." : ": tolto dalla scelta.")); return; }
     if (r.qui) { e.preventDefault(); CONCF = ""; STATOF = ""; LOPEN = r.i; pannelloL(); rigaInVista(r.i); if (L.clienti[r.i].pos) centraSu(L.clienti[r.i].pos); }
     else if (r.k) APRI_K = r.k;
     return; }
   const b = e.target.closest("button,[data-act=toggle]"); if (!b || !L) return;
-  if (b.id === "lbz-si") { const bz = leggiBozzaL(L.id); if (bz) L = bz; dirty = true; PREV = null; pannelloL(); return; }
+  if (b.dataset.sc) { azioneScelta(b); return; }
+  if (b.id === "rg-mappa") { if (RAG) RAG.trovati.forEach(x => { if (RAG.sel.has(x.i)) SCE.add(L.clienti[x.i]); }); salvaSce(); modoScelta(true); if (telefono()) scrollTo(0, 0); return; }
+  if (b.id === "lbz-si") { const bz = leggiBozzaL(L.id); if (bz) { L = bz; caricaSce(); } dirty = true; PREV = null; pannelloL(); return; }
   if (b.id === "lbz-no") { togliBozzaL(L.id); $("#lbz").remove(); return; }
   if (b.id === "laddm") { aggiungiL({}); return; }
   if (b.id === "lgeo") { posTutti(); return; }
@@ -3479,6 +3548,7 @@ onLP("click", e => {
   if (b.id === "pz-vedi") { PVIEW = true; pannelloL(); return; }
   if (b.id === "ldel") { eliminaL(); return; }
   const card = b.closest(".stp"); if (!card) return; const i = +card.dataset.i, C = L.clienti;
+  if (b.dataset.act === "toggle" && SCM) { scegliC(i); return; }
   if (b.dataset.act === "toggle") { LOPEN = LOPEN === i ? -1 : i; pannelloL(); if (LOPEN >= 0 && C[i].pos) centraSu(C[i].pos); return; }
   if (b.dataset.act === "geo" && LEDIT) { b.disabled = true; posDaIndirizzo(i, false).then(ok => { if (ok) { pannelloL(); segnaposti(); try { MAP.panTo(C[i].pos); MAP.setZoom(15); } catch(e) {} toast("Punto messo: controlla che sia giusto e salva."); } else b.disabled = false; }); return; }
   if (b.dataset.act === "piazza" && LEDIT) { piazza(i); return; }
@@ -3489,6 +3559,7 @@ onLP("click", e => {
   if (b.dataset.act === "nofascia" && LEDIT) { delete C[i].app_ora_a; delete C[i]._fa; PREV = null; salvaBozzaL(); pannelloL(); return; }
   if (b.dataset.act === "del") { if (C[i]._del) { C.splice(i, 1); LOPEN = -1; PREV = null; salvaBozzaL(); pannelloL(); } else { C[i]._del = 1; b.textContent = "Tocca di nuovo per togliere"; setTimeout(() => { delete C[i]?._del; }, 4000); } }
 });
+onLP("keydown", e => { if (SCM && (e.key === " " || e.key === "Enter") && e.target.matches('.hd[role="checkbox"]')) { e.preventDefault(); const i = +e.target.closest(".stp").dataset.i; scegliC(i); const h = $(`#lp .stp[data-i="${i}"] .hd`); if (h) h.focus(); } });
 // un cliente come si salva (solo i campi pieni)
 function pulisciC(c){ const o = {}; ["azienda","indirizzo","telefono","referente","orari","note","app_data","app_ora","app_ora_a","place_id","maps","aggiunto","colore","mcd","prov","conc_altro","inserito","richiamo","richiamo_nota","richiamo_di"].forEach(k => { const v = String(c[k] ?? "").trim(); if (v) o[k] = v; });
   o.stato = statoC(c); o.appuntamento = o.stato === "appuntamento"; if (!o.appuntamento || !o.app_ora) { delete o.app_ora_a; } if (!o.appuntamento) { delete o.app_data; delete o.app_ora; } if (c.attenzione) o.attenzione = true; const cc = concK(c).filter(k => k !== "ALT"); if (cc.length) o.conc = cc; if (!o.richiamo) { delete o.richiamo_nota; delete o.richiamo_di; } if (c.pos) o.pos = c.pos; if (c.periodi) o.periodi = c.periodi; return o; }
@@ -3527,9 +3598,10 @@ async function salvaL(){
       }
     } else await salvaSicuro(base => RT.salvaLista(CTX, X, base), vecchio ? (L.modificato || "") : null, "questa lista");
     togliBozzaL(vecchio); togliBozzaL(X.id); dirty = false;
+    if (!vecchio) try { localStorage.removeItem(chiaveSce("")); } catch(e) {}
     const i = LISTE.findIndex(l => l.id === X.id); if (i >= 0) LISTE[i] = X; else LISTE.push(X);
     if (!vecchio) { try { localStorage.setItem(GSK + X.id, JSON.stringify(GS)); } catch(e) {} }
-    Object.assign(L, { id: X.id, autore: X.autore, creato: X.creato, modificato: X.modificato, modificato_da: X.modificato_da }); if (naz) L.nazione = X.nazione;
+    Object.assign(L, { id: X.id, autore: X.autore, creato: X.creato, modificato: X.modificato, modificato_da: X.modificato_da }); if (naz) L.nazione = X.nazione; salvaSce();
     history.replaceState(null, "", location.pathname + location.search + "#raccogli/" + encodeURIComponent(X.id));
     $("#pl-tit").textContent = naz ? "Mappa " + X.titolo : "Lista clienti";
     toast(naz ? "Mappa salvata: la vede tutto il team." : "Lista salvata" + ((X.condiviso || []).length ? ": la vedono anche " + X.condiviso.join(", ") + "." : "."));
@@ -3760,14 +3832,15 @@ async function genera(){
     msg("Cerco la città di partenza…");
     const part = await trovaLuogo(GS.partenza);
     if (!part) { toast("Non trovo «" + GS.partenza + "»: scrivi la città o l'indirizzo di partenza in un altro modo.", true); out.innerHTML = ""; return; }
-    const senzaPos = [];
-    for (const c of L.clienti) if (!c.pos) {
+    // v128: se sulla mappa sono stati scelti dei clienti, il giro si fa solo con quelli
+    const base = scelti().length ? scelti() : L.clienti.slice(), senzaPos = [];
+    for (const c of base) if (!c.pos) {
       msg("Cerco sulla mappa: " + (c.azienda || c.indirizzo) + "…");
       const q = [c.azienda, c.indirizzo].filter(Boolean).join(" ");
       const r = q ? await trovaLuogo(q).catch(() => null) : null;
       if (r) { c.pos = r.pos; if (!c.indirizzo) c.indirizzo = r.indirizzo; salvaBozzaL(); } else senzaPos.push(c);
     }
-    const sel = L.clienti.filter(c => c.pos);
+    const sel = base.filter(c => c.pos);
     if (!sel.length) { msg("Nessun cliente ha una posizione sulla mappa: aggiungili dalla ricerca o completa gli indirizzi."); return; }
     const punti = [part.pos, ...sel.map(c => c.pos)], M = tempi(punti);
     const o = { clienti: sel, aria: M.aria, tempo: M.tempo, dal: GS.dal, ora: GS.ora, durata: GS.durata, giorni: Math.max(1, +GS.giorni || 1), orari: false, fine: GS.fine, sabato: GS.sabato, partenza: GS.partenza };
@@ -3953,7 +4026,7 @@ async function mappa(){
       const [{ Map, Polyline }, mk, pl] = await Promise.all([google.maps.importLibrary("maps"), google.maps.importLibrary("marker"), google.maps.importLibrary("places")]);
       LIB = { mk, pl, Polyline };
       MAP = new Map($("#map"), { center: { lat: 44.4184, lng: 12.2035 }, zoom: 9, mapId: "DEMO_MAP_ID", mapTypeControl: false, streetViewControl: false, fullscreenControl: false, clickableIcons: true, gestureHandling: "greedy" });
-      MAP.addListener("click", e => { if (PIAZZA >= 0 && MODE === "lista" && L && e.latLng) { if (e.placeId) e.stop(); puntoMesso(e.latLng); return; } if (e.placeId) { e.stop(); dettaglio(e.placeId); } });
+      MAP.addListener("click", e => { if (PIAZZA >= 0 && MODE === "lista" && L && e.latLng) { if (e.placeId) e.stop(); puntoMesso(e.latLng); return; } if (SCM && MODE === "lista") { if (e.placeId) e.stop(); return; } if (e.placeId) { e.stop(); dettaglio(e.placeId); } });
     }
     togliRis();
     $("#nomap").hidden = true; $("#sbx").hidden = false; segnaposti(true);
@@ -3966,7 +4039,7 @@ function pin(n, colore, bordo, att){ const w = document.createElement("div"); w.
   // segno rosso «!» = attenzione: leggere la nota
   if (att) { const a = document.createElement("span"); a.textContent = "!"; a.style.cssText = "position:absolute;top:-9px;right:-9px;width:17px;height:17px;border-radius:50%;background:#dc2626;color:#fff;border:2px solid #fff;display:grid;place-items:center;font:800 11px/1 Archivo,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.4)"; w.appendChild(a); }
   return w; }
-function adatta(pts){ if (!pts.length) return; if (pts.length === 1) { MAP.setCenter(pts[0]); MAP.setZoom(13); return; } const b = new google.maps.LatLngBounds(); pts.forEach(p => b.extend(p)); MAP.fitBounds(b, 60); }
+function adatta(pts){ if (!pts.length) return; if (pts.length === 1) { MAP.setCenter(pts[0]); MAP.setZoom(13); return; } const b = new google.maps.LatLngBounds(); pts.forEach(p => b.extend(p)); MAP.fitBounds(b, MODE === "lista" ? { top: 60, left: 60, right: 60, bottom: 100 } : 60); }
 function segnaposti(centra){
   if (!MAP || !LIB) return;
   MK.forEach(m => m.map = null); MK = []; LINEE.forEach(l => l.setMap(null)); LINEE = [];
@@ -3987,21 +4060,31 @@ const coloreL = c => { if (c.colore && COLORI_L.some(([v]) => v === c.colore)) r
 // segnaposto senza numero (goccia con il cerchio bianco), come My Maps
 function goccia(colore, att){ const w = pin("", colore, "color-mix(in srgb," + colore + " 65%,#000)", att), s = w.firstChild.firstChild;
   s.textContent = ""; s.style.cssText = "width:10px;height:10px;border-radius:50%;background:#fff"; return w; }
+const fuoriL = (c, i) => !!(L.nazione && RAG && RAG.centro && !RAG.trovati.some(x => x.i === i)) || !vedoC(c);
+const zetaL = (c, i) => { if (i === LOPEN) return 100; if (SCE.has(c)) return 50; if (fuoriL(c, i)) return 1; if (CONCF || STATOF) return 20; const st = statoC(c); return 2 + (st === "appuntamento" || st === "contattare" ? 2 : 0) + (concK(c).length ? 1 : 0); };
+function contenutoL(c, i){
+  const fuori = fuoriL(c, i), K = concK(c), sce = SCE.has(c), content = goccia(fuori && !sce ? "#9ca3af" : coloreL(c), c.attenzione);
+  if (K.length) { const t = document.createElement("span"); t.textContent = K.map(k => k === "ALT" ? "+" : k).join("·");
+    t.style.cssText = `position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 4px;border-radius:4px;border:1.5px solid #fff;font:800 10px/1 Archivo,system-ui,sans-serif;color:#fff;background:${fuori ? "#9ca3af" : K.length === 1 ? CONC_COL[K[0]] : "#111827"};box-shadow:0 1px 3px rgba(0,0,0,.4)`;
+    content.appendChild(t); }
+  if ((CONCF || STATOF) && !fuori) content.style.transform = "scale(1.15)";
+  // scelto per il giro: più grande, bordo nero e spunta; mentre si sceglie gli altri restano più chiari
+  if (sce) { content.style.transformOrigin = "50% 100%"; content.style.transform = "scale(1.3)"; const g = content.firstChild, s = g.firstChild; g.style.borderColor = "#111";
+    s.textContent = "✓"; s.style.cssText = "width:18px;height:18px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;transform:rotate(45deg);font:800 13px/1 system-ui,sans-serif"; }
+  else if (SCM) content.style.opacity = ".6";
+  if (i === LOPEN) { content.style.transformOrigin = "50% 100%"; content.style.transform = "scale(1.45)"; content.style.filter = "drop-shadow(0 0 6px rgba(228,21,25,.75))"; }
+  return content;
+}
 function segnapostiL(centra){
   if (!L) return;
   if (PVIEW && PREV) return segnapostiP(centra);
   const pts = [];
   L.clienti.forEach((c, i) => { if (!c.pos) return;
     const st = statoC(c), isApp = st === "appuntamento", isCt = st === "contattare";
-    const fuori = (L.nazione && RAG && RAG.centro && !RAG.trovati.some(x => x.i === i)) || !vedoC(c), K = concK(c);
-    const content = goccia(fuori ? "#9ca3af" : coloreL(c), c.attenzione);
-    if (K.length) { const t = document.createElement("span"); t.textContent = K.map(k => k === "ALT" ? "+" : k).join("·");
-      t.style.cssText = `position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 4px;border-radius:4px;border:1.5px solid #fff;font:800 10px/1 Archivo,system-ui,sans-serif;color:#fff;background:${fuori ? "#9ca3af" : K.length === 1 ? CONC_COL[K[0]] : "#111827"};box-shadow:0 1px 3px rgba(0,0,0,.4)`;
-      content.appendChild(t); }
-    if ((CONCF || STATOF) && !fuori) content.style.transform = "scale(1.15)";
-    if (i === LOPEN) { content.style.transformOrigin = "50% 100%"; content.style.transform = "scale(1.45)"; content.style.filter = "drop-shadow(0 0 6px rgba(228,21,25,.75))"; }
-    const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: c.azienda + (K.length ? " · VENDE GIÀ: " + concNomi(c).toUpperCase() : "") + (isApp ? " · APPUNTAMENTO" : isCt ? " · PRENDERE APPUNTAMENTO" : "") + (c.attenzione ? " · ATTENZIONE: LEGGERE LA NOTA" : ""), content, zIndex: i === LOPEN ? 100 : fuori ? 1 : CONCF || STATOF ? 20 : 2 + (isApp || isCt ? 2 : 0) + (K.length ? 1 : 0) });
-    m.addListener("click", () => { const nuovo = LOPEN !== i; LOPEN = nuovo ? i : -1; pannelloL(); if (!nuovo) return; rigaInVista(i); centraSu(c.pos); });
+    const K = concK(c), content = contenutoL(c, i);
+    const m = new LIB.mk.AdvancedMarkerElement({ map: MAP, position: c.pos, title: c.azienda + (K.length ? " · VENDE GIÀ: " + concNomi(c).toUpperCase() : "") + (isApp ? " · APPUNTAMENTO" : isCt ? " · PRENDERE APPUNTAMENTO" : "") + (c.attenzione ? " · ATTENZIONE: LEGGERE LA NOTA" : ""), content, zIndex: zetaL(c, i) });
+    m._i = i;
+    m.addListener("click", () => { if (SCM) { scegliC(i); return; } const nuovo = LOPEN !== i; LOPEN = nuovo ? i : -1; pannelloL(); if (!nuovo) return; rigaInVista(i); centraSu(c.pos); });
     MK.push(m); pts.push(c.pos); });
   if (L.nazione && RAG && RAG.centro) try { LINEE.push(new google.maps.Circle({ map: MAP, center: RAG.centro, radius: RAG.km * 1000, strokeColor: "#e41519", strokeOpacity: .8, strokeWeight: 2, fillColor: "#e41519", fillOpacity: .05, clickable: false })); } catch(e) {}
   if (centra) adatta(pts);
