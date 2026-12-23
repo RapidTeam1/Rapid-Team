@@ -417,6 +417,7 @@ textarea.in{min-height:64px;resize:vertical;line-height:1.4}
 .pday .end{display:block;padding:8px 12px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 .pv ul.av{margin:0 0 10px;padding-left:18px;list-style:disc;font-size:13px}
 /* proposta di giro (04/12/2026): un giorno alla volta */
+.rg-b{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.rg-b .btn{margin:0}
 /* v128: scelta sulla mappa dei clienti da visitare */
 .scb{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;width:max-content;max-width:calc(100% - 24px);padding:8px;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.28);font-size:14px}
 .scb[hidden]{display:none}.scb .t{padding:0 6px;font-weight:600}.scb .btn{margin:0;width:auto;min-height:44px;white-space:nowrap}
@@ -3076,7 +3077,7 @@ const scelti = () => L ? L.clienti.filter(c => SCE.has(c)) : [];
 const chiaveSce = id => SCK + (id || "nuovo") + "-" + CTX.nome;
 function salvaSce(){ if (!L) return; try { const K = scelti().map(chiaveC); if (K.length) localStorage.setItem(chiaveSce(L.id), JSON.stringify(K)); else localStorage.removeItem(chiaveSce(L.id)); } catch(e) {} }
 function caricaSce(){ let K = []; try { K = JSON.parse(localStorage.getItem(chiaveSce(L.id)) || "[]"); } catch(e) {} const S = new Set(K); SCE = new Set(L.clienti.filter(c => S.has(chiaveC(c)))); }
-function modoScelta(si){ SCM = si; if (si) { LOPEN = -1; if (PIAZZA >= 0) { PIAZZA = -1; try { MAP.setOptions({ draggableCursor: null }); } catch(e) {} } $("#pc").hidden = true; } pannelloL(); }
+function modoScelta(si){ SCM = si; if (si) { LOPEN = -1; finePiazza(); $("#pc").hidden = true; } pannelloL(); }
 function scegliC(i){
   const c = L && L.clienti[i]; if (!c) return;
   if (SCE.has(c)) SCE.delete(c); else SCE.add(c);
@@ -3092,7 +3093,8 @@ function disegnaScelta(){
   const ok = !!L && MODE === "lista" && !(PVIEW && PREV) && L.clienti.length > 0, n = ok ? scelti().length : 0;
   b.hidden = !ok; $("#mw").classList.toggle("conscb", ok); if (!ok) { b.innerHTML = ""; return; }
   const quanti = n === 1 ? "1 scelto" : n + " scelti";
-  b.innerHTML = !SCM ? `<button class="btn" type="button" data-sc="on">${n ? "Da visitare: " + quanti : "Scegli chi visitare"}</button>`
+  b.innerHTML = PIAZZA >= 0 ? '<span class="t" role="status">Tocca il punto sulla mappa</span><button class="btn" type="button" data-sc="nopunto">Annulla</button>'
+    : !SCM ? `<button class="btn" type="button" data-sc="on">${n ? "Da visitare: " + quanti : "Scegli chi visitare"}</button>${L.nazione && RAG && RAG.centro ? '<button class="btn" type="button" data-sc="noraggio">Annulla il raggio</button>' : ""}`
     : `<span class="t${n ? " q" : ""}" role="status">${n ? quanti : "Tocca i clienti da visitare"}</span>${n ? '<button class="btn" type="button" data-sc="zero">Azzera</button>' : ""}<button class="btn" type="button" data-sc="off">Fine</button>${n ? `<button class="btn red" type="button" data-sc="giro">${L.nazione ? "Prepara giro" : "Vai al giro"} (${n})</button>` : ""}`;
   const g = $("#gen"), h = $("#gen-sc");
   if (g) g.textContent = n ? "Genera giro con " + (n === 1 ? "il cliente scelto" : "i " + n + " scelti") : "Genera giro";
@@ -3102,10 +3104,14 @@ function azioneScelta(b){
   const a = b.dataset.sc;
   if (a === "on") { modoScelta(true); return; }
   if (a === "off") { modoScelta(false); return; }
+  if (a === "noraggio") { annullaRaggio(); return; }
+  if (a === "nopunto") { annullaPunto(); return; }
   if (a === "zero") { SCE.clear(); salvaSce(); togliProposta(); pannelloL(); return; }
   if (L.nazione) { giroDaScelti(b); return; }
   modoScelta(false); const g = $("#lp .gen"); if (g) g.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
+document.addEventListener("keydown", e => { if (e.key !== "Escape" || MODE !== "lista" || !L || $("#v-plan").hidden || !$("#imp").hidden || e.target.closest("input,textarea,select")) return;
+  if (PIAZZA >= 0) annullaPunto(); else if (SCM) modoScelta(false); });
 $("#scb").addEventListener("click", e => { const b = e.target.closest("button[data-sc]"); if (b && L) azioneScelta(b); });
 /* scheda del cliente aperto: sopra la mappa (a destra sul computer, dal basso sul telefono); nella lista resta solo la riga evidenziata */
 let SCHI = -1;
@@ -3150,7 +3156,7 @@ function pannelloL(bozza){
   if (!L) return;
   // stato di ogni cliente sempre allineato (vale anche per le liste vecchie, le bozze e i clienti importati)
   L.clienti.forEach(c => { c.stato = statoC(c); syncL(c); });
-  if (LOPEN >= 0) SCM = false; // aprire una scheda chiude la scelta
+  if (LOPEN >= 0) { SCM = false; finePiazza(); } // aprire una scheda chiude la scelta e il «punto sulla mappa» rimasto a metà
   if (PVIEW && PREV) { schedaSopra(); proposta(); return; }
   PVIEW = false; $("#pl-save").textContent = L.nazione ? "Salva mappa" : "Salva lista"; $("#pl-save").hidden = !LEDIT;
   if (L.nazione) { pannelloNaz(bozza); return; }
@@ -3188,7 +3194,7 @@ function pannelloL(bozza){
     <div class="pv" id="genout"></div>
   </fieldset>
   ${LEDIT && LGEST && L.id ? '<div class="pfoot"><button class="btn sm dang" type="button" id="ldel">Elimina lista</button></div>' : ""}`;
-  if (PREV) { const t = PREV.seq.reduce((a, ks) => a + ks.length, 0); $("#genout").innerHTML = `<div class="pz-mini"><span>Proposta pronta: <b>${t} ${t === 1 ? "visita" : "visite"} in ${PREV.seq.length} ${PREV.seq.length === 1 ? "giorno" : "giorni"}</b></span><button class="btn sm" type="button" id="pz-vedi">Vedi la proposta</button></div>`; }
+  if (PREV) { const t = PREV.seq.reduce((a, ks) => a + ks.length, 0); $("#genout").innerHTML = `<div class="pz-mini"><span>Proposta pronta: <b>${t} ${t === 1 ? "visita" : "visite"} in ${PREV.seq.length} ${PREV.seq.length === 1 ? "giorno" : "giorni"}</b></span><button class="btn sm" type="button" id="pz-vedi">Vedi la proposta</button><button class="btn sm" type="button" id="pz-scarta">Scarta</button></div>`; }
   schedaSopra(); segnaposti();
 }
 /* ---------------- mappe delle nazioni ----------------
@@ -3229,12 +3235,12 @@ function calcolaRag(){
 function outRag(){
   const r = RAG; if (!r || !r.centro) return "";
   const T = r.trovati, n = T.filter(x => r.sel.has(x.i)).length, senza = L.clienti.filter(c => !c.pos).length;
-  if (!T.length) return `<p class="hint">Nessun lead entro ${r.km} km da ${esc(r.nome)}. Prova un raggio più ampio.</p>`;
+  if (!T.length) return `<p class="hint">Nessun lead entro ${r.km} km da ${esc(r.nome)}. Prova un raggio più ampio.</p><button class="btn" type="button" data-rg-no>Annulla il raggio</button>`;
   return `<p class="hint" style="margin:8px 0">${T.length} lead entro ${r.km} km da <b>${esc(r.nome)}</b>, dal più vicino${senza ? ` · ${senza} senza posizione non considerati` : ""}. Togli la spunta a quelli da non visitare.</p>
     <div class="rg-l">${T.map(x => { const c = L.clienti[x.i], b = badgeL(c);
       return `<label class="chk rg-r"><input type="checkbox" data-rg="${x.i}" ${r.sel.has(x.i) ? "checked" : ""}><span><b>${esc(c.azienda || "Senza nome")}</b><small>${esc(cittaN(c.indirizzo) || "")} · ${esc(areaC(c, L.clienti))} · ${Math.round(x.km)} km${b ? " · " + esc(b) : ""}</small></span></label>`; }).join("")}</div>
     ${n > 24 ? '<p class="hint" style="color:var(--or)">«Genera giro» lavora con al massimo 24 clienti per volta: togli qualche lead o riduci il raggio.</p>' : ""}
-    <button class="btn" type="button" id="rg-mappa" ${n ? "" : "disabled"}>Scegli sulla mappa</button>
+    <div class="rg-b"><button class="btn" type="button" id="rg-mappa" ${n ? "" : "disabled"}>Scegli sulla mappa</button><button class="btn" type="button" data-rg-no>Annulla il raggio</button></div>
     <button class="btn red" type="button" id="rg-crea" ${n ? "" : "disabled"}>Prepara il giro con ${n} lead</button>
     <p class="hint">Si crea una lista nella tua cartella con questi lead e la partenza da ${esc(r.nome)}: lì scegli data e giorni e premi «Genera giro». La mappa resta com'è.</p>`;
 }
@@ -3247,7 +3253,7 @@ function pannelloNaz(bozza){
     <label class="fl"><span>Nazione</span><input class="in" data-l="titolo" value="${esc(L.titolo)}" placeholder="Es. Spagna" ${LGEST ? "" : "disabled"}></label>
   </fieldset>
   <fieldset class="fs gen"><legend><b>Pianifica giro</b></legend>
-    <label class="fl"><span>Città da cui parte il giro</span><input class="in" id="rg-citta" value="${esc(r.citta)}" placeholder="Es. Málaga"></label>
+    <label class="fl"><span>Città da cui parte il giro</span><input class="in" id="rg-citta" value="${esc(r.citta)}" placeholder="Scrivi la città" enterkeyhint="search"></label>
     <label class="fl"><span>Raggio: <b id="rg-kmv">${r.km}</b> km in linea d'aria</span><input type="range" id="rg-km" min="5" max="200" step="5" value="${r.km}"></label>
     <button class="btn red" type="button" id="rg-trova">Trova i lead nel raggio</button>
     <div id="rg-out">${outRag()}</div>
@@ -3262,6 +3268,12 @@ function pannelloNaz(bozza){
   ${LGEST && L.id ? '<div class="pfoot"><button class="btn sm dang" type="button" id="ldel">Elimina mappa</button></div>' : ""}`;
   schedaSopra(); segnaposti();
 }
+// v129: toglie il cerchio e torna a vedere tutti i lead (la ricerca non si ripaga: la città resta in memoria sul dispositivo)
+function annullaRaggio(){
+  const r = rag(); r.centro = null; r.nome = ""; r.citta = ""; r.trovati = []; r.sel = new Set(); r.no = new Set();
+  const i = $("#rg-citta"), o = $("#rg-out"); if (i) i.value = ""; if (o) o.innerHTML = "";
+  segnaposti(true); disegnaScelta();
+}
 async function trovaRaggio(){
   const r = rag(), t = String(r.citta || "").trim();
   if (!t) { toast("Scrivi la città da cui parte il giro.", true); const i = $("#rg-citta"); if (i) i.focus(); return; }
@@ -3269,7 +3281,7 @@ async function trovaRaggio(){
   const b = $("#rg-trova"); if (b) { b.disabled = true; b.textContent = "Cerco…"; }
   try { const luogo = await trovaLuogo(t + ", " + L.titolo);
     if (!luogo) { toast("Città non trovata: controlla il nome.", true); }
-    else { r.centro = luogo.pos; r.nome = t; r.no = new Set(); calcolaRag(); $("#rg-out").innerHTML = outRag(); segnaposti();
+    else { r.centro = luogo.pos; r.nome = t; r.no = new Set(); calcolaRag(); $("#rg-out").innerHTML = outRag(); segnaposti(); disegnaScelta();
       try { MAP.fitBounds(new google.maps.Circle({ center: r.centro, radius: r.km * 1000 }).getBounds(), 30); } catch(e) {} } }
   catch(e) { toast(quotaFinita(e) ? "Limite giornaliero delle ricerche Google raggiunto: riprova domani." : "Ricerca della città non riuscita: riprova tra poco.", true); }
   if (b) { b.disabled = false; b.textContent = "Trova i lead nel raggio"; }
@@ -3390,9 +3402,12 @@ async function posTutti(){
   pannelloL(); segnaposti(true);
   toast(ok === I.length ? "Posizione trovata per " + ok + (ok === 1 ? " cliente" : " clienti") + ": controlla i punti e salva." : ok + " su " + I.length + " trovati. Per gli altri apri la scheda e usa «Metti il punto sulla mappa».", ok < I.length);
 }
+function finePiazza(){ if (PIAZZA < 0) return; PIAZZA = -1; try { MAP.setOptions({ draggableCursor: null }); } catch(e) {} }
+function annullaPunto(){ const i = PIAZZA; finePiazza(); LOPEN = i; pannelloL(); rigaInVista(i); }
 function piazza(i){
   if (!MAP) { toast("La mappa non è attiva.", true); return; }
-  PIAZZA = i; try { MAP.setOptions({ draggableCursor: "crosshair" }); } catch(e) {}
+  LOPEN = -1; pannelloL(); // la scheda si chiude per lasciare libera la mappa e si riapre a punto messo (o annullato)
+  PIAZZA = i; disegnaScelta(); try { MAP.setOptions({ draggableCursor: "crosshair" }); } catch(e) {}
   const m = $("#map"); if (m) m.scrollIntoView({ block: "center", behavior: "smooth" });
   toast("Tocca sulla mappa il punto esatto di «" + (L.clienti[i].azienda || "questo cliente") + "».");
 }
@@ -3488,7 +3503,7 @@ let RAGT = 0;
 const onLP = (t, f) => { $("#lp").addEventListener(t, f); $("#lsch").addEventListener(t, f); };
 onLP("input", e => {
   const x = e.target; if (!L) return;
-  if (x.id === "rg-citta") { rag().citta = x.value; return; }
+  if (x.id === "rg-citta") { rag().citta = x.value; if (!x.value.trim() && RAG.centro) annullaRaggio(); return; }
   if (x.id === "rg-km") { const r = rag(); r.km = +x.value; $("#rg-kmv").textContent = r.km;
     if (r.centro) { calcolaRag(); $("#rg-out").innerHTML = outRag(); clearTimeout(RAGT); RAGT = setTimeout(() => segnaposti(), 200); } return; }
   if (x.id === "lcerca") { LQ = x.value; $("#lcerca-out").innerHTML = risultatiC(); return; }
@@ -3542,6 +3557,8 @@ onLP("click", e => {
   if (b.id === "limp") { scegliFile(); return; }
   if (b.id === "gen") { genera(); return; }
   if (b.id === "rg-trova") { trovaRaggio(); return; }
+  if (b.dataset.rgNo !== undefined) { annullaRaggio(); return; }
+  if (b.id === "pz-scarta") { togliProposta(); return; }
   if (b.id === "rg-crea") { giroDaRaggio(); return; }
   if (b.id === "lord") { ordinaL(); return; }
   if (b.id === "gen-apri") { aGiro(); return; }
@@ -3559,6 +3576,7 @@ onLP("click", e => {
   if (b.dataset.act === "nofascia" && LEDIT) { delete C[i].app_ora_a; delete C[i]._fa; PREV = null; salvaBozzaL(); pannelloL(); return; }
   if (b.dataset.act === "del") { if (C[i]._del) { C.splice(i, 1); LOPEN = -1; PREV = null; salvaBozzaL(); pannelloL(); } else { C[i]._del = 1; b.textContent = "Tocca di nuovo per togliere"; setTimeout(() => { delete C[i]?._del; }, 4000); } }
 });
+onLP("keydown", e => { if (e.key === "Enter" && e.target.id === "rg-citta") { e.preventDefault(); trovaRaggio(); } });
 onLP("keydown", e => { if (SCM && (e.key === " " || e.key === "Enter") && e.target.matches('.hd[role="checkbox"]')) { e.preventDefault(); const i = +e.target.closest(".stp").dataset.i; scegliC(i); const h = $(`#lp .stp[data-i="${i}"] .hd`); if (h) h.focus(); } });
 // un cliente come si salva (solo i campi pieni)
 function pulisciC(c){ const o = {}; ["azienda","indirizzo","telefono","referente","orari","note","app_data","app_ora","app_ora_a","place_id","maps","aggiunto","colore","mcd","prov","conc_altro","inserito","richiamo","richiamo_nota","richiamo_di"].forEach(k => { const v = String(c[k] ?? "").trim(); if (v) o[k] = v; });
