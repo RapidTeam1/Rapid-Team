@@ -1,7 +1,29 @@
 {
- "aggiornato": "2026-12-22T21:56:24.575Z",
+ "aggiornato": "2026-12-23T01:21:55.802Z",
  "giorni": 7,
  "italia": [
+  {
+   "luogo": "Firenze",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "flash flood",
+   "titolo": "Temporali, danni e allagamenti a Firenze e nel fiorentino: a Scandicci cipresso cade su una chiesa",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRzhwUE51eVZKLUs5MVFYSGs1SVJEYmlyNmVwS1Z6ejM2cW0tZnlVZWRKdml5NWZJbkQzclY3MHpTSW1ERXpYaElOMXNvMmpLVmpKY1cwMThiU0FXeUpyalpuSFNkbEJQN0NRTjc0RFhzeHhoVFhJMWloUXBvUE9henNDYmxDWFpneUJMME51dTlfaGJnZDdJZWJlY3U0dGQyd2JfZ1hYRW0wazhZQXpTaG5HVlJucS1xaTlSUDFEc3J5c2M?oc=5",
+   "data": "2026-12-22T20:51:04.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "055 Firenze",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRzhwUE51eVZKLUs5MVFYSGs1SVJEYmlyNmVwS1Z6ejM2cW0tZnlVZWRKdml5NWZJbkQzclY3MHpTSW1ERXpYaElOMXNvMmpLVmpKY1cwMThiU0FXeUpyalpuSFNkbEJQN0NRTjc0RFhzeHhoVFhJMWloUXBvUE9henNDYmxDWFpneUJMME51dTlfaGJnZDdJZWJlY3U0dGQyd2JfZ1hYRW0wazhZQXpTaG5HVlJucS1xaTlSUDFEc3J5c2M?oc=5",
+     "dom": "055firenze.it"
+    }
+   ],
+   "k": "temporali danni allagamenti firenze fiorentino scandicci cipresso cade",
+   "testate": 1,
+   "confermata": false
+  },
   {
    "luogo": "Toscana",
    "paese": "Italia",
@@ -65,50 +87,6 @@
     }
    ],
    "k": "maltempo bologna prime evacuazioni allagato sottopasso triumvirato",
-   "testate": 1,
-   "confermata": false
-  },
-  {
-   "luogo": "Firenze",
-   "paese": "Italia",
-   "c": "IT",
-   "area": "it",
-   "gravita": "MEDIA",
-   "tipo": "allagamento urbano",
-   "titolo": "Maltempo, strade allagate e alberi caduti. Fermi alcuni treni, diversi blackout. Tramvia ferma",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaWpQQl8zZ0tkSTdyeUEtbXVRNnFGYkNRSTZjLUxMX1lqXzFScWs5RkV5NE1nWGdxUWRDYlBfSndMa0tjc0ozbE5kVWlIclBZNkY3QXFUaUxaZTBqTzcteVJlLWxDUVpjeHFKSTBNOTZES0dHajJ4ZkFSTGtpbmJBZmZfRWhQNFVMWmwzVk1RZEgyRWJ5Wmx4NjFYdTd0RU5XUXp2Z0dVTDh4RHN4cllpRQ?oc=5",
-   "data": "2026-12-20T10:03:51.000Z",
-   "n": 2,
-   "fonti": [
-    {
-     "nome": "055 Firenze",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaWpQQl8zZ0tkSTdyeUEtbXVRNnFGYkNRSTZjLUxMX1lqXzFScWs5RkV5NE1nWGdxUWRDYlBfSndMa0tjc0ozbE5kVWlIclBZNkY3QXFUaUxaZTBqTzcteVJlLWxDUVpjeHFKSTBNOTZES0dHajJ4ZkFSTGtpbmJBZmZfRWhQNFVMWmwzVk1RZEgyRWJ5Wmx4NjFYdTd0RU5XUXp2Z0dVTDh4RHN4cllpRQ?oc=5",
-     "dom": "055firenze.it"
-    }
-   ],
-   "k": "maltempo strade allagate alberi caduti fermi alcuni treni",
-   "testate": 1,
-   "confermata": false
-  },
-  {
-   "luogo": "Roma",
-   "paese": "Italia",
-   "c": "IT",
-   "area": "it",
-   "gravita": "MEDIA",
-   "tipo": "flash flood",
-   "titolo": "Bomba d'acqua a Roma: fulmini, alberi caduti e strade allagate",
-   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPcF9ZaXhTVy1UZElwOGRMSlBUZFBTWENjckM4WEVBN3RYakNqeHRFTnZOYTlwQ0kyUmRlRlZTYWhGTVI2eUtSVF92TUF2ZWlhdGgxNWhwMWd2SXdKd2tXVHBybjlmd1NOWUxnVWhHbjFDYnRKbm54OXBSUnQ1dmdET1MxeGZsUjMwNFpSalJPRU5rZm1tMV9WNEYzaV9ERG1FbGlPRjFiVEZLdkV5Q3FhaVk3Y3A1RVZSWmNoYU5lTHNrOEFhcWdsbERieWxyV2PSAasBQVVfeXFMTTNRR0x2MWtHRDZBdEtlWFZYdnVyTjhxWnNqdVlFbHJva2ZxYXJHZGl0SUlGbWRZV3dna1NuQUt6eV9peWcxOFhJRzdDQmVxMHNFV2JDOGtlV3dMQ192NWxFa2V1NzM1VkpmLTFGbm94aE9zRFBLUDEtNkVqZkoySkFGU0V2aHkzdWtjQnlLYkR0d2NtejVvSTU0TC1kZ2tlLURnd3lJYnZsM2lR?oc=5",
-   "data": "2026-12-15T21:47:03.000Z",
-   "n": 2,
-   "fonti": [
-    {
-     "nome": "Il Messaggero",
-     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPcF9ZaXhTVy1UZElwOGRMSlBUZFBTWENjckM4WEVBN3RYakNqeHRFTnZOYTlwQ0kyUmRlRlZTYWhGTVI2eUtSVF92TUF2ZWlhdGgxNWhwMWd2SXdKd2tXVHBybjlmd1NOWUxnVWhHbjFDYnRKbm54OXBSUnQ1dmdET1MxeGZsUjMwNFpSalJPRU5rZm1tMV9WNEYzaV9ERG1FbGlPRjFiVEZLdkV5Q3FhaVk3Y3A1RVZSWmNoYU5lTHNrOEFhcWdsbERieWxyV2PSAasBQVVfeXFMTTNRR0x2MWtHRDZBdEtlWFZYdnVyTjhxWnNqdVlFbHJva2ZxYXJHZGl0SUlGbWRZV3dna1NuQUt6eV9peWcxOFhJRzdDQmVxMHNFV2JDOGtlV3dMQ192NWxFa2V1NzM1VkpmLTFGbm94aE9zRFBLUDEtNkVqZkoySkFGU0V2aHkzdWtjQnlLYkR0d2NtejVvSTU0TC1kZ2tlLURnd3lJYnZsM2lR?oc=5",
-     "dom": "ilmessaggero.it"
-    }
-   ],
-   "k": "bomba acqua roma fulmini alberi caduti strade allagate",
    "testate": 1,
    "confermata": false
   }
