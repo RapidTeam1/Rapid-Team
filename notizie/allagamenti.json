@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-23T13:16:24.778Z",
+ "aggiornato": "2026-12-23T16:07:28.972Z",
  "giorni": 7,
  "italia": [
   {
@@ -92,6 +92,28 @@
   }
  ],
  "europa": [
+  {
+   "luogo": "Limburg",
+   "paese": "Paesi Bassi",
+   "c": "NL",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Kansenregeling geeft inwoners Gulpen-Wittem subsidie voor projecten tegen wateroverlast in Limburg",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQaEZQTk9YbG9zRlMtcDY0UWNwT2FFRkplV2pjbVhRZFJhTTJOQm84Slo3WkdIVjVEUHY3dmVIY0cyam5XQ19KQllFUGxtbi01aXRtekFNNW9sUWkwaHNsRkpJMEVGRzNlajdEaWcxVGVHdU1pNGhHZXYzbENqVnNVdVVVaXU2d01IOUxSZnlkc2tzNG1mNHAwTnRid0ZfcEdTZGVKOG84cnJrekhrQVNPUUNBa2RmODVwVThjaXl1ZE45WWZldTY0Z2wtQVpRc3BkcHdpN29pb1Y?oc=5",
+   "data": "2026-12-23T13:51:21.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "AD.nl",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQaEZQTk9YbG9zRlMtcDY0UWNwT2FFRkplV2pjbVhRZFJhTTJOQm84Slo3WkdIVjVEUHY3dmVIY0cyam5XQ19KQllFUGxtbi01aXRtekFNNW9sUWkwaHNsRkpJMEVGRzNlajdEaWcxVGVHdU1pNGhHZXYzbENqVnNVdVVVaXU2d01IOUxSZnlkc2tzNG1mNHAwTnRid0ZfcEdTZGVKOG84cnJrekhrQVNPUUNBa2RmODVwVThjaXl1ZE45WWZldTY0Z2wtQVpRc3BkcHdpN29pb1Y?oc=5",
+     "dom": "ad.nl"
+    }
+   ],
+   "k": "kansenregeling geeft inwoners gulpen wittem subsidie voor projecten",
+   "testate": 1,
+   "confermata": false
+  },
   {
    "luogo": "Brabant",
    "paese": "Paesi Bassi",
@@ -347,6 +369,175 @@
     "dal": "2026-12-24T11:00:00+00:00",
     "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=AT"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Bad Kissingen",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T21:00:00+00:00",
+    "al": "2026-12-25T08:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Rhön-Grabfeld",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T21:00:00+00:00",
+    "al": "2026-12-25T08:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Höxter",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T20:00:00+00:00",
+    "al": "2026-12-25T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Paderborn",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T20:00:00+00:00",
+    "al": "2026-12-25T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Lahn-Dill-Kreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T20:00:00+00:00",
+    "al": "2026-12-25T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Oberbergischer Kreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T20:00:00+00:00",
+    "al": "2026-12-25T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Waldeck-Frankenberg",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T20:00:00+00:00",
+    "al": "2026-12-25T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Soest",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T20:00:00+00:00",
+    "al": "2026-12-25T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Siegen-Wittgenstein",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T20:00:00+00:00",
+    "al": "2026-12-25T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Olpe",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T20:00:00+00:00",
+    "al": "2026-12-25T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Märkischer Kreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T20:00:00+00:00",
+    "al": "2026-12-25T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Hochsauerlandkreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T20:00:00+00:00",
+    "al": "2026-12-25T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Fulda",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-23T21:00:00+00:00",
+    "al": "2026-12-25T08:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
