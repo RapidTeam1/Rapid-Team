@@ -2922,6 +2922,7 @@ function scheda(t, i){
       <label class="fl"><span>Azienda</span><input class="in" data-k="azienda" value="${esc(t.azienda)}"></label>
       <label class="fl"><span>Indirizzo</span><input class="in" data-k="indirizzo" value="${esc(t.indirizzo)}"></label>
       <div class="two"><label class="fl"><span>Cellulare</span><input class="in" type="tel" data-k="cellulare" value="${esc(t.cellulare)}"></label><label class="fl"><span>Telefono</span><input class="in" type="tel" data-k="telefono" value="${esc(t.telefono)}"></label></div>
+      <label class="fl"><span>Email</span><input class="in" type="email" data-k="email" value="${esc(t.email)}" autocomplete="off"></label>
       <label class="fl"><span>Referente</span><input class="in" data-k="referente" value="${esc(t.referente)}"></label>
       <label class="fl"><span>Orari di apertura</span><textarea class="in" data-k="orari" rows="2">${esc(t.orari)}</textarea></label>
       <label class="fl"><span>Note (lette ad alta voce quando si preme Naviga)</span><textarea class="in" data-k="note" rows="3">${esc(t.note)}</textarea></label>
@@ -3016,7 +3017,7 @@ async function salvaP(){
     prima_di_partire: P.prima.split("\n").map(s => s.trim()).filter(Boolean),
     giorni: P.giorni.filter(g => g.tappe.length).map(g => { const d = g.iso ? dt(g.iso) : null;
       return { iso: g.iso, nome: d ? cap(GIORNI[d.getDay()]) : "Giorno", data: d ? d.getDate() + " " + MESI_L[d.getMonth()] : "", percorso: g.percorso.trim(), notte: g.notte.trim(),
-        tappe: g.tappe.map(t => { const o = {}; ["ora","ora_a","azienda","indirizzo","ricerca","referente","telefono","cellulare","orari","note","portare","place_id","maps","riga","cli"].forEach(k => { const v = String(t[k] ?? "").trim(); if (v) o[k] = v; });
+        tappe: g.tappe.map(t => { const o = {}; ["ora","ora_a","azienda","indirizzo","ricerca","referente","telefono","cellulare","email","orari","note","portare","place_id","maps","riga","cli"].forEach(k => { const v = String(t[k] ?? "").trim(); if (v) o[k] = v; });
           o.etichette = (t.etichette || []).filter(Boolean); if (t.pos) o.pos = t.pos;
           // chiave stabile della visita per l'avanzamento condiviso: resta la stessa anche se la visita si sposta o si modifica
           o.uid = t.uid || t._k0 || ("v-" + Math.random().toString(36).slice(2, 10)); return o; }) }; }) };
@@ -3497,6 +3498,7 @@ function schedaL(c, i, nelPannello){
       <label class="fl"><span>Azienda</span><input class="in" data-c="azienda" value="${esc(c.azienda)}" ${ro}></label>
       <label class="fl"><span>Indirizzo</span><input class="in" data-c="indirizzo" value="${esc(c.indirizzo)}" ${ro}></label>
       <div class="two"><label class="fl"><span>Cellulare</span><input class="in" type="tel" data-c="cellulare" value="${esc(c.cellulare)}" ${ro}></label><label class="fl"><span>Telefono</span><input class="in" type="tel" data-c="telefono" value="${esc(c.telefono)}" ${ro}></label></div>
+      <label class="fl"><span>Email</span><input class="in" type="email" data-c="email" value="${esc(c.email)}" autocomplete="off" ${ro}></label>
       <label class="fl"><span>Referente</span><input class="in" data-c="referente" value="${esc(c.referente)}" ${ro}></label>
       <label class="fl"><span>Orari di apertura</span><textarea class="in" data-c="orari" rows="2" ${ro}>${esc(c.orari)}</textarea></label>
       <p class="hint" style="margin:-6px 0 10px">${c.periodi && c.periodi.length ? "«Genera giro» usa gli orari letti da Google solo per avvisare se a quell'ora di solito è chiuso." : "Orari Google non disponibili: da verificare."}</p>
@@ -3602,12 +3604,12 @@ onLP("focusout", e => { const x = e.target; if (!x.classList.contains("nmi") || 
 onLP("keydown", e => { if (e.key === "Enter" && e.target.id === "rg-citta") { e.preventDefault(); trovaRaggio(); } });
 onLP("keydown", e => { if (SCM && (e.key === " " || e.key === "Enter") && e.target.matches('.hd[role="checkbox"]')) { e.preventDefault(); const i = +e.target.closest(".stp").dataset.i; scegliC(i); const h = $(`#lp .stp[data-i="${i}"] .hd`); if (h) h.focus(); } });
 // un cliente come si salva (solo i campi pieni)
-function pulisciC(c){ const o = {}; ["azienda","indirizzo","telefono","cellulare","referente","orari","note","app_data","app_ora","app_ora_a","place_id","maps","aggiunto","colore","mcd","prov","conc_altro","inserito","richiamo","richiamo_nota","richiamo_di"].forEach(k => { const v = String(c[k] ?? "").trim(); if (v) o[k] = v; });
+function pulisciC(c){ const o = {}; ["azienda","indirizzo","telefono","cellulare","email","referente","orari","note","app_data","app_ora","app_ora_a","place_id","maps","aggiunto","colore","mcd","prov","conc_altro","inserito","richiamo","richiamo_nota","richiamo_di"].forEach(k => { const v = String(c[k] ?? "").trim(); if (v) o[k] = v; });
   o.stato = statoC(c); o.appuntamento = o.stato === "appuntamento"; if (!o.appuntamento || !o.app_ora) { delete o.app_ora_a; } if (!o.appuntamento) { delete o.app_data; delete o.app_ora; } if (c.attenzione) o.attenzione = true; const cc = concK(c).filter(k => k !== "ALT"); if (cc.length) o.conc = cc; if (!o.richiamo) { delete o.richiamo_nota; delete o.richiamo_di; } if (c.pos) o.pos = c.pos; if (c.periodi) o.periodi = c.periodi; return o; }
 // stesso cliente in due versioni della mappa: per scheda Google, altrimenti per nome + indirizzo
 const chiaveC = c => c.place_id ? "p:" + c.place_id : "n:" + String(c.azienda || "").trim().toLowerCase() + "|" + String(c.indirizzo || "").trim().toLowerCase();
 // scheda cliente rimasta vuota (es. «Aggiungi a mano» senza scrivere nulla): non conta e si toglie da sola
-const vuotoC = c => !c.pos && !["azienda","indirizzo","telefono","cellulare","referente","note"].some(k => String(c[k] ?? "").trim());
+const vuotoC = c => !c.pos && !["azienda","indirizzo","telefono","cellulare","email","referente","note"].some(k => String(c[k] ?? "").trim());
 function togliVuoti(){ const n = L.clienti.length; L.clienti = L.clienti.filter(c => !vuotoC(c)); if (L.clienti.length !== n) { LOPEN = -1; pannelloL(); } }
 async function salvaL(){
   togliVuoti();
@@ -3692,7 +3694,7 @@ function rigaImp(c, i){
   const P = IMPP, v = c.v, b = v && v.best, st = c.inc && P.fase === 2 ? statoImp(c) : "";
   return `<div class="ir${c.inc ? "" : " off"}${st ? " s-" + st : ""}">
     <div class="ir-h"><label class="chk"><input type="checkbox" data-inc="${i}" ${c.inc ? "checked" : ""} ${P.cercando ? "disabled" : ""}> ${esc(c.azienda)}</label>${st ? `<span class="sti ${st}">${STI[st]}</span>` : ""}</div>
-    <p class="mut">${esc(c.indirizzo || "Indirizzo non indicato")}${RT.numeri(c).map(x => " · " + (x.k === "Cellulare" ? "Cell. " : "Tel. ") + esc(x.n)).join("")}${c.appuntamento ? " · appuntamento" : ""} · riga ${c.riga}${P.A.fogli > 1 ? " (" + esc(c.foglio) + ")" : ""}</p>
+    <p class="mut">${esc(c.indirizzo || "Indirizzo non indicato")}${RT.numeri(c).map(x => " · " + (x.k === "Cellulare" ? "Cell. " : "Tel. ") + esc(x.n)).join("")}${c.email ? " · " + esc(c.email) : ""}${c.appuntamento ? " · appuntamento" : ""} · riga ${c.riga}${P.A.fogli > 1 ? " (" + esc(c.foglio) + ")" : ""}</p>
     ${c.note ? `<p class="nt" title="${esc(c.note)}">${esc(c.note)}</p>` : ""}
     ${c.gia ? '<p class="warn">È già nella lista: non viene aggiunto di nuovo (spunta la casella se vuoi aggiungerlo lo stesso).</p>' : ""}
     ${b ? `<p>Google: <b>${esc(b.nome)}</b> · ${esc(b.indirizzo)}${b.maps ? ` · <a href="${esc(b.maps)}" target="_blank" rel="noopener">vedi su Maps</a>` : ""}</p>` : ""}
@@ -3770,7 +3772,7 @@ function aggiungiImp(){
   let senza = 0;
   for (const c of S) {
     const b = c.v && c.v.best, info = !!(b && c.usaInfo), pos = !!(b && b.pos && (info || c.usaPos));
-    const x = { azienda: c.azienda, indirizzo: info && b.indirizzo ? b.indirizzo : c.indirizzo, telefono: c.telefono || "", cellulare: c.cellulare || "", referente: c.referente || "", orari: c.orari || (info ? b.orari : ""),
+    const x = { azienda: c.azienda, indirizzo: info && b.indirizzo ? b.indirizzo : c.indirizzo, telefono: c.telefono || "", cellulare: c.cellulare || "", email: c.email || "", referente: c.referente || "", orari: c.orari || (info ? b.orari : ""),
       note: c.note || "", appuntamento: !!c.appuntamento, stato: c.appuntamento ? "appuntamento" : "passaggio", app_data: c.app_data || "", app_ora: c.app_ora || "", aggiunto: CTX.nome, inserito: new Date().toISOString() };
     if (info && b.tel) { const k = RT.eCell(b.tel) ? "cellulare" : "telefono"; if (!x[k]) x[k] = b.tel; }
     if (pos) x.pos = b.pos; else senza++;
@@ -4034,7 +4036,7 @@ function aGiro(){
       const tappe = g.visite.map(v => { const c = sel[v.k - 1], st = statoC(c);
         // appuntamento con fascia: nel giro resta la fascia (dalle… alle…); con l'ora precisa resta l'ora
         const fa = v.fisso && v.z != null;
-        return { ora: v.fisso ? (fa ? hh(v.m) : hh(v.inizio)) : "", ora_a: fa ? hh(v.z) : "", azienda: c.azienda || "", indirizzo: c.indirizzo || "", telefono: c.telefono || "", cellulare: c.cellulare || "", referente: c.referente || "", orari: c.orari || "(da verificare)", note: [concK(c).length ? "Vende già: " + concNomi(c) + "." : "", c.note || "", v.chiuso ? "ATTENZIONE: secondo Google a quest'ora di solito è chiuso" + (c.orari ? " (orari: " + c.orari + ")" : "") + "." : ""].filter(Boolean).join("\n"), portare: "",
+        return { ora: v.fisso ? (fa ? hh(v.m) : hh(v.inizio)) : "", ora_a: fa ? hh(v.z) : "", azienda: c.azienda || "", indirizzo: c.indirizzo || "", telefono: c.telefono || "", cellulare: c.cellulare || "", email: c.email || "", referente: c.referente || "", orari: c.orari || "(da verificare)", note: [concK(c).length ? "Vende già: " + concNomi(c) + "." : "", c.note || "", v.chiuso ? "ATTENZIONE: secondo Google a quest'ora di solito è chiuso" + (c.orari ? " (orari: " + c.orari + ")" : "") + "." : ""].filter(Boolean).join("\n"), portare: "",
           etichette: [st === "appuntamento" ? "appuntamento" : st === "contattare" ? "contattare" : "prospezione"].concat(v.chiuso || c.attenzione ? ["attenzione"] : []), pos: c.pos, place_id: c.place_id || "", maps: c.maps || "" }; });
       const luoghi = []; [gi === 0 || !g.partenza ? nomeP : citta(sel[g.partenza - 1].indirizzo), ...g.visite.map(v => citta(sel[v.k - 1].indirizzo))].forEach(x => { if (x && luoghi[luoghi.length - 1] !== x) luoghi.push(x); });
       if (ult && luoghi[luoghi.length - 1] !== nomeP) luoghi.push(nomeP);
@@ -4565,7 +4567,7 @@ function disegnaVicini(){
 /* ---------- v118: email di presentazione ai clienti di un giro (solo amministratori: le Campagne email sono loro) ----------
    Qualche giorno prima della partenza la home lo ricorda; il bottone prepara la campagna con i clienti del giro che hanno un'email. */
 const RX_EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
-function emailDi(t){ for (const v of Object.values(t || {})) { const x = Array.isArray(v) ? v.join(" ") : typeof v === "string" ? v : ""; const m = x.match(RX_EMAIL); if (m) return m[0]; } return ""; }
+function emailDi(t){ for (const v of [t && t.email, ...Object.values(t || {})]) { const x = Array.isArray(v) ? v.join(" ") : typeof v === "string" ? v : ""; const m = x.match(RX_EMAIL); if (m) return m[0]; } return ""; }
 function preparaEmailGiro(g){
   const righe = [], senza = [], visti = new Set();
   (g.giorni || []).forEach(d => (d.tappe || []).forEach(t => { if (!RT.visita(t)) return;

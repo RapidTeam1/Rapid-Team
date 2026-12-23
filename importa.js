@@ -130,9 +130,9 @@
       if (!N.length || !tutti || /[A-Za-zÀ-ÿ]/.test(t)) altri.push(t); });
     if (!telefono && !cellulare) { const m = r.note.join(" ").match(/\b(?:cell|cel|tel|telefono|cellulare)\.?\s*:?\s*(\+?\d[\d\s\/.]{7,}\d)/i); if (m) { const N = numeri(m[1]); if (N.length) metti(N[0], /^cel/i.test(m[0])); } }
     const note = [[r.data, r.note.join(" · ")].filter(Boolean).join(" "),
-      altri.length ? "Altri numeri: " + altri.join(", ") : "", r.email.length ? "Email: " + r.email.join(", ") : "", r.web.length ? "Sito: " + r.web.join(", ") : ""].filter(Boolean).join(" · ");
+      altri.length ? "Altri numeri: " + altri.join(", ") : "", r.email.length > 1 ? "Altre email: " + r.email.slice(1).join(", ") : "", r.web.length ? "Sito: " + r.web.join(", ") : ""].filter(Boolean).join(" · ");
     const appuntamento = /appunt/i.test(r.tipo) || !!(r.app_data && r.app_ora);
-    return { azienda: r.azienda, via: r.indirizzo, cap: r.cap, comune: r.comune, provincia: r.provincia, indirizzo, telefono, cellulare, referente: r.referente, orari: r.orari, note,
+    return { azienda: r.azienda, via: r.indirizzo, cap: r.cap, comune: r.comune, provincia: r.provincia, indirizzo, telefono, cellulare, email: r.email[0] || "", referente: r.referente, orari: r.orari, note,
       appuntamento, app_data: appuntamento ? r.app_data : "", app_ora: appuntamento ? r.app_ora : "", query: [r.azienda, indirizzo].filter(Boolean).join(", ") };
   }
 
