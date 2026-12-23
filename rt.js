@@ -333,7 +333,7 @@ window.RT = (() => {
         if (!testo && !foto.length) { if (i >= 0) lista.splice(i, 1); fatte.push(x.nid); continue; }
         const ora = new Date().toISOString(), t = x.t || {}, E = e || {};
         const o = Object.assign({}, E, { id: x.nid, nid: x.nid, titolo: x.titolo || E.titolo || "", testo, data: x.data || E.data || ora.slice(0, 10), chi: E.chi || x.chi, giro: x.giro || E.giro || "",
-          azienda: t.azienda || E.azienda || "", indirizzo: t.indirizzo || E.indirizzo || "", telefono: t.telefono || E.telefono || "", foto, modificato: ora });
+          azienda: t.azienda || E.azienda || "", indirizzo: t.indirizzo || E.indirizzo || "", telefono: t.telefono || E.telefono || "", cellulare: t.cellulare || E.cellulare || "", foto, modificato: ora });
         if (E.trascritto && E.testo !== testo) delete o.trascritto; // nota corretta dopo la trascrizione: torna «da trascrivere»
         const b = Object.assign({ id: x.nid }, await chiude(o, destEsito(o.chi, ctx.utenti)));
         if (i >= 0) lista[i] = b; else lista.push(b);
@@ -387,6 +387,13 @@ window.RT = (() => {
     const k = await S.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
     return new Uint8Array(await S.decrypt({ name: "AES-GCM", iv: b64(b.iv) }, k, b64(b.ct)));
   }
+/* v130: numeri di un cliente, il cellulare per primo: [{ k: "Cellulare", n }, { k: "Telefono", n }] (solo quelli scritti) */
+  const cifre = n => String(n || "").replace(/[^\d+]/g, "");
+  const numeri = x => [["Cellulare", x && x.cellulare], ["Telefono", x && x.telefono]].map(([k, n]) => ({ k, n: String(n || "").trim() })).filter((v, i, A) => cifre(v.n) && !(i && cifre(A[0].n) === cifre(v.n)));
+  // è un cellulare? Italia (anche senza prefisso), San Marino, Francia, Belgio, Spagna, Germania, Austria, Svizzera, Paesi Bassi, Lussemburgo, Regno Unito
+  const eCell = n => { const d = cifre(n).replace(/^00/, "+"); return /^(\+39)?3\d{8,9}$/.test(d) || /^\+(3786|33[67]|324[5-9]|34[67]|491[567]|436(?:5|6[0-14-9]|[7-9])|417|316|3526|447)\d+$/.test(d); };
+  // numero di Google: all'estero con il prefisso internazionale (dall'Italia si chiama solo così)
+  const numGoogle = p => { const a = p.nationalPhoneNumber || "", b = p.internationalPhoneNumber || ""; return b && !/^\+39/.test(b) ? b : a || b; };
   async function caricaFoto(ctx, blob, meta) {
     const busta = await chiudeBin(new Uint8Array(await blob.arrayBuffer()), ctx.utenti);
     const id = "f-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), p = "foto/" + id + ".json";
@@ -686,7 +693,7 @@ window.RT = (() => {
   }
 
   return { REPO, BRANCH, COLORI, BUSTE, ESITI, esiti, destEsito, ok, esc, b64, tob64, sess, apriChiave, privata, password, nuovoUtente, ricifraChiave, chiude, apre, riconsegna,
-    destinatariGiro, leggi, daAPI, daSito, modifica, carica, giri, liste, salvaGiro, salvaLista, eliminaGiro, eliminaLista, colori,
+    numeri, eCell, numGoogle, destinatariGiro, leggi, daAPI, daSito, modifica, carica, giri, liste, salvaGiro, salvaLista, eliminaGiro, eliminaLista, colori,
     normC, codaNote, inviaNote, cartelleDi, SPUNTE, chiaveVisita, chiaveContenuto, spunte, salvaSpunte, coda, applica, fatteGiro,
     SPESE, CAT_SPESA, ALIQUOTE, aliquote, scorpora, euro, spese, salvaSpesa, salvaSpese, eliminaSpesa, VIAGGIO, viaggio,
     idb, riduciFoto, caricaFoto, apriFoto, eliminaFoto, pulisciFoto, segnaTrascritto, eliminaEsito, vedi, visita, FOTO_REPO, FOTO_GIORNI, testi, modoTesti };

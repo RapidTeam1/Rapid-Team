@@ -667,6 +667,8 @@ html.mela .foot{background:var(--sur)}
 html.mela .btn,html.mela .ghost{transition:transform .25s var(--molla),background-color .15s}
 html.mela .btn:active,html.mela .ghost:active{transform:scale(.97);transition-duration:.08s}
 @media(prefers-reduced-transparency:reduce){html.mela .top,html.mela nav.days{background:var(--sur);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* v130: cellulare e telefono nella finestra «Chiama» */
+#cwc .go .dn{display:grid;text-align:left;line-height:1.2}#cwc .go .dn small{margin:0;color:inherit;opacity:.85;font-size:12px;font-weight:600}
 </style>
 </head>
 <body>
@@ -834,18 +836,22 @@ function trascinaGiu(el, chiudi){
 function anima(el, cls, ms){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el["_t" + cls]); el["_t" + cls] = setTimeout(() => el.classList.remove(cls), ms); }
 // iPhone: senza un ascoltatore di tocco Safari non mostra lo stato :active dei bottoni
 document.addEventListener("touchstart", () => {}, { passive: true });
+const nums = t => RT.numeri(t);
+const numsT = (t, sep) => { const N = nums(t); return N.map(x => (N.length > 1 ? (x.k === "Cellulare" ? "Cell. " : "Tel. ") : "") + x.n).join(sep); };
 function chiama(t){
-  const cw = $("#cw");
+  const cw = $("#cw"), N = nums(t), due = N.length > 1; if (!N.length) return;
   $("#cwc").innerHTML = `<div class="ic">${ICO.tel}</div><p>Chiama</p><h2 id="cwn">${esc(t.referente ? t.referente + " · " + t.azienda : t.azienda)}</h2>
-    <a class="num" href="${esc(telHref(t.telefono))}" target="_top">${esc(telBello(t.telefono))}</a>
-    <a class="btn gr go" id="cwg" href="${esc(telHref(t.telefono))}" target="_top">${ICO.tel}Chiama ora</a>
+    ${due ? N.map((x, i) => `<a class="btn gr go"${i ? "" : ' id="cwg"'} href="${esc(telHref(x.n))}" target="_top">${ICO.tel}<span class="dn"><small>${x.k}</small>${esc(telBello(x.n))}</span></a>`).join("")
+    : `<a class="num" href="${esc(telHref(N[0].n))}" target="_top">${esc(telBello(N[0].n))}</a>
+    <a class="btn gr go" id="cwg" href="${esc(telHref(N[0].n))}" target="_top">${ICO.tel}Chiama ora</a>`}
     <a class="btn bl" id="cws" href="#">${ICO.sms}Non risponde: manda SMS</a>
     <p class="fi" id="cwfi" hidden></p>
     <div class="nm" id="cwnm" hidden><label>Chi sei? Il nome va nell'SMS e resta salvato su questo telefono.</label><div class="team">${TEAM.map(n => `<button class="btn gy" type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div></div>
-    <div class="ln"><button class="btn gy" type="button" id="cwk">Copia numero</button><button class="btn gy" type="button" id="cwx">Annulla</button></div>
+    ${due ? `<div class="ln">${N.map(x => `<button class="btn gy cwk" type="button" data-n="${esc(x.n)}">Copia ${x.k.toLowerCase()}</button>`).join("")}</div><div class="ln"><button class="btn gy" type="button" id="cwx" style="grid-column:1/-1">Annulla</button></div>`
+      : `<div class="ln"><button class="btn gy cwk" type="button" data-n="${esc(N[0].n)}">Copia numero</button><button class="btn gy" type="button" id="cwx">Annulla</button></div>`}
     ${inClaude ? "<small>Se la chiamata non parte, tieni premuto il numero oppure copialo.</small>" : ""}`;
   entra(cw); $("#cwg").focus();
-  const num = String(t.telefono).replace(/[^\d+]/g, "");
+  const num = N[0].n.replace(/[^\d+]/g, ""); // l'SMS va al cellulare, se c'è
   const nome = () => ls.get("rt-nome", "");
   const smsHref = () => "sms:" + num + (/iPad|iPhone|iPod|Mac/.test(navigator.userAgent) ? "&" : "?") + "body=" + encodeURIComponent(`Sono ${nome()} della RAPID Antiallagamento, l'ho chiamata ma non ho ricevuto risposta: quando è libero sarebbe così gentile da richiamarmi? Grazie`);
   const cws = $("#cws");
@@ -861,11 +867,11 @@ function chiama(t){
   document.addEventListener("keydown", k);
   $("#cwx").addEventListener("click", chiudi);
   cw.onclick = e => { if (e.target === cw) chiudi(); };
-  $("#cwk").addEventListener("click", async e => {
-    const b = e.currentTarget, num = String(t.telefono).replace(/[^\d+]/g, "");
+  cw.querySelectorAll(".cwk").forEach(k => k.addEventListener("click", async e => {
+    const b = e.currentTarget, num = b.dataset.n.replace(/[^\d+]/g, "");
     try { await navigator.clipboard.writeText(num); b.textContent = "Numero copiato"; }
     catch(x) { b.textContent = "Copia non riuscita: tieni premuto il numero"; }
-  });
+  }));
 }
 /* ---------- «Com'è andata?»: esito della visita, va negli esiti (dati/esiti.json) come nota «Viaggio <sigla>» ---------- */
 const siglaMia = () => { const n = CTX ? CTX.nome : ""; try { return (localStorage.getItem("rt-sigla-" + n) || n.slice(0, 3)).toUpperCase(); } catch(e) { return n.slice(0, 3).toUpperCase(); } };
@@ -876,7 +882,7 @@ const rigaExtra = t => t.riga === "hotel"
   : `<li class="st ps"><div class="tm"><time>${esc(t.ora || "")}</time><i class="dot" aria-hidden="true"></i></div><div><h3>${esc(t.azienda || "Pausa")}</h3>${t.note ? `<p>${esc(t.note)}</p>` : ""}</div></li>`;
 const tags = t => (t.etichette||[]).map(e => ETICHETTE[e] ? `<b class="t ${ETICHETTE[e][0]}">${esc(nomeEt(t, e))}</b>` : "").join("");
 const indirizzo = t => t.indirizzo ? `<p class="ad">${ICO.pin}<span>${esc(t.indirizzo)}</span></p>` : `<p class="ad nv">${ICO.pin}<span>Indirizzo da verificare: Waze cerca «${esc(t.ricerca || t.azienda)}»</span></p>`;
-const referente = t => t.referente || t.telefono ? `<p class="ref">${ICO.usr}<span>${t.referente ? `<b>${esc(t.referente)}</b>` : ""}${t.referente && t.telefono ? " · " : ""}${t.telefono ? esc(t.telefono) : ""}</span></p>` : "";
+const referente = t => t.referente || nums(t).length ? `<p class="ref">${ICO.usr}<span>${[t.referente ? `<b>${esc(t.referente)}</b>` : "", esc(numsT(t, " · "))].filter(Boolean).join(" · ")}</span></p>` : "";
 const oggiIso = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
 
 /* ---------- vista giro ---------- */
@@ -925,7 +931,7 @@ function giro(G, indietro){
             ${referente(t)}
             ${t.orari ? `<p class="or">${ICO.clk}<span>${esc(t.orari)}</span></p>` : ""}
             ${t.note ? `<p class="nt">${esc(t.note)}</p>` : ""}
-            <div class="act"><button class="btn red nav" type="button">${ICO.nav}Naviga</button>${t.telefono ? `<button class="btn gr tel" type="button">${ICO.tel}Chiama</button>` : ""}</div>
+            <div class="act"><button class="btn red nav" type="button">${ICO.nav}Naviga</button>${nums(t).length ? `<button class="btn gr tel" type="button">${ICO.tel}Chiama</button>` : ""}</div>
           </div>
           <button class="ck" type="button" aria-label="Segna ${esc(t.azienda)} come visitata"></button>
         </li>`).join("")}</ol>
@@ -958,7 +964,7 @@ function giro(G, indietro){
     nx.innerHTML = `<p class="k"><b>Prossima visita</b><span>${esc(g.nome)}${g.data ? " " + esc(g.data) : ""}${t.ora ? " · " + esc(oraTesto(t)) : ""}</span></p>
       <h2>${esc(t.azienda)}</h2>${(t.etichette||[]).length ? `<div class="tags">${tags(t)}</div>` : ""}
       ${indirizzo(t)}${referente(t)}
-      <div class="acts"><button class="btn red" type="button" data-a="nav">${ICO.nav}Naviga</button>${t.telefono ? `<button class="btn gr" type="button" data-a="tel">${ICO.tel}Chiama</button>` : ""}</div><a class="lnk" href="#${p.id}">Vedi nella lista ↓</a>${esq}`;
+      <div class="acts"><button class="btn red" type="button" data-a="nav">${ICO.nav}Naviga</button>${nums(t).length ? `<button class="btn gr" type="button" data-a="tel">${ICO.tel}Chiama</button>` : ""}</div><a class="lnk" href="#${p.id}">Vedi nella lista ↓</a>${esq}`;
     if (prima && prima !== p.id) anima(nx, "cambia", 400);
   };
   const upd = () => {
@@ -1198,7 +1204,7 @@ function giro(G, indietro){
       if (!testo && !B.foto.length && !gia) { metti(BZ, nid, null); chiudi(); return; }
       const v = S[id], data = v && v.quando ? String(new Date(v.quando).toISOString()).slice(0, 10) : oggiIso();
       RT.codaNote.metti({ nid, titolo: "Viaggio " + siglaMia(), testo, data, chi: CTX.nome, giro: G.titolo || "", foto: B.foto.slice(),
-        t: { azienda: t.azienda || "", indirizzo: t.indirizzo || "", telefono: t.telefono || "", place_id: t.place_id || "", referente: t.referente || "", cli: t.cli || "" } });
+        t: { azienda: t.azienda || "", indirizzo: t.indirizzo || "", telefono: t.telefono || "", cellulare: t.cellulare || "", place_id: t.place_id || "", referente: t.referente || "", cli: t.cli || "" } });
       metti(TXT, nid, testo); metti(BZ, nid, null); esSet(id, "s"); CLI_C = null; chiudi(); inviaN(); });
     $("#esx").addEventListener("click", () => { salvaB(); chiudi(); });
     $("#esn").addEventListener("click", () => { salvaB(); set(id, false); chiudi(); });
@@ -1241,7 +1247,7 @@ function giro(G, indietro){
       const nome = "Report_" + nomeFile(G.titolo) + "_" + nomeFile(gg);
       if (tipo === "x") {
         const blob = RPT.xlsx({ foglio: "Visite", fotoDa: 9, colonne: [{ t: "Giorno", w: 14 }, { t: "Ora", w: 8 }, { t: "Cliente", w: 30 }, { t: "Indirizzo", w: 34 }, { t: "Telefono", w: 15 }, { t: "Visitato", w: 9 }, { t: "Fatta da", w: 16 }, { t: "Esito / note", w: 50 }, { t: "Note del giro", w: 30 }, { t: "Foto", w: 24 }, { t: "", w: 24 }, { t: "", w: 24 }],
-          righe: D.map(x => ({ v: [gg, oraTesto(x.t).replace(/^ore /, ""), x.t.azienda, x.t.indirizzo || "", x.t.telefono || "", x.v ? "Sì" : "No", chiQuando(x.v), x.testo + (x.foto.length > 3 ? "\n(+" + (x.foto.length - 3) + " foto nel PDF)" : ""), x.t.note || ""], foto: x.foto })) });
+          righe: D.map(x => ({ v: [gg, oraTesto(x.t).replace(/^ore /, ""), x.t.azienda, x.t.indirizzo || "", numsT(x.t, "\n"), x.v ? "Sì" : "No", chiQuando(x.v), x.testo + (x.foto.length > 3 ? "\n(+" + (x.foto.length - 3) + " foto nel PDF)" : ""), x.t.note || ""], foto: x.foto })) });
         await RPT.salva(blob, nome + ".xlsx");
       } else {
         const d = RPT.documento(), M = 42, CW = d.W - 2 * M, logo = await RPT.aJpeg(LOGO_B, "#0c0c0d", 120), kl = logo ? d.immagine(logo) : -1;
@@ -1252,7 +1258,7 @@ function giro(G, indietro){
         D.forEach((x, n) => {
           testa((n + 1) + " di " + D.length); let y = 96;
           d.colore(17, 18, 20); RPT.aCapo(x.t.azienda, 22, CW, true).forEach(r => { d.testo(M, y, r, 22, true); y += 27; });
-          d.colore(98, 100, 107); RPT.aCapo([x.t.indirizzo, x.t.telefono].filter(Boolean).join(" - "), 11, CW).forEach(r => { d.testo(M, y, r, 11); y += 15; });
+          d.colore(98, 100, 107); RPT.aCapo([x.t.indirizzo, numsT(x.t, " - ")].filter(Boolean).join(" - "), 11, CW).forEach(r => { d.testo(M, y, r, 11); y += 15; });
           d.testo(M, y, "Visitato: " + (x.v ? "Sì" : "No") + (x.v ? " - " + chiQuando(x.v) : "") + (x.t.ora ? " - Orario previsto: " + oraTesto(x.t).replace(/^ore /, "") : ""), 11); y += 26;
           d.colore(228, 21, 25).rett(M, y - 11, 3, 13); d.colore(17, 18, 20).testo(M + 9, y, "Esito della visita", 12, true); y += 18;
           for (const r of RPT.aCapo(x.testo || "Nessun esito scritto.", 12, CW)) { if (y > d.H - 50) { testa(x.t.azienda + " (segue)"); y = 90; d.colore(17, 18, 20); } d.colore(17, 18, 20).testo(M, y, r, 12); y += 16; }
@@ -1324,7 +1330,7 @@ function scheda(t, id, set, G){
     </div>
     <div class="row3">
       ${voce.ok ? `<button class="btn bl voice" type="button" id="vx">${ICO.vox}<span>Ascolta note</span></button>` : ""}
-      ${t.telefono ? `<button class="btn gr tel" type="button">${ICO.tel}Chiama</button>` : ""}
+      ${nums(t).length ? `<button class="btn gr tel" type="button">${ICO.tel}Chiama</button>` : ""}
       <button class="btn gy" type="button" id="cl">Chiudi</button>
     </div>
     ${voce.ok ? `<label class="sw"><input type="checkbox" id="va" ${auto ? "checked" : ""}> Leggi le note in automatico quando premo «Naviga»</label>` : ""}`;
@@ -1352,7 +1358,7 @@ function stampa(G){
   const etS = t => (t.etichette || []).filter(e => ETICHETTE[e]).map(e => `<span class="${e === "contattare" ? "ec" : e === "appuntamento" ? "ea" : e === "attenzione" ? "er" : ""}">${esc(e === "contattare" ? "PRENDERE APPUNTAMENTO" : e === "attenzione" ? "ATTENZIONE: LEGGERE LA NOTA" : nomeEt(t, e))}</span>`).join(", ");
   $("#stampa").innerHTML = G.giorni.map((g,i) => `<section class="pg">${head(g)}
     <table><thead><tr><th>Ora</th><th>Azienda</th><th>Indirizzo</th><th>Orari</th><th>Referente / telefono</th><th>Note</th><th>Da portare</th><th>Fatto</th></tr></thead><tbody>
-    ${g.tappe.map(t => t.riga ? `<tr><td class="o">${esc(t.ora || "")}</td><td colspan="7"><b>${t.riga === "hotel" ? "HOTEL: " : ""}${esc(t.azienda || "")}</b>${[t.indirizzo, t.telefono, t.note].filter(Boolean).length ? " · " + esc([t.indirizzo, t.telefono, t.note].filter(Boolean).join(" · ")) : ""}</td></tr>` : `<tr class="${classeSt(t).trim()}"><td class="o">${esc(t.ora)}${t.ora && t.ora_a ? "<br>–" + esc(t.ora_a) : ""}</td><td><b>${esc(t.azienda)}</b>${(t.etichette||[]).length ? "<br>" + etS(t) : ""}</td><td>${esc(t.indirizzo || "da verificare: " + (t.ricerca || t.azienda))}</td><td>${esc(t.orari || "")}</td><td>${esc([t.referente, t.telefono].filter(Boolean).join("\n"))}</td><td class="nn">${esc(t.note || "")}</td><td>${esc(t.portare || "")}</td><td class="f">☐</td></tr>`).join("")}
+    ${g.tappe.map(t => t.riga ? `<tr><td class="o">${esc(t.ora || "")}</td><td colspan="7"><b>${t.riga === "hotel" ? "HOTEL: " : ""}${esc(t.azienda || "")}</b>${[t.indirizzo, t.telefono, t.note].filter(Boolean).length ? " · " + esc([t.indirizzo, t.telefono, t.note].filter(Boolean).join(" · ")) : ""}</td></tr>` : `<tr class="${classeSt(t).trim()}"><td class="o">${esc(t.ora)}${t.ora && t.ora_a ? "<br>–" + esc(t.ora_a) : ""}</td><td><b>${esc(t.azienda)}</b>${(t.etichette||[]).length ? "<br>" + etS(t) : ""}</td><td>${esc(t.indirizzo || "da verificare: " + (t.ricerca || t.azienda))}</td><td>${esc(t.orari || "")}</td><td>${esc([t.referente, numsT(t, "\n")].filter(Boolean).join("\n"))}</td><td class="nn">${esc(t.note || "")}</td><td>${esc(t.portare || "")}</td><td class="f">☐</td></tr>`).join("")}
     </tbody></table>
     ${i === 0 && (G.prima_di_partire||[]).length ? `<div class="pp"><b>Prima di partire</b><ul>${G.prima_di_partire.map(x => `<li>☐ ${esc(x)}</li>`).join("")}</ul></div>` : ""}
   </section>`).join("");

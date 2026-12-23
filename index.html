@@ -417,6 +417,7 @@ textarea.in{min-height:64px;resize:vertical;line-height:1.4}
 .pday .end{display:block;padding:8px 12px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 .pv ul.av{margin:0 0 10px;padding-left:18px;list-style:disc;font-size:13px}
 /* proposta di giro (04/12/2026): un giorno alla volta */
+.nmb{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:32px;margin:-4px 6px -4px -6px;padding:4px 6px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;vertical-align:middle}.nmb svg{flex:none;color:var(--mut)}.nmb:hover{background:var(--tint)}.nmi{width:100%;font-weight:700;padding:7px 10px}
 .rg-b{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.rg-b .btn{margin:0}
 /* v128: scelta sulla mappa dei clienti da visitare */
 .scb{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;width:max-content;max-width:calc(100% - 24px);padding:8px;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.28);font-size:14px}
@@ -2251,10 +2252,10 @@ function riquadriHome(G){
     (g.giorni || []).forEach((d, di) => (d.tappe || []).forEach((t, j) => { if (!RT.visita(t) || S[RT.chiaveVisita(t)]) return; const et = t.etichette || [];
       const giorno = d.iso || g.dal, dove = luogo(t).citta;
       if (et.includes("appuntamento") && giorno >= oggi && giorno <= fra7) AP.push({ giorno, ora: t.ora || "", q: qG(giorno), o: oraT(t.ora, t.ora_a), az: t.azienda, sub: dove + " · " + g.titolo, href: link(g) + "#g" + (di + 1) + "s" + (j + 1) });
-      if (et.includes("contattare")) CT.push({ az: t.azienda, sub: dove + " · " + g.titolo, tel: t.telefono || "", href: link(g) + "#g" + (di + 1) + "s" + (j + 1) }); })); }
+      if (et.includes("contattare")) CT.push({ az: t.azienda, sub: dove + " · " + g.titolo, tel: RT.numeri(t), href: link(g) + "#g" + (di + 1) + "s" + (j + 1) }); })); }
   for (const l of LM) for (const c of (l.clienti || [])) { const st = statoC(c), dove = luogo(c).citta, href = "#raccogli/" + encodeURIComponent(l.id);
     if (st === "appuntamento" && c.app_data && c.app_data >= oggi && c.app_data <= fra7) AP.push({ giorno: c.app_data, ora: c.app_ora || "", q: qG(c.app_data), o: oraT(c.app_ora, c.app_ora_a), az: c.azienda, sub: dove + " · lista " + l.titolo, href });
-    if (st === "contattare") CT.push({ az: c.azienda, sub: dove + " · lista " + l.titolo, tel: c.telefono || "", href }); }
+    if (st === "contattare") CT.push({ az: c.azienda, sub: dove + " · lista " + l.titolo, tel: RT.numeri(c), href }); }
   AP.sort((a, b) => a.giorno.localeCompare(b.giorno) || a.ora.localeCompare(b.ora));
 
   // ---- in alto: oggi
@@ -2289,7 +2290,7 @@ function riquadriHome(G){
   // ---- da contattare
   const NMAX = 5, cv = HX.tutti ? CT : CT.slice(0, NMAX);
   metti("#h-ct", CT.length ? `<section class="panel"><div class="ph"><h2>Clienti da contattare</h2><span class="cnt ct">${CT.length}</span></div>
-    ${cv.map(c => `<div class="hr"><a class="x" href="${esc(c.href)}" style="text-decoration:none;color:inherit"><b>${esc(c.az)}</b><span>${esc(c.sub)}</span></a>${c.tel ? `<a class="tl" href="tel:${esc(String(c.tel).replace(/[^\d+]/g, ""))}">Chiama</a>` : ""}</div>`).join("")}
+    ${cv.map(c => `<div class="hr"><a class="x" href="${esc(c.href)}" style="text-decoration:none;color:inherit"><b>${esc(c.az)}</b><span>${esc(c.sub)}</span></a>${bottoniTel(c.tel, "tl")}</div>`).join("")}
     ${CT.length > NMAX ? `<button class="hpiu" type="button" id="hx-piu">${HX.tutti ? "Mostra meno" : "Vedi tutti e " + CT.length + " →"}</button>` : ""}</section>` : "");
   // ---- da trascrivere (amministratori)
   const nTr = TRL ? daTrascrivere(TRL).length : 0;
@@ -2920,7 +2921,8 @@ function scheda(t, i){
       <label class="atb df${(t.etichette || []).includes("dafare") ? " on" : ""}"><input type="checkbox" data-k="dafare" ${(t.etichette || []).includes("dafare") ? "checked" : ""}>Da fare: cliente da non saltare</label>
       <label class="fl"><span>Azienda</span><input class="in" data-k="azienda" value="${esc(t.azienda)}"></label>
       <label class="fl"><span>Indirizzo</span><input class="in" data-k="indirizzo" value="${esc(t.indirizzo)}"></label>
-      <div class="two"><label class="fl"><span>Telefono</span><input class="in" type="tel" data-k="telefono" value="${esc(t.telefono)}"></label><label class="fl"><span>Referente</span><input class="in" data-k="referente" value="${esc(t.referente)}"></label></div>
+      <div class="two"><label class="fl"><span>Cellulare</span><input class="in" type="tel" data-k="cellulare" value="${esc(t.cellulare)}"></label><label class="fl"><span>Telefono</span><input class="in" type="tel" data-k="telefono" value="${esc(t.telefono)}"></label></div>
+      <label class="fl"><span>Referente</span><input class="in" data-k="referente" value="${esc(t.referente)}"></label>
       <label class="fl"><span>Orari di apertura</span><textarea class="in" data-k="orari" rows="2">${esc(t.orari)}</textarea></label>
       <label class="fl"><span>Note (lette ad alta voce quando si preme Naviga)</span><textarea class="in" data-k="note" rows="3">${esc(t.note)}</textarea></label>
       <label class="fl"><span>Da portare</span><input class="in" data-k="portare" value="${esc(t.portare)}"></label>
@@ -3014,7 +3016,7 @@ async function salvaP(){
     prima_di_partire: P.prima.split("\n").map(s => s.trim()).filter(Boolean),
     giorni: P.giorni.filter(g => g.tappe.length).map(g => { const d = g.iso ? dt(g.iso) : null;
       return { iso: g.iso, nome: d ? cap(GIORNI[d.getDay()]) : "Giorno", data: d ? d.getDate() + " " + MESI_L[d.getMonth()] : "", percorso: g.percorso.trim(), notte: g.notte.trim(),
-        tappe: g.tappe.map(t => { const o = {}; ["ora","ora_a","azienda","indirizzo","ricerca","referente","telefono","orari","note","portare","place_id","maps","riga","cli"].forEach(k => { const v = String(t[k] ?? "").trim(); if (v) o[k] = v; });
+        tappe: g.tappe.map(t => { const o = {}; ["ora","ora_a","azienda","indirizzo","ricerca","referente","telefono","cellulare","orari","note","portare","place_id","maps","riga","cli"].forEach(k => { const v = String(t[k] ?? "").trim(); if (v) o[k] = v; });
           o.etichette = (t.etichette || []).filter(Boolean); if (t.pos) o.pos = t.pos;
           // chiave stabile della visita per l'avanzamento condiviso: resta la stessa anche se la visita si sposta o si modifica
           o.uid = t.uid || t._k0 || ("v-" + Math.random().toString(36).slice(2, 10)); return o; }) }; }) };
@@ -3136,7 +3138,7 @@ function rigaInVista(i){ if (telefono()) return; const el = $(`#lp .stp[data-i="
 function trascinaScheda(card){
   if (!card || !telefono()) return; const hd = card.querySelector(".hd"); if (!hd) return;
   let y0 = null, dy = 0;
-  hd.addEventListener("touchstart", e => { if (e.target.closest("button")) return; y0 = e.touches[0].clientY; dy = 0; card.style.transition = "none"; }, { passive: true });
+  hd.addEventListener("touchstart", e => { if (e.target.closest("button,input")) return; y0 = e.touches[0].clientY; dy = 0; card.style.transition = "none"; }, { passive: true });
   hd.addEventListener("touchmove", e => { e.preventDefault(); if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); card.style.transform = `translate3d(0,${dy}px,0)`; }, { passive: false });
   const fine = () => { if (y0 == null) return; y0 = null; card.style.transition = "transform .28s cubic-bezier(.34,1.3,.64,1)";
     if (dy > 90) { card.style.transform = "translateY(110%)"; setTimeout(() => { LOPEN = -1; pannelloL(); }, 180); } else card.style.transform = ""; };
@@ -3441,9 +3443,9 @@ function finestraRichiami(forza){
   try { if (!forza && sessionStorage.getItem("rt-rich-visto")) return; sessionStorage.setItem("rt-rich-visto", "1"); } catch(e) {}
   const d = document.createElement("div"); d.id = "rich"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "rich-t");
   d.innerHTML = `<div class="bx"><h3 id="rich-t">Da richiamare</h3><p class="sub">${R.length === 1 ? "Hai un promemoria" : "Hai " + R.length + " promemoria"} per oggi o già passati.</p>
-    ${R.map((r, j) => `<div class="r" data-j="${j}"><b>${esc(r.c.azienda || "Senza nome")}</b>${concB(r.c)}<small>${esc([cittaN(r.c.indirizzo), (r.l.nazione ? "Mappa " : "Lista ") + r.l.titolo, "promemoria del " + dataIns(r.c.richiamo), r.c.telefono].filter(Boolean).join(" · "))}</small>
+    ${R.map((r, j) => `<div class="r" data-j="${j}"><b>${esc(r.c.azienda || "Senza nome")}</b>${concB(r.c)}<small>${esc([cittaN(r.c.indirizzo), (r.l.nazione ? "Mappa " : "Lista ") + r.l.titolo, "promemoria del " + dataIns(r.c.richiamo), ...RT.numeri(r.c).map(x => x.n)].filter(Boolean).join(" · "))}</small>
       ${r.c.richiamo_nota ? `<p class="nt">${esc(r.c.richiamo_nota)}</p>` : ""}
-      ${r.c.telefono ? `<a class="btn sm" href="tel:${esc(String(r.c.telefono).replace(/[^\d+]/g, ""))}">Chiama</a>` : ""}<button class="btn sm" type="button" data-rx="apri">Apri la scheda</button><button class="btn sm" type="button" data-rx="7">Fra 7 giorni</button><button class="btn sm red" type="button" data-rx="fatto">Fatto</button></div>`).join("")}
+      ${bottoniTel(RT.numeri(r.c), "btn sm")}<button class="btn sm" type="button" data-rx="apri">Apri la scheda</button><button class="btn sm" type="button" data-rx="7">Fra 7 giorni</button><button class="btn sm red" type="button" data-rx="fatto">Fatto</button></div>`).join("")}
     <div class="ft"><button class="btn sm" type="button" data-rx="chiudi">Più tardi</button></div></div>`;
   document.body.appendChild(d);
   const chiudi = () => { d.remove(); document.removeEventListener("keydown", esc_); }, esc_ = e => { if (e.key === "Escape") chiudi(); };
@@ -3462,13 +3464,23 @@ function finestraRichiami(forza){
     } catch(x) { toast(x.message || "Non riuscito: riprova.", true); row.querySelectorAll("button").forEach(x => x.disabled = false); }
   });
 }
+// v130: un bottone per numero («Chiama» se è uno solo, «Cellulare» e «Telefono» se ci sono tutti e due)
+const bottoniTel = (N, cls) => N.map(x => `<a class="${cls}" href="tel:${esc(x.n.replace(/[^\d+]/g, ""))}" title="${esc(x.n)}">${N.length > 1 ? x.k : "Chiama"}</a>`).join("");
 const badgeL = c => c.stato === "appuntamento" ? "Appuntamento" + (c.app_data ? " " + dataBreve(c.app_data) : "") + (c.app_ora ? " " + c.app_ora + (c.app_ora_a ? "–" + c.app_ora_a : "") : "") : c.stato === "contattare" ? "Prendere appuntamento" : "";
+// v130: nella scheda aperta il nome si cambia toccandolo in alto (matita), come su Google Maps
+let NOMEM = -1;
+function titoloC(c, ap, i){
+  if (ap && LEDIT && NOMEM === i) return `<input class="in nmi" data-c="azienda" value="${esc(c.azienda)}" data-era="${esc(c.azienda)}" placeholder="Nome dell'azienda" aria-label="Nome dell'azienda" enterkeyhint="done" autocomplete="off">`;
+  const n = `<span class="nmz">${esc(c.azienda || "Nuovo cliente")}</span>`;
+  return (ap && LEDIT ? `<button class="nmb" type="button" data-act="nome" title="Cambia il nome" aria-label="Cambia il nome: ${esc(c.azienda || "nuovo cliente")}">${n}<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button>` : n) + concB(c) + richB(c);
+}
+function cambiaNome(i){ NOMEM = i; const t = $("#lsch .tt"); if (!t || !L || !L.clienti[i]) { NOMEM = -1; return; } t.innerHTML = titoloC(L.clienti[i], true, i); const x = t.querySelector("input"); if (x) { x.focus(); x.select(); } }
 function schedaL(c, i, nelPannello){
   const sel = i === LOPEN && !nelPannello, ap = i === LOPEN && !!nelPannello, ro = LEDIT ? "" : "disabled";
   const st = statoC(c), isApp = st === "appuntamento", isCt = st === "contattare";
   const sce = SCE.has(c), scm = SCM && !nelPannello;
   return `<div class="stp${scm ? " sce" + (sce ? " si" : "") : ""}${ap ? " open" : ""}${sel ? " sel" : ""}${isApp ? " app" : isCt ? " ctt" : ""}${c.attenzione ? " atn" : ""}" data-i="${i}"${sel ? ' aria-current="true"' : ""}>
-    <div class="hd"${ap ? "" : ' data-act="toggle"'}${scm ? ` role="checkbox" tabindex="0" aria-checked="${sce}"` : ""}><span class="n pt${scm || sce ? (sce ? " sc" : " no") : ""}" style="background:${coloreL(c)}${sce && !scm ? ";width:22px;height:22px;margin:3px" : ""}" aria-hidden="true">${sce ? "✓" : ""}</span><div><div class="tt">${esc(c.azienda || "Nuovo cliente")}${concB(c)}${richB(c)}</div><div class="ss">${esc(c.indirizzo || "Indirizzo da inserire")}${c.pos ? "" : " · senza punto sulla mappa"}</div></div><span class="ap${isCt ? " ct" : ""}"><span class="ax">${esc(badgeL(c))}</span> ${ap ? '<button class="x" type="button" data-act="toggle" aria-label="Chiudi la scheda" title="Chiudi (Esc)">✕</button>' : scm ? "" : `<span class="cv" aria-hidden="true">${sel ? "▶" : "▼"}</span>`}</span></div>
+    <div class="hd"${ap ? "" : ' data-act="toggle"'}${scm ? ` role="checkbox" tabindex="0" aria-checked="${sce}"` : ""}><span class="n pt${scm || sce ? (sce ? " sc" : " no") : ""}" style="background:${coloreL(c)}${sce && !scm ? ";width:22px;height:22px;margin:3px" : ""}" aria-hidden="true">${sce ? "✓" : ""}</span><div><div class="tt">${titoloC(c, ap, i)}</div><div class="ss">${esc(c.indirizzo || "Indirizzo da inserire")}${c.pos ? "" : " · senza punto sulla mappa"}</div></div><span class="ap${isCt ? " ct" : ""}"><span class="ax">${esc(badgeL(c))}</span> ${ap ? '<button class="x" type="button" data-act="toggle" aria-label="Chiudi la scheda" title="Chiudi (Esc)">✕</button>' : scm ? "" : `<span class="cv" aria-hidden="true">${sel ? "▶" : "▼"}</span>`}</span></div>
     ${ap ? `<div class="bd">
       <div class="fl"><span>Stato del cliente</span>${radioStati("st-" + i, st, 'data-c="stato"', STATI, ro)}</div>
       ${!c.pos && LEDIT ? `<div class="nopos"><p><b>Non è sulla mappa.</b> ${String(c.indirizzo || "").trim() ? "Cerca la posizione dall'indirizzo oppure tocca il punto sulla mappa." : "Scrivi l'indirizzo qui sotto (la posizione si cerca da sola) oppure tocca il punto sulla mappa."}</p>${String(c.indirizzo || "").trim() ? '<button class="btn sm" type="button" data-act="geo">Trova dall\'indirizzo</button>' : ""}<button class="btn sm" type="button" data-act="piazza">Metti il punto sulla mappa</button></div>` : ""}
@@ -3484,7 +3496,8 @@ function schedaL(c, i, nelPannello){
           + bloccoOra("om-" + i, !!(c.app_ora_a || c._fa), "data-c", "app_ora", "app_ora_a", c.app_ora, c.app_ora_a, ro)}
       <label class="fl"><span>Azienda</span><input class="in" data-c="azienda" value="${esc(c.azienda)}" ${ro}></label>
       <label class="fl"><span>Indirizzo</span><input class="in" data-c="indirizzo" value="${esc(c.indirizzo)}" ${ro}></label>
-      <div class="two"><label class="fl"><span>Telefono</span><input class="in" type="tel" data-c="telefono" value="${esc(c.telefono)}" ${ro}></label><label class="fl"><span>Referente</span><input class="in" data-c="referente" value="${esc(c.referente)}" ${ro}></label></div>
+      <div class="two"><label class="fl"><span>Cellulare</span><input class="in" type="tel" data-c="cellulare" value="${esc(c.cellulare)}" ${ro}></label><label class="fl"><span>Telefono</span><input class="in" type="tel" data-c="telefono" value="${esc(c.telefono)}" ${ro}></label></div>
+      <label class="fl"><span>Referente</span><input class="in" data-c="referente" value="${esc(c.referente)}" ${ro}></label>
       <label class="fl"><span>Orari di apertura</span><textarea class="in" data-c="orari" rows="2" ${ro}>${esc(c.orari)}</textarea></label>
       <p class="hint" style="margin:-6px 0 10px">${c.periodi && c.periodi.length ? "«Genera giro» usa gli orari letti da Google solo per avvisare se a quell'ora di solito è chiuso." : "Orari Google non disponibili: da verificare."}</p>
       <label class="fl"><span>Note</span><textarea class="in" data-c="note" rows="3" ${ro}>${esc(c.note)}</textarea></label>
@@ -3498,6 +3511,8 @@ function aggiungiL(c){
   if (c.azienda) avvisaDoppione(L.clienti[L.clienti.length - 1]);
   LOPEN = L.clienti.length - 1; PREV = null; salvaBozzaL(); pannelloL();
   rigaInVista(LOPEN);
+  // Google ha dato solo la via: si apre subito il nome da scrivere
+  const n = norm(c.azienda); if (n && c.place_id && norm(c.indirizzo).startsWith(n)) cambiaNome(LOPEN);
 }
 let RAGT = 0;
 const onLP = (t, f) => { $("#lp").addEventListener(t, f); $("#lsch").addEventListener(t, f); };
@@ -3524,7 +3539,8 @@ onLP("input", e => {
     const card = x.closest(".stp"), on = c.stato === "appuntamento"; card.classList.toggle("app", on); const n = card.querySelector(".n"); n.classList.toggle("ok", on); n.classList.toggle("gr", !on);
     card.querySelector(".ap .ax").textContent = badgeL(c); const rg = $(`#lp .stp[data-i="${i}"] .ap .ax`); if (rg) rg.textContent = badgeL(c); }
   if (k === "azienda" || k === "indirizzo") { const hd = x.closest(".stp").querySelector(".hd");
-    [hd, $(`#lp .stp[data-i="${i}"] .hd`)].forEach(h => { if (!h) return; h.querySelector(".tt").textContent = c.azienda || "Nuovo cliente"; h.querySelector(".ss").textContent = c.indirizzo || "Indirizzo da inserire"; });
+    [hd, $(`#lp .stp[data-i="${i}"] .hd`)].forEach(h => { if (!h) return; const z = h.querySelector(".nmz"); if (z) z.textContent = c.azienda || "Nuovo cliente"; h.querySelector(".ss").textContent = c.indirizzo || "Indirizzo da inserire"; });
+    if (x.classList.contains("nmi")) { const y = x.closest(".stp").querySelector('.bd [data-c="azienda"]'); if (y) y.value = x.value; }
     if (k === "indirizzo" && c.pos && !c.place_id) delete c.pos; }
   salvaBozzaL();
 });
@@ -3567,6 +3583,7 @@ onLP("click", e => {
   const card = b.closest(".stp"); if (!card) return; const i = +card.dataset.i, C = L.clienti;
   if (b.dataset.act === "toggle" && SCM) { scegliC(i); return; }
   if (b.dataset.act === "toggle") { LOPEN = LOPEN === i ? -1 : i; pannelloL(); if (LOPEN >= 0 && C[i].pos) centraSu(C[i].pos); return; }
+  if (b.dataset.act === "nome" && LEDIT) { cambiaNome(i); return; }
   if (b.dataset.act === "geo" && LEDIT) { b.disabled = true; posDaIndirizzo(i, false).then(ok => { if (ok) { pannelloL(); segnaposti(); try { MAP.panTo(C[i].pos); MAP.setZoom(15); } catch(e) {} toast("Punto messo: controlla che sia giusto e salva."); } else b.disabled = false; }); return; }
   if (b.dataset.act === "piazza" && LEDIT) { piazza(i); return; }
   if (b.dataset.act === "ric" && LEDIT) { C[i].richiamo = piuGiorni(+b.dataset.n); C[i].richiamo_di = CTX.nome; salvaBozzaL(); pannelloL(); return; }
@@ -3576,15 +3593,21 @@ onLP("click", e => {
   if (b.dataset.act === "nofascia" && LEDIT) { delete C[i].app_ora_a; delete C[i]._fa; PREV = null; salvaBozzaL(); pannelloL(); return; }
   if (b.dataset.act === "del") { if (C[i]._del) { C.splice(i, 1); LOPEN = -1; PREV = null; salvaBozzaL(); pannelloL(); } else { C[i]._del = 1; b.textContent = "Tocca di nuovo per togliere"; setTimeout(() => { delete C[i]?._del; }, 4000); } }
 });
+onLP("keydown", e => { const x = e.target; if (!x.classList.contains("nmi")) return;
+  if (e.key === "Enter") { e.preventDefault(); x.blur(); }
+  else if (e.key === "Escape") { e.stopPropagation(); x.value = x.dataset.era; x.dispatchEvent(new Event("input", { bubbles: true })); x.blur(); } });
+onLP("focusout", e => { const x = e.target; if (!x.classList.contains("nmi") || !x.isConnected || !L) return; const i = NOMEM, c = L.clienti[i]; NOMEM = -1; if (!c) return;
+  if (!x.value.trim() && x.dataset.era) { x.value = x.dataset.era; x.dispatchEvent(new Event("input", { bubbles: true })); } // nome vuoto: resta quello di prima
+  const t = x.parentElement; setTimeout(() => { if (t.isConnected && t.contains(x)) t.innerHTML = titoloC(c, true, i); }, 0); });
 onLP("keydown", e => { if (e.key === "Enter" && e.target.id === "rg-citta") { e.preventDefault(); trovaRaggio(); } });
 onLP("keydown", e => { if (SCM && (e.key === " " || e.key === "Enter") && e.target.matches('.hd[role="checkbox"]')) { e.preventDefault(); const i = +e.target.closest(".stp").dataset.i; scegliC(i); const h = $(`#lp .stp[data-i="${i}"] .hd`); if (h) h.focus(); } });
 // un cliente come si salva (solo i campi pieni)
-function pulisciC(c){ const o = {}; ["azienda","indirizzo","telefono","referente","orari","note","app_data","app_ora","app_ora_a","place_id","maps","aggiunto","colore","mcd","prov","conc_altro","inserito","richiamo","richiamo_nota","richiamo_di"].forEach(k => { const v = String(c[k] ?? "").trim(); if (v) o[k] = v; });
+function pulisciC(c){ const o = {}; ["azienda","indirizzo","telefono","cellulare","referente","orari","note","app_data","app_ora","app_ora_a","place_id","maps","aggiunto","colore","mcd","prov","conc_altro","inserito","richiamo","richiamo_nota","richiamo_di"].forEach(k => { const v = String(c[k] ?? "").trim(); if (v) o[k] = v; });
   o.stato = statoC(c); o.appuntamento = o.stato === "appuntamento"; if (!o.appuntamento || !o.app_ora) { delete o.app_ora_a; } if (!o.appuntamento) { delete o.app_data; delete o.app_ora; } if (c.attenzione) o.attenzione = true; const cc = concK(c).filter(k => k !== "ALT"); if (cc.length) o.conc = cc; if (!o.richiamo) { delete o.richiamo_nota; delete o.richiamo_di; } if (c.pos) o.pos = c.pos; if (c.periodi) o.periodi = c.periodi; return o; }
 // stesso cliente in due versioni della mappa: per scheda Google, altrimenti per nome + indirizzo
 const chiaveC = c => c.place_id ? "p:" + c.place_id : "n:" + String(c.azienda || "").trim().toLowerCase() + "|" + String(c.indirizzo || "").trim().toLowerCase();
 // scheda cliente rimasta vuota (es. «Aggiungi a mano» senza scrivere nulla): non conta e si toglie da sola
-const vuotoC = c => !c.pos && !["azienda","indirizzo","telefono","referente","note"].some(k => String(c[k] ?? "").trim());
+const vuotoC = c => !c.pos && !["azienda","indirizzo","telefono","cellulare","referente","note"].some(k => String(c[k] ?? "").trim());
 function togliVuoti(){ const n = L.clienti.length; L.clienti = L.clienti.filter(c => !vuotoC(c)); if (L.clienti.length !== n) { LOPEN = -1; pannelloL(); } }
 async function salvaL(){
   togliVuoti();
@@ -3669,7 +3692,7 @@ function rigaImp(c, i){
   const P = IMPP, v = c.v, b = v && v.best, st = c.inc && P.fase === 2 ? statoImp(c) : "";
   return `<div class="ir${c.inc ? "" : " off"}${st ? " s-" + st : ""}">
     <div class="ir-h"><label class="chk"><input type="checkbox" data-inc="${i}" ${c.inc ? "checked" : ""} ${P.cercando ? "disabled" : ""}> ${esc(c.azienda)}</label>${st ? `<span class="sti ${st}">${STI[st]}</span>` : ""}</div>
-    <p class="mut">${esc(c.indirizzo || "Indirizzo non indicato")}${c.telefono ? " · Tel. " + esc(c.telefono) : ""}${c.appuntamento ? " · appuntamento" : ""} · riga ${c.riga}${P.A.fogli > 1 ? " (" + esc(c.foglio) + ")" : ""}</p>
+    <p class="mut">${esc(c.indirizzo || "Indirizzo non indicato")}${RT.numeri(c).map(x => " · " + (x.k === "Cellulare" ? "Cell. " : "Tel. ") + esc(x.n)).join("")}${c.appuntamento ? " · appuntamento" : ""} · riga ${c.riga}${P.A.fogli > 1 ? " (" + esc(c.foglio) + ")" : ""}</p>
     ${c.note ? `<p class="nt" title="${esc(c.note)}">${esc(c.note)}</p>` : ""}
     ${c.gia ? '<p class="warn">È già nella lista: non viene aggiunto di nuovo (spunta la casella se vuoi aggiungerlo lo stesso).</p>' : ""}
     ${b ? `<p>Google: <b>${esc(b.nome)}</b> · ${esc(b.indirizzo)}${b.maps ? ` · <a href="${esc(b.maps)}" target="_blank" rel="noopener">vedi su Maps</a>` : ""}</p>` : ""}
@@ -3716,7 +3739,7 @@ async function cercaGoogle(q, orari){
   const { places } = await LIB.pl.Place.searchByText({ textQuery: q, fields, maxResultCount: 3, language: "it", region: "it" });
   const R = (places || []).map(p => { const oh = orari ? p.regularOpeningHours : null;
     return { id: p.id, nome: p.displayName || "", indirizzo: indirizzoBreve(p.formattedAddress), pos: p.location ? { lat: p.location.lat(), lng: p.location.lng() } : null, maps: p.googleMapsURI || "", stato: p.businessStatus || "",
-      tel: orari ? (p.nationalPhoneNumber || p.internationalPhoneNumber || "") : "", orari: oh ? orariBrevi(oh.weekdayDescriptions) : "", periodi: oh && oh.periods ? GEN.daPeriodiGoogle(oh.periods) : null }; });
+      tel: orari ? RT.numGoogle(p) : "", orari: oh ? orariBrevi(oh.weekdayDescriptions) : "", periodi: oh && oh.periods ? GEN.daPeriodiGoogle(oh.periods) : null }; });
   C[kImp(q, orari)] = R; salvaCacheImp(C); return R;
 }
 function valutaImp(c, places){ c.ris = { places }; c.v = IMP.valuta(c, places); c.usaPos = c.v.usaPos; c.usaInfo = c.v.usaInfo; }
@@ -3747,8 +3770,9 @@ function aggiungiImp(){
   let senza = 0;
   for (const c of S) {
     const b = c.v && c.v.best, info = !!(b && c.usaInfo), pos = !!(b && b.pos && (info || c.usaPos));
-    const x = { azienda: c.azienda, indirizzo: info && b.indirizzo ? b.indirizzo : c.indirizzo, telefono: c.telefono || (info ? b.tel : ""), referente: c.referente || "", orari: c.orari || (info ? b.orari : ""),
+    const x = { azienda: c.azienda, indirizzo: info && b.indirizzo ? b.indirizzo : c.indirizzo, telefono: c.telefono || "", cellulare: c.cellulare || "", referente: c.referente || "", orari: c.orari || (info ? b.orari : ""),
       note: c.note || "", appuntamento: !!c.appuntamento, stato: c.appuntamento ? "appuntamento" : "passaggio", app_data: c.app_data || "", app_ora: c.app_ora || "", aggiunto: CTX.nome, inserito: new Date().toISOString() };
+    if (info && b.tel) { const k = RT.eCell(b.tel) ? "cellulare" : "telefono"; if (!x[k]) x[k] = b.tel; }
     if (pos) x.pos = b.pos; else senza++;
     if (info) { x.place_id = b.id; if (b.maps) x.maps = b.maps; if (b.periodi && b.periodi.length) x.periodi = b.periodi; }
     L.clienti.push(x);
@@ -3935,7 +3959,7 @@ function proposta(){
           <small>${esc(citta(c.indirizzo) || c.indirizzo || "")} · arrivo ${esc(hh(v.arrivo))}${v.attesa > 0 ? " (attesa " + v.attesa + " min)" : ""} · ${v.viaggio} min</small>
           ${v.fisso ? `<span class="tg ap">Appuntamento ${v.z != null ? "dalle " + esc(hh(v.m)) + " alle " + esc(hh(v.z)) : "ore " + esc(hh(v.m))}</span>` : st === "appuntamento" ? '<span class="tg ap">Appuntamento</span>' : st === "contattare" ? '<span class="tg ct">Prendere appuntamento</span>' : ""}
           ${ko.map(x => `<span class="tg ko">${x}</span>`).join("")}
-          ${on ? `<div class="pz-d">${esc(c.indirizzo || "")}${c.telefono ? "<br>Tel. " + esc(c.telefono) : ""}${c.orari ? "<br>Orari: " + esc(c.orari) : ""}${c.note ? "<br>Note: " + esc(c.note) : ""}</div>` : ""}
+          ${on ? `<div class="pz-d">${esc(c.indirizzo || "")}${RT.numeri(c).map(x => "<br>" + (x.k === "Cellulare" ? "Cell. " : "Tel. ") + esc(x.n)).join("")}${c.orari ? "<br>Orari: " + esc(c.orari) : ""}${c.note ? "<br>Note: " + esc(c.note) : ""}</div>` : ""}
         </div>
         <div class="ac"><button type="button" data-su="${v.k}" ${j ? "" : "disabled"} aria-label="Sposta prima">↑</button><button type="button" data-giu="${v.k}" ${j < V.length - 1 ? "" : "disabled"} aria-label="Sposta dopo">↓</button>${opzGiorni(v.k)}</div>
       </li>`; }).join("")}</ol>` : '<p class="hint">Questo giorno è vuoto: sposta qui dei clienti dagli altri giorni o dalla linguetta «Fuori».</p>'}
@@ -4010,7 +4034,7 @@ function aGiro(){
       const tappe = g.visite.map(v => { const c = sel[v.k - 1], st = statoC(c);
         // appuntamento con fascia: nel giro resta la fascia (dalle… alle…); con l'ora precisa resta l'ora
         const fa = v.fisso && v.z != null;
-        return { ora: v.fisso ? (fa ? hh(v.m) : hh(v.inizio)) : "", ora_a: fa ? hh(v.z) : "", azienda: c.azienda || "", indirizzo: c.indirizzo || "", telefono: c.telefono || "", referente: c.referente || "", orari: c.orari || "(da verificare)", note: [concK(c).length ? "Vende già: " + concNomi(c) + "." : "", c.note || "", v.chiuso ? "ATTENZIONE: secondo Google a quest'ora di solito è chiuso" + (c.orari ? " (orari: " + c.orari + ")" : "") + "." : ""].filter(Boolean).join("\n"), portare: "",
+        return { ora: v.fisso ? (fa ? hh(v.m) : hh(v.inizio)) : "", ora_a: fa ? hh(v.z) : "", azienda: c.azienda || "", indirizzo: c.indirizzo || "", telefono: c.telefono || "", cellulare: c.cellulare || "", referente: c.referente || "", orari: c.orari || "(da verificare)", note: [concK(c).length ? "Vende già: " + concNomi(c) + "." : "", c.note || "", v.chiuso ? "ATTENZIONE: secondo Google a quest'ora di solito è chiuso" + (c.orari ? " (orari: " + c.orari + ")" : "") + "." : ""].filter(Boolean).join("\n"), portare: "",
           etichette: [st === "appuntamento" ? "appuntamento" : st === "contattare" ? "contattare" : "prospezione"].concat(v.chiuso || c.attenzione ? ["attenzione"] : []), pos: c.pos, place_id: c.place_id || "", maps: c.maps || "" }; });
       const luoghi = []; [gi === 0 || !g.partenza ? nomeP : citta(sel[g.partenza - 1].indirizzo), ...g.visite.map(v => citta(sel[v.k - 1].indirizzo))].forEach(x => { if (x && luoghi[luoghi.length - 1] !== x) luoghi.push(x); });
       if (ult && luoghi[luoghi.length - 1] !== nomeP) luoghi.push(nomeP);
@@ -4195,6 +4219,8 @@ async function perTesto(testo, id, campi){
   const { places } = await LIB.pl.Place.searchByText({ textQuery: testo, fields: ["id"].concat(campi), maxResultCount: 3, language: "it", region: "it" });
   return (places || []).find(x => x.id === id) || null;
 }
+// numero dato da Google: nel campo giusto (cellulare o telefono)
+function numeroSel(p){ const n = RT.numGoogle(p); SEL.telefono = SEL.cellulare = ""; SEL[RT.eCell(n) ? "cellulare" : "telefono"] = n; }
 async function dettaglio(placeId, place, testo){
   if (!LIB) return;
   const pc = $("#pc"); pc.hidden = false; pc.innerHTML = '<p class="mut">Carico i dati da Google…</p>';
@@ -4219,11 +4245,11 @@ async function dettaglio(placeId, place, testo){
       catch(e) { let q = null; if (quotaFinita(e) && testo) try { q = await perTesto(testo, p.id, CAMPI_CARI); } catch(_) {}
         if (!q) return false; for (const f of CAMPI_CARI) if (q[f] !== undefined) try { p[f] = q[f]; } catch(_) {} if (!q.regularOpeningHours && !q.nationalPhoneNumber && !q.internationalPhoneNumber) return false;
         const oh = q.regularOpeningHours, orari = orariBrevi(oh && oh.weekdayDescriptions); caricati = true;
-        SEL.telefono = q.nationalPhoneNumber || q.internationalPhoneNumber || ""; SEL.orari = orari || ""; periodi = oh && oh.periods ? GEN.daPeriodiGoogle(oh.periods) : null; return true; }
+        numeroSel(q); SEL.orari = orari || ""; periodi = oh && oh.periods ? GEN.daPeriodiGoogle(oh.periods) : null; return true; }
       caricati = true; const oh = p.regularOpeningHours, orari = orariBrevi(oh && oh.weekdayDescriptions);
-      SEL.telefono = p.nationalPhoneNumber || p.internationalPhoneNumber || ""; SEL.orari = orari || ""; periodi = oh && oh.periods ? GEN.daPeriodiGoogle(oh.periods) : null; return true; };
+      numeroSel(p); SEL.orari = orari || ""; periodi = oh && oh.periods ? GEN.daPeriodiGoogle(oh.periods) : null; return true; };
     const info = () => !caricati ? '<button class="btn sm" type="button" id="pcinfo">Mostra telefono e orari</button>'
-      : `<p>${SEL.telefono ? "Tel. " + esc(SEL.telefono) : '<span class="mut">Telefono non indicato su Google</span>'}</p>
+      : `<p>${SEL.telefono || SEL.cellulare ? (SEL.cellulare ? "Cell. " : "Tel. ") + esc(SEL.cellulare || SEL.telefono) : '<span class="mut">Telefono non indicato su Google</span>'}</p>
          <div class="orr">${SEL.orari ? esc(SEL.orari.split(" · ").join("\n")) : "Orari non indicati su Google (da verificare)"}</div>`;
     if (SEL.pos) { MAP.panTo(SEL.pos); if (MAP.getZoom() < 13) MAP.setZoom(14); }
     // segnaposto viola anche per l'azienda scelta dai suggerimenti (uno alla volta: quello di prima sparisce)
@@ -4483,9 +4509,9 @@ function contattiConPunto(){
   const M = new Map();
   for (const l of LISTE) { if (l.archiviato) continue;
     for (const c of (l.clienti || [])) { if (!c.pos) continue; const k = chiaveC(c); if (M.has(k)) continue;
-      M.set(k, { az: c.azienda || "Cliente", dove: luogo(c).citta, tel: c.telefono || "", pos: c.pos, da: (l.nazione ? "mappa " : "lista ") + l.titolo, lead: !!l.nazione, apri: { lista: l.id, k } }); } }
+      M.set(k, { az: c.azienda || "Cliente", dove: luogo(c).citta, tel: RT.numeri(c), pos: c.pos, da: (l.nazione ? "mappa " : "lista ") + l.titolo, lead: !!l.nazione, apri: { lista: l.id, k } }); } }
   for (const g of GIRI) (g.giorni || []).forEach((d, di) => (d.tappe || []).forEach((t, j) => { if (!RT.visita(t) || !t.pos) return;
-    const k = chiaveC(t); if (M.has(k)) return; M.set(k, { az: t.azienda || "Cliente", dove: luogo(t).citta, tel: t.telefono || "", pos: t.pos, da: "giro " + g.titolo, lead: false, apri: { href: link(g) + "#g" + (di + 1) + "s" + (j + 1) } }); }));
+    const k = chiaveC(t); if (M.has(k)) return; M.set(k, { az: t.azienda || "Cliente", dove: luogo(t).citta, tel: RT.numeri(t), pos: t.pos, da: "giro " + g.titolo, lead: false, apri: { href: link(g) + "#g" + (di + 1) + "s" + (j + 1) } }); }));
   return [...M.values()];
 }
 async function calcolaVicini(){
@@ -4526,7 +4552,7 @@ function disegnaVicini(){
       return `<details class="vic-e"><summary><span class="vic-t"><b>${esc(e.luogo)}</b>${e.paese && e.paese !== "Italia" ? " (" + esc(e.paese) + ")" : ""} · ${esc(e.tipo)} · ${esc(quandoV(e.data))}${e.conf ? "" : ' <span class="vic-dc">da confermare</span>'}</span>
         <span class="vic-n">${e.V.length - nl ? (e.V.length - nl) + (e.V.length - nl === 1 ? " cliente" : " clienti") : ""}${e.V.length - nl && nl ? " · " : ""}${nl ? nl + " lead" : ""} ${e.area ? "nella zona" : "entro " + VIC_KM + " km"} ›</span></summary>
         <ul class="vic-l">${V.map((c, j) => `<li><div><b>${esc(c.az)}</b><span>${esc(c.dove)}${e.area ? "" : " · " + c.km + " km"} · ${esc(c.da)}</span></div>
-          <span class="vic-a">${c.tel ? `<a class="btn sm" href="tel:${esc(String(c.tel).replace(/[^\d+]/g, ""))}">Chiama</a>` : ""}<button class="btn sm" type="button" data-vic="${i}|${j}">Apri</button></span></li>`).join("")}</ul>
+          <span class="vic-a">${bottoniTel(c.tel, "btn sm")}<button class="btn sm" type="button" data-vic="${i}|${j}">Apri</button></span></li>`).join("")}</ul>
         <div class="vic-f">${e.V.length > 6 ? `<button class="lnk" type="button" data-vtutti="${esc(e.k)}">${tutti ? "Mostra meno" : "Mostra tutti (" + e.V.length + ")"}</button>` : ""}${e.link ? `<a class="lnk" href="${esc(e.link)}" target="_blank" rel="noopener">${e.all ? "Vedi l'allerta" : "Leggi la notizia"}</a>` : ""}<button class="lnk" type="button" data-vfatto="${esc(e.k)}">Fatto, togli</button></div></details>`; }).join("")}
     ${R.some(e => e.area) ? '<p class="hint vic-h">Per regioni e allerte la zona è approssimata (il riquadro della regione).</p>' : ""}</section>`;
   box.onclick = ev => { const b = ev.target.closest("button"); if (!b) return;

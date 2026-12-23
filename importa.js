@@ -15,13 +15,14 @@
   /* intestazioni riconosciute (se nel foglio c'è una riga di titoli, vale per le righe sotto) */
   const INTEST = { azienda: "azienda", "ragione sociale": "azienda", cliente: "azienda", ditta: "azienda", nominativo: "azienda", denominazione: "azienda", nome: "azienda", rivenditore: "azienda",
     indirizzo: "indirizzo", via: "indirizzo", cap: "cap", "c.a.p.": "cap", comune: "comune", "città": "comune", citta: "comune", "località": "comune", localita: "comune", paese: "comune",
-    provincia: "provincia", prov: "provincia", "prov.": "provincia", pr: "provincia", telefono: "telefono", tel: "telefono", "tel.": "telefono", cellulare: "telefono", cell: "telefono", "cell.": "telefono",
+    provincia: "provincia", prov: "provincia", "prov.": "provincia", pr: "provincia", telefono: "telefono", tel: "telefono", "tel.": "telefono", cellulare: "cellulare", cell: "cellulare", "cell.": "cellulare", mobile: "cellulare",
     email: "email", "e-mail": "email", mail: "email", pec: "email", referente: "referente", contatto: "referente", note: "note", nota: "note", descrizione: "note",
     sigla: "sigla", data: "data", "data nota": "data", orari: "orari", "orari di apertura": "orari", "tipo visita": "tipo", tipo: "tipo", giorno: "giorno", ora: "ora", orario: "ora" };
   const intest = v => { if (v == null || v instanceof Date || typeof v === "number") return null;
     const s = String(v).toLowerCase().replace(/[:*]+$/, "").replace(/\s+/g, " ").trim();
     if (INTEST[s]) return INTEST[s];
-    if (/^(telefono|tel\.?|cell)/.test(s) && s.length < 20) return "telefono";
+    if (/^cell/.test(s) && s.length < 20) return "cellulare";
+    if (/^(telefono|tel\.?)/.test(s) && s.length < 20) return "telefono";
     if (/^note/.test(s) && s.length < 20) return "note";
     return null; };
 
@@ -54,10 +55,11 @@
 
   /* una riga del foglio → dati grezzi del cliente */
   function riga(celle, mappa) {
-    const r = { azienda: "", indirizzo: "", cap: "", comune: "", provincia: "", tel: [], email: [], web: [], referente: "", note: [], data: "", orari: "", tipo: "", app_data: "", app_ora: "", _ic: -1, _ip: -1 };
+    const r = { azienda: "", indirizzo: "", cap: "", comune: "", provincia: "", tel: [], cel: [], email: [], web: [], referente: "", note: [], data: "", orari: "", tipo: "", app_data: "", app_ora: "", _ic: -1, _ip: -1 };
     const testi = [];
     const dai = (tipo, v, s, i) => {
       if (tipo === "sigla") return;
+      if (tipo === "cellulare") { if (s) r.cel.push(s); return; }
       if (tipo === "telefono") { if (s) r.tel.push(s); return; }
       if (tipo === "email") { r.email.push(s); return; }
       if (tipo === "note") { r.note.push(s); return; }
@@ -121,15 +123,16 @@
     const loc = [r.cap, r.comune, r.provincia].filter(Boolean).join(" ");
     const indirizzo = [r.indirizzo, loc].filter(Boolean).join(", ");
     const altri = [];
-    let telefono = "";
-    r.tel.forEach((t, k) => { const N = numeri(t);
-      if (k === 0 && N.length) { telefono = N[0]; if (N.length > 1 || /[A-Za-zÀ-ÿ]/.test(t)) altri.push(t); }
-      else if (t !== telefono) altri.push(t); });
-    if (!telefono) { const m = r.note.join(" ").match(/\b(?:cell|cel|tel|telefono|cellulare)\.?\s*:?\s*(\+?\d[\d\s\/.]{7,}\d)/i); if (m) { const N = numeri(m[1]); if (N.length) telefono = N[0]; } }
+    // v130: due campi, cellulare e telefono; quelli in più restano nelle note
+    let telefono = "", cellulare = "";
+    const metti = (n, cel) => { if (n === cellulare || n === telefono) return true; if (cel || RT.eCell(n)) { if (cellulare) return false; cellulare = n; } else { if (telefono) return false; telefono = n; } return true; };
+    r.cel.map(t => [t, true]).concat(r.tel.map(t => [t, false])).forEach(([t, cel]) => { const N = /^\s*(\+|00)[\d\s().-]{8,20}$/.test(t) ? [t.trim()] : numeri(t), tutti = N.map(n => metti(n, cel)).every(Boolean);
+      if (!N.length || !tutti || /[A-Za-zÀ-ÿ]/.test(t)) altri.push(t); });
+    if (!telefono && !cellulare) { const m = r.note.join(" ").match(/\b(?:cell|cel|tel|telefono|cellulare)\.?\s*:?\s*(\+?\d[\d\s\/.]{7,}\d)/i); if (m) { const N = numeri(m[1]); if (N.length) metti(N[0], /^cel/i.test(m[0])); } }
     const note = [[r.data, r.note.join(" · ")].filter(Boolean).join(" "),
       altri.length ? "Altri numeri: " + altri.join(", ") : "", r.email.length ? "Email: " + r.email.join(", ") : "", r.web.length ? "Sito: " + r.web.join(", ") : ""].filter(Boolean).join(" · ");
     const appuntamento = /appunt/i.test(r.tipo) || !!(r.app_data && r.app_ora);
-    return { azienda: r.azienda, via: r.indirizzo, cap: r.cap, comune: r.comune, provincia: r.provincia, indirizzo, telefono, referente: r.referente, orari: r.orari, note,
+    return { azienda: r.azienda, via: r.indirizzo, cap: r.cap, comune: r.comune, provincia: r.provincia, indirizzo, telefono, cellulare, referente: r.referente, orari: r.orari, note,
       appuntamento, app_data: appuntamento ? r.app_data : "", app_ora: appuntamento ? r.app_ora : "", query: [r.azienda, indirizzo].filter(Boolean).join(", ") };
   }
 
