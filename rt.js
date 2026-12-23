@@ -12,7 +12,9 @@ window.RT = (() => {
   // dati/esiti.json: esiti delle visite (nota + foto) da trascrivere nel CRM aziendale; una busta per visita (v74, prima stavano nel CRM dell'app, tolto)
   // v74: niente più CRM nell'app. Gli esiti delle visite (nota + foto) stanno in un file loro, una busta per visita (id «v:<giro>|<visita>»)
   const ESITI = "dati/esiti.json";
-  const BUSTE = ["dati/giri.json", "dati/liste.json", SPUNTE, ESITI];
+  // v132: storico degli allagamenti in Italia (una busta sola, aperta da tutto il team); lo legge dove.js
+  const STORICO = "dati/storico-allagamenti.json";
+  const BUSTE = ["dati/giri.json", "dati/liste.json", SPUNTE, ESITI, STORICO];
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const tob64 = buf => { const u = buf instanceof Uint8Array ? buf : new Uint8Array(buf); let s = "";
     for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
@@ -692,7 +694,7 @@ window.RT = (() => {
       if (hov) hov.classList.remove("rt-mt-h"); document.documentElement.classList.remove("rt-mt-on"); bar.remove(); st.remove(); MT = null; } };
   }
 
-  return { REPO, BRANCH, COLORI, BUSTE, ESITI, esiti, destEsito, ok, esc, b64, tob64, sess, apriChiave, privata, password, nuovoUtente, ricifraChiave, chiude, apre, riconsegna,
+  return { REPO, BRANCH, COLORI, BUSTE, ESITI, STORICO, esiti, destEsito, ok, esc, b64, tob64, sess, apriChiave, privata, password, nuovoUtente, ricifraChiave, chiude, apre, riconsegna,
     numeri, eCell, numGoogle, destinatariGiro, leggi, daAPI, daSito, modifica, carica, giri, liste, salvaGiro, salvaLista, eliminaGiro, eliminaLista, colori,
     normC, codaNote, inviaNote, cartelleDi, SPUNTE, chiaveVisita, chiaveContenuto, spunte, salvaSpunte, coda, applica, fatteGiro,
     SPESE, CAT_SPESA, ALIQUOTE, aliquote, scorpora, euro, spese, salvaSpesa, salvaSpese, eliminaSpesa, VIAGGIO, viaggio,
