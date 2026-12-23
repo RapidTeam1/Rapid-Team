@@ -31,5 +31,52 @@
  "testi": {
   "Dove si allaga": "Grafico allagamenti",
   "Allagamenti": "Resume allagamenti"
- }
+ },
+ "concorrenti": [
+  {
+   "k": "AC",
+   "nome": "Acquastop",
+   "col": "#0f766e"
+  },
+  {
+   "k": "TR",
+   "nome": "Tritone",
+   "col": "#7c3aed"
+  },
+  {
+   "k": "SA",
+   "nome": "Stop Allagamenti",
+   "col": "#b45309"
+  },
+  {
+   "k": "IBS",
+   "nome": "IBS",
+   "col": "#312e81"
+  },
+  {
+   "k": "RE",
+   "nome": "Reitthaler",
+   "col": "#be185d"
+  },
+  {
+   "k": "FS",
+   "nome": "Flowstop",
+   "col": "#0369a1"
+  },
+  {
+   "k": "IF",
+   "nome": "Isoflot",
+   "col": "#4d7c0f"
+  },
+  {
+   "k": "PR",
+   "nome": "Prefa",
+   "col": "#78350f"
+  },
+  {
+   "k": "FEE",
+   "nome": "Feugier Environnement & ETSA",
+   "col": "#334155"
+  }
+ ]
 }
