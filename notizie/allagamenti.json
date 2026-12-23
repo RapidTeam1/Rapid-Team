@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-23T16:07:28.972Z",
+ "aggiornato": "2026-12-23T19:10:19.563Z",
  "giorni": 7,
  "italia": [
   {
@@ -1253,6 +1253,19 @@
     "dal": "2026-12-23T20:00:00+00:00",
     "al": "2026-12-25T11:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "GB",
+    "paese": "Regno Unito",
+    "luogo": "South Hayling and South Eastoke seafront",
+    "livello": "arancione",
+    "rischi": [
+     "alluvione"
+    ],
+    "dal": "2026-12-23T16:11:35+00:00",
+    "al": "2026-12-25T16:11:35+00:00",
+    "link": "https://meteoalarm.org?region=GB"
    }
   ]
  }
