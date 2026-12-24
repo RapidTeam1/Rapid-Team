@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-23T21:57:27.155Z",
+ "aggiornato": "2026-12-24T01:19:34.429Z",
  "giorni": 7,
  "italia": [
   {
@@ -8,19 +8,19 @@
    "c": "IT",
    "area": "it",
    "gravita": "MEDIA",
-   "tipo": "flash flood",
-   "titolo": "Temporali, danni e allagamenti a Firenze e nel fiorentino: a Scandicci cipresso cade su una chiesa",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRzhwUE51eVZKLUs5MVFYSGs1SVJEYmlyNmVwS1Z6ejM2cW0tZnlVZWRKdml5NWZJbkQzclY3MHpTSW1ERXpYaElOMXNvMmpLVmpKY1cwMThiU0FXeUpyalpuSFNkbEJQN0NRTjc0RFhzeHhoVFhJMWloUXBvUE9henNDYmxDWFpneUJMME51dTlfaGJnZDdJZWJlY3U0dGQyd2JfZ1hYRW0wazhZQXpTaG5HVlJucS1xaTlSUDFEc3J5c2M?oc=5",
-   "data": "2026-12-22T20:51:04.000Z",
-   "n": 2,
+   "tipo": "allagamento urbano",
+   "titolo": "Maltempo, strade allagate e alberi caduti. Fermi alcuni treni, diversi blackout. Tramvia ferma",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaWpQQl8zZ0tkSTdyeUEtbXVRNnFGYkNRSTZjLUxMX1lqXzFScWs5RkV5NE1nWGdxUWRDYlBfSndMa0tjc0ozbE5kVWlIclBZNkY3QXFUaUxaZTBqTzcteVJlLWxDUVpjeHFKSTBNOTZES0dHajJ4ZkFSTGtpbmJBZmZfRWhQNFVMWmwzVk1RZEgyRWJ5Wmx4NjFYdTd0RU5XUXp2Z0dVTDh4RHN4cllpRQ?oc=5",
+   "data": "2026-12-22T21:25:12.000Z",
+   "n": 1,
    "fonti": [
     {
      "nome": "055 Firenze",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRzhwUE51eVZKLUs5MVFYSGs1SVJEYmlyNmVwS1Z6ejM2cW0tZnlVZWRKdml5NWZJbkQzclY3MHpTSW1ERXpYaElOMXNvMmpLVmpKY1cwMThiU0FXeUpyalpuSFNkbEJQN0NRTjc0RFhzeHhoVFhJMWloUXBvUE9henNDYmxDWFpneUJMME51dTlfaGJnZDdJZWJlY3U0dGQyd2JfZ1hYRW0wazhZQXpTaG5HVlJucS1xaTlSUDFEc3J5c2M?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaWpQQl8zZ0tkSTdyeUEtbXVRNnFGYkNRSTZjLUxMX1lqXzFScWs5RkV5NE1nWGdxUWRDYlBfSndMa0tjc0ozbE5kVWlIclBZNkY3QXFUaUxaZTBqTzcteVJlLWxDUVpjeHFKSTBNOTZES0dHajJ4ZkFSTGtpbmJBZmZfRWhQNFVMWmwzVk1RZEgyRWJ5Wmx4NjFYdTd0RU5XUXp2Z0dVTDh4RHN4cllpRQ?oc=5",
      "dom": "055firenze.it"
     }
    ],
-   "k": "temporali danni allagamenti firenze fiorentino scandicci cipresso cade",
+   "k": "maltempo strade allagate alberi caduti fermi alcuni treni",
    "testate": 1,
    "confermata": false
   },
@@ -78,7 +78,7 @@
    "titolo": "Maltempo a Bologna: prime evacuazioni, allagato il sottopasso di Via Triumvirato",
    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkF3cFFnbGJ2UFRPXzNScXpPQ3FwT3NRWV9PMG5aUUswTm4xZXBfMzJxZWVFSGpuY1g1cTZYRDlpMWFDeGc4SVBuc0w0b1hBRXJLcjBuWFcyVUN4Mmt0WTV3dWhidlpjSkpyU01wYUtJZ1R4TFdPendVc2QtQkVwdXNjZVpCN2tteXJ3QVUya1lwWEhmQk1BcnpOOWQ?oc=5",
    "data": "2026-12-20T15:26:15.000Z",
-   "n": 2,
+   "n": 3,
    "fonti": [
     {
      "nome": "BolognaToday",
