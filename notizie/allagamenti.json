@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-24T04:08:49.084Z",
+ "aggiornato": "2026-12-24T07:23:09.001Z",
  "giorni": 7,
  "italia": [
   {
@@ -270,7 +270,33 @@
     "fonte": "Meteoalarm",
     "c": "AT",
     "paese": "Austria",
-    "luogo": "Liezen",
+    "luogo": "Kufstein",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-24T11:00:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=AT"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "AT",
+    "paese": "Austria",
+    "luogo": "Schwaz",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-24T11:00:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=AT"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "AT",
+    "paese": "Austria",
+    "luogo": "Kitzbühel",
     "livello": "arancione",
     "rischi": [
      "pioggia"
@@ -296,7 +322,7 @@
     "fonte": "Meteoalarm",
     "c": "AT",
     "paese": "Austria",
-    "luogo": "Sankt Johann im Pongau",
+    "luogo": "Liezen",
     "livello": "arancione",
     "rischi": [
      "pioggia"
@@ -310,6 +336,19 @@
     "c": "AT",
     "paese": "Austria",
     "luogo": "Salzburg-Umgebung",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-24T11:00:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=AT"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "AT",
+    "paese": "Austria",
+    "luogo": "Sankt Johann im Pongau",
     "livello": "arancione",
     "rischi": [
      "pioggia"
@@ -369,6 +408,58 @@
     "dal": "2026-12-24T11:00:00+00:00",
     "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=AT"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Wetteraukreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-24T05:12:00+00:00",
+    "al": "2026-12-25T08:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Fulda",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-24T05:12:00+00:00",
+    "al": "2026-12-25T08:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Vogelsbergkreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-24T05:12:00+00:00",
+    "al": "2026-12-25T08:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Main-Kinzig-Kreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-24T05:12:00+00:00",
+    "al": "2026-12-25T08:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
@@ -524,19 +615,6 @@
     ],
     "dal": "2026-12-23T20:00:00+00:00",
     "al": "2026-12-25T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Fulda",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T08:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
