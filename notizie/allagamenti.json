@@ -1,26 +1,26 @@
 {
- "aggiornato": "2026-12-24T16:07:23.589Z",
+ "aggiornato": "2026-12-24T19:06:45.807Z",
  "giorni": 7,
  "italia": [
   {
-   "luogo": "Bologna",
+   "luogo": "Firenze",
    "paese": "Italia",
    "c": "IT",
    "area": "it",
    "gravita": "MEDIA",
    "tipo": "allagamento urbano",
-   "titolo": "Maltempo a Bologna: prime evacuazioni, allagato il sottopasso di Via Triumvirato",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkF3cFFnbGJ2UFRPXzNScXpPQ3FwT3NRWV9PMG5aUUswTm4xZXBfMzJxZWVFSGpuY1g1cTZYRDlpMWFDeGc4SVBuc0w0b1hBRXJLcjBuWFcyVUN4Mmt0WTV3dWhidlpjSkpyU01wYUtJZ1R4TFdPendVc2QtQkVwdXNjZVpCN2tteXJ3QVUya1lwWEhmQk1BcnpOOWQ?oc=5",
-   "data": "2026-12-24T15:43:28.000Z",
-   "n": 2,
+   "titolo": "Maltempo, strade allagate e alberi caduti. Fermi alcuni treni, diversi blackout. Tramvia ferma",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaWpQQl8zZ0tkSTdyeUEtbXVRNnFGYkNRSTZjLUxMX1lqXzFScWs5RkV5NE1nWGdxUWRDYlBfSndMa0tjc0ozbE5kVWlIclBZNkY3QXFUaUxaZTBqTzcteVJlLWxDUVpjeHFKSTBNOTZES0dHajJ4ZkFSTGtpbmJBZmZfRWhQNFVMWmwzVk1RZEgyRWJ5Wmx4NjFYdTd0RU5XUXp2Z0dVTDh4RHN4cllpRQ?oc=5",
+   "data": "2026-12-22T21:25:12.000Z",
+   "n": 1,
    "fonti": [
     {
-     "nome": "BolognaToday",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkF3cFFnbGJ2UFRPXzNScXpPQ3FwT3NRWV9PMG5aUUswTm4xZXBfMzJxZWVFSGpuY1g1cTZYRDlpMWFDeGc4SVBuc0w0b1hBRXJLcjBuWFcyVUN4Mmt0WTV3dWhidlpjSkpyU01wYUtJZ1R4TFdPendVc2QtQkVwdXNjZVpCN2tteXJ3QVUya1lwWEhmQk1BcnpOOWQ?oc=5",
-     "dom": "bolognatoday.it"
+     "nome": "055 Firenze",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaWpQQl8zZ0tkSTdyeUEtbXVRNnFGYkNRSTZjLUxMX1lqXzFScWs5RkV5NE1nWGdxUWRDYlBfSndMa0tjc0ozbE5kVWlIclBZNkY3QXFUaUxaZTBqTzcteVJlLWxDUVpjeHFKSTBNOTZES0dHajJ4ZkFSTGtpbmJBZmZfRWhQNFVMWmwzVk1RZEgyRWJ5Wmx4NjFYdTd0RU5XUXp2Z0dVTDh4RHN4cllpRQ?oc=5",
+     "dom": "055firenze.it"
     }
    ],
-   "k": "maltempo bologna prime evacuazioni allagato sottopasso triumvirato",
+   "k": "maltempo strade allagate alberi caduti fermi alcuni treni",
    "testate": 1,
    "confermata": false
   },
@@ -65,6 +65,28 @@
     }
    ],
    "k": "prato frane allagamenti valbisenzio bisenzio record pioggia paura",
+   "testate": 1,
+   "confermata": false
+  },
+  {
+   "luogo": "Bologna",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Maltempo a Bologna: prime evacuazioni, allagato il sottopasso di Via Triumvirato",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkF3cFFnbGJ2UFRPXzNScXpPQ3FwT3NRWV9PMG5aUUswTm4xZXBfMzJxZWVFSGpuY1g1cTZYRDlpMWFDeGc4SVBuc0w0b1hBRXJLcjBuWFcyVUN4Mmt0WTV3dWhidlpjSkpyU01wYUtJZ1R4TFdPendVc2QtQkVwdXNjZVpCN2tteXJ3QVUya1lwWEhmQk1BcnpOOWQ?oc=5",
+   "data": "2026-12-20T15:48:01.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "BolognaToday",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkF3cFFnbGJ2UFRPXzNScXpPQ3FwT3NRWV9PMG5aUUswTm4xZXBfMzJxZWVFSGpuY1g1cTZYRDlpMWFDeGc4SVBuc0w0b1hBRXJLcjBuWFcyVUN4Mmt0WTV3dWhidlpjSkpyU01wYUtJZ1R4TFdPendVc2QtQkVwdXNjZVpCN2tteXJ3QVUya1lwWEhmQk1BcnpOOWQ?oc=5",
+     "dom": "bolognatoday.it"
+    }
+   ],
+   "k": "maltempo bologna prime evacuazioni allagato sottopasso triumvirato",
    "testate": 1,
    "confermata": false
   }
