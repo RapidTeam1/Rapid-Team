@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-25T07:24:53.371Z",
+ "aggiornato": "2026-12-25T10:05:23.809Z",
  "giorni": 7,
  "italia": [
   {
@@ -92,6 +92,28 @@
   }
  ],
  "europa": [
+  {
+   "luogo": "Salzburg",
+   "paese": "Austria",
+   "c": "AT",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "flash flood",
+   "titolo": "Starkregen überflutet Bahnhof Seekirchen",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9lRFFPNzg0Nm45eldtTzVqSWlXQnU5b2lpQWtDcjQ2ck81RFBtN0IzLVE3TTlrVzh4VGo3d2NwTnZPRWlveHFrbVZscTNHWkF5a3c?oc=5",
+   "data": "2026-12-25T08:06:35.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "salzburg.ORF.at",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9lRFFPNzg0Nm45eldtTzVqSWlXQnU5b2lpQWtDcjQ2ck81RFBtN0IzLVE3TTlrVzh4VGo3d2NwTnZPRWlveHFrbVZscTNHWkF5a3c?oc=5",
+     "dom": "salzburg.orf.at"
+    }
+   ],
+   "k": "starkregen uberflutet bahnhof seekirchen",
+   "testate": 1,
+   "confermata": false
+  },
   {
    "luogo": "Limburg",
    "paese": "Paesi Bassi",
@@ -270,7 +292,7 @@
     "fonte": "Meteoalarm",
     "c": "AT",
     "paese": "Austria",
-    "luogo": "Kufstein",
+    "luogo": "Schwaz",
     "livello": "arancione",
     "rischi": [
      "pioggia"
@@ -283,7 +305,7 @@
     "fonte": "Meteoalarm",
     "c": "AT",
     "paese": "Austria",
-    "luogo": "Schwaz",
+    "luogo": "Kufstein",
     "livello": "arancione",
     "rischi": [
      "pioggia"
@@ -309,20 +331,33 @@
     "fonte": "Meteoalarm",
     "c": "AT",
     "paese": "Austria",
-    "luogo": "Zell am See",
+    "luogo": "Liezen",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
     "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
+    "al": "2026-12-26T05:00:00+00:00",
     "link": "https://meteoalarm.org?region=AT"
    },
    {
     "fonte": "Meteoalarm",
     "c": "AT",
     "paese": "Austria",
-    "luogo": "Liezen",
+    "luogo": "Sankt Johann im Pongau",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-24T11:00:00+00:00",
+    "al": "2026-12-26T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=AT"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "AT",
+    "paese": "Austria",
+    "luogo": "Zell am See",
     "livello": "arancione",
     "rischi": [
      "pioggia"
@@ -341,20 +376,7 @@
      "pioggia"
     ],
     "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=AT"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "AT",
-    "paese": "Austria",
-    "luogo": "Sankt Johann im Pongau",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
+    "al": "2026-12-26T05:00:00+00:00",
     "link": "https://meteoalarm.org?region=AT"
    },
    {
@@ -367,7 +389,7 @@
      "pioggia"
     ],
     "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
+    "al": "2026-12-26T05:00:00+00:00",
     "link": "https://meteoalarm.org?region=AT"
    },
    {
@@ -380,7 +402,7 @@
      "pioggia"
     ],
     "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
+    "al": "2026-12-26T05:00:00+00:00",
     "link": "https://meteoalarm.org?region=AT"
    },
    {
@@ -393,7 +415,7 @@
      "pioggia"
     ],
     "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
+    "al": "2026-12-26T05:00:00+00:00",
     "link": "https://meteoalarm.org?region=AT"
    },
    {
@@ -406,7 +428,7 @@
      "pioggia"
     ],
     "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
+    "al": "2026-12-26T05:00:00+00:00",
     "link": "https://meteoalarm.org?region=AT"
    },
    {
@@ -686,188 +708,6 @@
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Wunsiedel i. Fichtelgebirge",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Amberg-Sulzbach",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Nürnberger Land",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Forchheim",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Neustadt a.d. Waldnaab",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis und Stadt Bayreuth",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Kulmbach",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Neumarkt i.d. OPf.",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Tirschenreuth",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis und Stadt Bamberg",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis und Stadt Hof",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Erlangen-Höchstadt",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Stadt Nürnberg",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Kronach",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T19:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
     "luogo": "Kreis und Stadt Passau",
     "livello": "arancione",
     "rischi": [
@@ -1031,149 +871,6 @@
     ],
     "dal": "2026-12-23T20:00:00+00:00",
     "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Sonneberg",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T14:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Ilm-Kreis",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T14:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Schmalkalden-Meiningen",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T14:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Stadt Eisenach",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T14:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Stadt Suhl",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T14:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Gotha",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T14:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Saalfeld-Rudolstadt",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T14:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Hildburghausen",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T14:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Wartburgkreis",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T14:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Göttingen",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T11:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Goslar",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T11:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
