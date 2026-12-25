@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-25T13:09:36.029Z",
+ "aggiornato": "2026-12-25T20:44:08.539Z",
  "giorni": 7,
  "italia": [
   {
@@ -77,8 +77,8 @@
    "tipo": "allagamento urbano",
    "titolo": "Maltempo a Bologna: prime evacuazioni, allagato il sottopasso di Via Triumvirato",
    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkF3cFFnbGJ2UFRPXzNScXpPQ3FwT3NRWV9PMG5aUUswTm4xZXBfMzJxZWVFSGpuY1g1cTZYRDlpMWFDeGc4SVBuc0w0b1hBRXJLcjBuWFcyVUN4Mmt0WTV3dWhidlpjSkpyU01wYUtJZ1R4TFdPendVc2QtQkVwdXNjZVpCN2tteXJ3QVUya1lwWEhmQk1BcnpOOWQ?oc=5",
-   "data": "2026-12-20T15:48:01.000Z",
-   "n": 2,
+   "data": "2026-12-20T15:26:15.000Z",
+   "n": 4,
    "fonti": [
     {
      "nome": "BolognaToday",
@@ -435,33 +435,7 @@
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Unterallgäu",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-25T06:55:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
     "luogo": "Kreis Mühldorf a. Inn",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-25T06:55:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Stadt Kaufbeuren",
     "livello": "arancione",
     "rischi": [
      "pioggia"
@@ -526,19 +500,6 @@
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Stadt Kempten (Allgäu)",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-25T06:55:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
     "luogo": "Kreis Weilheim-Schongau",
     "livello": "arancione",
     "rischi": [
@@ -591,46 +552,7 @@
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Oberallgäu",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-25T06:55:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
     "luogo": "Kreis Rottal-Inn",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-25T06:55:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Lindau (Bodensee)",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-25T06:55:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Landsberg am Lech",
     "livello": "arancione",
     "rischi": [
      "pioggia"
@@ -810,68 +732,16 @@
    },
    {
     "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Erzgebirgskreis",
+    "c": "PT",
+    "paese": "Portogallo",
+    "luogo": "Açores - Grupo Oriental",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Vogtlandkreis - Tiefland",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Vogtlandkreis - Bergland",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Zwickau - Tiefland",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Zwickau - Bergland",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
+    "dal": "2026-12-25T14:18:00+00:00",
+    "al": "2026-12-26T00:00:00+00:00",
+    "link": "https://meteoalarm.org?region=PT"
    },
    {
     "fonte": "Meteoalarm",
@@ -882,8 +752,8 @@
     "rischi": [
      "alluvione"
     ],
-    "dal": "2026-12-24T14:14:58+00:00",
-    "al": "2027-01-03T14:14:58+00:00",
+    "dal": "2026-12-25T16:30:27+00:00",
+    "al": "2027-01-04T16:30:27+00:00",
     "link": "https://meteoalarm.org?region=GB"
    }
   ]
