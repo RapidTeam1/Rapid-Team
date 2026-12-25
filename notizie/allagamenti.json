@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-25T04:10:12.317Z",
+ "aggiornato": "2026-12-25T07:24:53.371Z",
  "giorni": 7,
  "italia": [
   {
@@ -171,7 +171,7 @@
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T23:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
     "al": "2026-12-26T05:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
@@ -184,7 +184,7 @@
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T23:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
     "al": "2026-12-26T05:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
@@ -197,7 +197,7 @@
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T23:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
     "al": "2026-12-26T05:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
@@ -210,7 +210,7 @@
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T23:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
     "al": "2026-12-26T05:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
@@ -223,7 +223,7 @@
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T23:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
     "al": "2026-12-26T05:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
@@ -413,221 +413,273 @@
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Ravensburg",
+    "luogo": "Kreis Unterallgäu",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-24T21:00:00+00:00",
-    "al": "2026-12-25T11:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Wetteraukreis",
+    "luogo": "Kreis Mühldorf a. Inn",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-24T05:12:00+00:00",
-    "al": "2026-12-25T08:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Fulda",
+    "luogo": "Stadt Kaufbeuren",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-24T05:12:00+00:00",
-    "al": "2026-12-25T08:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Vogelsbergkreis",
+    "luogo": "Kreis Altötting",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-24T05:12:00+00:00",
-    "al": "2026-12-25T08:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Main-Kinzig-Kreis",
+    "luogo": "Kreis Ebersberg",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-24T05:12:00+00:00",
-    "al": "2026-12-25T08:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Bad Kissingen",
+    "luogo": "Kreis Fürstenfeldbruck",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T08:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Rhön-Grabfeld",
+    "luogo": "Kreis und Stadt München",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T21:00:00+00:00",
-    "al": "2026-12-25T08:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Höxter",
+    "luogo": "Stadt Kempten (Allgäu)",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T05:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Paderborn",
+    "luogo": "Kreis Weilheim-Schongau",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T05:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Lahn-Dill-Kreis",
+    "luogo": "Kreis Miesbach",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T05:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Oberbergischer Kreis",
+    "luogo": "Kreis Dachau",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T05:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Waldeck-Frankenberg",
+    "luogo": "Kreis Freising",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T05:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Soest",
+    "luogo": "Kreis Oberallgäu",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T05:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Siegen-Wittgenstein",
+    "luogo": "Kreis Rottal-Inn",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T05:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Olpe",
+    "luogo": "Kreis Lindau (Bodensee)",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T05:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Märkischer Kreis",
+    "luogo": "Kreis Landsberg am Lech",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T05:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Hochsauerlandkreis",
+    "luogo": "Kreis Bad Tölz-Wolfratshausen",
     "livello": "arancione",
     "rischi": [
      "pioggia"
     ],
-    "dal": "2026-12-23T20:00:00+00:00",
-    "al": "2026-12-25T05:00:00+00:00",
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Erding",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis und Stadt Landshut",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Ostallgäu",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Starnberg",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-25T06:55:00+00:00",
+    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
@@ -914,227 +966,6 @@
     ],
     "dal": "2026-12-23T21:00:00+00:00",
     "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Unterallgäu",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Mühldorf a. Inn",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Stadt Kaufbeuren",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Altötting",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Ebersberg",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Fürstenfeldbruck",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis und Stadt München",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Stadt Kempten (Allgäu)",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Dachau",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Freising",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Oberallgäu",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Rottal-Inn",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Lindau (Bodensee)",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Landsberg am Lech",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Erding",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis und Stadt Landshut",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Starnberg",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-25T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
