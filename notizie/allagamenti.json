@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-26T01:19:56.432Z",
+ "aggiornato": "2026-12-26T10:02:32.104Z",
  "giorni": 7,
  "italia": [
   {
@@ -186,211 +186,16 @@
   "europa": [
    {
     "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Bad Tölz-Wolfratshausen",
-    "livello": "rossa",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-25T06:55:00+00:00",
-    "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Ostallgäu",
-    "livello": "rossa",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-25T06:55:00+00:00",
-    "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Weilheim-Schongau",
-    "livello": "rossa",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-25T06:55:00+00:00",
-    "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Miesbach",
-    "livello": "rossa",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-25T06:55:00+00:00",
-    "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Garmisch-Partenkirchen",
-    "livello": "rossa",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-25T06:55:00+00:00",
-    "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis und Stadt Rosenheim",
-    "livello": "rossa",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-26T07:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Traunstein",
-    "livello": "rossa",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-26T07:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Berchtesgadener Land",
-    "livello": "rossa",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-23T23:00:00+00:00",
-    "al": "2026-12-26T07:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "AT",
-    "paese": "Austria",
-    "luogo": "Liezen",
+    "c": "GB",
+    "paese": "Regno Unito",
+    "luogo": "Keswick Campsite",
     "livello": "arancione",
     "rischi": [
-     "pioggia"
+     "alluvione"
     ],
-    "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=AT"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "AT",
-    "paese": "Austria",
-    "luogo": "Sankt Johann im Pongau",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=AT"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "AT",
-    "paese": "Austria",
-    "luogo": "Salzburg-Umgebung",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=AT"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "AT",
-    "paese": "Austria",
-    "luogo": "Hallein",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=AT"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "AT",
-    "paese": "Austria",
-    "luogo": "Vöcklabruck",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=AT"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "AT",
-    "paese": "Austria",
-    "luogo": "Kirchdorf an der Krems",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=AT"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "AT",
-    "paese": "Austria",
-    "luogo": "Gmunden",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-24T11:00:00+00:00",
-    "al": "2026-12-26T05:00:00+00:00",
-    "link": "https://meteoalarm.org?region=AT"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "PT",
-    "paese": "Portogallo",
-    "luogo": "Açores - Grupo Oriental",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia"
-    ],
-    "dal": "2026-12-25T23:56:00+00:00",
-    "al": "2026-12-26T06:00:00+00:00",
-    "link": "https://meteoalarm.org?region=PT"
+    "dal": "2026-12-26T08:32:35+00:00",
+    "al": "2026-12-28T08:32:35+00:00",
+    "link": "https://meteoalarm.org?region=GB"
    },
    {
     "fonte": "Meteoalarm",
