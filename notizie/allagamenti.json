@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-26T21:56:42.325Z",
+ "aggiornato": "2026-12-27T05:49:46.076Z",
  "giorni": 7,
  "italia": [
   {
@@ -77,8 +77,8 @@
    "tipo": "allagamento urbano",
    "titolo": "Maltempo a Bologna: prime evacuazioni, allagato il sottopasso di Via Triumvirato",
    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkF3cFFnbGJ2UFRPXzNScXpPQ3FwT3NRWV9PMG5aUUswTm4xZXBfMzJxZWVFSGpuY1g1cTZYRDlpMWFDeGc4SVBuc0w0b1hBRXJLcjBuWFcyVUN4Mmt0WTV3dWhidlpjSkpyU01wYUtJZ1R4TFdPendVc2QtQkVwdXNjZVpCN2tteXJ3QVUya1lwWEhmQk1BcnpOOWQ?oc=5",
-   "data": "2026-12-20T15:26:15.000Z",
-   "n": 4,
+   "data": "2026-12-20T15:48:01.000Z",
+   "n": 2,
    "fonti": [
     {
      "nome": "BolognaToday",
@@ -100,14 +100,14 @@
    "gravita": "MEDIA",
    "tipo": "allagamento urbano",
    "titolo": "Hochwasser und Überflutungen in Bayern – Höchststand wird heute erwartet",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRzVVbHpBUDZlTXFRRmd2U04wZUdLSW5UcHlQTFZlcVlCWk82eUNwbVhCVGVHVFVxSHQwZ01VTExTQVF5SkpsemxtTnNGVmU2UWFQV3k4VmpxNUR5RWp3M2cxRHNvNlhRVEh0UmRzNWk0bWVHc3ZHRzFkRTZmZHExdmwyNlJrSzhhV2g4VjRsbEVSTHlua2tiaVU3SFZsLWUxNGNpQjVFeFhzZw?oc=5",
-   "data": "2026-12-26T10:19:17.000Z",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYl9md2V2MUpxSDJSZ0pYdC1PUThpX1NkV19yMkg2TTJ4UzZaNGh4Y3VTZUFHTEg1WE9FUGVwZ0M3Yk4wdDhkbk5DZTJBdVpsV2RKTDd2ZEtCU2NfUDM5SkdBeVpRWkVLZE9zdHV1Wk13MTl1Qi1MUjJkSG9iZDl4cklndVVmd2QxQm9HaWJXYW4zUHZQZzB4M1VGVk5yTU9VNTJDbg?oc=5",
+   "data": "2026-12-26T10:20:12.000Z",
    "n": 2,
    "fonti": [
     {
-     "nome": "Merkur.de",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRzVVbHpBUDZlTXFRRmd2U04wZUdLSW5UcHlQTFZlcVlCWk82eUNwbVhCVGVHVFVxSHQwZ01VTExTQVF5SkpsemxtTnNGVmU2UWFQV3k4VmpxNUR5RWp3M2cxRHNvNlhRVEh0UmRzNWk0bWVHc3ZHRzFkRTZmZHExdmwyNlJrSzhhV2g4VjRsbEVSTHlua2tiaVU3SFZsLWUxNGNpQjVFeFhzZw?oc=5",
-     "dom": "merkur.de"
+     "nome": "TZ",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYl9md2V2MUpxSDJSZ0pYdC1PUThpX1NkV19yMkg2TTJ4UzZaNGh4Y3VTZUFHTEg1WE9FUGVwZ0M3Yk4wdDhkbk5DZTJBdVpsV2RKTDd2ZEtCU2NfUDM5SkdBeVpRWkVLZE9zdHV1Wk13MTl1Qi1MUjJkSG9iZDl4cklndVVmd2QxQm9HaWJXYW4zUHZQZzB4M1VGVk5yTU9VNTJDbg?oc=5",
+     "dom": "tz.de"
     }
    ],
    "k": "hochwasser uberflutungen bayern hochststand wird heute erwartet",
