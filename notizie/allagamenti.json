@@ -1,7 +1,30 @@
 {
- "aggiornato": "2026-12-28T11:30:58.975Z",
+ "aggiornato": "2026-12-28T22:35:31.061Z",
  "giorni": 7,
- "italia": [],
+ "italia": [
+  {
+   "luogo": "Riccione",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Allagamenti e ondate di calore, Riccione studia le contromisure: individuate tre aree su cui intervenire",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUnZqTHpCTk10M2Z3RVhmbmdaaVJvLXRTUm14ZE4zaGotLTlmcWpKT0xoazQ0MDJTUG5aZzdSaldxSlBkX0d4bVA2OEFCOWRJdjZtd0J4OTl3bldFc3pZblZlT1F6bzByZlZXRTdOb3gwaFBPeWZXOThWcGM3Qzh6NXUzVnhDaUxMd3E0VXpBaHB6cDgwbE9JekJNczZjWUgzRHltenJDZw?oc=5",
+   "data": "2026-12-28T12:31:49.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "RiminiToday",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUnZqTHpCTk10M2Z3RVhmbmdaaVJvLXRTUm14ZE4zaGotLTlmcWpKT0xoazQ0MDJTUG5aZzdSaldxSlBkX0d4bVA2OEFCOWRJdjZtd0J4OTl3bldFc3pZblZlT1F6bzByZlZXRTdOb3gwaFBPeWZXOThWcGM3Qzh6NXUzVnhDaUxMd3E0VXpBaHB6cDgwbE9JekJNczZjWUgzRHltenJDZw?oc=5",
+     "dom": "riminitoday.it"
+    }
+   ],
+   "k": "allagamenti ondate calore riccione studia contromisure individuate aree",
+   "testate": 1,
+   "confermata": false
+  }
+ ],
  "europa": [
   {
    "luogo": "Bayern",
