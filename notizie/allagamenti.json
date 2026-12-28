@@ -1,29 +1,7 @@
 {
- "aggiornato": "2026-12-27T19:54:19.103Z",
+ "aggiornato": "2026-12-28T01:13:21.499Z",
  "giorni": 7,
  "italia": [
-  {
-   "luogo": "Firenze",
-   "paese": "Italia",
-   "c": "IT",
-   "area": "it",
-   "gravita": "MEDIA",
-   "tipo": "allagamento urbano",
-   "titolo": "Maltempo, strade allagate e alberi caduti. Fermi alcuni treni, diversi blackout. Tramvia ferma",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaWpQQl8zZ0tkSTdyeUEtbXVRNnFGYkNRSTZjLUxMX1lqXzFScWs5RkV5NE1nWGdxUWRDYlBfSndMa0tjc0ozbE5kVWlIclBZNkY3QXFUaUxaZTBqTzcteVJlLWxDUVpjeHFKSTBNOTZES0dHajJ4ZkFSTGtpbmJBZmZfRWhQNFVMWmwzVk1RZEgyRWJ5Wmx4NjFYdTd0RU5XUXp2Z0dVTDh4RHN4cllpRQ?oc=5",
-   "data": "2026-12-22T21:25:12.000Z",
-   "n": 2,
-   "fonti": [
-    {
-     "nome": "055 Firenze",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaWpQQl8zZ0tkSTdyeUEtbXVRNnFGYkNRSTZjLUxMX1lqXzFScWs5RkV5NE1nWGdxUWRDYlBfSndMa0tjc0ozbE5kVWlIclBZNkY3QXFUaUxaZTBqTzcteVJlLWxDUVpjeHFKSTBNOTZES0dHajJ4ZkFSTGtpbmJBZmZfRWhQNFVMWmwzVk1RZEgyRWJ5Wmx4NjFYdTd0RU5XUXp2Z0dVTDh4RHN4cllpRQ?oc=5",
-     "dom": "055firenze.it"
-    }
-   ],
-   "k": "maltempo strade allagate alberi caduti fermi alcuni treni",
-   "testate": 1,
-   "confermata": false
-  },
   {
    "luogo": "Toscana",
    "paese": "Italia",
