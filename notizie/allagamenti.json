@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-29T17:25:56.588Z",
+ "aggiornato": "2026-12-29T23:44:51.086Z",
  "giorni": 7,
  "italia": [
   {
@@ -121,6 +121,279 @@
     "dal": "2026-12-30T05:00:00+00:00",
     "al": "2026-12-31T05:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Wetteraukreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T04:00:00+00:00",
+    "al": "2026-12-31T04:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Vogelsbergkreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T04:00:00+00:00",
+    "al": "2026-12-31T04:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Gießen",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T04:00:00+00:00",
+    "al": "2026-12-31T04:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Stadt Köln",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Rhein-Sieg-Kreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Rheinisch-Bergischer Kreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Oberbergischer Kreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Stadt Solingen",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Mettmann",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Stadt Essen",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Stadt Leverkusen",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Stadt Remscheid",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Stadt Wuppertal",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Altenkirchen (Westerwald)",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Siegen-Wittgenstein",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Ennepe-Ruhr-Kreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Olpe",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Stadt Hagen",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Märkischer Kreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Hochsauerlandkreis",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T02:00:00+00:00",
+    "al": "2026-12-31T02:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "GB",
+    "paese": "Regno Unito",
+    "luogo": "Dragley Beck at Ulverston from Dragley Beck Bridge on Well Lane downstream to South Ulverston",
+    "livello": "arancione",
+    "rischi": [
+     "alluvione"
+    ],
+    "dal": "2026-12-29T18:07:54+00:00",
+    "al": "2026-12-31T18:07:54+00:00",
+    "link": "https://meteoalarm.org?region=GB"
    }
   ]
  }
