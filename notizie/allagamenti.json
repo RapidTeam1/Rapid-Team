@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-29T07:12:50.244Z",
+ "aggiornato": "2026-12-29T17:25:56.588Z",
  "giorni": 7,
  "italia": [
   {
@@ -98,16 +98,29 @@
   "europa": [
    {
     "fonte": "Meteoalarm",
-    "c": "GB",
-    "paese": "Regno Unito",
-    "luogo": "Keswick Campsite",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Göttingen",
     "livello": "arancione",
     "rischi": [
-     "alluvione"
+     "pioggia"
     ],
-    "dal": "2026-12-28T09:33:26+00:00",
-    "al": "2027-01-07T09:33:26+00:00",
-    "link": "https://meteoalarm.org?region=GB"
+    "dal": "2026-12-30T05:00:00+00:00",
+    "al": "2026-12-31T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "DE",
+    "paese": "Germania",
+    "luogo": "Kreis Goslar",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2026-12-30T05:00:00+00:00",
+    "al": "2026-12-31T05:00:00+00:00",
+    "link": "https://meteoalarm.org?region=DE"
    }
   ]
  }
