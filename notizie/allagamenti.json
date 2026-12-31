@@ -1,7 +1,74 @@
 {
- "aggiornato": "2026-12-31T14:59:18.412Z",
+ "aggiornato": "2026-12-31T21:35:39.956Z",
  "giorni": 7,
- "italia": [],
+ "italia": [
+  {
+   "luogo": "Roma",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "esondazione",
+   "titolo": "Allagamenti, esondazioni e frane: Roma Capitale degli eventi estremi. I dati del 2026",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOaEJMS083RVRYUUppd1FCeUJZaE1wYlRDMFdKTDlmV1YtejNON0ZvUGNFWWJRcW5NTlhhNTJnU3lOMjYtTmdLalpwQjkteEdZTmVnNVFwdnR0cTBzOHJwMXJ0c1ZWamZNOTlQSF8xd3lsSjRLSkpPdHFjb2dmVTBycjZXdTlRaTdxYWFsY0d4bHhMQQ?oc=5",
+   "data": "2026-12-30T16:24:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "RomaToday",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOaEJMS083RVRYUUppd1FCeUJZaE1wYlRDMFdKTDlmV1YtejNON0ZvUGNFWWJRcW5NTlhhNTJnU3lOMjYtTmdLalpwQjkteEdZTmVnNVFwdnR0cTBzOHJwMXJ0c1ZWamZNOTlQSF8xd3lsSjRLSkpPdHFjb2dmVTBycjZXdTlRaTdxYWFsY0d4bHhMQQ?oc=5",
+     "dom": "romatoday.it"
+    }
+   ],
+   "k": "allagamenti esondazioni frane roma capitale degli eventi estremi",
+   "testate": 1,
+   "confermata": false
+  },
+  {
+   "luogo": "Toscana",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Crisi climatica in Toscana, nel 2026 è la regione più colpita con 44 eventi estremi: allagamenti, frane, trombe d'aria, caldo",
+   "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOV0tzd01jZWdEdW9MNjZtVnhmcGlUX2xUUEY4X3hGU1FZX0U5THNubzNxc09wZi1lT2FXMEttU0VzY0dHckdOQlpubGJuZFdyN0phdmwycW9ZNk92WUVXQWpsanNUcTU2UUhUNEV1dmNfUV9CRlY3M3ZFdmxmS0FhWHFNUUZiczVhM2RZdE51b2Y0clRxSmd1dWNlUVFmbXRwNnV3NlI5RnA4WXNJeGF2ZVlmRlc5VnNkY1J6YklIVlRxX0pDOVhyZk9SeDJQYjFWUHpncS1pN0dvZXQwVDFOTGhxZjFZaUFhaHpxVy1Zd04wUDR5ajdaUlVlZS1OQ1FzWVVYMUdGYkdLU3ZtbFM5M3dIU3dpVkVNU1U2SEJ3a3pvTjFybWVxMVg2TC1SRHkyVWl5d1lqczVnb1EyMFlwcUJSUTc3R25EaDJlbHdEbktXWm1vR0VuSVJIaVNkREXSAd8CQVVfeXFMTldLc3dNY2VnRHVvTDY2bVZ4ZnBpVF9sVFBGOF94RlNRWV9FOUxzbm8zcXNPcGYtZU9hVzBLbVNFc2NHR3JHTkJabmxibmRXcjdKYXZsMnFvWTZPdllFV0FqbGpzVHE1NlFIVDRFdXZjX1FfQkZWNzN2RXZsZktBYVhxTVFGYnM1YTNkWXROdW9mNHJUcUpndXVjZVFRZm10cDZ1dzZSOUZwOFlzSXhhdmVZZkZXOVZzZGNSemJJSFZUcV9KQzlYcmZPUngyUGIxVlB6Z3EtaTdHb2V0MFQxTkxocWYxWWlBYWh6cVctWXdOMFA0eWo3WlJVZWUtTkNRc1lVWDFHRmJHS1N2bWxTOTN3SFN3aVZFTVNVNkhCd2t6b04xcm1lcTFYNkwtUkR5MlVpeXdZanM1Z29RMjBZcHFCUlE3N0duRGgyZWx3RG5LV1ptb0dFbklSSGlTZERF?oc=5",
+   "data": "2026-12-30T09:58:35.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "Corriere Fiorentino",
+     "url": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOV0tzd01jZWdEdW9MNjZtVnhmcGlUX2xUUEY4X3hGU1FZX0U5THNubzNxc09wZi1lT2FXMEttU0VzY0dHckdOQlpubGJuZFdyN0phdmwycW9ZNk92WUVXQWpsanNUcTU2UUhUNEV1dmNfUV9CRlY3M3ZFdmxmS0FhWHFNUUZiczVhM2RZdE51b2Y0clRxSmd1dWNlUVFmbXRwNnV3NlI5RnA4WXNJeGF2ZVlmRlc5VnNkY1J6YklIVlRxX0pDOVhyZk9SeDJQYjFWUHpncS1pN0dvZXQwVDFOTGhxZjFZaUFhaHpxVy1Zd04wUDR5ajdaUlVlZS1OQ1FzWVVYMUdGYkdLU3ZtbFM5M3dIU3dpVkVNU1U2SEJ3a3pvTjFybWVxMVg2TC1SRHkyVWl5d1lqczVnb1EyMFlwcUJSUTc3R25EaDJlbHdEbktXWm1vR0VuSVJIaVNkREXSAd8CQVVfeXFMTldLc3dNY2VnRHVvTDY2bVZ4ZnBpVF9sVFBGOF94RlNRWV9FOUxzbm8zcXNPcGYtZU9hVzBLbVNFc2NHR3JHTkJabmxibmRXcjdKYXZsMnFvWTZPdllFV0FqbGpzVHE1NlFIVDRFdXZjX1FfQkZWNzN2RXZsZktBYVhxTVFGYnM1YTNkWXROdW9mNHJUcUpndXVjZVFRZm10cDZ1dzZSOUZwOFlzSXhhdmVZZkZXOVZzZGNSemJJSFZUcV9KQzlYcmZPUngyUGIxVlB6Z3EtaTdHb2V0MFQxTkxocWYxWWlBYWh6cVctWXdOMFA0eWo3WlJVZWUtTkNRc1lVWDFHRmJHS1N2bWxTOTN3SFN3aVZFTVNVNkhCd2t6b04xcm1lcTFYNkwtUkR5MlVpeXdZanM1Z29RMjBZcHFCUlE3N0duRGgyZWx3RG5LV1ptb0dFbklSSGlTZERF?oc=5",
+     "dom": "corrierefiorentino.corriere.it"
+    }
+   ],
+   "k": "crisi climatica toscana 2026 regione colpita eventi estremi",
+   "testate": 1,
+   "confermata": false
+  },
+  {
+   "luogo": "Riccione",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Allagamenti e ondate di calore, Riccione studia le contromisure: individuate tre aree su cui intervenire",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUnZqTHpCTk10M2Z3RVhmbmdaaVJvLXRTUm14ZE4zaGotLTlmcWpKT0xoazQ0MDJTUG5aZzdSaldxSlBkX0d4bVA2OEFCOWRJdjZtd0J4OTl3bldFc3pZblZlT1F6bzByZlZXRTdOb3gwaFBPeWZXOThWcGM3Qzh6NXUzVnhDaUxMd3E0VXpBaHB6cDgwbE9JekJNczZjWUgzRHltenJDZw?oc=5",
+   "data": "2026-12-28T12:31:49.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "RiminiToday",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUnZqTHpCTk10M2Z3RVhmbmdaaVJvLXRTUm14ZE4zaGotLTlmcWpKT0xoazQ0MDJTUG5aZzdSaldxSlBkX0d4bVA2OEFCOWRJdjZtd0J4OTl3bldFc3pZblZlT1F6bzByZlZXRTdOb3gwaFBPeWZXOThWcGM3Qzh6NXUzVnhDaUxMd3E0VXpBaHB6cDgwbE9JekJNczZjWUgzRHltenJDZw?oc=5",
+     "dom": "riminitoday.it"
+    }
+   ],
+   "k": "allagamenti ondate calore riccione studia contromisure individuate aree",
+   "testate": 1,
+   "confermata": false
+  }
+ ],
  "europa": [
   {
    "luogo": "Brussel",
@@ -11,13 +78,13 @@
    "gravita": "MEDIA",
    "tipo": "allagamento urbano",
    "titolo": "Wateroverlast in Brussel: Georges Henritunnel en Stefaniatunnel opnieuw open voor verkeer",
-   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b36692b25704429b58913b827008441&url=https%3a%2f%2fwww.hln.be%2fbrussel%2fwateroverlast-in-brussel-georges-henritunnel-en-stefaniatunnel-opnieuw-open-voor-verkeer~a8bffd57%2f%3fslug_rd%3d1&c=9426109510566050612&mkt=nl-nl",
-   "data": "2026-12-30T08:36:00.000Z",
-   "n": 1,
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbnBKUmw0bDVCUzljejVWT2JYWkt4TlRIWE1Na29BVzNHSklqTl84dGxEbE5Zc3RNbmpLODlOTzFWU01BMDI3aTF3dDBIYXFlMUNGUTZTdndpZmZieUxVVXNBTXJNUlZTTzhvRXRBTVMzQ2EzM21KVDd1SEJTSDJlUEJZdV9nODJDN3ZEamNTRTZpUWhMMnl0eDN0d0o4VjNfWTBWMHhwWVBjSUFEemYtTFlCeFhqSjh6aHdlclNZemE3ZU0?oc=5",
+   "data": "2026-12-30T14:03:00.000Z",
+   "n": 2,
    "fonti": [
     {
-     "nome": "Het Laatste Nieuws",
-     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b36692b25704429b58913b827008441&url=https%3a%2f%2fwww.hln.be%2fbrussel%2fwateroverlast-in-brussel-georges-henritunnel-en-stefaniatunnel-opnieuw-open-voor-verkeer~a8bffd57%2f%3fslug_rd%3d1&c=9426109510566050612&mkt=nl-nl",
+     "nome": "HLN",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbnBKUmw0bDVCUzljejVWT2JYWkt4TlRIWE1Na29BVzNHSklqTl84dGxEbE5Zc3RNbmpLODlOTzFWU01BMDI3aTF3dDBIYXFlMUNGUTZTdndpZmZieUxVVXNBTXJNUlZTTzhvRXRBTVMzQ2EzM21KVDd1SEJTSDJlUEJZdV9nODJDN3ZEamNTRTZpUWhMMnl0eDN0d0o4VjNfWTBWMHhwWVBjSUFEemYtTFlCeFhqSjh6aHdlclNZemE3ZU0?oc=5",
      "dom": "hln.be"
     }
    ],
@@ -33,17 +100,83 @@
    "gravita": "MEDIA",
    "tipo": "allagamento urbano",
    "titolo": "Un'enorme nube nera inghiotte il cielo di Córdoba: poi grandine, allagamenti e auto trascinate dall'acqua",
-   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3666492133448bada43bfd1248311b&url=https%3a%2f%2fwww.ilmessaggero.it%2fvideo%2fmondo%2fcordoba_nube_nera_nubifragio_grandine_43_millimetri-9978533.html&c=17712457215328576734&mkt=it-it",
-   "data": "2026-12-30T05:37:00.000Z",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPdnlPLU9paUdNT0wycC1taXJkZnhlN3J4aU1CWXFoY0N1cENSRnBxVXB3SEswVnJYb0t0dlZTTnA4b01uX25jdVFrU2Jzd2xMM3NFVUlaUGlUb1dHSS1LaWdvVmp1LXpISDhVWWVQSUxDRk1IWkJpdlFLMDQyRGptQTA4eXJ5d2FEcmhXZFhrZXZoMHNQN2d5S190M1E2QjRsOXQxLW5qa9IBpAFBVV95cUxNbXp5bWVtWFpuUk9STHNTYTlWazdKY3hadFhodk1ucmpXaWw5VE5QTlpYbEVWaXZvZ25RTDZhMGl6RnBwX0xVNnJTZ2hGSU1pV25iRk9WSFd4Z0ZRTEZlQllRdExtR0VlTUN0SlA1cDdieXpFTmF0YUptRWhfZ0oyLTlIQ0RFWEloRkNxV0VwWHFFOUZCVXFMV29ONElfYTBSUTBTUw?oc=5",
+   "data": "2026-12-30T13:36:44.000Z",
    "n": 2,
    "fonti": [
     {
      "nome": "Il Messaggero",
-     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3666492133448bada43bfd1248311b&url=https%3a%2f%2fwww.ilmessaggero.it%2fvideo%2fmondo%2fcordoba_nube_nera_nubifragio_grandine_43_millimetri-9978533.html&c=17712457215328576734&mkt=it-it",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPdnlPLU9paUdNT0wycC1taXJkZnhlN3J4aU1CWXFoY0N1cENSRnBxVXB3SEswVnJYb0t0dlZTTnA4b01uX25jdVFrU2Jzd2xMM3NFVUlaUGlUb1dHSS1LaWdvVmp1LXpISDhVWWVQSUxDRk1IWkJpdlFLMDQyRGptQTA4eXJ5d2FEcmhXZFhrZXZoMHNQN2d5S190M1E2QjRsOXQxLW5qa9IBpAFBVV95cUxNbXp5bWVtWFpuUk9STHNTYTlWazdKY3hadFhodk1ucmpXaWw5VE5QTlpYbEVWaXZvZ25RTDZhMGl6RnBwX0xVNnJTZ2hGSU1pV25iRk9WSFd4Z0ZRTEZlQllRdExtR0VlTUN0SlA1cDdieXpFTmF0YUptRWhfZ0oyLTlIQ0RFWEloRkNxV0VwWHFFOUZCVXFMV29ONElfYTBSUTBTUw?oc=5",
      "dom": "ilmessaggero.it"
     }
    ],
    "k": "enorme nube nera inghiotte cielo cordoba grandine allagamenti",
+   "testate": 1,
+   "confermata": false
+  },
+  {
+   "luogo": "Bayern",
+   "paese": "Germania",
+   "c": "DE",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Hochwasser und Überflutungen in Bayern – Höchststand wird heute erwartet",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYl9md2V2MUpxSDJSZ0pYdC1PUThpX1NkV19yMkg2TTJ4UzZaNGh4Y3VTZUFHTEg1WE9FUGVwZ0M3Yk4wdDhkbk5DZTJBdVpsV2RKTDd2ZEtCU2NfUDM5SkdBeVpRWkVLZE9zdHV1Wk13MTl1Qi1MUjJkSG9iZDl4cklndVVmd2QxQm9HaWJXYW4zUHZQZzB4M1VGVk5yTU9VNTJDbg?oc=5",
+   "data": "2026-12-26T10:20:12.000Z",
+   "n": 2,
+   "fonti": [
+    {
+     "nome": "TZ",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYl9md2V2MUpxSDJSZ0pYdC1PUThpX1NkV19yMkg2TTJ4UzZaNGh4Y3VTZUFHTEg1WE9FUGVwZ0M3Yk4wdDhkbk5DZTJBdVpsV2RKTDd2ZEtCU2NfUDM5SkdBeVpRWkVLZE9zdHV1Wk13MTl1Qi1MUjJkSG9iZDl4cklndVVmd2QxQm9HaWJXYW4zUHZQZzB4M1VGVk5yTU9VNTJDbg?oc=5",
+     "dom": "tz.de"
+    }
+   ],
+   "k": "hochwasser uberflutungen bayern hochststand wird heute erwartet",
+   "testate": 1,
+   "confermata": false
+  },
+  {
+   "luogo": "Amsterdam",
+   "paese": "Paesi Bassi",
+   "c": "NL",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Winkeliers Amsterdam-Centrum kampen al een maand met wateroverlast: \"Ik wil hier weg\"",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNX1VFc08tOXRoT3dPRnhqZ2ZRc1hPanU0cWN5bnJLNExRcml6RUdFR3BJSExjQ1ZtdVFjQnYyaG5NZmgyVWhJWWpJcXVrWlpDTjdPZlZvX0g3Zlc4aUpaUmZhLVpGck41NF9MQnBITmN3TkEtcjd1S2VqTzBpMGwxZGk4M1VVS2R6d1dwOW83TXFVLU51?oc=5",
+   "data": "2026-12-26T05:43:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "NH Nieuws",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNX1VFc08tOXRoT3dPRnhqZ2ZRc1hPanU0cWN5bnJLNExRcml6RUdFR3BJSExjQ1ZtdVFjQnYyaG5NZmgyVWhJWWpJcXVrWlpDTjdPZlZvX0g3Zlc4aUpaUmZhLVpGck41NF9MQnBITmN3TkEtcjd1S2VqTzBpMGwxZGk4M1VVS2R6d1dwOW83TXFVLU51?oc=5",
+     "dom": "nhnieuws.nl"
+    }
+   ],
+   "k": "winkeliers amsterdam centrum kampen maand wateroverlast hier",
+   "testate": 1,
+   "confermata": false
+  },
+  {
+   "luogo": "Salzburg",
+   "paese": "Austria",
+   "c": "AT",
+   "area": "eu",
+   "gravita": "MEDIA",
+   "tipo": "flash flood",
+   "titolo": "Starkregen überflutet Bahnhof Seekirchen",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9lRFFPNzg0Nm45eldtTzVqSWlXQnU5b2lpQWtDcjQ2ck81RFBtN0IzLVE3TTlrVzh4VGo3d2NwTnZPRWlveHFrbVZscTNHWkF5a3c?oc=5",
+   "data": "2026-12-25T08:06:35.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "salzburg.ORF.at",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9lRFFPNzg0Nm45eldtTzVqSWlXQnU5b2lpQWtDcjQ2ck81RFBtN0IzLVE3TTlrVzh4VGo3d2NwTnZPRWlveHFrbVZscTNHWkF5a3c?oc=5",
+     "dom": "salzburg.orf.at"
+    }
+   ],
+   "k": "starkregen uberflutet bahnhof seekirchen",
    "testate": 1,
    "confermata": false
   }
@@ -94,7 +227,33 @@
     "fonte": "Meteoalarm",
     "c": "FR",
     "paese": "Francia",
+    "luogo": "Lot-et-Garonne",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia e alluvione"
+    ],
+    "dal": "2026-12-31T23:00:00+00:00",
+    "al": "2027-01-01T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=FR"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "FR",
+    "paese": "Francia",
     "luogo": "Landes",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia e alluvione"
+    ],
+    "dal": "2026-12-31T23:00:00+00:00",
+    "al": "2027-01-01T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=FR"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "FR",
+    "paese": "Francia",
+    "luogo": "Cantal",
     "livello": "arancione",
     "rischi": [
      "pioggia e alluvione"
@@ -107,377 +266,91 @@
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Coesfeld",
+    "luogo": "Schwalm-Eder-Kreis",
     "livello": "arancione",
     "rischi": [
      "temporali"
     ],
-    "dal": "2026-12-31T14:16:00+00:00",
-    "al": "2026-12-31T15:45:00+00:00",
+    "dal": "2026-12-31T21:20:00+00:00",
+    "al": "2026-12-31T22:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Borken",
+    "luogo": "Kreis Marburg-Biedenkopf",
     "livello": "arancione",
     "rischi": [
      "temporali"
     ],
-    "dal": "2026-12-31T14:16:00+00:00",
-    "al": "2026-12-31T15:45:00+00:00",
+    "dal": "2026-12-31T21:20:00+00:00",
+    "al": "2026-12-31T22:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Steinfurt",
+    "luogo": "Kreis Waldeck-Frankenberg",
     "livello": "arancione",
     "rischi": [
      "temporali"
     ],
-    "dal": "2026-12-31T14:45:00+00:00",
-    "al": "2026-12-31T15:45:00+00:00",
+    "dal": "2026-12-31T21:20:00+00:00",
+    "al": "2026-12-31T22:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Emsland",
+    "luogo": "Kreis Siegen-Wittgenstein",
     "livello": "arancione",
     "rischi": [
      "temporali"
     ],
-    "dal": "2026-12-31T13:44:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
+    "dal": "2026-12-31T21:20:00+00:00",
+    "al": "2026-12-31T22:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Aurich - Binnenland",
+    "luogo": "Hochsauerlandkreis",
     "livello": "arancione",
     "rischi": [
      "temporali"
     ],
-    "dal": "2026-12-31T13:44:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
+    "dal": "2026-12-31T21:20:00+00:00",
+    "al": "2026-12-31T22:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Ammerland",
+    "luogo": "Kreis Holzminden",
     "livello": "arancione",
     "rischi": [
      "temporali"
     ],
-    "dal": "2026-12-31T14:30:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
+    "dal": "2026-12-31T21:00:00+00:00",
+    "al": "2026-12-31T22:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
     "c": "DE",
     "paese": "Germania",
-    "luogo": "Kreis Wesermarsch - Binnenland",
+    "luogo": "Kreis Northeim",
     "livello": "arancione",
     "rischi": [
      "temporali"
     ],
-    "dal": "2026-12-31T14:30:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Leer (ohne Borkum)",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T13:44:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis und Stadt Oldenburg",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:30:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Wittmund - Küste",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T13:44:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Grafschaft Bentheim",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T13:44:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Wittmund - Binnenland",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:30:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis und Stadt Osnabrück",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:30:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Friesland - Küste",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:30:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Cloppenburg",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:30:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Stadt Wilhelmshaven",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:30:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Friesland - Binnenland",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:30:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Recklinghausen",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:16:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Kleve",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:16:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Wesel",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:16:00+00:00",
-    "al": "2026-12-31T15:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Amberg-Sulzbach",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:09:00+00:00",
-    "al": "2026-12-31T15:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Stadt Weiden i.d. OPf.",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:09:00+00:00",
-    "al": "2026-12-31T15:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Tirschenreuth",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:09:00+00:00",
-    "al": "2026-12-31T15:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Neustadt a.d. Waldnaab",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:09:00+00:00",
-    "al": "2026-12-31T15:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Cham",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:09:00+00:00",
-    "al": "2026-12-31T15:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Schwandorf",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T14:09:00+00:00",
-    "al": "2026-12-31T15:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Aurich - Küste",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T13:44:00+00:00",
-    "al": "2026-12-31T15:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Stadt Emden",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T13:44:00+00:00",
-    "al": "2026-12-31T15:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Insel Borkum",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T13:44:00+00:00",
-    "al": "2026-12-31T15:00:00+00:00",
+    "dal": "2026-12-31T21:00:00+00:00",
+    "al": "2026-12-31T22:00:00+00:00",
     "link": "https://meteoalarm.org?region=DE"
    }
   ]
