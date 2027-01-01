@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-31T21:35:39.956Z",
+ "aggiornato": "2027-01-01T06:57:59.747Z",
  "giorni": 7,
  "italia": [
   {
@@ -188,13 +188,26 @@
     "fonte": "Meteoalarm",
     "c": "FR",
     "paese": "Francia",
+    "luogo": "Lot",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia e alluvione"
+    ],
+    "dal": "2027-01-01T05:01:11+00:00",
+    "al": "2027-01-02T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=FR"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "FR",
+    "paese": "Francia",
     "luogo": "Gironde",
     "livello": "arancione",
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2026-12-31T23:00:00+00:00",
-    "al": "2027-01-01T23:00:00+00:00",
+    "dal": "2027-01-01T05:01:11+00:00",
+    "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
    {
@@ -206,8 +219,8 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2026-12-31T23:00:00+00:00",
-    "al": "2027-01-01T23:00:00+00:00",
+    "dal": "2027-01-01T05:01:11+00:00",
+    "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
    {
@@ -219,8 +232,8 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2026-12-31T23:00:00+00:00",
-    "al": "2027-01-01T23:00:00+00:00",
+    "dal": "2027-01-01T05:01:11+00:00",
+    "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
    {
@@ -232,8 +245,8 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2026-12-31T23:00:00+00:00",
-    "al": "2027-01-01T23:00:00+00:00",
+    "dal": "2027-01-01T05:01:11+00:00",
+    "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
    {
@@ -245,8 +258,8 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2026-12-31T23:00:00+00:00",
-    "al": "2027-01-01T23:00:00+00:00",
+    "dal": "2027-01-01T05:01:11+00:00",
+    "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
    {
@@ -258,100 +271,9 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2026-12-31T23:00:00+00:00",
-    "al": "2027-01-01T23:00:00+00:00",
+    "dal": "2027-01-01T05:01:11+00:00",
+    "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Schwalm-Eder-Kreis",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T21:20:00+00:00",
-    "al": "2026-12-31T22:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Marburg-Biedenkopf",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T21:20:00+00:00",
-    "al": "2026-12-31T22:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Waldeck-Frankenberg",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T21:20:00+00:00",
-    "al": "2026-12-31T22:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Siegen-Wittgenstein",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T21:20:00+00:00",
-    "al": "2026-12-31T22:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Hochsauerlandkreis",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T21:20:00+00:00",
-    "al": "2026-12-31T22:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Holzminden",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T21:00:00+00:00",
-    "al": "2026-12-31T22:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Northeim",
-    "livello": "arancione",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2026-12-31T21:00:00+00:00",
-    "al": "2026-12-31T22:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
    }
   ]
  }
