@@ -1,5 +1,5 @@
 {
- "aggiornato": "2027-01-01T06:57:59.747Z",
+ "aggiornato": "2027-01-01T17:33:08.393Z",
  "giorni": 7,
  "italia": [
   {
@@ -101,7 +101,7 @@
    "tipo": "allagamento urbano",
    "titolo": "Un'enorme nube nera inghiotte il cielo di Córdoba: poi grandine, allagamenti e auto trascinate dall'acqua",
    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPdnlPLU9paUdNT0wycC1taXJkZnhlN3J4aU1CWXFoY0N1cENSRnBxVXB3SEswVnJYb0t0dlZTTnA4b01uX25jdVFrU2Jzd2xMM3NFVUlaUGlUb1dHSS1LaWdvVmp1LXpISDhVWWVQSUxDRk1IWkJpdlFLMDQyRGptQTA4eXJ5d2FEcmhXZFhrZXZoMHNQN2d5S190M1E2QjRsOXQxLW5qa9IBpAFBVV95cUxNbXp5bWVtWFpuUk9STHNTYTlWazdKY3hadFhodk1ucmpXaWw5VE5QTlpYbEVWaXZvZ25RTDZhMGl6RnBwX0xVNnJTZ2hGSU1pV25iRk9WSFd4Z0ZRTEZlQllRdExtR0VlTUN0SlA1cDdieXpFTmF0YUptRWhfZ0oyLTlIQ0RFWEloRkNxV0VwWHFFOUZCVXFMV29ONElfYTBSUTBTUw?oc=5",
-   "data": "2026-12-30T13:36:44.000Z",
+   "data": "2026-12-29T08:00:00.000Z",
    "n": 2,
    "fonti": [
     {
@@ -157,33 +157,133 @@
    "k": "winkeliers amsterdam centrum kampen maand wateroverlast hier",
    "testate": 1,
    "confermata": false
-  },
-  {
-   "luogo": "Salzburg",
-   "paese": "Austria",
-   "c": "AT",
-   "area": "eu",
-   "gravita": "MEDIA",
-   "tipo": "flash flood",
-   "titolo": "Starkregen überflutet Bahnhof Seekirchen",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9lRFFPNzg0Nm45eldtTzVqSWlXQnU5b2lpQWtDcjQ2ck81RFBtN0IzLVE3TTlrVzh4VGo3d2NwTnZPRWlveHFrbVZscTNHWkF5a3c?oc=5",
-   "data": "2026-12-25T08:06:35.000Z",
-   "n": 1,
-   "fonti": [
-    {
-     "nome": "salzburg.ORF.at",
-     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9lRFFPNzg0Nm45eldtTzVqSWlXQnU5b2lpQWtDcjQ2ck81RFBtN0IzLVE3TTlrVzh4VGo3d2NwTnZPRWlveHFrbVZscTNHWkF5a3c?oc=5",
-     "dom": "salzburg.orf.at"
-    }
-   ],
-   "k": "starkregen uberflutet bahnhof seekirchen",
-   "testate": 1,
-   "confermata": false
   }
  ],
  "allerte": {
-  "italia": [],
+  "italia": [
+   {
+    "fonte": "Protezione Civile",
+    "c": "IT",
+    "paese": "Italia",
+    "luogo": "Abruzzo",
+    "livello": "arancione",
+    "giorno": "2027-01-02",
+    "rischi": [
+     "idraulico",
+     "idrogeologico",
+     "temporali"
+    ],
+    "zone": [
+     "Bacino dell'Aterno",
+     "Bacino Alto del Sangro",
+     "Marsica"
+    ],
+    "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
+   },
+   {
+    "fonte": "Protezione Civile",
+    "c": "IT",
+    "paese": "Italia",
+    "luogo": "Emilia-Romagna",
+    "livello": "arancione",
+    "giorno": "2027-01-02",
+    "rischi": [
+     "idraulico",
+     "idrogeologico"
+    ],
+    "zone": [
+     "Montagna bolognese",
+     "Collina bolognese",
+     "Pianura bolognese",
+     "Montagna emiliana centrale",
+     "Collina emiliana centrale",
+     "Pianura modenese",
+     "Pianura reggiana",
+     "Pianura reggiana di Po"
+    ],
+    "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
+   },
+   {
+    "fonte": "Protezione Civile",
+    "c": "IT",
+    "paese": "Italia",
+    "luogo": "Lazio",
+    "livello": "arancione",
+    "giorno": "2027-01-02",
+    "rischi": [
+     "idrogeologico"
+    ],
+    "zone": [
+     "Appennino di Rieti",
+     "Aniene",
+     "Bacino del Liri"
+    ],
+    "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
+   },
+   {
+    "fonte": "Protezione Civile",
+    "c": "IT",
+    "paese": "Italia",
+    "luogo": "Molise",
+    "livello": "arancione",
+    "giorno": "2027-01-02",
+    "rischi": [
+     "idrogeologico",
+     "temporali"
+    ],
+    "zone": [
+     "Alto Volturno - Medio Sangro"
+    ],
+    "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
+   },
+   {
+    "fonte": "Protezione Civile",
+    "c": "IT",
+    "paese": "Italia",
+    "luogo": "Toscana",
+    "livello": "arancione",
+    "giorno": "2027-01-02",
+    "rischi": [
+     "idrogeologico"
+    ],
+    "zone": [
+     "Bisenzio e Ombrone Pt",
+     "Lunigiana",
+     "Reno",
+     "Serchio-Garfagnana-Lima",
+     "Serchio-Lucca",
+     "Versilia"
+    ],
+    "link": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/"
+   }
+  ],
   "europa": [
+   {
+    "fonte": "Meteoalarm",
+    "c": "FR",
+    "paese": "Francia",
+    "luogo": "Gironde",
+    "livello": "rossa",
+    "rischi": [
+     "pioggia e alluvione"
+    ],
+    "dal": "2027-01-01T17:03:27+00:00",
+    "al": "2027-01-02T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=FR"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "FR",
+    "paese": "Francia",
+    "luogo": "Landes",
+    "livello": "rossa",
+    "rischi": [
+     "pioggia e alluvione"
+    ],
+    "dal": "2027-01-01T17:03:27+00:00",
+    "al": "2027-01-02T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=FR"
+   },
    {
     "fonte": "Meteoalarm",
     "c": "FR",
@@ -193,20 +293,7 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2027-01-01T05:01:11+00:00",
-    "al": "2027-01-02T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=FR"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "FR",
-    "paese": "Francia",
-    "luogo": "Gironde",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia e alluvione"
-    ],
-    "dal": "2027-01-01T05:01:11+00:00",
+    "dal": "2027-01-01T17:03:27+00:00",
     "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
@@ -219,7 +306,7 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2027-01-01T05:01:11+00:00",
+    "dal": "2027-01-01T17:03:27+00:00",
     "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
@@ -232,7 +319,7 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2027-01-01T05:01:11+00:00",
+    "dal": "2027-01-01T17:03:27+00:00",
     "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
@@ -245,20 +332,7 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2027-01-01T05:01:11+00:00",
-    "al": "2027-01-02T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=FR"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "FR",
-    "paese": "Francia",
-    "luogo": "Landes",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia e alluvione"
-    ],
-    "dal": "2027-01-01T05:01:11+00:00",
+    "dal": "2027-01-01T17:03:27+00:00",
     "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
@@ -271,9 +345,74 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2027-01-01T05:01:11+00:00",
+    "dal": "2027-01-01T17:03:27+00:00",
     "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "FR",
+    "paese": "Francia",
+    "luogo": "Lot",
+    "livello": "arancione",
+    "rischi": [
+     "alluvione"
+    ],
+    "dal": "2027-01-01T17:03:27+00:00",
+    "al": "2027-01-02T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=FR"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "FR",
+    "paese": "Francia",
+    "luogo": "Dordogne",
+    "livello": "arancione",
+    "rischi": [
+     "alluvione"
+    ],
+    "dal": "2027-01-01T17:03:27+00:00",
+    "al": "2027-01-02T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=FR"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "FR",
+    "paese": "Francia",
+    "luogo": "Corrèze",
+    "livello": "arancione",
+    "rischi": [
+     "alluvione"
+    ],
+    "dal": "2027-01-01T17:03:27+00:00",
+    "al": "2027-01-02T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=FR"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "ES",
+    "paese": "Spagna",
+    "luogo": "Interior de Pontevedra",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2027-01-01T23:00:00+00:00",
+    "al": "2027-01-02T13:59:59+00:00",
+    "link": "https://meteoalarm.org?region=ES"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "ES",
+    "paese": "Spagna",
+    "luogo": "Interior de A Coruña",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia"
+    ],
+    "dal": "2027-01-01T23:00:00+00:00",
+    "al": "2027-01-02T13:59:59+00:00",
+    "link": "https://meteoalarm.org?region=ES"
    }
   ]
  }
