@@ -1,7 +1,29 @@
 {
- "aggiornato": "2027-01-02T06:12:52.776Z",
+ "aggiornato": "2027-01-02T13:48:53.303Z",
  "giorni": 7,
  "italia": [
+  {
+   "luogo": "Liguria",
+   "paese": "Italia",
+   "c": "IT",
+   "area": "it",
+   "gravita": "MEDIA",
+   "tipo": "allagamento urbano",
+   "titolo": "Vento e mare in burrasca sulla Liguria, allagamenti e alberi caduti a Levante. Chiusa la Via dell’Amore",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNllNOWxnRURaRHBFczJtZHRFT0hSVUxYandZakJKaG1GVmhFZnR3U0RkWWdMVWdLak5qTHNQdmRFbEhCaFEyOW5YcHdESThoc1BQeHhXSllqZTU5cDE4emczTzFONEp4U080cl9oQUY3QWtKTnlKVHRTbDV6ZmNDamwxQ1FaMmM5YjlyWXNGbk9kdGJMNmQ3NVA4MGtFbDdsbi04MFlDR2FFWVZMR3oyUjlsSjFUZEVLSk9VOVI0aEZuT3pTWmg0?oc=5",
+   "data": "2027-01-02T09:03:00.000Z",
+   "n": 1,
+   "fonti": [
+    {
+     "nome": "Il Secolo XIX",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNllNOWxnRURaRHBFczJtZHRFT0hSVUxYandZakJKaG1GVmhFZnR3U0RkWWdMVWdLak5qTHNQdmRFbEhCaFEyOW5YcHdESThoc1BQeHhXSllqZTU5cDE4emczTzFONEp4U080cl9oQUY3QWtKTnlKVHRTbDV6ZmNDamwxQ1FaMmM5YjlyWXNGbk9kdGJMNmQ3NVA4MGtFbDdsbi04MFlDR2FFWVZMR3oyUjlsSjFUZEVLSk9VOVI0aEZuT3pTWmg0?oc=5",
+     "dom": "ilsecoloxix.it"
+    }
+   ],
+   "k": "vento mare burrasca sulla liguria allagamenti alberi caduti",
+   "testate": 1,
+   "confermata": false
+  },
   {
    "luogo": "Roma",
    "paese": "Italia",
@@ -21,28 +43,6 @@
     }
    ],
    "k": "allagamenti esondazioni frane roma capitale degli eventi estremi",
-   "testate": 1,
-   "confermata": false
-  },
-  {
-   "luogo": "Toscana",
-   "paese": "Italia",
-   "c": "IT",
-   "area": "it",
-   "gravita": "MEDIA",
-   "tipo": "allagamento urbano",
-   "titolo": "Crisi climatica in Toscana, nel 2026 è la regione più colpita con 44 eventi estremi: allagamenti, frane, trombe d'aria, caldo",
-   "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOV0tzd01jZWdEdW9MNjZtVnhmcGlUX2xUUEY4X3hGU1FZX0U5THNubzNxc09wZi1lT2FXMEttU0VzY0dHckdOQlpubGJuZFdyN0phdmwycW9ZNk92WUVXQWpsanNUcTU2UUhUNEV1dmNfUV9CRlY3M3ZFdmxmS0FhWHFNUUZiczVhM2RZdE51b2Y0clRxSmd1dWNlUVFmbXRwNnV3NlI5RnA4WXNJeGF2ZVlmRlc5VnNkY1J6YklIVlRxX0pDOVhyZk9SeDJQYjFWUHpncS1pN0dvZXQwVDFOTGhxZjFZaUFhaHpxVy1Zd04wUDR5ajdaUlVlZS1OQ1FzWVVYMUdGYkdLU3ZtbFM5M3dIU3dpVkVNU1U2SEJ3a3pvTjFybWVxMVg2TC1SRHkyVWl5d1lqczVnb1EyMFlwcUJSUTc3R25EaDJlbHdEbktXWm1vR0VuSVJIaVNkREXSAd8CQVVfeXFMTldLc3dNY2VnRHVvTDY2bVZ4ZnBpVF9sVFBGOF94RlNRWV9FOUxzbm8zcXNPcGYtZU9hVzBLbVNFc2NHR3JHTkJabmxibmRXcjdKYXZsMnFvWTZPdllFV0FqbGpzVHE1NlFIVDRFdXZjX1FfQkZWNzN2RXZsZktBYVhxTVFGYnM1YTNkWXROdW9mNHJUcUpndXVjZVFRZm10cDZ1dzZSOUZwOFlzSXhhdmVZZkZXOVZzZGNSemJJSFZUcV9KQzlYcmZPUngyUGIxVlB6Z3EtaTdHb2V0MFQxTkxocWYxWWlBYWh6cVctWXdOMFA0eWo3WlJVZWUtTkNRc1lVWDFHRmJHS1N2bWxTOTN3SFN3aVZFTVNVNkhCd2t6b04xcm1lcTFYNkwtUkR5MlVpeXdZanM1Z29RMjBZcHFCUlE3N0duRGgyZWx3RG5LV1ptb0dFbklSSGlTZERF?oc=5",
-   "data": "2026-12-30T09:58:35.000Z",
-   "n": 2,
-   "fonti": [
-    {
-     "nome": "Corriere Fiorentino",
-     "url": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOV0tzd01jZWdEdW9MNjZtVnhmcGlUX2xUUEY4X3hGU1FZX0U5THNubzNxc09wZi1lT2FXMEttU0VzY0dHckdOQlpubGJuZFdyN0phdmwycW9ZNk92WUVXQWpsanNUcTU2UUhUNEV1dmNfUV9CRlY3M3ZFdmxmS0FhWHFNUUZiczVhM2RZdE51b2Y0clRxSmd1dWNlUVFmbXRwNnV3NlI5RnA4WXNJeGF2ZVlmRlc5VnNkY1J6YklIVlRxX0pDOVhyZk9SeDJQYjFWUHpncS1pN0dvZXQwVDFOTGhxZjFZaUFhaHpxVy1Zd04wUDR5ajdaUlVlZS1OQ1FzWVVYMUdGYkdLU3ZtbFM5M3dIU3dpVkVNU1U2SEJ3a3pvTjFybWVxMVg2TC1SRHkyVWl5d1lqczVnb1EyMFlwcUJSUTc3R25EaDJlbHdEbktXWm1vR0VuSVJIaVNkREXSAd8CQVVfeXFMTldLc3dNY2VnRHVvTDY2bVZ4ZnBpVF9sVFBGOF94RlNRWV9FOUxzbm8zcXNPcGYtZU9hVzBLbVNFc2NHR3JHTkJabmxibmRXcjdKYXZsMnFvWTZPdllFV0FqbGpzVHE1NlFIVDRFdXZjX1FfQkZWNzN2RXZsZktBYVhxTVFGYnM1YTNkWXROdW9mNHJUcUpndXVjZVFRZm10cDZ1dzZSOUZwOFlzSXhhdmVZZkZXOVZzZGNSemJJSFZUcV9KQzlYcmZPUngyUGIxVlB6Z3EtaTdHb2V0MFQxTkxocWYxWWlBYWh6cVctWXdOMFA0eWo3WlJVZWUtTkNRc1lVWDFHRmJHS1N2bWxTOTN3SFN3aVZFTVNVNkhCd2t6b04xcm1lcTFYNkwtUkR5MlVpeXdZanM1Z29RMjBZcHFCUlE3N0duRGgyZWx3RG5LV1ptb0dFbklSSGlTZERF?oc=5",
-     "dom": "corrierefiorentino.corriere.it"
-    }
-   ],
-   "k": "crisi climatica toscana 2026 regione colpita eventi estremi",
    "testate": 1,
    "confermata": false
   },
@@ -71,6 +71,38 @@
  ],
  "europa": [
   {
+   "luogo": "Gironde",
+   "paese": "Francia",
+   "c": "FR",
+   "area": "eu",
+   "gravita": "ALTA",
+   "tipo": "allagamento urbano",
+   "titolo": "Des inondations en Gironde : des communes encerclées par les eaux",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcUhIeThidWlVUGd5Wm1kUUctWV9BRV9lNjFGR3FmUkxrTktSTjJJdDR6X3ljZE1tOEFYcTRVYVJPWnk2Z2dMNklYamh0YkVWU3BOVTI3VDBfRXFNTW9XcXBiWFB2dHRrd2RpcHh2Um9CR0R2WUpjVlpUby1KaXJuV0NYWEZwUVRxNmw1ZGx0VGc3VDdVUHRUOVlSd1dteGZRVGFJYnJ0X3NxTjh2N2RzNGFtNURNX09pM0NtTm9vS3JnT1dQ?oc=5",
+   "data": "2027-01-02T13:15:14.000Z",
+   "n": 9,
+   "fonti": [
+    {
+     "nome": "TF1 Info",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcUhIeThidWlVUGd5Wm1kUUctWV9BRV9lNjFGR3FmUkxrTktSTjJJdDR6X3ljZE1tOEFYcTRVYVJPWnk2Z2dMNklYamh0YkVWU3BOVTI3VDBfRXFNTW9XcXBiWFB2dHRrd2RpcHh2Um9CR0R2WUpjVlpUby1KaXJuV0NYWEZwUVRxNmw1ZGx0VGc3VDdVUHRUOVlSd1dteGZRVGFJYnJ0X3NxTjh2N2RzNGFtNURNX09pM0NtTm9vS3JnT1dQ?oc=5",
+     "dom": "tf1info.fr"
+    },
+    {
+     "nome": "France 3 Régions",
+     "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxOb2tGVTRvWEVVSHZXMjhLaUFTeGJ4VmdGbDV6cFM0cml3UnZ3Q2p0NDVlQTdlOUZuWnFrd1lrWEJieWt2TnFoMjRBdWdDUmV1QVlZSkV6VmZoeFcyRXV5clAtaVkyV0ZQMG1CdXg3TDNuYko0Q3JOd0pWelBwcVd4WHBRanZia2FYcFpXM2tQMjU5NWVKaHc2MWdGTnhHVlVrTUtGdnZhSkR5Zl80dFN4X3Vtb0xVdVY2SDIxbDFtZGxxQnhuNnA4WEJKeW5TM2VZVHI4M3RwMHBWRFdsdjgxVWhJb3hMdTAxUmpHVkItTk9xc0RxbExiRFZzZUlSVjFrZmFUQ0cyM0I3VFN2cWtVVVU0Z0hDX2JlV0stN1dqaU9JeEZSSUNvYWlPZVUwUFlEWC1pOFNKWnlCU2YzTklZNDZqcjg?oc=5",
+     "dom": "france3-regions.franceinfo.fr"
+    },
+    {
+     "nome": "ici.fr",
+     "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNcW9hQWpkZmk5RzlUVVAxWnFhenVUSmI0eW5fV2lhUTNINUMzZ1FsNEl5NmlZWW0wbFVxVmF6ekhTTzRkX21fWklLX0dyWHZnS3RKbkJsZkVhNGVWNmdMS1FMZHBpZjNTcEJkME5tQVFLckFsZVpsNHpsYWs5aVZULS14RGRzUlBob3JWc1M5VmloMzNlbUtaVllTTEJKVG53dmY2aTFCMWFveU16czJnN1cwWmVkNnVEaW8xVG84M2FDQVFva3pDNUZ3SVBscE5SaDN4S2ItQmNpZmszQVBScGhEUlQ4WnUxS3BQMTdMSk9rZlc1T0lQaUhkdENyRnNIRUV4U0gyOA?oc=5",
+     "dom": "ici.fr"
+    }
+   ],
+   "k": "inondations gironde communes encerclees eaux",
+   "testate": 3,
+   "confermata": true
+  },
+  {
    "luogo": "Brussel",
    "paese": "Belgio",
    "c": "BE",
@@ -80,7 +112,7 @@
    "titolo": "Wateroverlast in Brussel: Georges Henritunnel en Stefaniatunnel afgesloten voor verkeer",
    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdjYyc0c2b3JjenE4cUN0VHRncmc4U3ZlYU83TlEybHpnZC1kaWk3azBlWDNqVnJWemRtaDZJNzZTemRwdEJSeEQ3Wm1XczJsTDFuM0pJVUxzUC13cnpyTVNVT1RrbGs4LXJqU1ZIbEFnYWtCeGF4bXNJcUpmU2prUngwSDYyWUFTdThUVFQ2eHZ6eFdOUGFrVVJvVXBfSXFYaXI1VjhZTkVCR2pGdUxuSTFoektFbjVrUGJRUE5xX2c?oc=5",
    "data": "2026-12-30T14:03:00.000Z",
-   "n": 2,
+   "n": 1,
    "fonti": [
     {
      "nome": "HLN",
@@ -240,38 +272,38 @@
     "fonte": "Meteoalarm",
     "c": "FR",
     "paese": "Francia",
-    "luogo": "Gironde",
-    "livello": "rossa",
-    "rischi": [
-     "pioggia e alluvione"
-    ],
-    "dal": "2027-01-02T05:02:13+00:00",
-    "al": "2027-01-02T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=FR"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "FR",
-    "paese": "Francia",
-    "luogo": "Landes",
-    "livello": "rossa",
-    "rischi": [
-     "pioggia e alluvione"
-    ],
-    "dal": "2027-01-02T05:02:13+00:00",
-    "al": "2027-01-02T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=FR"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "FR",
-    "paese": "Francia",
     "luogo": "Lot",
     "livello": "arancione",
     "rischi": [
      "alluvione"
     ],
-    "dal": "2027-01-02T05:02:13+00:00",
+    "dal": "2027-01-02T11:00:17+00:00",
+    "al": "2027-01-03T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=FR"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "FR",
+    "paese": "Francia",
+    "luogo": "Tarn-et-Garonne",
+    "livello": "arancione",
+    "rischi": [
+     "alluvione"
+    ],
+    "dal": "2027-01-02T11:00:17+00:00",
+    "al": "2027-01-03T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=FR"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "FR",
+    "paese": "Francia",
+    "luogo": "Tarn",
+    "livello": "arancione",
+    "rischi": [
+     "alluvione"
+    ],
+    "dal": "2027-01-02T11:00:17+00:00",
     "al": "2027-01-03T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
@@ -284,7 +316,7 @@
     "rischi": [
      "alluvione"
     ],
-    "dal": "2027-01-02T05:02:13+00:00",
+    "dal": "2027-01-02T11:00:17+00:00",
     "al": "2027-01-03T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
@@ -297,7 +329,7 @@
     "rischi": [
      "alluvione"
     ],
-    "dal": "2027-01-02T05:02:13+00:00",
+    "dal": "2027-01-02T11:00:17+00:00",
     "al": "2027-01-03T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
@@ -310,7 +342,7 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2027-01-02T05:02:13+00:00",
+    "dal": "2027-01-02T11:00:17+00:00",
     "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
@@ -323,20 +355,7 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2027-01-02T05:02:13+00:00",
-    "al": "2027-01-02T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=FR"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "FR",
-    "paese": "Francia",
-    "luogo": "Lot-et-Garonne",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia e alluvione"
-    ],
-    "dal": "2027-01-02T05:02:13+00:00",
+    "dal": "2027-01-02T11:00:17+00:00",
     "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
