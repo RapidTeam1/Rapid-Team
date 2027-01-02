@@ -1,5 +1,5 @@
 {
- "aggiornato": "2027-01-01T23:45:08.259Z",
+ "aggiornato": "2027-01-02T06:12:52.776Z",
  "giorni": 7,
  "italia": [
   {
@@ -122,14 +122,14 @@
    "gravita": "MEDIA",
    "tipo": "allagamento urbano",
    "titolo": "Hochwasser und Überflutungen in Bayern – Höchststand wird heute erwartet",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYl9md2V2MUpxSDJSZ0pYdC1PUThpX1NkV19yMkg2TTJ4UzZaNGh4Y3VTZUFHTEg1WE9FUGVwZ0M3Yk4wdDhkbk5DZTJBdVpsV2RKTDd2ZEtCU2NfUDM5SkdBeVpRWkVLZE9zdHV1Wk13MTl1Qi1MUjJkSG9iZDl4cklndVVmd2QxQm9HaWJXYW4zUHZQZzB4M1VGVk5yTU9VNTJDbg?oc=5",
-   "data": "2026-12-26T10:20:12.000Z",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRFNhR21RZ0pNaFkxZ3FmQVhNSXJibUdDNV9QQTlLTkxtUUFFS3BqcmJXWHZfcmx3RFFiODNXeE1vWG42YmpFZHBBRmdfaUdoZDZzSnBPS1JOSzFJbU5oQU1JdFJKNHJVRW1sMjhMdWhjdGhqRTc1RzJKWWhxZ2R6X1lxSlFhcGg1MVhyaFl2QmlpMWtWMGphalY2cGpMaWZXdDh1TmFEeFRkdw?oc=5",
+   "data": "2026-12-28T12:05:03.000Z",
    "n": 2,
    "fonti": [
     {
-     "nome": "TZ",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYl9md2V2MUpxSDJSZ0pYdC1PUThpX1NkV19yMkg2TTJ4UzZaNGh4Y3VTZUFHTEg1WE9FUGVwZ0M3Yk4wdDhkbk5DZTJBdVpsV2RKTDd2ZEtCU2NfUDM5SkdBeVpRWkVLZE9zdHV1Wk13MTl1Qi1MUjJkSG9iZDl4cklndVVmd2QxQm9HaWJXYW4zUHZQZzB4M1VGVk5yTU9VNTJDbg?oc=5",
-     "dom": "tz.de"
+     "nome": "Merkur.de",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRFNhR21RZ0pNaFkxZ3FmQVhNSXJibUdDNV9QQTlLTkxtUUFFS3BqcmJXWHZfcmx3RFFiODNXeE1vWG42YmpFZHBBRmdfaUdoZDZzSnBPS1JOSzFJbU5oQU1JdFJKNHJVRW1sMjhMdWhjdGhqRTc1RzJKWWhxZ2R6X1lxSlFhcGg1MVhyaFl2QmlpMWtWMGphalY2cGpMaWZXdDh1TmFEeFRkdw?oc=5",
+     "dom": "merkur.de"
     }
    ],
    "k": "hochwasser uberflutungen bayern hochststand wird heute erwartet",
@@ -245,7 +245,7 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2027-01-01T23:02:27+00:00",
+    "dal": "2027-01-02T05:02:13+00:00",
     "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
@@ -258,126 +258,9 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2027-01-01T23:02:27+00:00",
+    "dal": "2027-01-02T05:02:13+00:00",
     "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis und Stadt Regensburg",
-    "livello": "rossa",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2027-01-01T22:36:00+00:00",
-    "al": "2027-01-02T00:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Kelheim",
-    "livello": "rossa",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2027-01-01T22:36:00+00:00",
-    "al": "2027-01-02T00:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Straubing-Bogen und Stadt Straubing",
-    "livello": "rossa",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2027-01-01T23:07:00+00:00",
-    "al": "2027-01-02T00:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Cham",
-    "livello": "rossa",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2027-01-01T22:36:00+00:00",
-    "al": "2027-01-02T00:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Schwandorf",
-    "livello": "rossa",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2027-01-01T22:36:00+00:00",
-    "al": "2027-01-02T00:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Regen",
-    "livello": "rossa",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2027-01-01T23:07:00+00:00",
-    "al": "2027-01-02T00:30:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Neumarkt i.d. OPf.",
-    "livello": "rossa",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2027-01-01T22:36:00+00:00",
-    "al": "2027-01-02T00:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Amberg-Sulzbach",
-    "livello": "rossa",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2027-01-01T22:36:00+00:00",
-    "al": "2027-01-02T00:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "DE",
-    "paese": "Germania",
-    "luogo": "Kreis Eichstätt",
-    "livello": "rossa",
-    "rischi": [
-     "temporali"
-    ],
-    "dal": "2027-01-01T22:36:00+00:00",
-    "al": "2027-01-02T00:00:00+00:00",
-    "link": "https://meteoalarm.org?region=DE"
    },
    {
     "fonte": "Meteoalarm",
@@ -388,8 +271,8 @@
     "rischi": [
      "alluvione"
     ],
-    "dal": "2027-01-01T23:02:27+00:00",
-    "al": "2027-01-02T23:00:00+00:00",
+    "dal": "2027-01-02T05:02:13+00:00",
+    "al": "2027-01-03T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
    {
@@ -401,8 +284,8 @@
     "rischi": [
      "alluvione"
     ],
-    "dal": "2027-01-01T23:02:27+00:00",
-    "al": "2027-01-02T23:00:00+00:00",
+    "dal": "2027-01-02T05:02:13+00:00",
+    "al": "2027-01-03T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
    {
@@ -414,7 +297,20 @@
     "rischi": [
      "alluvione"
     ],
-    "dal": "2027-01-01T23:02:27+00:00",
+    "dal": "2027-01-02T05:02:13+00:00",
+    "al": "2027-01-03T23:00:00+00:00",
+    "link": "https://meteoalarm.org?region=FR"
+   },
+   {
+    "fonte": "Meteoalarm",
+    "c": "FR",
+    "paese": "Francia",
+    "luogo": "Haute-Corse",
+    "livello": "arancione",
+    "rischi": [
+     "pioggia e alluvione"
+    ],
+    "dal": "2027-01-02T05:02:13+00:00",
     "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
@@ -422,38 +318,12 @@
     "fonte": "Meteoalarm",
     "c": "FR",
     "paese": "Francia",
-    "luogo": "Lot",
+    "luogo": "Corse-du-Sud",
     "livello": "arancione",
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2027-01-01T23:02:27+00:00",
-    "al": "2027-01-02T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=FR"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "FR",
-    "paese": "Francia",
-    "luogo": "Dordogne",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia e alluvione"
-    ],
-    "dal": "2027-01-01T23:02:27+00:00",
-    "al": "2027-01-02T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=FR"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "FR",
-    "paese": "Francia",
-    "luogo": "Corrèze",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia e alluvione"
-    ],
-    "dal": "2027-01-01T23:02:27+00:00",
+    "dal": "2027-01-02T05:02:13+00:00",
     "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
@@ -466,20 +336,7 @@
     "rischi": [
      "pioggia e alluvione"
     ],
-    "dal": "2027-01-01T23:02:27+00:00",
-    "al": "2027-01-02T23:00:00+00:00",
-    "link": "https://meteoalarm.org?region=FR"
-   },
-   {
-    "fonte": "Meteoalarm",
-    "c": "FR",
-    "paese": "Francia",
-    "luogo": "Cantal",
-    "livello": "arancione",
-    "rischi": [
-     "pioggia e alluvione"
-    ],
-    "dal": "2027-01-01T23:02:27+00:00",
+    "dal": "2027-01-02T05:02:13+00:00",
     "al": "2027-01-02T23:00:00+00:00",
     "link": "https://meteoalarm.org?region=FR"
    },
